@@ -349,6 +349,7 @@ function viewTopic(id){
     <p><a href="#/chapter/${tp.chapter}">← ${t("chapter")} ${tp.chapter}: ${esc(lang==="bn"?tp.chapterTitle_bn:tp.chapterTitle_en)}</a></p>
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
+    <p class="term-hint">${lang==="bn"?"💡 নতুন শব্দ বুঝতে না পারলে শব্দটি select করে <b>Ctrl</b> চাপো — অর্থ দেখাবে":"💡 Select any new term and press <b>Ctrl</b> to see its meaning"}</p>
     ${visualHTML(tp)}
     <div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>
     ${labHTML(tp)}
@@ -568,3 +569,110 @@ function route(){
 }
 window.addEventListener("hashchange", route);
 applyTheme(); applyI18n(); route();
+
+
+/* ---------- Term popup: select a term + press Ctrl ---------- */
+function lookupTerm(raw){
+  const g = window.ICT_GLOSSARY || {};
+  let key = String(raw||"").trim().toLowerCase().replace(/[.,;:!?()\[\]{}"'“”‘’]/g,"").replace(/\s+/g," ");
+  if(!key) return null;
+  if(g[key]) return g[key];
+  const words = key.split(" ");
+  for(let n=Math.min(3,words.length); n>=1; n--){
+    for(let i=0;i+n<=words.length;i++){
+      const cand = words.slice(i,i+n).join(" ");
+      if(g[cand]) return g[cand];
+    }
+  }
+  return null;
+}
+function closeTermPopup(){ const el=$("#term-popup"); if(el) el.remove(); }
+function showTermPopup(entry, rect){
+  closeTermPopup();
+  const bn = lang==="bn";
+  const div=document.createElement("div");
+  div.id="term-popup"; div.className="term-popup";
+  div.innerHTML=`<button class="term-close" aria-label="Close">×</button>
+    <h4>${esc(entry.term)}</h4>
+    <p>${nl(bn?entry.bn:entry.en)}</p>
+    <p class="muted">${nl(bn?(entry.bn_detail||""):(entry.en_detail||""))}</p>`;
+  document.body.appendChild(div);
+  const w=Math.min(360, window.innerWidth-24);
+  div.style.width=w+"px";
+  let x=Math.min(Math.max(12, rect.left), window.innerWidth-w-12);
+  let y=rect.bottom+10;
+  if(y+div.offsetHeight>window.innerHeight-12) y=Math.max(12, rect.top-div.offsetHeight-10);
+  div.style.left=x+"px"; div.style.top=y+"px";
+  div.querySelector(".term-close").onclick=closeTermPopup;
+}
+document.addEventListener("keydown", e=>{
+  if(e.key!=="Control") return;
+  const sel=window.getSelection();
+  const text=sel?sel.toString().trim():"";
+  if(!text) return;
+  const entry=lookupTerm(text);
+  e.preventDefault();
+  const rect=sel.rangeCount?sel.getRangeAt(0).getBoundingClientRect():{left:20,bottom:80,top:60};
+  if(entry){ showTermPopup(entry, rect); return; }
+  showWebTermPopup(text, rect);
+});
+document.addEventListener("mousedown", e=>{ if(!e.target.closest("#term-popup")) closeTermPopup(); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") closeTermPopup(); });
+
+
+/* Term not in glossary: fetch a short summary from Wikipedia (free, no key) */
+async function showWebTermPopup(text, rect){
+  const bn = lang==="bn";
+  const title = text.trim().replace(/\s+/g," ");
+  showTermPopup({term:title, bn:"খুঁজছি…", en:"Searching…", bn_detail:"", en_detail:""}, rect);
+  const cacheKey="iq_term_"+title.toLowerCase();
+  try{
+    const cached=store.get(cacheKey,null);
+    if(cached){ showTermPopup(cached, rect); return; }
+    const langs = bn ? ["bn","en"] : ["en","bn"];
+    let found=null;
+    for(const L of langs){
+      const url=`https://${L}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+      const r=await fetch(url);
+      if(!r.ok) continue;
+      const j=await r.json();
+      if(j && j.extract){ found={j,L}; break; }
+    }
+    if(!found){
+      // try search API for closest title
+      const r=await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(title)}&format=json&origin=*&srlimit=1`);
+      const j=await r.json();
+      const hit=j&&j.query&&j.query.search&&j.query.search[0];
+      if(hit){
+        const r2=await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`);
+        if(r2.ok){ const j2=await r2.json(); if(j2.extract) found={j:j2,L:"en"}; }
+      }
+    }
+    if(found){
+      const entry={term:found.j.title||title,
+        bn:found.j.extract, en:found.j.extract,
+        bn_detail:"সূত্র: Wikipedia — বিস্তারিত পড়তে নিচের লিংকে যাও।",
+        en_detail:"Source: Wikipedia — open the link below for details."};
+      store.set(cacheKey, entry);
+      showTermPopup(entry, rect);
+      const pop=$("#term-popup");
+      if(pop && found.j.content_urls){
+        const a=document.createElement("a");
+        a.href=found.j.content_urls.desktop.page; a.target="_blank"; a.rel="noopener";
+        a.textContent=bn?"Wikipedia-তে বিস্তারিত →":"Read more on Wikipedia →";
+        a.className="btn secondary"; a.style.marginTop="6px";
+        pop.appendChild(a);
+      }
+    }else{
+      showTermPopup({term:title,
+        bn:"এই শব্দের অর্থ পাওয়া গেল না। বানান ঠিক আছে কিনা দেখো, বা শুধু মূল শব্দটি select করো।",
+        en:"No meaning found. Check the spelling, or select just the main term.",
+        bn_detail:"", en_detail:""}, rect);
+    }
+  }catch(err){
+    showTermPopup({term:title,
+      bn:"ইন্টারনেট থেকে অর্থ আনা গেল না। নেট সংযোগ ঠিক আছে কিনা দেখো।",
+      en:"Could not fetch the meaning. Check your internet connection.",
+      bn_detail:"", en_detail:""}, rect);
+  }
+}
