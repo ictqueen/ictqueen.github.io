@@ -80,14 +80,8 @@ function viewHome(){
   const done = doneSet();
   $("#app").innerHTML = `
   <section class="hero">
-    <h1>${t("heroTitle")}</h1><p>${t("heroText")}</p>
-    <div class="stats">
-      <span class="stat">${chapters.length} ${t("chapters")}</span>
-      <span class="stat">${allTopics.length} ${t("topics")}</span>
-      <span class="stat">${mcqPool.length} ${t("mcqs")}</span>
-      <span class="stat">${totalCQ} ${t("cqs")}</span>
-    </div>
-    <p style="margin-top:18px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
+    <h1>HSC ICT<br>Preparation</h1>
+    <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
   <div class="search-row"><input id="search" type="search" placeholder="${t("search")}"></div>
   <div id="search-results"></div>
