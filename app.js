@@ -95,6 +95,14 @@ function viewHome(){
     <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
   ${continueBanner()}
+  <div class="howto-card">
+    <h3>${lang==="bn"?"💡 পড়ার সময় নতুন শব্দ বুঝতে না পারলে?":"💡 Stuck on a new word while reading?"}</h3>
+    <ol>
+      <li>${lang==="bn"?"শব্দটি mouse দিয়ে <b>select</b> করো (মোবাইলে <b>double-tap</b> বা <b>long-press</b>)":"<b>Select</b> the word with your mouse (on mobile, <b>double-tap</b> or <b>long-press</b>)"}</li>
+      <li>${lang==="bn"?"Keyboard-এ <b>Ctrl</b> চাপো":"Press <b>Ctrl</b> on the keyboard"}</li>
+      <li>${lang==="bn"?"Popup-এ শব্দের <b>অর্থ, বিস্তারিত</b> আর সেই topic-এর <b>link</b> দেখাবে — যেমন Chapter 4-এ <b>router</b> পেলে Chapter 2-এর router topic-এ যাওয়া যাবে":"A popup shows the <b>meaning, details</b> and a <b>link</b> to that topic — e.g. find <b>router</b> in Chapter 4 and jump to the Chapter 2 router topic"}</li>
+    </ol>
+  </div>
   <div class="search-row"><input id="search" type="search" placeholder="${t("search")}"></div>
   <div id="search-results"></div>
   <div class="grid">
@@ -349,7 +357,7 @@ function viewTopic(id){
     <p><a href="#/chapter/${tp.chapter}">← ${t("chapter")} ${tp.chapter}: ${esc(lang==="bn"?tp.chapterTitle_bn:tp.chapterTitle_en)}</a></p>
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
-    <p class="term-hint">${lang==="bn"?"💡 নতুন শব্দ বুঝতে না পারলে শব্দটি select করে <b>Ctrl</b> চাপো (মোবাইলে double-tap বা long-press) — অর্থ দেখাবে":"💡 Select any new term and press <b>Ctrl</b> (double-tap or long-press on mobile) to see its meaning"}</p>
+    <p class="term-hint term-hint-big">${lang==="bn"?"💡 নতুন শব্দ বুঝতে না পারলে শব্দটি select করে <b>Ctrl</b> চাপো (মোবাইলে double-tap বা long-press) — অর্থ দেখাবে":"💡 Select any new term and press <b>Ctrl</b> (double-tap or long-press on mobile) to see its meaning"}</p>
     ${visualHTML(tp)}
     <div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>
     ${labHTML(tp)}
