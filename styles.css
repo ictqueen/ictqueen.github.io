@@ -149,3 +149,5 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .code-lines{background:#1e1b4b;color:#e0e7ff;border-radius:14px;padding:14px 18px;font-family:Consolas,monospace;white-space:pre-wrap}
 .code-lines .cl{padding:3px 8px;border-radius:8px;opacity:.45;transition:all .4s}
 .code-lines .cl.on{opacity:1;background:rgba(245,179,1,.35);color:#fff}
+
+.example{white-space:pre-wrap;line-height:1.75}
