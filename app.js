@@ -572,7 +572,10 @@ function route(){
   if(parts[0]==="feedback") return viewFeedback();
   return viewHome();
 }
-window.addEventListener("hashchange", route);
+window.addEventListener("hashchange", () => {
+  route();
+  if(window.gtag) gtag('event', 'page_view', { page_path: location.hash || '#/', page_title: document.title });
+});
 applyTheme(); applyI18n(); route();
 
 
