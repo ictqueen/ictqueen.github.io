@@ -349,7 +349,7 @@ function viewTopic(id){
     <p><a href="#/chapter/${tp.chapter}">← ${t("chapter")} ${tp.chapter}: ${esc(lang==="bn"?tp.chapterTitle_bn:tp.chapterTitle_en)}</a></p>
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
-    <p class="term-hint">${lang==="bn"?"💡 নতুন শব্দ বুঝতে না পারলে শব্দটি select করে <b>Ctrl</b> চাপো — অর্থ দেখাবে":"💡 Select any new term and press <b>Ctrl</b> to see its meaning"}</p>
+    <p class="term-hint">${lang==="bn"?"💡 নতুন শব্দ বুঝতে না পারলে শব্দটি select করে <b>Ctrl</b> চাপো (মোবাইলে double-tap বা long-press) — অর্থ দেখাবে":"💡 Select any new term and press <b>Ctrl</b> (double-tap or long-press on mobile) to see its meaning"}</p>
     ${visualHTML(tp)}
     <div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>
     ${labHTML(tp)}
@@ -680,3 +680,39 @@ async function showWebTermPopup(text, rect){
       bn_detail:"", en_detail:""}, rect);
   }
 }
+
+
+/* Mobile: double-tap a word, or long-press select -> floating "meaning" button */
+function popupForSelection(){
+  const sel=window.getSelection();
+  const text=sel?sel.toString().trim():"";
+  if(!text) return false;
+  const rect=sel.rangeCount?sel.getRangeAt(0).getBoundingClientRect():{left:20,bottom:80,top:60};
+  const entry=lookupTerm(text);
+  if(entry) showTermPopup(entry, rect); else showWebTermPopup(text, rect);
+  return true;
+}
+document.addEventListener("dblclick", e=>{
+  if(e.target.closest("#term-popup")||e.target.closest("input,textarea,select,a,button")) return;
+  popupForSelection();
+});
+let selBtnTimer=null;
+document.addEventListener("selectionchange", ()=>{
+  clearTimeout(selBtnTimer);
+  selBtnTimer=setTimeout(()=>{
+    const old=$("#term-sel-btn"); if(old) old.remove();
+    if(!window.matchMedia("(pointer: coarse)").matches) return;
+    const sel=window.getSelection();
+    const text=sel?sel.toString().trim():"";
+    if(!text || text.length>60 || !sel.rangeCount) return;
+    const rect=sel.getRangeAt(0).getBoundingClientRect();
+    const btn=document.createElement("button");
+    btn.id="term-sel-btn"; btn.className="term-sel-btn";
+    btn.textContent=lang==="bn"?"💡 অর্থ দেখো":"💡 Meaning";
+    btn.style.left=Math.min(Math.max(12,rect.left),window.innerWidth-130)+"px";
+    btn.style.top=Math.max(12,rect.top-52)+"px";
+    btn.onclick=()=>{ btn.remove(); popupForSelection(); };
+    document.body.appendChild(btn);
+    setTimeout(()=>{ if(btn.isConnected) btn.remove(); }, 6000);
+  }, 450);
+});
