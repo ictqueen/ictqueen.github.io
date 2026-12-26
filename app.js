@@ -189,160 +189,148 @@ function wireSideNav(){
 
 
 /* ---------- Interactive labs (V4): show, don't just tell ---------- */
-function labType(tp){
-  const id = tp.id;
-  if(tp.chapter===3 && ["ch3-t2","ch3-t3","ch3-t1"].includes(id)) return "converter";
-  if(tp.chapter===3 && ["ch3-t10","ch3-t11","ch3-t9","ch3-t7","ch3-t8"].includes(id)) return "gates";
-  if(tp.chapter===3) return "converter";
-  if(tp.chapter===2) return "bandwidth";
-  if(tp.chapter===4) return "html";
-  if(tp.chapter===5) return "code";
-  if(tp.chapter===6) return "sql";
-  return "steps";
-}
+function labCfg(tp){ return (window.ICT_LABS||{})[tp.id] || null; }
 function labHTML(tp){
-  const bn = lang==="bn", type = labType(tp);
+  const bn = lang==="bn", cfg = labCfg(tp);
   const title = bn ? "🧪 নিজে করে দেখো (Interactive Lab)" : "🧪 Try it yourself (Interactive Lab)";
-  let body = "";
-  if(type==="converter"){
-    body = `<p>${bn?"একটা সংখ্যা লেখো, বেস বেছে নাও — তারপর Play চাপো। ভাগের প্রতিটা ধাপ একে একে দেখাবে।":"Type a number, choose a base, press Play — every division step animates."}</p>
-    <div class="row"><input type="number" id="lab-num" value="13" min="0" max="100000">
-    <select id="lab-base"><option value="2">${bn?"বাইনারি (2)":"Binary (2)"}</option><option value="8">${bn?"অক্টাল (8)":"Octal (8)"}</option><option value="16">${bn?"হেক্সা (16)":"Hex (16)"}</option></select>
-    <button class="btn gold" id="lab-play">▶ ${bn?"অ্যানিমেশন চালাও":"Play animation"}</button></div>
-    <div class="lab-steps" id="lab-steps"></div><div class="lab-result" id="lab-result"></div>`;
-  } else if(type==="gates"){
-    body = `<p>${bn?"A আর B বোতামে click করে 0/1 বদলাও — সব গেটের output সাথে সাথে বদলে যাবে।":"Click A and B to toggle 0/1 — every gate output updates instantly."}</p>
-    <div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
-    <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div>
-    <div class="lab-steps" id="gate-out"></div>`;
-  } else if(type==="bandwidth"){
-    body = `<p>${bn?"ফাইলের আকার আর গতির slider নাড়াও — সময় নিজে নিজে হিসাব হয়ে যাবে।":"Move the sliders — download time calculates itself."}</p>
-    <div class="row"><label>${bn?"ফাইল":"File"}: <strong id="bw-size-v">80</strong> MB</label>
-    <input type="range" id="bw-size" min="1" max="1000" value="80" style="flex:1"></div>
-    <div class="row"><label>${bn?"গতি":"Speed"}: <strong id="bw-speed-v">8</strong> Mbps</label>
-    <input type="range" id="bw-speed" min="1" max="200" value="8" style="flex:1"></div>
-    <div class="lab-result" id="bw-result"></div>`;
-  } else if(type==="html"){
-    body = `<p>${bn?"নিচের code বদলাও — পাশে সাথে সাথে result দেখবে।":"Edit the code — see the result instantly below."}</p>
-    <textarea id="html-code"><h1>আমার প্রথম ওয়েবপেজ</h1>
-<p>আমি <b>HTML</b> শিখছি!</p>
-<ul>
-  <li>Heading</li>
-  <li>Paragraph</li>
-  <li>List</li>
-</ul></textarea>
-    <iframe id="html-preview" title="preview"></iframe>`;
-  } else if(type==="code"){
-    body = `<p>${bn?"Play চাপো — Python code লাইন ধরে ধরে চলবে, output একে একে আসবে।":"Press Play — the Python code runs line by line."}</p>
-    <div class="code-lines" id="code-lines"></div>
-    <div class="row"><button class="btn gold" id="code-play">▶ ${bn?"Code চালাও":"Run code"}</button></div>
-    <div class="lab-result" id="code-out" style="font-family:Consolas,monospace"></div>`;
-  } else if(type==="sql"){
-    body = `<p>${bn?"Query বোতাম চাপো — কোন row গুলো বেছে নেওয়া হলো, হলুদ হয়ে দেখাবে।":"Press a query — matching rows light up."}</p>
-    <div class="row">
-      <button class="btn secondary" data-q="all">SELECT *</button>
-      <button class="btn secondary" data-q="marks">WHERE marks &gt;= 80</button>
-      <button class="btn secondary" data-q="dhaka">WHERE city='Dhaka'</button>
-      <button class="btn secondary" data-q="order">ORDER BY marks DESC</button>
-    </div><div id="sql-table"></div><div class="lab-result" id="sql-note"></div>`;
-  } else {
-    const steps = (bn?tp.visual_steps_bn:tp.visual_steps_en)||[];
-    body = `<p>${bn?"Play চাপো — ধাপগুলো একে একে জ্বলে উঠবে।":"Press Play — steps light up one by one."}</p>
-    <div class="lab-steps">${steps.map((s,i)=>`<div class="lab-step" data-step="${i}"><strong>${i+1}.</strong> ${esc(s)}</div>`).join("")}</div>
-    <div class="row"><button class="btn gold" id="steps-play">▶ ${bn?"অ্যানিমেশন চালাও":"Play animation"}</button></div>`;
+  if(!cfg){
+    const steps=(bn?tp.visual_steps_bn:tp.visual_steps_en)||[];
+    return `<section class="lab"><h3>${title}</h3>
+    <div class="lab-steps">${steps.map((s,i)=>`<div class="lab-step"><strong>${i+1}.</strong> ${esc(s)}</div>`).join("")}</div>
+    <div class="row"><button class="btn gold" id="steps-play">▶ ${bn?"অ্যানিমেশন চালাও":"Play animation"}</button></div></section>`;
+  }
+  const prompt = bn?cfg.prompt_bn:cfg.prompt_en;
+  let body=`<p>${esc(prompt||"")}</p>`;
+  if(cfg.kind==="choice"){
+    body += cfg.items.map((it,i)=>`<div class="lab-q" data-q="${i}">
+      <p><strong>${i+1}.</strong> ${esc(bn?it.q_bn:it.q_en)}</p>
+      <div class="row">${(bn?it.options_bn:it.options_en).map((o,j)=>`<button class="btn secondary lab-opt" data-q="${i}" data-o="${j}">${esc(o)}</button>`).join("")}</div>
+      <div class="lab-result" id="lab-why-${i}"></div></div>`).join("");
+  } else if(cfg.kind==="calc"){
+    body += `<div class="row"><label>${esc(bn?cfg.label_bn:cfg.label_en)}: <strong id="calc-v">${cfg.value}</strong> ${esc(cfg.unit||"")}</label>
+      <input type="range" id="calc-x" min="${cfg.min}" max="${cfg.max}" value="${cfg.value}" style="flex:1"></div>
+      <div class="lab-result" id="calc-r"></div>`;
+  } else if(cfg.kind==="html"){
+    body += `<textarea id="html-code">${esc(cfg.code)}</textarea><iframe id="html-preview" title="preview"></iframe>`;
+  } else if(cfg.kind==="py"){
+    body += `<div class="code-lines" id="code-lines">${cfg.lines.map(l=>`<div class="cl">${esc(l)}</div>`).join("")}</div>
+      <div class="row"><button class="btn gold" id="code-play">▶ ${bn?"Code চালাও":"Run code"}</button></div>
+      <div class="lab-result" id="code-out" style="font-family:Consolas,monospace"></div>`;
+  } else if(cfg.kind==="sqlq"){
+    body += `<div class="row">${cfg.queries.map((q,i)=>`<button class="btn secondary" data-sq="${i}">${esc(q.label)}</button>`).join("")}</div>
+      <div id="sql-table"></div><div class="lab-result" id="sql-note"></div>`;
+  } else if(cfg.kind==="binop"){
+    body += `<div class="row"><label>${bn?"প্রথম সংখ্যা":"First number"} <input type="number" id="bin-a" value="12" min="-127" max="127"></label>
+      <label>${bn?"দ্বিতীয় সংখ্যা":"Second number"} <input type="number" id="bin-b" value="21" min="-127" max="127"></label>
+      <button class="btn gold" id="bin-play">▶ ${bn?"হিসাব দেখাও":"Show calculation"}</button></div>
+      <div class="lab-result" id="bin-out" style="font-family:Consolas,monospace;white-space:pre-wrap"></div>`;
+  } else if(cfg.kind==="gates"){
+    body += `<div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
+      <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div><div class="lab-steps" id="gate-out"></div>`;
+  } else if(cfg.kind==="converter"){
+    body += `<div class="row"><input type="number" id="lab-num" value="13" min="0" max="100000">
+      <select id="lab-base"><option value="2">${bn?"বাইনারি (2)":"Binary (2)"}</option><option value="8">${bn?"অক্টাল (8)":"Octal (8)"}</option><option value="16">${bn?"হেক্সা (16)":"Hex (16)"}</option></select>
+      <button class="btn gold" id="lab-play">▶ ${bn?"অ্যানিমেশন চালাও":"Play animation"}</button></div>
+      <div class="lab-steps" id="lab-steps"></div><div class="lab-result" id="lab-result"></div>`;
   }
   return `<section class="lab"><h3>${title}</h3>${body}</section>`;
 }
 function wireLab(tp){
-  const bn = lang==="bn", type = labType(tp);
-  if(type==="converter"){
+  const bn = lang==="bn", cfg = labCfg(tp);
+  if(!cfg){
+    const btn=$("#steps-play"); if(!btn) return;
+    btn.onclick=()=>{ const els=[...document.querySelectorAll(".lab-step")];
+      els.forEach(e=>e.classList.remove("on"));
+      els.forEach((e,i)=>setTimeout(()=>e.classList.add("on"), i*700)); };
+    btn.onclick(); return;
+  }
+  if(cfg.kind==="choice"){
+    document.querySelectorAll(".lab-opt").forEach(btn=>btn.onclick=()=>{
+      const it=cfg.items[Number(btn.dataset.q)], ok=Number(btn.dataset.o)===it.answer;
+      btn.style.background=ok?"var(--ok)":"var(--danger)"; btn.style.color="#fff";
+      $("#lab-why-"+btn.dataset.q).textContent=(ok?"✅ ":"❌ ")+(bn?it.why_bn:it.why_en);
+    });
+  }
+  if(cfg.kind==="calc"){
+    const calc=()=>{ const x=Number($("#calc-x").value); $("#calc-v").textContent=x;
+      let r; try{ r=Function("x","return ("+cfg.formula+")")(x); }catch(e){ r="?"; }
+      const rs=typeof r==="number"?(Math.round(r*100)/100):r;
+      $("#calc-r").textContent=(bn?cfg.result_bn:cfg.result_en).replace("{x}",x).replace("{r}",rs); };
+    $("#calc-x").oninput=calc; calc();
+  }
+  if(cfg.kind==="html"){
+    const ta=$("#html-code"), fr=$("#html-preview");
+    const render=()=>{ fr.srcdoc=`<style>body{font-family:sans-serif;padding:12px}table{border-collapse:collapse}td,th{border:1px solid #999;padding:6px 10px}</style>`+ta.value; };
+    ta.oninput=render; render();
+  }
+  if(cfg.kind==="py"){
+    $("#code-play").onclick=()=>{
+      const cls=[...document.querySelectorAll("#code-lines .cl")];
+      cls.forEach(c=>c.classList.remove("on")); $("#code-out").innerHTML="";
+      cfg.trace.forEach((step,i)=>setTimeout(()=>{
+        cls.forEach(c=>c.classList.remove("on"));
+        if(cls[step[0]]) cls[step[0]].classList.add("on");
+        if(step[1]) $("#code-out").innerHTML+=esc(step[1])+"<br>";
+      }, i*650));
+    };
+  }
+  if(cfg.kind==="sqlq"){
+    const data=[["Rahim","Dhaka",85],["Karim","Khulna",72],["Sadia","Dhaka",92],["Nusrat","Rajshahi",64],["Arif","Dhaka",78]];
+    const draw=i=>{ const q=cfg.queries[i];
+      $("#sql-table").innerHTML=`<table><tr><th>name</th><th>city</th><th>marks</th></tr>${
+        data.map(r=>`<tr class="${q.rows.some(x=>x[0]===r[0])?"hl":""}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
+      $("#sql-note").textContent=bn?q.note_bn:q.note_en; };
+    document.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>draw(Number(b.dataset.sq)));
+    draw(0);
+  }
+  if(cfg.kind==="binop"){
+    const b8=n=>(n&255).toString(2).padStart(8,"0");
+    const run=()=>{
+      const A=parseInt($("#bin-a").value||"0",10), B=parseInt($("#bin-b").value||"0",10);
+      let out="";
+      if(cfg.op==="complement"){
+        out=`${A} = ${b8(A)}\n${bn?"উল্টে":"Flip"}: ${b8(~A)}\n+        1\n----------\n  ${b8(-A)}  = ${-A} (${bn?"2-এর পরিপূরক":"2's complement"})`;
+      } else if(cfg.op==="encode"){
+        const n=Math.max(0,Math.min(15,A));
+        out=`${bn?"ইনপুট লাইন":"Input line"}: ${n}\n${bn?"আউটপুট (বাইনারি কোড)":"Output (binary code)"}: ${n.toString(2).padStart(4,"0")}\n${bn?"16টা লাইনের মধ্যে শুধু":"Only line"} ${n} ${bn?"নম্বর লাইনটাই 1":"is 1"}`;
+      } else if(cfg.op==="decode"){
+        const n=Math.max(0,Math.min(15,A));
+        out=`${bn?"কোড":"Code"}: ${n.toString(2).padStart(4,"0")}\n${bn?"আউটপুট লাইন":"Output line"} ${n} = 1, ${bn?"বাকি সব 0":"all others 0"}`;
+      } else if(cfg.op==="counter"){
+        const n=Math.max(1,Math.min(16,A));
+        out=Array.from({length:n},(_,i)=>`${i} → ${i.toString(2).padStart(4,"0")}`).join("\n");
+      } else {
+        const sub=cfg.op==="sub", res=sub?A-B:A+B;
+        out=`  ${b8(A)}  (${A})\n${sub?"-":"+"} ${b8(sub?-B:B)}  (${sub?-B:B})\n----------\n  ${b8(res)}  = ${res}`;
+        if(res<0) out+=`\n${bn?"বামে 1 = ঋণাত্মক; আবার পরিপূরক করে মান":"Left bit 1 = negative; complement again"}: ${b8(-res)} = ${-res} → ${res}`;
+      }
+      $("#bin-out").textContent=out;
+    };
+    $("#bin-play").onclick=run; run();
+  }
+  if(cfg.kind==="gates"){
+    let a=0,b=1;
+    const render=()=>{ $("#gate-a").textContent=a; $("#gate-b").textContent=b;
+      $("#gate-a").classList.toggle("on",!!a); $("#gate-b").classList.toggle("on",!!b);
+      const rows=[["AND (A·B)",a&b],["OR (A+B)",a|b],["NOT A (Ā)",a?0:1],["NAND",(a&b)?0:1],["NOR",(a|b)?0:1],["XOR (A⊕B)",a^b],["XNOR",(a^b)?0:1]];
+      $("#gate-out").innerHTML=rows.map(r=>`<div class="lab-step on"><strong>${r[0]}</strong> = <span class="rem">${r[1]}</span></div>`).join(""); };
+    $("#gate-a").onclick=()=>{a=a?0:1;render();}; $("#gate-b").onclick=()=>{b=b?0:1;render();}; render();
+  }
+  if(cfg.kind==="converter"){
     const btn=$("#lab-play"); if(!btn) return;
     btn.onclick=()=>{
       let n=Math.max(0,parseInt($("#lab-num").value||"0",10));
       const base=Number($("#lab-base").value), digits="0123456789ABCDEF";
       const steps=[]; let x=n;
-      if(x===0) steps.push({t:`0`,r:"0"});
-      while(x>0){ const q=Math.floor(x/base), r=x%base;
-        steps.push({t:`${x} ÷ ${base} = ${q}`, r:digits[r]}); x=q; }
-      const box=$("#lab-steps"); box.innerHTML=steps.map(s=>
-        `<div class="lab-step">${esc(s.t)} <span class="rem">${bn?"ভাগশেষ":"remainder"} ${esc(s.r)}</span></div>`).join("");
-      const ans = n.toString(base).toUpperCase();
-      $("#lab-result").textContent="";
-      steps.forEach((s,i)=>setTimeout(()=>{
-        box.children[i].classList.add("on");
-        if(i===steps.length-1) setTimeout(()=>{
-          $("#lab-result").textContent = bn
-            ? `উল্টো করে পড়ো → (${n})₁₀ = (${ans})${base===2?"₂":base===8?"₈":"₁₆"}`
-            : `Read remainders upward → (${n})10 = (${ans})${base}`;
-        },500);
+      if(x===0) steps.push({t:"0",r:"0"});
+      while(x>0){ const q=Math.floor(x/base), r=x%base; steps.push({t:`${x} ÷ ${base} = ${q}`,r:digits[r]}); x=q; }
+      const box=$("#lab-steps");
+      box.innerHTML=steps.map(s=>`<div class="lab-step">${esc(s.t)} <span class="rem">${bn?"ভাগশেষ":"remainder"} ${esc(s.r)}</span></div>`).join("");
+      const ans=n.toString(base).toUpperCase(); $("#lab-result").textContent="";
+      steps.forEach((s,i)=>setTimeout(()=>{ box.children[i].classList.add("on");
+        if(i===steps.length-1) setTimeout(()=>{ $("#lab-result").textContent=bn?`উল্টো করে পড়ো → (${n})₁₀ = (${ans})`:`Read remainders upward → (${n})10 = (${ans})${base}`; },500);
       }, i*750));
     };
-    btn.onclick();
-  }
-  if(type==="gates"){
-    let a=0,b=1;
-    const render=()=>{
-      $("#gate-a").textContent=a; $("#gate-b").textContent=b;
-      $("#gate-a").classList.toggle("on",!!a); $("#gate-b").classList.toggle("on",!!b);
-      const rows=[["AND (A·B)",a&b],["OR (A+B)",a|b],["NOT A (Ā)",a?0:1],["NAND", (a&b)?0:1],["NOR",(a|b)?0:1],["XOR (A⊕B)",a^b],["XNOR",(a^b)?0:1]];
-      $("#gate-out").innerHTML=rows.map(r=>`<div class="lab-step on"><strong>${r[0]}</strong> = <span class="rem">${r[1]}</span></div>`).join("");
-    };
-    $("#gate-a").onclick=()=>{a=a?0:1;render();};
-    $("#gate-b").onclick=()=>{b=b?0:1;render();};
-    render();
-  }
-  if(type==="bandwidth"){
-    const calc=()=>{
-      const size=Number($("#bw-size").value), speed=Number($("#bw-speed").value);
-      $("#bw-size-v").textContent=size; $("#bw-speed-v").textContent=speed;
-      const sec=size*8/speed;
-      $("#bw-result").textContent = bn
-        ? `${size} MB × 8 = ${size*8} Mb ÷ ${speed} Mbps = ${sec.toFixed(1)} সেকেন্ড`
-        : `${size} MB × 8 = ${size*8} Mb ÷ ${speed} Mbps = ${sec.toFixed(1)} seconds`;
-    };
-    $("#bw-size").oninput=calc; $("#bw-speed").oninput=calc; calc();
-  }
-  if(type==="html"){
-    const ta=$("#html-code"), fr=$("#html-preview");
-    const render=()=>{ fr.srcdoc = `<style>body{font-family:sans-serif;padding:12px}</style>`+ta.value; };
-    ta.oninput=render; render();
-  }
-  if(type==="code"){
-    const lines=["total = 0","for i in range(1, 6):","    total = total + i","    print(i, total)","print('Sum =', total)"];
-    const outs=["1 1","2 3","3 6","4 10","5 15","Sum = 15"];
-    $("#code-lines").innerHTML=lines.map(l=>`<div class="cl">${esc(l)}</div>`).join("");
-    $("#code-play").onclick=()=>{
-      const cls=[...document.querySelectorAll("#code-lines .cl")];
-      cls.forEach(c=>c.classList.remove("on")); $("#code-out").innerHTML="";
-      const seq=[0,1,2,3,1,2,3,1,2,3,1,2,3,1,2,3,4];
-      seq.forEach((li,i)=>setTimeout(()=>{
-        cls.forEach(c=>c.classList.remove("on")); cls[li].classList.add("on");
-        if(li===3) $("#code-out").innerHTML += esc(outs.shift())+"<br>";
-        if(li===4) $("#code-out").innerHTML += esc(outs.shift());
-      }, i*550));
-    };
-  }
-  if(type==="sql"){
-    const data=[["Rahim","Dhaka",85],["Karim","Khulna",72],["Sadia","Dhaka",92],["Nusrat","Rajshahi",64],["Arif","Dhaka",78]];
-    const draw=(rows,hl,note)=>{
-      $("#sql-table").innerHTML=`<table><tr><th>name</th><th>city</th><th>marks</th></tr>${
-        rows.map((r,i)=>`<tr class="${hl(i,r)?"hl":""}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
-      $("#sql-note").textContent=note;
-    };
-    const run=q=>{
-      if(q==="all") draw(data,()=>true, bn?"সব ৫টা row-ই এলো":"All 5 rows returned");
-      if(q==="marks") draw(data,(i,r)=>r[2]>=80, bn?"শুধু marks ≥ 80 এমন ২টা row":"Only 2 rows with marks ≥ 80");
-      if(q==="dhaka") draw(data,(i,r)=>r[1]==="Dhaka", bn?"Dhaka-র ৩ জন ছাত্র":"3 students from Dhaka");
-      if(q==="order") draw([...data].sort((a,b)=>b[2]-a[2]),()=>false, bn?"বড় marks আগে সাজানো হলো":"Sorted by marks, highest first");
-    };
-    document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>run(b.dataset.q));
-    run("all");
-  }
-  if(type==="steps"){
-    const btn=$("#steps-play"); if(!btn) return;
-    btn.onclick=()=>{ const els=[...document.querySelectorAll(".lab-step")];
-      els.forEach(e=>e.classList.remove("on"));
-      els.forEach((e,i)=>setTimeout(()=>e.classList.add("on"), i*700)); };
     btn.onclick();
   }
 }
