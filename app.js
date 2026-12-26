@@ -95,8 +95,15 @@ function viewHome(){
     <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
   ${continueBanner()}
-  <div class="search-row"><input id="search" type="search" placeholder="${t("search")}"></div>
-  <div id="search-results"></div>
+  <div class="topic-picker">
+    <select id="pick-chapter" aria-label="${t("selectChapter")}">
+      <option value="">${lang==="bn"?"অধ্যায় বেছে নাও":"Choose chapter"}</option>
+      ${chapters.map(ch=>`<option value="${ch.chapter}">${t("chapter")} ${ch.chapter}: ${esc(L(ch,"title"))}</option>`).join("")}
+    </select>
+    <select id="pick-topic" aria-label="${t("selectTopic")}" disabled>
+      <option value="">${lang==="bn"?"আগে অধ্যায় বেছে নাও":"Choose a chapter first"}</option>
+    </select>
+  </div>
   <div class="grid">
     ${chapters.map(ch => {
       const tps = ch.topics||[];
@@ -109,12 +116,17 @@ function viewHome(){
       </article>`;}).join("")}
   </div>`;
   wireContinue();
-  $("#search").addEventListener("input", e => {
-    const q = e.target.value.trim().toLowerCase();
-    const box = $("#search-results");
-    if(!q){ box.innerHTML = ""; return; }
-    const hits = allTopics.filter(tp => (tp.title_bn+" "+tp.title_en).toLowerCase().includes(q)).slice(0,12);
-    box.innerHTML = hits.length ? `<div class="topic-list" style="margin-bottom:18px">${hits.map(tp=>topicRow(tp)).join("")}</div>` : "";
+  const pickCh=$("#pick-chapter"), pickTp=$("#pick-topic");
+  pickCh.addEventListener("change", () => {
+    const ch = chapters.find(c=>c.chapter===Number(pickCh.value));
+    if(!ch){ pickTp.disabled=true; pickTp.innerHTML=`<option value="">${lang==="bn"?"আগে অধ্যায় বেছে নাও":"Choose a chapter first"}</option>`; return; }
+    pickTp.disabled=false;
+    pickTp.innerHTML=`<option value="">${lang==="bn"?"টপিক বেছে নাও":"Choose topic"}</option>` +
+      (ch.topics||[]).map(tp=>`<option value="${tp.id}">${esc(L(tp,"title"))}</option>`).join("");
+    pickTp.focus();
+  });
+  pickTp.addEventListener("change", () => {
+    if(pickTp.value) location.hash = "#/topic/" + pickTp.value;
   });
 }
 function topicRow(tp){
