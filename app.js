@@ -26,7 +26,7 @@ const T = {
     progressTitle:"আমার অগ্রগতি",topicsDone:"সম্পন্ন টপিক",examsTaken:"দেওয়া পরীক্ষা",avgScore:"গড় স্কোর",wrongBank:"ভুল প্রশ্নের ব্যাংক",
     noData:"এখনো কোনো তথ্য নেই। একটা টপিক পড়ে assessment দাও!",resetProgress:"অগ্রগতি মুছে ফেলো",
     loginTitle:"Gmail দিয়ে Login",loginBody:"GitHub Pages-এ hosting করেও Gmail login সম্ভব — Firebase Authentication (free) ব্যবহার করে। Site owner-কে একবার Firebase project খুলে Google sign-in চালু করে config বসাতে হবে। ততদিন guest হিসেবে সব পড়া ও practice করা যাবে; অগ্রগতি এই device-এই save থাকবে।",
-    guest:"Guest হিসেবে চালিয়ে যাও",timeUp:"সময় শেষ!",backHome:"হোমে ফিরো",allChapters:"সব অধ্যায়"},
+    guest:"Guest হিসেবে চালিয়ে যাও",lastRead:"তুমি শেষ পড়ছিলে",continueQ:"আগের জায়গা থেকে শুরু করবে?",continueBtn:"হ্যাঁ, সেখান থেকেই শুরু করি",startFresh:"না, নতুন করে দেখি",lastTopic:"শেষ পড়া টপিক",timeUp:"সময় শেষ!",backHome:"হোমে ফিরো",allChapters:"সব অধ্যায়"},
   en:{home:"Home",assessment:"MCQ Assessment",progress:"My Progress",login:"Gmail Login",
     "brand-sub":"Easy HSC ICT","footer-note":"NCTB Class XI–XII ICT · HSC 2028 · Easy Bangla & English, step by step.",
     "footer-source":"Board/year is shown only for verified board questions; other questions are labelled “Created question (board pattern)”.",
@@ -44,7 +44,7 @@ const T = {
     progressTitle:"My Progress",topicsDone:"Topics done",examsTaken:"Exams taken",avgScore:"Average score",wrongBank:"Wrong-question bank",
     noData:"No data yet. Read a topic and take an assessment!",resetProgress:"Reset progress",
     loginTitle:"Login with Gmail",loginBody:"Gmail login is possible even on GitHub Pages, using Firebase Authentication (free). The site owner needs to create a Firebase project once, enable Google sign-in, and add the config. Until then, everything works as a guest; progress is saved on this device.",
-    guest:"Continue as guest",timeUp:"Time up!",backHome:"Back to home",allChapters:"All chapters"}
+    guest:"Continue as guest",lastRead:"You last read",continueQ:"Continue from where you left off?",continueBtn:"Yes, continue there",startFresh:"No, start fresh",lastTopic:"Last topic read",timeUp:"Time up!",backHome:"Back to home",allChapters:"All chapters"}
 };
 const t = k => (T[lang] && T[lang][k]) || T.bn[k] || k;
 const L = (obj, base) => obj[base + "_" + lang] ?? obj[base + "_bn"] ?? obj[base + "_en"] ?? "";
@@ -75,6 +75,17 @@ $("#modal").addEventListener("click", e => { if(e.target.id === "modal") closeMo
 
 const stars = n => "★".repeat(n||3) + "☆".repeat(5-(n||3));
 const doneSet = () => new Set(store.get("iq_done", []));
+const lastTopic = () => { const l = store.get("iq_last", null); return l && topicById(l.id) ? {...topicById(l.id), at:l.at} : null; };
+function continueBanner(){
+  const lt = lastTopic(); if(!lt) return "";
+  return `<section class="continue-banner">
+    <div class="grow"><small>${t("lastRead")} · ${t("chapter")} ${lt.chapter}</small>
+    <h3>${esc(L(lt,"title"))}</h3><p>${t("continueQ")}</p></div>
+    <a class="btn gold" href="#/topic/${lt.id}">${t("continueBtn")} →</a>
+    <button class="btn secondary" id="dismiss-continue">${t("startFresh")}</button>
+  </section>`;
+}
+function wireContinue(){ const b=$("#dismiss-continue"); if(b) b.onclick=()=>{ const el=$(".continue-banner"); if(el) el.remove(); }; }
 
 function viewHome(){
   const done = doneSet();
@@ -83,6 +94,7 @@ function viewHome(){
     <h1>HSC ICT<br>Preparation</h1>
     <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
+  ${continueBanner()}
   <div class="search-row"><input id="search" type="search" placeholder="${t("search")}"></div>
   <div id="search-results"></div>
   <div class="grid">
@@ -96,6 +108,7 @@ function viewHome(){
         <a class="btn secondary" href="#/chapter/${ch.chapter}">${t("open")} →</a>
       </article>`;}).join("")}
   </div>`;
+  wireContinue();
   $("#search").addEventListener("input", e => {
     const q = e.target.value.trim().toLowerCase();
     const box = $("#search-results");
@@ -106,9 +119,10 @@ function viewHome(){
 }
 function topicRow(tp){
   const done = doneSet().has(tp.id);
-  return `<a class="topic-row" href="#/topic/${tp.id}">
+  const isLast = (store.get("iq_last",{})||{}).id===tp.id;
+  return `<a class="topic-row${isLast?" last-read":""}" href="#/topic/${tp.id}">
     <span class="grow"><strong>${esc(L(tp,"title"))}</strong><br><small class="muted">${t("chapter")} ${tp.chapter} · ${(tp.mcqs||[]).length} ${t("mcqs")} · ${(tp.cqs||[]).length} ${t("cqs")}</small></span>
-    ${done?`<span class="done-badge">${t("done")}</span>`:""}
+    ${isLast?`<span class="last-badge">▶ ${t("lastTopic")}</span>`:""}${done?`<span class="done-badge">${t("done")}</span>`:""}
     <span class="stars" title="${t("importance")}">${stars(tp.importance)}</span>
   </a>`;
 }
@@ -325,6 +339,7 @@ function viewTopic(id){
   const tp = topicById(id);
   if(!tp) return viewHome();
   const done = doneSet().has(tp.id);
+  store.set("iq_last", {id: tp.id, chapter: tp.chapter, at: Date.now()});
   const flat = allTopics; const idx = flat.findIndex(x=>x.id===tp.id);
   const prev = flat[idx-1], next = flat[idx+1];
   $("#app").innerHTML = `
@@ -518,6 +533,7 @@ function viewProgress(){
   const avg = results.length ? Math.round(results.reduce((s,r)=>s+r.correct/r.total,0)/results.length*100) : 0;
   $("#app").innerHTML = `
   <h1>${t("progressTitle")}</h1>
+  ${continueBanner()}
   ${!done.size && !results.length ? `<p class="muted">${t("noData")}</p>` : ""}
   <div class="grid">
     <div class="card"><div class="score-big">${done.size}/${allTopics.length}</div><p>${t("topicsDone")}</p></div>
@@ -527,13 +543,14 @@ function viewProgress(){
       ${wrong.length?`<button class="btn gold" id="wrong-practice">${t("retryWrong")}</button>`:""}</div>
   </div>
   <p style="margin-top:22px"><button class="btn secondary" id="reset-btn">${t("resetProgress")}</button></p>`;
+  wireContinue();
   const wp = $("#wrong-practice");
   if(wp) wp.addEventListener("click", ()=>{
     const pool = mcqPool.filter(q=>wrong.includes(q.qid));
     startExam(pool, Math.min(25, pool.length));
   });
   $("#reset-btn").addEventListener("click", ()=>{
-    ["iq_done","iq_results","iq_wrong","iq_seen"].forEach(k=>localStorage.removeItem(k)); viewProgress();
+    ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k)); viewProgress();
   });
 }
 function route(){

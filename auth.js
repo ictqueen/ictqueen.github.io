@@ -11,7 +11,7 @@
     get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   };
-  const progressKeys = ["iq_done", "iq_wrong", "iq_seen", "iq_results"];
+  const progressKeys = ["iq_done", "iq_wrong", "iq_seen", "iq_results", "iq_last"];
 
   function setBtn() {
     if (!btn) return;
@@ -45,6 +45,12 @@
       const remote = snap.data();
       let changed = false;
       for (const k of progressKeys) {
+        if (k === "iq_last") {
+          const mine = local.get(k, null), theirs = remote[k] || null;
+          const merged = (!mine || (theirs && (theirs.at||0) > (mine.at||0))) ? theirs : mine;
+          if (merged && JSON.stringify(merged) !== JSON.stringify(mine)) { changed = true; local.set(k, merged); }
+          continue;
+        }
         const mine = local.get(k, []);
         const theirs = Array.isArray(remote[k]) ? remote[k] : [];
         let merged;
