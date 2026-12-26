@@ -572,16 +572,17 @@ applyTheme(); applyI18n(); route();
 
 
 /* ---------- Term popup: select a term + press Ctrl ---------- */
+const TERM_TOPIC={"global village": "ch1-t1", "virtual reality": "ch1-t2", "artificial intelligence": "ch1-t3", "machine learning": "ch1-t3", "deep learning": "ch1-t3", "neural network": "ch1-t3", "robotics": "ch1-t4", "robot": "ch1-t4", "iot": "ch1-t5", "big data": "ch1-t6", "software engineering": "ch1-t7", "sdlc": "ch1-t7", "biometrics": "ch1-t9", "cryosurgery": "ch1-t9", "laparoscopic surgery": "ch1-t9", "telemedicine": "ch1-t9", "nanotechnology": "ch1-t10", "genetic engineering": "ch1-t10", "bioinformatics": "ch1-t10", "cyber security": "ch1-t11", "phishing": "ch1-t11", "malware": "ch1-t11", "virus": "ch1-t11", "ransomware": "ch1-t11", "hacking": "ch1-t11", "firewall": "ch1-t11", "plagiarism": "ch1-t11", "copyright": "ch1-t11", "e-commerce": "ch1-t12", "e-governance": "ch1-t12", "outsourcing": "ch1-t12", "freelancing": "ch1-t12", "digital divide": "ch1-t12", "data communication": "ch2-t1", "bandwidth": "ch2-t1", "bit": "ch2-t1", "byte": "ch2-t1", "synchronous": "ch2-t2", "asynchronous": "ch2-t2", "simplex": "ch2-t3", "half duplex": "ch2-t3", "full duplex": "ch2-t3", "twisted pair": "ch2-t4", "coaxial cable": "ch2-t5", "optical fibre": "ch2-t5", "attenuation": "ch2-t5", "bluetooth": "ch2-t7", "wi-fi": "ch2-t7", "wimax": "ch2-t7", "mobile generation": "ch2-t8", "satellite": "ch2-t9", "artificial satellite": "ch2-t9", "gps": "ch2-t9", "lan": "ch2-t10", "wan": "ch2-t10", "man": "ch2-t10", "pan": "ch2-t10", "topology": "ch2-t11", "router": "ch2-t11", "switch": "ch2-t11", "hub": "ch2-t11", "modem": "ch2-t11", "nic": "ch2-t11", "mac address": "ch2-t11", "repeater": "ch2-t11", "gateway": "ch2-t11", "osi model": "ch2-t12", "cloud computing": "ch2-t12", "protocol": "ch2-t12", "tcp/ip": "ch2-t12", "packet": "ch2-t12", "noise": "ch2-t1", "number system": "ch3-t1", "binary": "ch3-t2", "decimal": "ch3-t2", "octal": "ch3-t2", "hexadecimal": "ch3-t2", "base": "ch3-t1", "msb": "ch3-t3", "lsb": "ch3-t3", "carry": "ch3-t4", "complement": "ch3-t5", "2's complement": "ch3-t5", "signed number": "ch3-t5", "ascii": "ch3-t6", "unicode": "ch3-t6", "bcd": "ch3-t6", "boolean algebra": "ch3-t7", "de morgan": "ch3-t8", "truth table": "ch3-t9", "logic gate": "ch3-t10", "and gate": "ch3-t10", "or gate": "ch3-t10", "not gate": "ch3-t10", "xor gate": "ch3-t10", "xnor gate": "ch3-t10", "nand gate": "ch3-t11", "nor gate": "ch3-t11", "universal gate": "ch3-t11", "encoder": "ch3-t12", "decoder": "ch3-t12", "adder": "ch3-t12", "half adder": "ch3-t12", "full adder": "ch3-t12", "flip-flop": "ch3-t13", "register": "ch3-t13", "counter": "ch3-t13", "internet": "ch4-t1", "www": "ch4-t1", "browser": "ch4-t1", "server": "ch4-t1", "client": "ch4-t1", "http": "ch4-t1", "webpage": "ch4-t2", "website": "ch4-t2", "static website": "ch4-t2", "dynamic website": "ch4-t2", "homepage": "ch4-t2", "ip address": "ch4-t3", "dns": "ch4-t3", "url": "ch4-t3", "domain": "ch4-t3", "hosting": "ch4-t3", "html": "ch4-t4", "tag": "ch4-t4", "element": "ch4-t4", "attribute": "ch4-t4", "hyperlink": "ch4-t7", "table": "ch4-t9", "form": "ch4-t10", "input": "ch4-t10", "css": "ch4-t12", "selector": "ch4-t12", "programming language": "ch5-t1", "compiler": "ch5-t1", "interpreter": "ch5-t1", "algorithm": "ch5-t3", "flowchart": "ch5-t3", "pseudocode": "ch5-t3", "variable": "ch5-t4", "data type": "ch5-t4", "operator": "ch5-t5", "condition": "ch5-t6", "loop": "ch5-t7", "list": "ch5-t9", "index": "ch5-t9", "tuple": "ch5-t10", "string": "ch5-t11", "dictionary": "ch5-t12", "set": "ch5-t12", "function": "ch5-t13", "file handling": "ch5-t14", "oop": "ch5-t14", "class": "ch5-t14", "object": "ch5-t14", "syntax": "ch5-t4", "bug": "ch5-t3", "database": "ch6-t1", "dbms": "ch6-t1", "data redundancy": "ch6-t1", "rdbms": "ch6-t2", "db table": "ch6-t2", "field": "ch6-t2", "record": "ch6-t2", "entity": "ch6-t2", "primary key": "ch6-t3", "foreign key": "ch6-t3", "candidate key": "ch6-t3", "composite key": "ch6-t3", "relationship": "ch6-t4", "sql": "ch6-t5", "ddl": "ch6-t5", "dml": "ch6-t6", "query": "ch6-t7", "join": "ch6-t8", "sqlite": "ch6-t9", "sorting": "ch6-t10", "db index": "ch6-t10", "encryption": "ch6-t11", "backup": "ch6-t11", "transaction": "ch6-t12", "acid": "ch6-t12", "nosql": "ch6-t12"};
 function lookupTerm(raw){
   const g = window.ICT_GLOSSARY || {};
   let key = String(raw||"").trim().toLowerCase().replace(/[.,;:!?()\[\]{}"'“”‘’]/g,"").replace(/\s+/g," ");
   if(!key) return null;
-  if(g[key]) return g[key];
+  if(g[key]) return {...g[key], _topic: TERM_TOPIC[key]};
   const words = key.split(" ");
   for(let n=Math.min(3,words.length); n>=1; n--){
     for(let i=0;i+n<=words.length;i++){
       const cand = words.slice(i,i+n).join(" ");
-      if(g[cand]) return g[cand];
+      if(g[cand]) return {...g[cand], _topic: TERM_TOPIC[cand]};
     }
   }
   return null;
@@ -589,13 +590,15 @@ function lookupTerm(raw){
 function closeTermPopup(){ const el=$("#term-popup"); if(el) el.remove(); }
 function showTermPopup(entry, rect){
   closeTermPopup();
+  if(!entry._topic && entry.term) entry={...entry,_topic:TERM_TOPIC[String(entry.term).toLowerCase()]};
   const bn = lang==="bn";
   const div=document.createElement("div");
   div.id="term-popup"; div.className="term-popup";
   div.innerHTML=`<button class="term-close" aria-label="Close">×</button>
     <h4>${esc(entry.term)}</h4>
     <p>${nl(bn?entry.bn:entry.en)}</p>
-    <p class="muted">${nl(bn?(entry.bn_detail||""):(entry.en_detail||""))}</p>`;
+    <p class="muted">${nl(bn?(entry.bn_detail||""):(entry.en_detail||""))}</p>
+    ${entry._topic && topicById(entry._topic) ? `<a class="btn term-topic-link" href="#/topic/${entry._topic}">📖 ${bn?"বিস্তারিত পড়ো":"Read in detail"}: ${t("chapter")} ${topicById(entry._topic).chapter} — ${esc(L(topicById(entry._topic),"title"))} →</a>` : ""}`;
   document.body.appendChild(div);
   const w=Math.min(360, window.innerWidth-24);
   div.style.width=w+"px";
@@ -604,6 +607,7 @@ function showTermPopup(entry, rect){
   if(y+div.offsetHeight>window.innerHeight-12) y=Math.max(12, rect.top-div.offsetHeight-10);
   div.style.left=x+"px"; div.style.top=y+"px";
   div.querySelector(".term-close").onclick=closeTermPopup;
+  const tl=div.querySelector(".term-topic-link"); if(tl) tl.onclick=closeTermPopup;
 }
 document.addEventListener("keydown", e=>{
   if(e.key!=="Control") return;
