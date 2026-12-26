@@ -147,9 +147,9 @@ function sideNavHTML(current){
     <button class="btn secondary side-toggle" id="side-toggle" aria-expanded="false">☰ ${lang==="bn"?"সব অধ্যায়":"All chapters"}</button>
     <nav class="side-nav-body" id="side-nav-body">
     ${DATA.chapters.map(ch=>`
-      <div class="side-ch ${current && ch.id===current.chapter ? "open":""}">
-        <a class="side-ch-title" href="#/chapter/${ch.id}">${t("chapter")} ${ch.id}: ${esc(lang==="bn"?ch.title_bn:ch.title_en)}</a>
-        ${current && ch.id===current.chapter ? `<ul class="side-topics">${ch.topics.map(tp=>`
+      <div class="side-ch ${current && ch.chapter===current.chapter ? "open":""}">
+        <a class="side-ch-title" href="#/chapter/${ch.chapter}">${t("chapter")} ${ch.chapter}: ${esc(lang==="bn"?ch.title_bn:ch.title_en)}</a>
+        ${current && ch.chapter===current.chapter ? `<ul class="side-topics">${ch.topics.map(tp=>`
           <li><a class="${tp.id===current.id?"active":""}" href="#/topic/${tp.id}">${done.has(tp.id)?"✓ ":""}${esc(L(tp,"title"))}</a></li>`).join("")}</ul>`:""}
       </div>`).join("")}
     </nav>
@@ -165,7 +165,7 @@ function viewTopic(id){
   const tp = topicById(id);
   if(!tp) return viewHome();
   const done = doneSet().has(tp.id);
-  const flat = allTopics(); const idx = flat.findIndex(x=>x.id===tp.id);
+  const flat = allTopics; const idx = flat.findIndex(x=>x.id===tp.id);
   const prev = flat[idx-1], next = flat[idx+1];
   $("#app").innerHTML = `
   <div class="topic-layout">
@@ -197,6 +197,7 @@ function viewTopic(id){
     </nav>
   </article>
   </div>`;
+  wireSideNav();
   const btn = $("#mark-done");
   if(btn) btn.addEventListener("click", () => {
     const s = doneSet(); s.add(tp.id); store.set("iq_done", [...s]); viewTopic(id);
