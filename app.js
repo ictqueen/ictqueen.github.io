@@ -365,6 +365,12 @@ function viewTopic(id){
       <button class="btn secondary" id="mark-done" ${done?"disabled":""}>${done?t("markedDone"):t("markDone")}</button>
       <a class="btn" href="#/assessment?mode=topic&topic=${tp.id}">${t("practiceTopic")} →</a>
     </p>
+    <div class="vote-row">
+      <span>${lang==="bn"?"এই topic টা কেমন লাগল?":"How was this topic?"}</span>
+      <button class="btn secondary vote-btn" id="vote-like">👍 <span id="like-count">…</span></button>
+      <button class="btn secondary vote-btn" id="vote-dislike">👎 <span id="dislike-count">…</span></button>
+      <span class="muted" id="vote-msg"></span>
+    </div>
     <h2>${t("cqPractice")}</h2>
     ${(tp.cqs||[]).map((cq,i)=>`<details class="cq">
       <summary>CQ ${i+1} <span class="source-tag">${esc(cq.source||"")}</span></summary>
@@ -378,7 +384,7 @@ function viewTopic(id){
     </nav>
   </article>
   </div>`;
-  wireSideNav(); wireLab(tp);
+  wireSideNav(); wireLab(tp); wireVotes(tp);
   const btn = $("#mark-done");
   if(btn) btn.addEventListener("click", () => {
     const s = doneSet(); s.add(tp.id); store.set("iq_done", [...s]); viewTopic(id);
@@ -608,4 +614,35 @@ function viewFeedback(){
       st.textContent=bn?"দুঃখিত, এখন পাঠানো গেল না। একটু পরে আবার চেষ্টা করো।":"Sorry, could not send right now. Please try again later.";
     }
   };
+}
+
+
+function wireVotes(tp){
+  const bn=lang==="bn";
+  const votes=store.get("iq_votes",{});
+  const paint=(counts)=>{
+    const lc=$("#like-count"), dc=$("#dislike-count");
+    if(lc) lc.textContent=counts?counts.like:0;
+    if(dc) dc.textContent=counts?counts.dislike:0;
+    const mine=store.get("iq_votes",{})[tp.id];
+    const lb=$("#vote-like"), db=$("#vote-dislike");
+    if(lb) lb.classList.toggle("voted", mine==="like");
+    if(db) db.classList.toggle("voted", mine==="dislike");
+  };
+  paint(null);
+  if(window.ictGetVotes) window.ictGetVotes(tp.id).then(paint).catch(()=>paint({like:0,dislike:0}));
+  const cast=async(kind)=>{
+    const mine=store.get("iq_votes",{})[tp.id];
+    if(mine===kind) return;
+    const msg=$("#vote-msg"); if(msg) msg.textContent=bn?"…":"…";
+    try{
+      const counts=await window.ictCastVote(tp.id, kind, mine||null);
+      const v=store.get("iq_votes",{}); v[tp.id]=kind; store.set("iq_votes",v);
+      paint(counts);
+      if(msg) msg.textContent=bn?"ধন্যবাদ!":"Thanks!";
+    }catch(e){ if(msg) msg.textContent=bn?"এখন vote দেওয়া গেল না":"Could not vote right now"; }
+  };
+  const lb=$("#vote-like"), db=$("#vote-dislike");
+  if(lb) lb.onclick=()=>cast("like");
+  if(db) db.onclick=()=>cast("dislike");
 }

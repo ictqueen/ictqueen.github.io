@@ -177,3 +177,6 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .topic-picker select{flex:1;min-width:240px;padding:14px 18px;border:2px solid var(--border);border-radius:999px;background:var(--surface);color:var(--text);font-family:inherit;font-size:1.05rem;cursor:pointer}
 .topic-picker select:focus{outline:none;border-color:var(--accent2)}
 .topic-picker select:disabled{opacity:.55;cursor:not-allowed}
+
+.vote-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--surface2);border-radius:14px;padding:14px 18px;margin:18px 0}
+.vote-btn.voted{background:var(--accent);color:#fff;border-color:var(--accent)}

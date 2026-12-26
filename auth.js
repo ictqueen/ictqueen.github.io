@@ -101,6 +101,27 @@
     return true;
   };
 
+  window.ictGetVotes = async function (topicId) {
+    if (!config) return { like: 0, dislike: 0 };
+    if (!db) await init();
+    const fs = window.__ictFs;
+    const snap = await fs.getDoc(fs.doc(db, "votes", topicId));
+    const d = snap.exists() ? snap.data() : {};
+    return { like: d.like || 0, dislike: d.dislike || 0 };
+  };
+  window.ictCastVote = async function (topicId, kind, prev) {
+    if (!config) throw new Error("no-config");
+    if (!db) await init();
+    const fs = window.__ictFs;
+    const ref = fs.doc(db, "votes", topicId);
+    const snap = await fs.getDoc(ref);
+    const d = snap.exists() ? snap.data() : { like: 0, dislike: 0 };
+    const next = { like: d.like || 0, dislike: d.dislike || 0 };
+    if (prev && next[prev] > 0) next[prev]--;
+    next[kind]++;
+    await fs.setDoc(ref, next);
+    return next;
+  };
   window.ictSendFeedback = async function (name, message) {
     if (!config) throw new Error("no-config");
     if (!db) await init();
