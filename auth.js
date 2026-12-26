@@ -101,6 +101,17 @@
     return true;
   };
 
+  window.ictSendFeedback = async function (name, message) {
+    if (!config) throw new Error("no-config");
+    if (!db) await init();
+    const fs = window.__ictFs;
+    await fs.addDoc(fs.collection(db, "feedback"), {
+      name: name || "", message: String(message).slice(0, 4000),
+      page: location.hash || "", at: new Date().toISOString(),
+      uid: user ? user.uid : null
+    });
+  };
+
   init().catch(e => console.warn("Firebase init failed", e));
   setBtn();
 })();

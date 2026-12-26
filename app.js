@@ -569,9 +569,40 @@ function route(){
   if(parts[0]==="topic") return viewTopic(parts[1]);
   if(parts[0]==="assessment") return viewAssessment(params);
   if(parts[0]==="progress") return viewProgress();
+  if(parts[0]==="feedback") return viewFeedback();
   return viewHome();
 }
 window.addEventListener("hashchange", route);
 applyTheme(); applyI18n(); route();
 
 
+
+
+function viewFeedback(){
+  const bn=lang==="bn";
+  $("#app").innerHTML=`
+  <h1>💬 ${bn?"তোমার মতামত দাও":"Send your feedback"}</h1>
+  <p class="muted">${bn?"কোন topic কঠিন লাগছে? কোথায় ভুল আছে? কী থাকলে আরও ভালো হতো? লিখে পাঠাও — প্রতিটা মতামত পড়া হয়।":"Which topic feels hard? Found a mistake? What would make it better? Write to us — every message is read."}</p>
+  <div class="card" style="max-width:640px">
+    <p><label>${bn?"নাম (না দিলেও চলবে)":"Name (optional)"}<br>
+    <input id="fb-name" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></label></p>
+    <p><label>${bn?"তোমার মতামত / পরামর্শ":"Your feedback / suggestion"}<br>
+    <textarea id="fb-msg" rows="6" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-family:inherit"></textarea></label></p>
+    <button class="btn gold" id="fb-send">${bn?"পাঠিয়ে দাও":"Send"}</button>
+    <div class="lab-result" id="fb-status"></div>
+  </div>`;
+  $("#fb-send").onclick=async()=>{
+    const msg=$("#fb-msg").value.trim(), name=$("#fb-name").value.trim();
+    const st=$("#fb-status");
+    if(!msg){ st.textContent=bn?"আগে কিছু লেখো 🙂":"Write something first 🙂"; return; }
+    st.textContent=bn?"পাঠানো হচ্ছে…":"Sending…";
+    try{
+      if(!window.ictSendFeedback) throw new Error("not-ready");
+      await window.ictSendFeedback(name,msg);
+      $("#fb-msg").value="";
+      st.textContent=bn?"✅ ধন্যবাদ! তোমার মতামত পৌঁছেছে।":"✅ Thank you! Your feedback was received.";
+    }catch(e){
+      st.textContent=bn?"দুঃখিত, এখন পাঠানো গেল না। একটু পরে আবার চেষ্টা করো।":"Sorry, could not send right now. Please try again later.";
+    }
+  };
+}
