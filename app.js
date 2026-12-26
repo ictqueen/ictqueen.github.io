@@ -301,8 +301,13 @@ function wireLab(tp){
         out=Array.from({length:n},(_,i)=>`${i} → ${i.toString(2).padStart(4,"0")}`).join("\n");
       } else {
         const sub=cfg.op==="sub", res=sub?A-B:A+B;
-        out=`  ${b8(A)}  (${A})\n${sub?"-":"+"} ${b8(sub?-B:B)}  (${sub?-B:B})\n----------\n  ${b8(res)}  = ${res}`;
-        if(res<0) out+=`\n${bn?"বামে 1 = ঋণাত্মক; আবার পরিপূরক করে মান":"Left bit 1 = negative; complement again"}: ${b8(-res)} = ${-res} → ${res}`;
+        if(sub){
+          out=`${A} - ${B} = ${A} + (${-B})\n${B} = ${b8(B)}\n${bn?"উল্টে":"Flip"}: ${b8(~B)}\n+        1\n----------\n  ${b8(-B)}  = ${-B}\n\n  ${b8(A)}  (${A})\n+ ${b8(-B)}  (${-B})\n----------\n  ${b8(res)}`;
+          if(res<0) out+=`\n${bn?"বামে 1 = ঋণাত্মক। মান পড়তে আবার পরিপূরক":"Left bit 1 = negative. Complement again to read value"}:\n${bn?"উল্টে":"Flip"}: ${b8(~res)}\n+        1\n----------\n  ${b8(-res)} = ${-res}\n${bn?"উত্তর":"Answer"}: ${res}`;
+          else out+=`\n${bn?"উত্তর":"Answer"}: ${res}`;
+        } else {
+          out=`  ${b8(A)}  (${A})\n+ ${b8(B)}  (${B})\n----------\n  ${b8(res)}  = ${res}`;
+        }
       }
       $("#bin-out").textContent=out;
     };
