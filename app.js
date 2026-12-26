@@ -5,7 +5,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const nl = s => esc(s).replace(/\n/g, "<br>");
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
-  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} if(window.ictSyncProgress && k.startsWith("iq_")) window.ictSyncProgress(); }
 };
 let lang = store.get("iq_lang", "bn");
 const T = {
@@ -66,7 +66,7 @@ function applyI18n(){
 $("#lang-btn").addEventListener("click", () => { lang = lang === "bn" ? "en" : "bn"; store.set("iq_lang", lang); applyI18n(); route(); });
 function applyTheme(){ const th = store.get("iq_theme","light"); document.documentElement.dataset.theme = th; }
 $("#theme-btn").addEventListener("click", () => { const th = store.get("iq_theme","light") === "dark" ? "light" : "dark"; store.set("iq_theme", th); applyTheme(); });
-$("#login-btn").addEventListener("click", () => showModal(`<h2>${t("loginTitle")}</h2><p>${t("loginBody")}</p><button class="btn" onclick="closeModal()">${t("guest")}</button>`));
+$("#login-btn").addEventListener("click", async () => { if(window.ictAuthToggle && await window.ictAuthToggle()) return; showModal(`<h2>${t("loginTitle")}</h2><p>${t("loginBody")}</p><button class="btn" onclick="closeModal()">${t("guest")}</button>`); });
 function showModal(html){ $("#modal-body").innerHTML = html; $("#modal").classList.remove("hidden"); }
 function closeModal(){ $("#modal").classList.add("hidden"); }
 window.closeModal = closeModal;

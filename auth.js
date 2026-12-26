@@ -1,0 +1,100 @@
+"use strict";
+/* ICT Queen Gmail login via Firebase Authentication + Firestore progress sync.
+   Works on GitHub Pages (static hosting). Active only when firebase-config.js
+   contains a real config; otherwise the site runs in guest mode. */
+(function () {
+  const btn = document.getElementById("login-btn");
+  const config = window.ICT_FIREBASE_CONFIG;
+  let auth = null, db = null, user = null, saveTimer = null;
+
+  const local = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const progressKeys = ["iq_done", "iq_wrong", "iq_seen", "iq_results"];
+
+  function setBtn() {
+    if (!btn) return;
+    btn.textContent = user ? (user.displayName || user.email || "Logout") : "Gmail Login";
+    btn.title = user ? "Logout" : "Login with Gmail";
+  }
+
+  async function init() {
+    if (!config) { setBtn(); return; }
+    const [{ initializeApp }, authMod, fsMod] = await Promise.all([
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js"),
+      import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js")
+    ]);
+    const app = initializeApp(config);
+    auth = authMod.getAuth(app);
+    db = fsMod.getFirestore(app);
+    window.__ictFs = fsMod;
+    authMod.onAuthStateChanged(auth, async (u) => {
+      user = u; setBtn();
+      if (u) await pullProgress(u.uid);
+    });
+    window.__ictAuthMod = authMod;
+  }
+
+  async function pullProgress(uid) {
+    try {
+      const fs = window.__ictFs;
+      const snap = await fs.getDoc(fs.doc(db, "users", uid));
+      if (!snap.exists()) { await pushProgress(); return; }
+      const remote = snap.data();
+      let changed = false;
+      for (const k of progressKeys) {
+        const mine = local.get(k, []);
+        const theirs = Array.isArray(remote[k]) ? remote[k] : [];
+        let merged;
+        if (k === "iq_results") {
+          const seenDates = new Set(mine.map(r => r.date));
+          merged = mine.concat(theirs.filter(r => !seenDates.has(r.date)));
+        } else {
+          merged = [...new Set([...mine, ...theirs])];
+        }
+        if (merged.length !== mine.length) changed = true;
+        local.set(k, merged);
+      }
+      await pushProgress();
+      if (changed && !sessionStorage.getItem("iq_synced_reload")) {
+        sessionStorage.setItem("iq_synced_reload", "1");
+        location.reload();
+      }
+    } catch (e) { console.warn("Progress sync failed", e); }
+  }
+
+  async function pushProgress() {
+    if (!user || !db) return;
+    try {
+      const fs = window.__ictFs;
+      const data = { updatedAt: new Date().toISOString() };
+      for (const k of progressKeys) data[k] = local.get(k, []);
+      await fs.setDoc(fs.doc(db, "users", user.uid), data, { merge: true });
+    } catch (e) { console.warn("Progress save failed", e); }
+  }
+  window.ictSyncProgress = function () {
+    if (!user) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(pushProgress, 1500);
+  };
+
+  window.ictAuthToggle = async function () {
+    if (!config) return false; // app.js shows the setup explanation modal
+    if (!auth) await init();
+    const authMod = window.__ictAuthMod;
+    if (user) { await authMod.signOut(auth); user = null; setBtn(); return true; }
+    try {
+      await authMod.signInWithPopup(auth, new authMod.GoogleAuthProvider());
+    } catch (e) {
+      if (e && e.code === "auth/popup-blocked") {
+        await authMod.signInWithRedirect(auth, new authMod.GoogleAuthProvider());
+      } else { console.warn("Login failed", e); alert("Login failed: " + (e && e.message || e)); }
+    }
+    return true;
+  };
+
+  init().catch(e => console.warn("Firebase init failed", e));
+  setBtn();
+})();
