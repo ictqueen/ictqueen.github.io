@@ -9,28 +9,29 @@
    "title_en": "History and Types of Number Systems",
    "importance": 4,
    "lecture_bn": [
-    "মানুষ প্রথমে আঙুল, দাগ, পাথর বা গিঁট দিয়ে গণনা করত। পরে মিশরীয়, রোমান, ব্যাবিলনীয় ও ভারতীয় সভ্যতায় নিজস্ব সংখ্যা-চিহ্ন তৈরি হয়। ব্যাবিলনীয়রা ৬০-ভিত্তিক পদ্ধতি ব্যবহার করত, যার ছাপ আজও ঘণ্টা-মিনিট-সেকেন্ড ও কোণ মাপায় দেখা যায়। ভারতীয় গণিতবিদদের শূন্য (০) ও স্থানীয় মানের ধারণা আধুনিক সংখ্যা পদ্ধতির ভিত্তি গড়ে দেয়, যা পরে আরব বিশ্ব হয়ে ইউরোপে ছড়িয়ে পড়ে।",
-    "সংখ্যা পদ্ধতি দুই প্রকার: পজিশনাল (স্থানীয় মানভিত্তিক) ও নন-পজিশনাল (অস্থানীয়)। পজিশনাল পদ্ধতিতে অঙ্কের মান তার অবস্থানের ওপর নির্ভর করে। যেমন দশমিক ৩৪৫-এ ৩-এর মান ৩০০, ৪-এর মান ৪০ ও ৫-এর মান ৫। নন-পজিশনাল পদ্ধতিতে চিহ্নের মান অবস্থান বদলালেও সাধারণত একই থাকে; রোমান পদ্ধতি এর উদাহরণ, যেখানে X মানে সবসময় ১০।",
-    "প্রতিটি পজিশনাল পদ্ধতির একটি ভিত্তি বা বেস (base/radix) থাকে—ওই পদ্ধতিতে মোট যতটি আলাদা অঙ্ক ব্যবহার করা যায়। দশমিকের বেস ১০ (অঙ্ক ০–৯), বাইনারির বেস ২ (০, ১), অক্টালের বেস ৮ (০–৭) এবং হেক্সাডেসিমালের বেস ১৬ (০–৯ ও A–F, যেখানে A=১০, B=১১, C=১২, D=১৩, E=১৪, F=১৫)। কম্পিউটার বাইনারি ব্যবহার করে, কারণ ইলেকট্রনিক বর্তনীতে দুটি অবস্থা—চালু/বন্ধ বা উচ্চ/নিম্ন ভোল্টেজ—সহজে ও নির্ভরযোগ্যভাবে রাখা যায়।",
-    "কোনো সংখ্যার সবচেয়ে বামদিকের অঙ্ককে Most Significant Bit/Digit (MSB/MSD) এবং সবচেয়ে ডানদিকের অঙ্ককে Least Significant Bit/Digit (LSB/LSD) বলে। যেমন বাইনারি ১০১১-তে বামের ১-এর স্থানীয় মান ৮, তাই সেটি MSB; ডানের ১-এর মান ১, সেটি LSB। অক্টাল ও হেক্সাডেসিমাল মূলত লম্বা বাইনারি সংখ্যাকে ছোট করে লেখার সুবিধাজনক উপায়।"
+    "ভাবো, তুমি আঙুল গুনে হিসাব করছ। ১, ২, ৩… আঙুল শেষ হলে আবার নতুন দল বানাতে হয়। সংখ্যা পদ্ধতিও ঠিক এমনই। কতগুলো চিহ্ন ব্যবহার করে সংখ্যা লেখা হবে, সেটাই ঠিক করে দেয় পদ্ধতিটা।",
+    "আমরা প্রতিদিন দশমিক পদ্ধতি ব্যবহার করি। এখানে চিহ্ন আছে ১০টি: 0 থেকে 9। তাই এর বেস বা ভিত্তি 10। 25 লিখলে 2 মানে আসলে 20, আর 5 মানে 5। অর্থাৎ অঙ্কটা কোন ঘরে বসেছে, তার ওপরই তার মান নির্ভর করে। একে বলে স্থানমান বা positional পদ্ধতি।",
+    "রোমান সংখ্যা কিন্তু এমন নয়। V মানে সব জায়গায় 5, X মানে 10। ঘর বদলালেও মান বদলায় না। তাই রোমান হলো non-positional পদ্ধতি। হিসাব করা কঠিন বলে কম্পিউটারে এটা চলে না।",
+    "কম্পিউটার শুধু দুটি অবস্থা বোঝে: সুইচ অন আর অফ। তাই তার সংখ্যা বাইনারি, চিহ্ন মাত্র 0 আর 1, বেস 2। বাইনারি লেখা লম্বা হয়ে যায় বলে মানুষ সহজে পড়ার জন্য অক্টাল (বেস 8, চিহ্ন 0–7) আর হেক্সাডেসিমাল (বেস 16, চিহ্ন 0–9 ও A–F) ব্যবহার করে।",
+    "মনে রাখার সহজ উপায়: বেস যত, চিহ্নও তত, আর সবচেয়ে বড় চিহ্নটা বেসের চেয়ে ১ কম। তাই অক্টালে 8 বা 9 থাকতেই পারে না, বাইনারিতে 2 থাকতে পারে না। প্রশ্নে এমন সংখ্যা দেখলেই বুঝবে সেটা ভুল বা অন্য পদ্ধতির।"
    ],
    "lecture_en": [
-    "People first counted with fingers, marks, stones and knots. Egyptian, Roman, Babylonian and Indian civilisations later developed their own symbols. The Babylonians used a base-60 system, still visible in hours, minutes, seconds and angles. The Indian invention of zero and place value became the foundation of modern number systems and spread through the Arab world to Europe.",
-    "Number systems are positional or non-positional. In a positional system, a digit's value depends on its position: in decimal 345, the 3 means 300, the 4 means 40 and the 5 means 5. In a non-positional system such as Roman numerals, a symbol keeps its value wherever it stands; X always means 10.",
-    "Every positional system has a base (radix): the number of distinct digits it uses. Decimal is base 10 (0-9), binary base 2 (0, 1), octal base 8 (0-7) and hexadecimal base 16 (0-9 and A-F, where A=10, B=11, C=12, D=13, E=14, F=15). Computers use binary because electronic circuits reliably hold two states: on/off or high/low voltage. The leftmost digit is the most significant and the rightmost is the least significant; octal and hexadecimal are convenient shorthand for long binary numbers."
+    "Think of counting on your fingers. When you run out, you make a new group. A number system works the same way: it is defined by how many symbols it uses.",
+    "We use decimal every day: 10 symbols, 0 to 9, so the base is 10. In 25, the 2 really means 20 because of its position. This is a positional system. Roman numerals are non-positional: V always means 5 wherever it sits.",
+    "A computer understands only two states, switch on and off, so it uses binary (base 2, symbols 0 and 1). Octal (base 8) and hexadecimal (base 16, symbols 0–9 and A–F) are shorter ways for humans to write binary. Easy rule: the number of symbols equals the base, and the largest symbol is one less than the base. So octal can never contain 8 or 9, and binary can never contain 2."
    ],
    "examples": [
     {
-     "bn": "দশমিক ৪৭২-এ ৪-এর স্থানীয় মান ৪×১০০=৪০০, ৭-এর মান ৭×১০=৭০ এবং ২-এর মান ২×১=২। তাই ৪৭২ = ৪০০+৭০+২।",
-     "en": "In decimal 472, the place values are 4×100=400, 7×10=70 and 2×1=2, so 472 = 400+70+2."
+     "bn": "(101)₂ বাইনারি সংখ্যা, কারণ এতে শুধু 0 আর 1 আছে। এর দশমিক মান 4 + 0 + 1 = 5।",
+     "en": "(101)₂ is binary because it uses only 0 and 1. Its decimal value is 4 + 0 + 1 = 5."
     },
     {
-     "bn": "রোমান XII = ১০+১+১ = ১২। এখানে প্রতিটি I-এর মান অবস্থান নির্বিশেষে ১, তাই এটি নন-পজিশনাল।",
-     "en": "Roman XII = 10+1+1 = 12. Each I means 1 regardless of position, so the system is non-positional."
+     "bn": "(3F)₁₆ হেক্সাডেসিমাল সংখ্যা। F মানে 15, তাই মান = 3 × 16 + 15 = 63।",
+     "en": "(3F)₁₆ is hexadecimal. F means 15, so the value is 3 × 16 + 15 = 63."
     },
     {
-     "bn": "হেক্সাডেসিমাল সংখ্যা 2F বৈধ, কারণ F=১৫; কিন্তু 2G বৈধ নয়, কারণ G হেক্সাডেসিমাল অঙ্ক নয়। একইভাবে ৭৮৯ অক্টাল নয়, কারণ অক্টালে ৮ ও ৯ নেই।",
-     "en": "Hexadecimal 2F is valid because F=15, but 2G is invalid because G is not a hex digit. Likewise 789 is not octal because octal has no 8 or 9."
+     "bn": "(128)₈ লেখা যায় না। অক্টালে চিহ্ন শুধু 0–7, 8 সেখানে নেই।",
+     "en": "(128)₈ is impossible. Octal symbols are only 0–7; there is no 8."
     }
    ],
    "key_points_bn": [
@@ -345,6 +346,20 @@
      "model_en": "a. The largest octal digit is 7. b. Octal uses only 0-7; 8 and 9 do not exist, so 789 is not octal. c. For example 2F is valid: 2 means 2, F means 15; G is not a hex digit. d. Rule: every digit must be smaller than the base. Binary allows only 0,1 (102 is not binary); octal 0-7; hex 0-9 and A-F. This check prevents wrong conversions.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "আঙুলে গোনা থেকে কম্পিউটারের বাইনারি: বেস মানেই মোট চিহ্নের সংখ্যা।",
+   "visual_caption_en": "From counting on fingers to computer binary: the base is the number of symbols.",
+   "visual_steps_bn": [
+    "আঙুলে গোনা",
+    "চিহ্ন বাছাই",
+    "ঘরের স্থানমান",
+    "বেস ঠিক করা"
+   ],
+   "visual_steps_en": [
+    "Count on fingers",
+    "Choose symbols",
+    "Place value",
+    "Fix the base"
    ]
   },
   {
@@ -353,27 +368,29 @@
    "title_en": "Converting Decimal to Other Number Systems",
    "importance": 5,
    "lecture_bn": [
-    "দশমিক পূর্ণসংখ্যাকে বাইনারি, অক্টাল বা হেক্সাডেসিমালে নিতে ভাগ পদ্ধতি (division method) ব্যবহার হয়। নিয়ম একটাই: সংখ্যাটিকে লক্ষ্য পদ্ধতির বেস দিয়ে বারবার ভাগ করো, প্রতিবার ভাগশেষ লিখে রাখো, ভাগফল শূন্য না হওয়া পর্যন্ত চালিয়ে যাও। শেষে ভাগশেষগুলো নিচ থেকে উপরের দিকে (বিপরীত ক্রমে) সাজালেই উত্তর পাওয়া যায়।",
-    "বাইনারির জন্য ২ দিয়ে, অক্টালের জন্য ৮ দিয়ে এবং হেক্সাডেসিমালের জন্য ১৬ দিয়ে ভাগ করতে হয়। হেক্সাডেসিমালে ভাগশেষ ১০–১৫ হলে তা A–F দিয়ে লিখতে হয়। যেমন (২৫)₁₀: ২৫÷২=১২ ভাগশেষ ১, ১২÷২=৬ ভাগশেষ ০, ৬÷২=৩ ভাগশেষ ০, ৩÷২=১ ভাগশেষ ১, ১÷২=০ ভাগশেষ ১; নিচ থেকে পড়লে ১১০০১, অর্থাৎ (২৫)₁₀=(১১০০১)₂।",
-    "ভাগশেষ বিপরীত ক্রমে পড়ার কারণ হলো, প্রথম ভাগশেষটি সবচেয়ে ছোট স্থানের (LSB) অঙ্ক এবং শেষ ভাগশেষটি সবচেয়ে বড় স্থানের (MSB) অঙ্ক। সাধারণ ভুল হলো ভাগশেষ উপর থেকে নিচে পড়া। উত্তর যাচাই করতে চাইলে পাওয়া সংখ্যাটিকে আবার দশমিকে ফিরিয়ে মূল সংখ্যার সঙ্গে মিলিয়ে দেখা যায়।"
+    "দশমিক সংখ্যাকে অন্য পদ্ধতিতে নেওয়া মানে একই পরিমাণকে নতুন চিহ্নে লেখা। যেমন 13টি আমকে বাইনারিতে লিখলেও আম 13টিই থাকবে, শুধু লেখার ধরন বদলাবে।",
+    "পূর্ণসংখ্যার জন্য নিয়ম একটাই: বেস দিয়ে ভাগ করো, ভাগশেষ লিখে রাখো, আবার ভাগ করো। ভাগফল 0 হলে থামো। তারপর ভাগশেষগুলো নিচ থেকে উপরে, অর্থাৎ উল্টো করে পড়লেই উত্তর।",
+    "13 কে বাইনারিতে নিই। 13 ÷ 2 = 6, ভাগশেষ 1। 6 ÷ 2 = 3, ভাগশেষ 0। 3 ÷ 2 = 1, ভাগশেষ 1। 1 ÷ 2 = 0, ভাগশেষ 1। এবার উল্টো করে পড়ো: 1101। তাই (13)₁₀ = (1101)₂।",
+    "অক্টাল বা হেক্সার ক্ষেত্রেও একই কাজ, শুধু ভাগ দিতে হবে 8 বা 16 দিয়ে। হেক্সায় ভাগশেষ 10–15 এলে A–F লিখতে হয়। যেমন 255 ÷ 16 = 15, ভাগশেষ 15 মানে F; আবার 15 ÷ 16 = 0, ভাগশেষ 15 মানে F। উত্তর FF।",
+    "ভগ্নাংশের নিয়ম উল্টো: বেস দিয়ে গুণ করো, পূর্ণ অংশটা তুলে নাও, বাকি ভগ্নাংশ নিয়ে আবার গুণ করো। এখানে উত্তর পড়তে হয় উপর থেকে নিচে, সোজা করে। যেমন 0.625 × 2 = 1.25 থেকে 1, 0.25 × 2 = 0.5 থেকে 0, 0.5 × 2 = 1.0 থেকে 1। তাই 0.625 = (0.101)₂।"
    ],
    "lecture_en": [
-    "To convert a decimal integer to binary, octal or hexadecimal, use the division method: repeatedly divide by the target base, record each remainder, and continue until the quotient is zero. Then read the remainders from bottom to top (reverse order).",
-    "Divide by 2 for binary, 8 for octal and 16 for hexadecimal; hex remainders 10-15 are written as A-F. For example (25)10: 25÷2=12 r1, 12÷2=6 r0, 6÷2=3 r0, 3÷2=1 r1, 1÷2=0 r1; reading upward gives 11001, so (25)10=(11001)2.",
-    "The first remainder is the least significant digit and the last is the most significant, which is why remainders are read in reverse. Reading them top-down is the common mistake. You can verify by converting the result back to decimal."
+    "Converting a decimal number only changes how the same quantity is written, not the quantity itself.",
+    "For whole numbers: keep dividing by the base and note each remainder until the quotient is 0. Then read the remainders bottom to top. For 13 in binary: remainders are 1, 0, 1, 1, read upward to get 1101.",
+    "The same method works for octal (divide by 8) and hexadecimal (divide by 16, writing remainders 10–15 as A–F). So 255 becomes FF in hex. For fractions the rule flips: multiply by the base, take the whole part, and repeat with the remaining fraction. Read the digits top to bottom. Example: 0.625 × 2 gives digits 1, 0, 1, so 0.625 = (0.101)₂."
    ],
    "examples": [
     {
-     "bn": "(২৯)₁₀-কে বাইনারিতে: ২৯÷২=১৪ ভাগশেষ ১; ১৪÷২=৭ ভাগশেষ ০; ৭÷২=৩ ভাগশেষ ১; ৩÷২=১ ভাগশেষ ১; ১÷২=০ ভাগশেষ ১। নিচ থেকে পড়লে (১১১০১)₂। যাচাই: ১৬+৮+৪+০+১=২৯।",
-     "en": "(29)10 to binary: 29÷2=14 r1; 14÷2=7 r0; 7÷2=3 r1; 3÷2=1 r1; 1÷2=0 r1. Reading upward: (11101)2. Check: 16+8+4+0+1=29."
+     "bn": "(25)₁₀ বাইনারিতে: 25÷2=12 ভাগশেষ 1, 12÷2=6 ভাগশেষ 0, 6÷2=3 ভাগশেষ 0, 3÷2=1 ভাগশেষ 1, 1÷2=0 ভাগশেষ 1। উল্টো করে পড়লে 11001।",
+     "en": "25 in binary: remainders 1, 0, 0, 1, 1 read bottom to top give 11001."
     },
     {
-     "bn": "(৯৩)₁₀-কে অক্টালে: ৯৩÷৮=১১ ভাগশেষ ৫; ১১÷৮=১ ভাগশেষ ৩; ১÷৮=০ ভাগশেষ ১। উত্তর (১৩৫)₈। যাচাই: ১×৬৪+৩×৮+৫=৬৪+২৪+৫=৯৩।",
-     "en": "(93)10 to octal: 93÷8=11 r5; 11÷8=1 r3; 1÷8=0 r1. Result (135)8. Check: 1×64+3×8+5=93."
+     "bn": "(0.375)₁₀ বাইনারিতে: 0.375×2=0.75 থেকে 0, 0.75×2=1.5 থেকে 1, 0.5×2=1.0 থেকে 1। উত্তর (0.011)₂।",
+     "en": "0.375 in binary: multiply by 2 repeatedly, digits 0, 1, 1, so (0.011)₂."
     },
     {
-     "bn": "(১৭৫)₁₀-কে হেক্সাডেসিমালে: ১৭৫÷১৬=১০ ভাগশেষ ১৫ (F); ১০÷১৬=০ ভাগশেষ ১০ (A)। উত্তর (AF)₁₆। যাচাই: ১০×১৬+১৫=১৭৫।",
-     "en": "(175)10 to hexadecimal: 175÷16=10 r15 (F); 10÷16=0 r10 (A). Result (AF)16. Check: 10×16+15=175."
+     "bn": "(200)₁₀ হেক্সায়: 200÷16=12 ভাগশেষ 8, 12÷16=0 ভাগশেষ 12 মানে C। উল্টো করে C8।",
+     "en": "200 in hex: 200÷16=12 remainder 8, then 12 = C, read upward: C8."
     }
    ],
    "key_points_bn": [
@@ -688,6 +705,20 @@
      "model_en": "a. By 2. b. A larger base lets each digit hold more value, so fewer digits are needed. c. 19÷2=9 r1; 9÷2=4 r1; 4÷2=2 r0; 2÷2=1 r0; 1÷2=0 r1, giving (10011)2. Check: 16+0+0+2+1=19. d. Octal: 19÷8=2 r3, so (23)8. Hex: 19÷16=1 r3, so (13)16. Binary needs 5 bits while octal and hex need 2 digits; the value is the same, only the representation differs.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ভাগ করে ভাগশেষ সাজানো, তারপর উল্টো করে পড়া — এটাই রূপান্তরের ছবি।",
+   "visual_caption_en": "Divide, collect remainders, then read them upward.",
+   "visual_steps_bn": [
+    "বেস দিয়ে ভাগ",
+    "ভাগশেষ লেখা",
+    "আবার ভাগ",
+    "উল্টো করে পড়া"
+   ],
+   "visual_steps_en": [
+    "Divide by base",
+    "Write remainder",
+    "Divide again",
+    "Read upward"
    ]
   },
   {
@@ -696,27 +727,29 @@
    "title_en": "Converting to Decimal and Fraction Conversion",
    "importance": 5,
    "lecture_bn": [
-    "বাইনারি, অক্টাল বা হেক্সাডেসিমাল থেকে দশমিকে যেতে স্থানীয় মান পদ্ধতি ব্যবহার হয়: প্রতিটি অঙ্ককে তার স্থানের বেসের ঘাত দিয়ে গুণ করে সবগুলো যোগ করো। ডানদিক থেকে ঘাত শুরু হয় ০, ১, ২, ...। যেমন (১০১১)₂ = ১×২³+০×২²+১×২¹+১×২⁰ = ৮+০+২+১ = ১১। একইভাবে (2F)₁₆ = ২×১৬¹+১৫×১৬⁰ = ৩২+১৫ = ৪৭।",
-    "ভগ্নাংশ অংশে দশমিক বিন্দুর ডানদিকে ঘাত ঋণাত্মক হয়: ২⁻¹=০.৫, ২⁻²=০.২৫, ২⁻³=০.১২৫। যেমন (০.১০১)₂ = ১×০.৫+০×০.২৫+১×০.১২৫ = ০.৬২৫। উল্টো দিকে, দশমিক ভগ্নাংশকে বাইনারিতে নিতে গুণ পদ্ধতি: ভগ্নাংশকে বারবার বেস দিয়ে গুণ করে পূর্ণ অংশটি (০ বা ১) উপর থেকে নিচে সাজাও। যেমন ০.৭৫×২=১.৫ → ১; ০.৫×২=১.০ → ১; তাই (০.৭৫)₁₀=(০.১১)₂। সব ভগ্নাংশ শেষ হয় না; যেমন ০.১-এর বাইনারি রূপ চলতেই থাকে, তখন নির্দিষ্ট বিট পর্যন্ত নেওয়া হয়।",
-    "বাইনারি থেকে অক্টালে যেতে ডানদিক থেকে ৩টি করে বিটের দল বানাও (প্রয়োজনে বামে ০ বসাও), প্রতিটি দল একটি অক্টাল অঙ্ক। হেক্সাডেসিমালের জন্য ৪টি করে বিটের দল। উল্টো দিকে, প্রতিটি অক্টাল অঙ্ককে ৩ বিটে ও প্রতিটি হেক্স অঙ্ককে ৪ বিটে ভাঙো। যেমন (১০১১০১)₂: ১০১=৫, ১০১=৫, তাই অক্টালে ৫৫; আবার ০০১০=২, ১১০১=D, তাই হেক্সে 2D।"
+    "এবার উল্টো পথ: অন্য পদ্ধতির সংখ্যাকে দশমিকে আনা। এখানে কৌশল হলো প্রতিটি ঘরের ওজন বের করা। ডানদিকের প্রথম ঘরের ওজন 1, তারপর বেস দিয়ে গুণ হতে থাকে।",
+    "বাইনারি 1101 নিই। ডান থেকে ঘরগুলোর ওজন 1, 2, 4, 8। এখন অঙ্ক × ওজন যোগ করো: 1×8 + 1×4 + 0×2 + 1×1 = 8 + 4 + 0 + 1 = 13। হয়ে গেল।",
+    "ভগ্নাংশ অংশে ওজন উল্টো দিকে ছোট হয়: বিন্দুর পরের ঘর 1/2, তারপর 1/4, তারপর 1/8। তাই (0.101)₂ = 1/2 + 0/4 + 1/8 = 0.5 + 0.125 = 0.625। পূর্ণ আর ভগ্নাংশ একসাথে থাকলে দুই অংশ আলাদা করে যোগ করলেই হয়, যেমন (1101.101)₂ = 13.625।",
+    "অক্টাল আর হেক্সাতেও একই নিয়ম, শুধু ওজন বাড়ে 8 বা 16 গুণ করে। (2F)₁₆ মানে 2×16 + 15 = 47।",
+    "আরেকটা সহজ রাস্তা আছে। বাইনারি থেকে অক্টালে যেতে ডান থেকে 3টি করে বিটের দল বানাও, হেক্সায় যেতে 4টি করে। যেমন 101101 কে 101 আর 101 ভাগ করলে অক্টাল 55, আর 10 আর 1101 ভাগ করলে হেক্সা 2D।"
    ],
    "lecture_en": [
-    "To convert binary, octal or hexadecimal to decimal, use place values: multiply each digit by the base raised to its position power (0, 1, 2, ... from the right) and add. For example (1011)2 = 1×8+0×4+1×2+1×1 = 11, and (2F)16 = 2×16+15 = 47.",
-    "Right of the point, powers are negative: 2^-1=0.5, 2^-2=0.25, 2^-3=0.125, so (0.101)2 = 0.5+0+0.125 = 0.625. For the reverse, use the multiplication method: repeatedly multiply the fraction by the base and read the integer parts top to bottom. For 0.75: 0.75×2=1.5 gives 1, then 0.5×2=1.0 gives 1, so (0.75)10=(0.11)2. Some fractions, like 0.1, never terminate in binary and are cut off after a fixed number of bits.",
-    "Binary to octal: group bits in threes from the right (pad with zeros on the left); each group is one octal digit. For hexadecimal, group in fours. In reverse, expand each octal digit to 3 bits and each hex digit to 4 bits. For example (101101)2: 101=5 and 101=5 gives octal 55; 0010=2 and 1101=D gives hex 2D."
+    "Now the reverse: bringing a number back to decimal. Each position has a weight. From the right the weights are 1, then multiplied by the base each step.",
+    "Binary 1101 has weights 8, 4, 2, 1, so 8 + 4 + 0 + 1 = 13. For the fraction part weights shrink: 1/2, 1/4, 1/8, so (0.101)₂ = 0.625 and (1101.101)₂ = 13.625.",
+    "Octal and hex work the same way with weights growing by 8 or 16: (2F)₁₆ = 2×16 + 15 = 47. Shortcut: group binary bits in threes for octal and fours for hex. 101101 groups as 101 101 = octal 55, and 10 1101 = hex 2D."
    ],
    "examples": [
     {
-     "bn": "(১১০১০)₂-কে দশমিকে: ১×১৬+১×৮+০×৪+১×২+০×১ = ১৬+৮+০+২+০ = ২৬।",
-     "en": "(11010)2 to decimal: 1×16+1×8+0×4+1×2+0×1 = 26."
+     "bn": "(1010)₂ = 1×8 + 0×4 + 1×2 + 0×1 = 10।",
+     "en": "(1010)₂ = 8 + 0 + 2 + 0 = 10."
     },
     {
-     "bn": "(০.৭৫)₁₀-কে বাইনারিতে: ০.৭৫×২=১.৫ → পূর্ণ অংশ ১; অবশিষ্ট ০.৫×২=১.০ → ১। উত্তর (০.১১)₂। যাচাই: ০.৫+০.২৫=০.৭৫।",
-     "en": "(0.75)10 to binary: 0.75×2=1.5 gives 1; remaining 0.5×2=1.0 gives 1. Result (0.11)2. Check: 0.5+0.25=0.75."
+     "bn": "(17)₈ = 1×8 + 7 = 15।",
+     "en": "(17)₈ = 1×8 + 7 = 15."
     },
     {
-     "bn": "(১১১০১০১১)₂-কে হেক্সাডেসিমালে: ৪ বিটের দল—১১১০=E, ১০১১=B; উত্তর (EB)₁₆। অক্টালে ৩ বিটের দল—০১১=৩, ১০১=৫, ০১১=৩; উত্তর (৩৫৩)₈।",
-     "en": "(11101011)2 to hexadecimal: groups of four, 1110=E and 1011=B, giving (EB)16. To octal: groups of three, 011=3, 101=5, 011=3, giving (353)8."
+     "bn": "(11111111)₂ কে 4টি করে ভাগ করলে 1111 আর 1111, দুটোই F। তাই হেক্সায় FF, দশমিকে 255।",
+     "en": "11111111 grouped in fours is 1111 1111 = FF in hex = 255 in decimal."
     }
    ],
    "key_points_bn": [
@@ -1031,6 +1064,20 @@
      "model_en": "a. 2^-1=0.5. b. Each next place is half the previous because the power decreases by one: 0.5, 0.25, 0.125, 0.0625. c. 0.5+0+0.125+0.0625=0.6875. d. 0.375×2=0.75 gives 0; 0.75×2=1.5 gives 1; 0.5×2=1.0 gives 1, so (0.011)2. Check: 0.25+0.125=0.375.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "প্রতিটি ঘরের ওজন বের করে অঙ্কের সঙ্গে গুণ, তারপর সব যোগ।",
+   "visual_caption_en": "Find each position's weight, multiply, then add everything.",
+   "visual_steps_bn": [
+    "ডান থেকে ঘর",
+    "ওজন বের করা",
+    "অঙ্ক × ওজন",
+    "সব যোগ"
+   ],
+   "visual_steps_en": [
+    "Start from right",
+    "Find weights",
+    "Digit × weight",
+    "Add all"
    ]
   },
   {
@@ -1039,27 +1086,29 @@
    "title_en": "Binary Addition and Subtraction",
    "importance": 5,
    "lecture_bn": [
-    "বাইনারি যোগের মাত্র চারটি নিয়ম: ০+০=০, ০+১=১, ১+০=১ এবং ১+১=১০ অর্থাৎ যোগফল ০, হাতে (carry) ১ পরের কলামে যায়। হাতের ১-সহ ১+১+১=১১ অর্থাৎ যোগফল ১, হাতে ১। দশমিক যোগের মতোই ডানদিক থেকে কলাম ধরে যোগ করতে হয় এবং হাতের মান পরের কলামে যোগ হয়।",
-    "বাইনারি বিয়োগের নিয়ম: ০−০=০, ১−০=১, ১−১=০ এবং ০−১ হলে পরের (বামদিকের) কলাম থেকে ধার (borrow) নিতে হয়; ধার নিলে এই কলামে ১০−১=১ হয় এবং যেখান থেকে ধার নেওয়া হলো সেই কলাম ১ কমে যায়। ধার নেওয়ার পর মাঝের ০গুলো ১ হয়ে যায়—এটি সবচেয়ে সাধারণ ভুলের জায়গা। যেমন ১০০০−১: ধার নিতে নিতে ফল হয় ১১১ (দশমিকে ৮−১=৭)।",
-    "বড় সংখ্যার ক্ষেত্রেও নিয়ম একই: সংখ্যা দুটিকে ডানদিকে মিলিয়ে সাজাও, প্রয়োজনে বামে ০ বসাও, তারপর কলাম ধরে এগোও। উত্তর যাচাইয়ের সহজ উপায় হলো দুটি সংখ্যা ও ফলাফলকে দশমিকে বদলে মিলিয়ে দেখা। যেমন ১১০১+১০১১: কলামে কলামে যোগ করে ফল ১১০০০; দশমিকে ১৩+১১=২৪ এবং ১১০০০₂=১৬+৮=২৪, মিলে গেছে।"
+    "বাইনারি যোগ আসলে দশমিক যোগেরই ছোট ভাই। শুধু এখানে অঙ্ক মাত্র দুটি, 0 আর 1। নিয়ম চারটি মনে রাখলেই হবে: 0+0=0, 0+1=1, 1+0=1, আর 1+1=10। শেষটায় খেয়াল করো: 2 লেখা যায় না বলে 0 বসে, 1 হাতে থাকে ক্যারি হিসেবে।",
+    "1011 আর 110 যোগ করি। ডান থেকে: 1+0=1, 1+1=10 তাই 0 বসে ক্যারি 1, পরের ঘরে 0+1+ক্যারি 1 = 10 তাই আবার 0 ক্যারি 1, শেষে 1+ক্যারি 1 = 10। উত্তর 10001। যাচাই: 11 + 6 = 17, আর 10001 মানেই 17।",
+    "বিয়োগেও একই গল্প। 0 থেকে 1 বিয়োগ করা যায় না, তখন পাশের ঘর থেকে ধার নিতে হয়। বাইনারিতে ধার মানে 2, কারণ বেসই 2।",
+    "1101 থেকে 101 বিয়োগ করি: ডানে 1−1=0, মাঝে 0−0=0, তারপর 1−1=0, শেষে 1 থাকে। উত্তর 1000, অর্থাৎ 13 − 5 = 8। ধার লাগলে যেমন 1000 − 1: ধার নিয়ে নিলে উত্তর হয় 111, অর্থাৎ 8 − 1 = 7।",
+    "পরীক্ষায় ভুল হয় সাধারণত ক্যারি ভুলে গেলে। তাই প্রতিটি ঘরে ক্যারি ছোট করে উপরে লিখে রাখো, আর শেষে দশমিকে বদলে উত্তর মিলিয়ে নাও।"
    ],
    "lecture_en": [
-    "Binary addition has only four rules: 0+0=0, 0+1=1, 1+0=1 and 1+1=10, meaning sum 0 with a carry of 1 to the next column. With a carry, 1+1+1=11: sum 1, carry 1. Add column by column from the right, just like decimal addition.",
-    "Binary subtraction rules: 0-0=0, 1-0=1, 1-1=0, and for 0-1 you borrow from the next column on the left; after borrowing, 10-1=1 in this column and the lending column decreases by 1. Zeros in between become 1 after a borrow passes through them, which is the most common source of errors. For example 1000-1=111 (8-1=7 in decimal).",
-    "For larger numbers the rules are identical: align the numbers on the right, pad with leading zeros if needed, and work column by column. Verify by converting both numbers and the result to decimal. For example 1101+1011=11000; in decimal 13+11=24 and 11000 in binary is 16+8=24."
+    "Binary addition is decimal addition with only two digits. Remember four rules: 0+0=0, 0+1=1, 1+0=1, and 1+1=10 — write 0 and carry 1.",
+    "Adding 1011 and 110 from the right, carrying whenever a column makes 10, gives 10001. Check: 11 + 6 = 17, and 10001 is 17.",
+    "Subtraction borrows from the next column when needed; a borrow in binary is worth 2. So 1101 − 101 = 1000 (13 − 5 = 8), and 1000 − 1 = 111 (8 − 1 = 7). Most mistakes come from forgetting the carry. Write carries above the columns and check the answer in decimal."
    ],
    "examples": [
     {
-     "bn": "১১০১ + ১০১১: ডান থেকে—১+১=১০ (লিখি ০, হাতে ১); ০+১+হাতে ১=১০ (লিখি ০, হাতে ১); ১+০+হাতে ১=১০ (লিখি ০, হাতে ১); ১+১+হাতে ১=১১ (লিখি ১১)। ফল (১১০০০)₂। যাচাই: ১৩+১১=২৪=১৬+৮।",
-     "en": "1101 + 1011: from the right, 1+1=10 (write 0, carry 1); 0+1+carry=10 (write 0, carry 1); 1+0+carry=10 (write 0, carry 1); 1+1+carry=11. Result (11000)2. Check: 13+11=24=16+8."
+     "bn": "111 + 1: ডানে 1+1=10, ক্যারি নিয়ে আবার 1+1=10, আবার ক্যারি। উত্তর 1000, অর্থাৎ 7 + 1 = 8।",
+     "en": "111 + 1 carries at every column, giving 1000, that is 7 + 1 = 8."
     },
     {
-     "bn": "১০১১০ − ১১০১: ১১০১-কে ০১১০১ ধরে ডানদিক থেকে ধারসহ কলামে কলামে বিয়োগ করলে ফল (১০০১)₂। যাচাই: ২২−১৩=৯ এবং ১০০১₂=৮+১=৯।",
-     "en": "10110 - 1101, working column by column with borrows, gives (1001)2. Check: 22-13=9 and 1001 in binary is 8+1=9."
+     "bn": "1010 + 1010 = 10100, কারণ 10 + 10 = 20 আর 10100 মানেই 20।",
+     "en": "1010 + 1010 = 10100, since 10 + 10 = 20."
     },
     {
-     "bn": "১১১১ + ১১১: ১১১-কে ০১১১ ধরে যোগ করলে ফল (১০১১০)₂। যাচাই: ১৫+৭=২২ এবং ১০১১০₂=১৬+০+৪+২+০=২২।",
-     "en": "1111 + 111: align 111 as 0111 and add to get (10110)2. Check: 15+7=22 and 10110 in binary is 16+0+4+2+0=22."
+     "bn": "10100 − 110 = 1110, কারণ 20 − 6 = 14 আর 1110 মানেই 14।",
+     "en": "10100 − 110 = 1110, since 20 − 6 = 14."
     }
    ],
    "key_points_bn": [
@@ -1374,6 +1423,20 @@
      "model_en": "a. A carry sends excess value to the next column in addition; a borrow takes value from the next column in subtraction. b. Both carry and borrow affect the next column to the left, so start from the smallest place. c. Align 1110 as 001110 and add to get (111011)2. d. Check: 101101 in binary is 45 and 1110 is 14; the sum is 59 and 111011 in binary is 32+16+8+0+2+1=59. The difference is 45-14=31, which in binary is 11111 (16+8+4+2+1=31), so the subtraction result is (11111)2.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "কলাম ধরে যোগ, ক্যারি পরের ঘরে — বাইনারি যোগের অ্যানিমেশন।",
+   "visual_caption_en": "Add column by column and pass the carry to the next column.",
+   "visual_steps_bn": [
+    "ডান থেকে শুরু",
+    "নিয়ম মেলানো",
+    "ক্যারি পাঠানো",
+    "উত্তর যাচাই"
+   ],
+   "visual_steps_en": [
+    "Start at right",
+    "Apply the rule",
+    "Pass the carry",
+    "Check answer"
    ]
   },
   {
@@ -1382,27 +1445,29 @@
    "title_en": "Signed Numbers, 1's and 2's Complement",
    "importance": 5,
    "lecture_bn": [
-    "কম্পিউটার শুধু 0 ও 1 বোঝে, তাই ঋণাত্মক সংখ্যা বোঝাতে সবচেয়ে বামদিকের বিটটিকে চিহ্ন বিট (sign bit) হিসেবে রাখা হয়। চিহ্ন বিট 0 হলে সংখ্যাটি ধনাত্মক, 1 হলে ঋণাত্মক। যেমন 8 বিটে +5 = 00000101, কারণ বামদিকের বিট 0 এবং বাকি বিটে 5-এর বাইনারি 101 আছে। কিন্তু শুধু চিহ্ন বদলে দিলে যোগ-বিয়োগে সমস্যা হয়, তাই complement পদ্ধতি ব্যবহার করা হয়।",
-    "1's complement পেতে ধনাত্মক সংখ্যার প্রতিটি বিট উল্টে দিতে হয়: 0-এর জায়গায় 1, 1-এর জায়গায় 0। যেমন 8 বিটে +13 = 00001101, তাই -13-এর 1's complement = 11110010। 2's complement পেতে 1's complement-এর সঙ্গে 1 যোগ করতে হয়: 11110010 + 1 = 11110011। কম্পিউটারে সাধারণত 2's complement ব্যবহার হয়, কারণ এতে শূন্যের একটাই রূপ থাকে (00000000) এবং বিয়োগকে যোগে রূপান্তর করা যায়।",
-    "2's complement দিয়ে বিয়োগের নিয়ম: A - B = A + (B-এর 2's complement)। যেমন 25 - 40: 25 = 00011001, 40 = 00101000, -40-এর 2's complement = 11010111 + 1 = 11011000। যোগ করলে 00011001 + 11011000 = 11110001, যার মান -15 (কারণ এর 2's complement 00001111 = 15 এবং চিহ্ন বিট 1)। 8 বিটে 2's complement-এ সংখ্যার সীমা -128 থেকে +127 পর্যন্ত, কারণ মোট 256টি রূপের অর্ধেক ঋণাত্মক দিকে যায় এবং শূন্য ধনাত্মক দিকের একটি জায়গা নেয়।",
-    "Overflow হলো যখন ফলাফল নির্দিষ্ট বিটে ধারণক্ষমতার বাইরে চলে যায়। যেমন 8 বিটে 100 + 50 = 150, কিন্তু +127-এর বেশি ধনাত্মক সংখ্যা 8 বিটে রাখা যায় না, তাই ফলাফল ভুল দেখায়। দুটি একই চিহ্নের সংখ্যা যোগ করে বিপরীত চিহ্নের ফল এলে overflow হয়েছে বুঝতে হবে। ভিন্ন চিহ্নের সংখ্যা যোগে overflow হয় না।"
+    "কম্পিউটারকে ঋণাত্মক সংখ্যাও রাখতে হয়। কিন্তু তার কাছে মাইনাস চিহ্ন নেই, আছে শুধু 0 আর 1। তাই সবচেয়ে বামদিকের বিটটাকে চিহ্নের জন্য আলাদা করে রাখা হয়: 0 মানে ধনাত্মক, 1 মানে ঋণাত্মক।",
+    "শুধু চিহ্ন বসিয়ে রাখলে হিসাব গোলমাল হয়, তাই ব্যবহার হয় 2's complement পদ্ধতি। নিয়ম সহজ: সংখ্যাটা বাইনারিতে লেখো, সব বিট উল্টে দাও (এটাই 1's complement), তারপর 1 যোগ করো। ব্যস, ঋণাত্মক রূপ তৈরি।",
+    "8 বিটে −5 বানাই। 5 = 00000101। উল্টালে 11111010। 1 যোগ করলে 11111011। এটাই −5। বামদিকের 1 দেখেই বোঝা যাচ্ছে সংখ্যাটা ঋণাত্মক।",
+    "এই পদ্ধতির আসল জাদু হলো বিয়োগকে যোগে বদলে দেওয়া। 9 − 5 মানে 9 + (−5)। 00001001 + 11111011 = 1 00000100। বাড়তি ক্যারিটা ফেলে দিলে থাকে 00000100, অর্থাৎ 4। ঠিক উত্তর!",
+    "8 বিটে রাখা যায় −128 থেকে +127 পর্যন্ত। 0-এর রূপ একটাই, এটাও এই পদ্ধতির বড় সুবিধা। বোর্ডে সাধারণত 8 বিটেই হিসাব করতে দেয়, তাই বিট সংখ্যা আগে দেখে নাও।"
    ],
    "lecture_en": [
-    "A computer stores only 0s and 1s, so the leftmost bit is used as the sign bit: 0 means positive and 1 means negative. In 8 bits, +5 = 00000101. Simply flipping the sign bit makes addition difficult, so complement methods are used instead.",
-    "The 1's complement is found by inverting every bit; the 2's complement is the 1's complement plus 1. For example, +13 = 00001101, so -13 in 1's complement is 11110010 and in 2's complement is 11110011. Subtraction becomes addition: A - B = A + (2's complement of B). In 8-bit 2's complement the range is -128 to +127, and overflow occurs when a result falls outside this range."
+    "A computer has no minus sign, only 0 and 1, so the leftmost bit is kept for the sign: 0 for positive, 1 for negative.",
+    "The 2's complement method is used: write the number in binary, flip every bit (1's complement), then add 1. For −5 in 8 bits: 00000101 flips to 11111010, plus 1 gives 11111011.",
+    "The magic is that subtraction becomes addition: 9 − 5 is 9 + (−5) = 00001001 + 11111011 = 1 00000100; drop the extra carry and you get 4. Eight bits hold −128 to +127, and zero has only one form. Board questions usually use 8 bits, so check the bit count first."
    ],
    "examples": [
     {
-     "bn": "8 বিটে -5-এর 2's complement: +5 = 00000101, বিট উল্টালে 11111010, তার সঙ্গে 1 যোগ করলে 11111011।",
-     "en": "2's complement of -5 in 8 bits: +5 = 00000101, invert to 11111010, add 1 to get 11111011."
+     "bn": "8 বিটে −1: 00000001 উল্টালে 11111110, 1 যোগ করলে 11111111।",
+     "en": "−1 in 8 bits: flip 00000001 to 11111110, add 1, get 11111111."
     },
     {
-     "bn": "40 - 25 হিসাব: 40 = 00101000, -25-এর 2's complement = 11100110 + 1 = 11100111। যোগ: 00101000 + 11100111 = 1 00001111, অতিরিক্ত carry বাদ দিলে 00001111 = 15।",
-     "en": "40 - 25: 40 = 00101000 and -25 in 2's complement is 11100111. Adding gives 1 00001111; discarding the carry gives 00001111 = 15."
+     "bn": "7 − 10 বের করি: −10 = 11110110, 7 = 00000111। যোগ করলে 11111101, যা −3 এর রূপ।",
+     "en": "7 − 10: −10 is 11110110, add 00000111 to get 11111101, which is −3."
     },
     {
-     "bn": "11110001 কোন সংখ্যা? চিহ্ন বিট 1, তাই ঋণাত্মক। 2's complement নিলে 00001110 + 1 = 00001111 = 15, সুতরাং সংখ্যাটি -15।",
-     "en": "What is 11110001? The sign bit is 1, so it is negative. Its 2's complement is 00001111 = 15, so the number is -15."
+     "bn": "11111011 দেখলেই বোঝা যায় ঋণাত্মক, কারণ বামদিকের বিট 1। উল্টে 1 যোগ করলে 00000101 = 5, তাই সংখ্যাটা −5।",
+     "en": "11111011 starts with 1, so it is negative; flipping and adding 1 gives 5, so it is −5."
     }
    ],
    "key_points_bn": [
@@ -1717,6 +1782,20 @@
      "model_en": "a. A signed number carries a positive or negative sign. b. Temperature can fall below zero, so negative values must be storable. c. 11110011 is -13 degrees and 00001101 is +13 degrees. d. The difference is 13 - (-13) = 26; in binary 00001101 + 00001101 = 00011010 = 26 degrees.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "বিট উল্টে 1 যোগ করলেই ঋণাত্মক সংখ্যা, বিয়োগ হয়ে যায় যোগ।",
+   "visual_caption_en": "Flip the bits and add 1 to get the negative; subtraction becomes addition.",
+   "visual_steps_bn": [
+    "চিহ্নের বিট",
+    "সব বিট উল্টানো",
+    "1 যোগ করা",
+    "যোগ করে বিয়োগ"
+   ],
+   "visual_steps_en": [
+    "Sign bit",
+    "Flip all bits",
+    "Add 1",
+    "Subtract by adding"
    ]
   },
   {
@@ -1725,27 +1804,29 @@
    "title_en": "Codes: BCD, ASCII, EBCDIC and Unicode",
    "importance": 5,
    "lecture_bn": [
-    "কম্পিউটার অক্ষর, অঙ্ক ও চিহ্নকে বাইনারি কোডে রাখে। BCD (Binary Coded Decimal) কোডে দশমিক সংখ্যার প্রতিটি অঙ্ককে আলাদাভাবে 4 বিটে লেখা হয়। যেমন 59-এর BCD হলো 0101 1001, কারণ 5 = 0101 এবং 9 = 1001। লক্ষ করো, 59-এর সরাসরি বাইনারি 00111011, কিন্তু BCD তার থেকে আলাদা। 4 বিটে 1010 থেকে 1111 পর্যন্ত 6টি কোড (10–15) BCD-তে অবৈধ, কারণ দশমিক অঙ্ক সর্বোচ্চ 9।",
-    "ASCII (American Standard Code for Information Interchange) অক্ষর রাখার সবচেয়ে পরিচিত কোড। মূল ASCII 7 বিটের, তাই 2^7 = 128টি চিহ্ন রাখা যায়। পরে 8 বিটের extended ASCII-তে 2^8 = 256টি চিহ্ন রাখা যায়। যেমন বড় হাতের A-এর ASCII মান 65, B-এর 66, আর ছোট হাতের a-এর 97। EBCDIC হলো IBM-এর তৈরি 8 বিটের কোড, যা বড় মেইনফ্রেম কম্পিউটারে ব্যবহৃত হতো; এতেও 256টি চিহ্ন রাখা যায়, তবে অক্ষরের মান ASCII থেকে আলাদা।",
-    "ASCII দিয়ে বাংলা, চীনা ইত্যাদি ভাষার অক্ষর রাখা যায় না। এই সমস্যা দূর করতে Unicode তৈরি হয়। পাঠ্যবই অনুযায়ী Unicode 16 বিটের, তাই 2^16 = 65536টি চিহ্ন রাখা যায়, যা পৃথিবীর প্রায় সব ভাষার অক্ষরের জন্য যথেষ্ট। এ কারণেই ওয়েবসাইট ও মোবাইলে বাংলা লেখা সম্ভব হয়।",
-    "সংক্ষেপে মনে রাখো: BCD অঙ্কভিত্তিক (প্রতি অঙ্কে 4 বিট), ASCII 7/8 বিট, EBCDIC 8 বিট, Unicode 16 বিট। বিট বাড়লে রাখা যায় এমন চিহ্নের সংখ্যা 2-এর ঘাত অনুযায়ী বাড়ে।"
+    "কম্পিউটার অক্ষরও বোঝে না, বোঝে শুধু সংখ্যা। তাই প্রতিটি অক্ষর, অঙ্ক আর চিহ্নের জন্য একটা করে সংখ্যা ঠিক করে দেওয়া হয়েছে। এই তালিকাকেই বলে কোড।",
+    "BCD কোডে দশমিক সংখ্যার প্রতিটি অঙ্ককে আলাদা করে 4 বিটে লেখা হয়। যেমন 59: 5 = 0101, 9 = 1001, তাই BCD হবে 01011001। খেয়াল করো, পুরো 59-কে বাইনারি করা হয়নি, অঙ্ক ধরে ধরে করা হয়েছে। ঘড়ি আর ক্যালকুলেটরে এটা কাজে লাগে।",
+    "ASCII হলো ইংরেজি অক্ষরের কোড। এতে 7 বিটে 128টি চিহ্ন রাখা যায়। A = 65, a = 97, 0 = 48। বড় হাতের আর ছোট হাতের অক্ষরের কোডের পার্থক্য 32, এটা মনে রাখলে অনেক MCQ সহজ হয়ে যায়।",
+    "EBCDIC হলো IBM-এর পুরোনো 8 বিটের কোড, মূলত মেইনফ্রেম কম্পিউটারে চলত। এতে 256টি চিহ্ন রাখা যায়।",
+    "কিন্তু বাংলা, আরবি, চীনা বা ইমোজি ASCII-তে নেই। সবার জন্য এসেছে Unicode। এতে প্রায় সব ভাষার অক্ষর আছে, যেমন বাংলা অ = U+0985। আজকের মোবাইল আর ওয়েবসাইট Unicode-ই ব্যবহার করে, তাই বাংলায় লেখা সব জায়গায় ঠিকঠাক দেখা যায়।"
    ],
    "lecture_en": [
-    "Computers store characters as binary codes. In BCD (Binary Coded Decimal), each decimal digit is written separately in 4 bits: 59 becomes 0101 1001, which differs from the direct binary 00111011. The 4-bit patterns 1010 to 1111 are invalid in BCD because a decimal digit is at most 9.",
-    "ASCII is the best-known character code: the original 7-bit ASCII holds 2^7 = 128 characters, and 8-bit extended ASCII holds 256. For example, A = 65 and a = 97. EBCDIC is IBM's 8-bit code used on mainframes, also holding 256 characters but with different values. Unicode uses 16 bits, holding 2^16 = 65536 characters, enough for almost all languages including Bangla."
+    "A computer understands only numbers, so every letter and symbol is given a number code.",
+    "In BCD, each decimal digit is written separately in 4 bits: 59 becomes 0101 1001. Clocks and calculators use this.",
+    "ASCII codes English characters in 7 bits, 128 symbols: A = 65, a = 97, 0 = 48. Uppercase and lowercase differ by 32. EBCDIC is IBM's older 8-bit code with 256 symbols, used on mainframes. Unicode covers almost every language plus emoji — Bengali অ is U+0985 — which is why Bangla displays correctly everywhere today."
    ],
    "examples": [
     {
-     "bn": "248-এর BCD: 2 = 0010, 4 = 0100, 8 = 1000, তাই BCD = 0010 0100 1000 (মোট 12 বিট)।",
-     "en": "BCD of 248: 2 = 0010, 4 = 0100, 8 = 1000, so BCD = 0010 0100 1000 (12 bits)."
+     "bn": "BCD-তে 284: 2=0010, 8=1000, 4=0100, তাই 001010000100।",
+     "en": "284 in BCD: 0010 1000 0100."
     },
     {
-     "bn": "BCD কোড 1001 0111 0101 দশমিকে কত? 1001 = 9, 0111 = 7, 0101 = 5, তাই সংখ্যাটি 975।",
-     "en": "What decimal number is BCD 1001 0111 0101? 1001 = 9, 0111 = 7, 0101 = 5, so it is 975."
+     "bn": "ASCII-তে B = 66, b = 98। পার্থক্য ঠিক 32।",
+     "en": "In ASCII, B = 66 and b = 98, a difference of 32."
     },
     {
-     "bn": "কোনো কোডে 512টি চিহ্ন রাখতে কত বিট লাগবে? 2^9 = 512, তাই 9 বিট লাগবে।",
-     "en": "How many bits are needed for 512 symbols? Since 2^9 = 512, 9 bits are needed."
+     "bn": "কীবোর্ডে অ চাপলে কম্পিউটার Unicode U+0985 হিসেবে রেখে দেয়, অন্য ফোনেও একই অ দেখা যায়।",
+     "en": "Typing অ stores Unicode U+0985, so it shows the same on every phone."
     }
    ],
    "key_points_bn": [
@@ -2060,6 +2141,20 @@
      "model_en": "a. 4 bits per digit. b. Each digit is shown on a separate display, and BCD sends each digit's code directly to its display. c. 5 = 0101 and 9 = 1001, so BCD = 0101 1001. d. Direct binary 111011 represents the whole number 59, making digit separation hard; BCD keeps each digit separate for easy display, at the cost of more bits (8 versus 6).",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "অক্ষর থেকে কোড নম্বর, কোড থেকে বিট — কম্পিউটার এভাবেই লেখা রাখে।",
+   "visual_caption_en": "Letter to code number, code to bits: how computers store text.",
+   "visual_steps_bn": [
+    "অক্ষর চাপা",
+    "কোড বই খোঁজা",
+    "বিটে বদলানো",
+    "সংরক্ষণ"
+   ],
+   "visual_steps_en": [
+    "Press a key",
+    "Look up code",
+    "Convert to bits",
+    "Store it"
    ]
   },
   {
@@ -2068,27 +2163,29 @@
    "title_en": "Basic Theorems of Boolean Algebra",
    "importance": 5,
    "lecture_bn": [
-    "বুলিয়ান অ্যালজেবরায় চলক (variable) শুধু দুটি মান নিতে পারে: 0 (মিথ্যা) অথবা 1 (সত্য)। তিনটি মৌলিক অপারেশন হলো AND (.), OR (+) এবং NOT (উপরে দাগ বা ')। AND-এ দুটোই 1 হলেই ফল 1; OR-এ অন্তত একটি 1 হলেই ফল 1; NOT মান উল্টে দেয়, অর্থাৎ 0-এর NOT হলো 1 এবং 1-এর NOT হলো 0। মনে রাখো, এখানে + মানে সাধারণ যোগ নয়, এটি OR বোঝায়।",
-    "কিছু মৌলিক সূত্র মুখস্থ রাখতে হবে: A + 0 = A, A + 1 = 1, A . 0 = 0, A . 1 = A, A + A = A, A . A = A, A + A' = 1 এবং A . A' = 0। এগুলো যুক্তি দিয়ে বোঝা যায়: যেমন A-এর সঙ্গে 1 OR করলে ফল সবসময় 1, কারণ OR-এ একটি 1-ই যথেষ্ট। আবার A ও তার বিপরীত A'-এর মধ্যে একটি অবশ্যই 1 হবে, তাই A + A' = 1।",
-    "বিনিময় সূত্র (commutative law): A + B = B + A এবং A . B = B . A, অর্থাৎ ক্রম বদলালে ফল বদলায় না। সহযোগী সূত্র (associative law): (A + B) + C = A + (B + C) এবং (A . B) . C = A . (B . C)। বণ্টন সূত্র (distributive law): A . (B + C) = A.B + A.C এবং বিশেষভাবে A + B.C = (A + B) . (A + C), যা সাধারণ অ্যালজেবরায় নেই কিন্তু বুলিয়ানে সত্য।",
-    "শোষণ সূত্র (absorption law): A + A.B = A এবং A . (A + B) = A। এগুলো সরলীকরণে খুব কাজে লাগে। কোনো সূত্র সন্দেহ হলে A ও B-এর সব সম্ভাব্য মান (0/1) বসিয়ে সত্যক সারণি দিয়ে যাচাই করা যায়।"
+    "বুলিয়ান অ্যালজেবরা হলো হ্যাঁ আর না-এর হিসাব। এখানে মান মাত্র দুটি: 1 মানে সত্য বা অন, 0 মানে মিথ্যা বা অফ। সাধারণ যোগ-গুণের বদলে এখানে কাজ করে AND, OR আর NOT।",
+    "AND মানে দুটোই লাগবে, যেমন দরজা খুলতে চাবি আর হাতল দুটোই। OR মানে যেকোনো একটা হলেই চলবে। NOT মানে উল্টে দেওয়া: 1 থাকলে 0, 0 থাকলে 1।",
+    "কিছু নিয়ম মুখস্থ থাকলেই সরলীকরণ সহজ: A + 0 = A, A + 1 = 1, A · 1 = A, A · 0 = 0, A + A = A, A · A = A, আর A + A' = 1, A · A' = 0। শেষ দুটো ভাবো: হয় বৃষ্টি হবে, নয় হবে না — একটা তো সত্য হবেই।",
+    "আরেকটা কাজের নিয়ম হলো শোষণ বা absorption: A + AB = A। কারণ A সত্য হলেই পুরোটা সত্য, AB আলাদা করে কিছু যোগ করে না। একইভাবে A(A + B) = A।",
+    "সন্দেহ হলে A আর B-এর জায়গায় 0 আর 1 বসিয়ে যাচাই করে নাও। মাত্র চারটি কম্বিনেশন, ভুল ধরার সবচেয়ে নিরাপদ উপায় এটাই।"
    ],
    "lecture_en": [
-    "In Boolean algebra a variable takes only two values, 0 (false) or 1 (true). The three basic operations are AND (.), OR (+) and NOT ('). AND gives 1 only when both inputs are 1; OR gives 1 when at least one input is 1; NOT inverts the value. Here + means OR, not ordinary addition.",
-    "Key identities include A + 0 = A, A + 1 = 1, A . 0 = 0, A . 1 = A, A + A = A, A . A = A, A + A' = 1 and A . A' = 0. The commutative, associative and distributive laws hold, including A + B.C = (A + B)(A + C). The absorption laws A + A.B = A and A(A + B) = A are very useful for simplification, and any identity can be checked with a truth table."
+    "Boolean algebra is the maths of yes and no: 1 means true or on, 0 means false or off. Instead of normal addition and multiplication it uses AND, OR and NOT.",
+    "AND needs both, OR needs either one, and NOT flips the value.",
+    "Key rules: A + 0 = A, A + 1 = 1, A · 1 = A, A · 0 = 0, A + A = A, A + A' = 1 and A · A' = 0. Absorption says A + AB = A, because if A is true the whole thing is already true. When in doubt, substitute 0 and 1 for A and B and check all four combinations."
    ],
    "examples": [
     {
-     "bn": "A = 1, B = 0 হলে A.B = 0, A + B = 1, A' = 0, B' = 1।",
-     "en": "If A = 1 and B = 0, then A.B = 0, A + B = 1, A' = 0 and B' = 1."
+     "bn": "A + AB সরল করলে A, কারণ A(1 + B) = A · 1 = A।",
+     "en": "A + AB simplifies to A, since A(1 + B) = A · 1 = A."
     },
     {
-     "bn": "A + A.B = A প্রমাণ: A + A.B = A(1 + B) = A . 1 = A, কারণ 1 + B = 1।",
-     "en": "Proving A + A.B = A: A + A.B = A(1 + B) = A . 1 = A, since 1 + B = 1."
+     "bn": "A = 1, B = 0 হলে A · B = 0 কিন্তু A + B = 1।",
+     "en": "With A = 1 and B = 0, A · B = 0 but A + B = 1."
     },
     {
-     "bn": "A + A'.B সরল করো: বণ্টন সূত্রে A + A'.B = (A + A')(A + B) = 1 . (A + B) = A + B।",
-     "en": "Simplify A + A'.B: by distribution, (A + A')(A + B) = 1 . (A + B) = A + B."
+     "bn": "(A')' = A, দুইবার উল্টালে আগের মানই ফিরে আসে।",
+     "en": "(A')' = A: flipping twice returns the original value."
     }
    ],
    "key_points_bn": [
@@ -2403,6 +2500,20 @@
      "model_en": "a. Only 0 or 1. b. In Boolean algebra + means OR and . means AND, with special laws like A + A = A and A + 1 = 1. c. (A + B)(A + C) = A + A.C + A.B + B.C, which absorption reduces to A + B.C. d. Neela is correct; this is the second distributive law of Boolean algebra, even though it fails in ordinary algebra.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "সুইচ অন-অফ দিয়ে AND, OR, NOT-এর নিয়ম চোখে দেখা।",
+   "visual_caption_en": "See AND, OR and NOT as switches turning on and off.",
+   "visual_steps_bn": [
+    "সুইচের অবস্থা",
+    "নিয়ম প্রয়োগ",
+    "মান বসানো",
+    "যাচাই করা"
+   ],
+   "visual_steps_en": [
+    "Switch states",
+    "Apply the rule",
+    "Substitute values",
+    "Verify"
    ]
   },
   {
@@ -2411,27 +2522,29 @@
    "title_en": "Simplification, De Morgan's Laws and Duality",
    "importance": 5,
    "lecture_bn": [
-    "বুলিয়ান সমীকরণ সরল করা মানে কম পদ ও কম চলকে একই ফল পাওয়া। এতে বর্তনীতে কম গেট লাগে, খরচ ও বিদ্যুৎ কমে। সরলীকরণে ধাপে ধাপে সূত্র প্রয়োগ করতে হয়: প্রথমে সাধারণ পদ বাইরে নেওয়া (factor), তারপর A + A' = 1 বা A . A' = 0 ব্যবহার, তারপর শোষণ সূত্র A + A.B = A প্রয়োগ। প্রতিটি ধাপে কোন সূত্র ব্যবহার হলো তা লিখলে ভুল কম হয়।",
-    "ডি মরগ্যানের সূত্র দুটি: (A + B)' = A' . B' এবং (A . B)' = A' + B'। সহজ ভাষায়, OR-এর NOT হলে তা AND হয়ে প্রতিটি চলক উল্টে যায়; AND-এর NOT হলে তা OR হয়ে প্রতিটি চলক উল্টে যায়। মনে রাখার কৌশল: দাগ ভাঙলে চিহ্ন বদলায়। যেমন (A + B + C)' = A' . B' . C'। এই সূত্র সত্যক সারণি দিয়ে প্রমাণ করা যায়: A ও B-এর চারটি মানের ক্ষেত্রে দুই পক্ষের ফল একই আসে।",
-    "ডুয়ালিটি (duality) নীতি: কোনো বুলিয়ান সমীকরণে AND ও OR পরস্পর বদলে দিলে এবং 0 ও 1 পরস্পর বদলে দিলে যে নতুন সমীকরণ পাওয়া যায়, সেটিও সত্য হয়। যেমন A + 0 = A-এর ডুয়াল A . 1 = A; A + A' = 1-এর ডুয়াল A . A' = 0; শোষণ সূত্র A + A.B = A-এর ডুয়াল A . (A + B) = A। লক্ষ করো, ডুয়ালে চলকের NOT বদলায় না, শুধু অপারেশন ও ধ্রুবক বদলায়।",
-    "একটি পূর্ণ উদাহরণ: F = A.B + A'.B সরল করো। F = B(A + A') = B . 1 = B। আরেকটি: F = A + A'.B = (A + A')(A + B) = A + B। সরলীকরণের পর সত্যক সারণি বা মান বসিয়ে যাচাই করা ভালো অভ্যাস।"
+    "বড় বুলিয়ান সমীকরণ মানেই বড় বর্তনী, বেশি গেট, বেশি খরচ। তাই সমীকরণ ছোট করা শিখতে হয়। ছোট সমীকরণ মানেই সহজ বর্তনী।",
+    "সবচেয়ে কাজের হাতিয়ার ডি মরগ্যানের উপপাদ্য। নিয়মটা ছড়ার মতো: বার ভাঙো, চিহ্ন বদলাও। (A + B)' = A' · B', আর (A · B)' = A' + B'। অর্থাৎ NOT-এর বার ভাঙলে যোগ হয়ে যায় গুণ, গুণ হয়ে যায় যোগ, আর প্রতিটি চলক উল্টে যায়।",
+    "যেমন দরজা খুলবে না যদি চাবিও না থাকে, কার্ডও না থাকে — এটা আসলে (A + B)'-এরই গল্প, যার মানে A' · B'।",
+    "ডুয়ালিটি বা দ্বৈত নীতিও সহজ: কোনো সত্য সমীকরণে AND আর OR অদলবদল করলে, আর 0 আর 1 অদলবদল করলে, নতুন সমীকরণটাও সত্য হয়। যেমন A + 0 = A-এর ডুয়াল A · 1 = A।",
+    "সরলীকরণে জোড়া খোঁজো। AB + AB' দেখলে A কমন নাও: A(B + B') = A · 1 = A। এক লাইনেই অর্ধেক সমীকরণ উধাও। বোর্ডে এই ধরনের প্রশ্ন প্রায়ই আসে, তাই জোড়া মেলানোর অভ্যাস করো।"
    ],
    "lecture_en": [
-    "Simplifying a Boolean expression means getting the same result with fewer terms and variables, so the circuit needs fewer gates. Work step by step: factor out common terms, use A + A' = 1 or A . A' = 0, then apply absorption A + A.B = A, naming the law at each step.",
-    "De Morgan's laws are (A + B)' = A' . B' and (A . B)' = A' + B': breaking the bar changes OR to AND or AND to OR and inverts each variable. They can be proved with a truth table over the four combinations of A and B. The duality principle says swapping AND with OR and 0 with 1 in any true identity gives another true identity; for example, the dual of A + A' = 1 is A . A' = 0, and variables themselves are not inverted."
+    "A big Boolean equation means a big circuit with more gates and more cost, so we simplify.",
+    "De Morgan's laws are the main tool: break the bar, change the sign. (A + B)' = A' · B' and (A · B)' = A' + B'.",
+    "Duality says swapping AND with OR and 0 with 1 in a true equation gives another true equation: the dual of A + 0 = A is A · 1 = A. When simplifying, look for pairs: AB + AB' = A(B + B') = A. One line removes half the equation."
    ],
    "examples": [
     {
-     "bn": "F = A.B.C + A.B.C' সরল: F = A.B(C + C') = A.B . 1 = A.B।",
-     "en": "Simplify F = A.B.C + A.B.C': F = A.B(C + C') = A.B . 1 = A.B."
+     "bn": "(A · B · C)' = A' + B' + C', বার ভেঙে গুণগুলো যোগ হয়ে গেল।",
+     "en": "(A · B · C)' = A' + B' + C' by De Morgan."
     },
     {
-     "bn": "(A.B + C)' ডি মরগ্যানে: প্রথমে (A.B)' . C' = (A' + B') . C'।",
-     "en": "Applying De Morgan to (A.B + C)': first (A.B)' . C' = (A' + B') . C'."
+     "bn": "A + A'B সরল করলে A + B হয়। যাচাই: A=0 হলে বামে B, ডানেও B।",
+     "en": "A + A'B simplifies to A + B."
     },
     {
-     "bn": "F = (A + B)(A + B') সরল: F = A + B.B' = A + 0 = A।",
-     "en": "Simplify F = (A + B)(A + B'): F = A + B.B' = A + 0 = A."
+     "bn": "A(B + C) = AB + AC-এর ডুয়াল হলো A + BC = (A + B)(A + C)।",
+     "en": "The dual of A(B + C) = AB + AC is A + BC = (A + B)(A + C)."
     }
    ],
    "key_points_bn": [
@@ -2746,6 +2859,20 @@
      "model_en": "a. A + A.B = A and A(A + B) = A. b. B.C(A' + A) = B.C . 1 = B.C since A' + A = 1. c. F = B.C + A.B.C' = B(C + A.C') = B(A + C) = A.B + B.C. d. The steps use factoring with A + A' = 1, factoring B, the second distributive law C + A.C' = (C + A)(C + C'), and C + C' = 1.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "বার ভাঙলে চিহ্ন বদলে যায় — ডি মরগ্যানের ছবি।",
+   "visual_caption_en": "Breaking the bar flips the sign: De Morgan in a picture.",
+   "visual_steps_bn": [
+    "বার চেনা",
+    "বার ভাঙা",
+    "চিহ্ন বদলানো",
+    "জোড়া মেলানো"
+   ],
+   "visual_steps_en": [
+    "Spot the bar",
+    "Break the bar",
+    "Flip the sign",
+    "Match pairs"
    ]
   },
   {
@@ -2754,27 +2881,29 @@
    "title_en": "Truth Tables, Functions and Equations from Circuits",
    "importance": 5,
    "lecture_bn": [
-    "সত্যক সারণি (truth table) হলো এমন ছক যেখানে ইনপুট চলকগুলোর সব সম্ভাব্য মানের জন্য আউটপুট দেখানো হয়। nটি চলক থাকলে সারির সংখ্যা 2^n। যেমন 2টি চলকে 4টি সারি, 3টি চলকে 8টি সারি, 4টি চলকে 16টি সারি। সারিগুলো সাধারণত বাইনারি গণনার ক্রমে লেখা হয়: 00, 01, 10, 11।",
-    "সত্যক সারণি থেকে সমীকরণ বের করার সহজ পদ্ধতি হলো SOP (Sum of Products): যেসব সারিতে আউটপুট 1, প্রতিটি সারির জন্য একটি গুণফল পদ (product term) লেখো, যেখানে চলক 1 হলে চলকটি নিজে এবং 0 হলে তার NOT বসে। তারপর সব পদ OR (+) দিয়ে যোগ করো। যেমন A,B-এর ক্ষেত্রে আউটপুট শুধু 01 ও 10 সারিতে 1 হলে F = A'.B + A.B', যা XOR ফাংশন।",
-    "বর্তনী থেকে সমীকরণ বের করতে ইনপুট দিক থেকে আউটপুটের দিকে এগোতে হয়। প্রতিটি গেটের আউটপুট লিখে পরের গেটে বসাও। উদাহরণ: A ও B একটি AND গেটে গেল, তার আউটপুট A.B; এর সঙ্গে C একটি OR গেটে গেলে চূড়ান্ত আউটপুট F = A.B + C। আরেকটি উদাহরণ: A প্রথমে NOT গেটে গিয়ে A' হলো, তারপর B-এর সঙ্গে OR গেটে গেলে F = A' + B।",
-    "সমীকরণ থেকে বর্তনী আঁকতে উল্টো পথে যেতে হয়: প্রথমে বন্ধনীর ভেতরের অংশ, তারপর AND, শেষে OR। যেমন F = A.B + C'.D আঁকতে দুটি AND গেট (A,B এবং C',D), C-এর জন্য একটি NOT গেট এবং শেষে একটি OR গেট লাগবে। সমীকরণ সরল করলে গেটের সংখ্যা কমে।"
+    "সত্যক সারণি হলো সব সম্ভাবনার তালিকা। ইনপুট যতটি, সারি তত বেশি: 2টি ইনপুটে 4 সারি, 3টিতে 8 সারি, 4টিতে 16 সারি। অর্থাৎ সারি = 2-এর ঘাত ইনপুট সংখ্যা।",
+    "টেবিল বানানোর সময় ইনপুটগুলো বাইনারি গণনার মতো সাজাও: 00, 01, 10, 11। একটাও বাদ যাবে না, ভুলও হবে না। তারপর প্রতিটি সারিতে সমীকরণে মান বসিয়ে আউটপুট বের করো।",
+    "উল্টো কাজও করা যায়: টেবিল থেকে সমীকরণ বানানো। যেসব সারিতে আউটপুট 1, সেগুলো নাও। প্রতিটি সারির জন্য ইনপুটগুলো গুণ আকারে লেখো, যেখানে 0 থাকলে চলকটা উল্টে (A') লিখতে হয়। তারপর সারিগুলো যোগ করলেই সমীকরণ তৈরি।",
+    "যেমন আউটপুট 1 হয়েছে শুধু 01 আর 10 সারিতে। তাহলে F = A'B + AB'। এটা আসলে XOR গেটেরই সমীকরণ, অর্থাৎ দুটি ইনপুট আলাদা হলেই আউটপুট 1।",
+    "বর্তনী থেকে সমীকরণ লিখতে হলে আউটপুটের দিক থেকে পেছনে হাঁটো। প্রতিটি গেটের আউটপুট তার ইনপুট দিয়ে লেখো, ধাপে ধাপে এগিয়ে যাও। যেমন AND গেটে AB তৈরি হয়ে OR গেটে C-এর সঙ্গে মিশলে F = AB + C।"
    ],
    "lecture_en": [
-    "A truth table lists the output for every possible combination of input values. With n variables there are 2^n rows: 4 rows for 2 variables, 8 for 3 and 16 for 4, usually written in binary counting order 00, 01, 10, 11.",
-    "To get an equation from a truth table, use SOP (Sum of Products): for each row where the output is 1, write a product term with the variable itself if it is 1 and its NOT if it is 0, then OR all the terms. For example, output 1 only for rows 01 and 10 gives F = A'.B + A.B', the XOR function. To get an equation from a circuit, work from inputs to output gate by gate; for instance, A and B into an AND gate, then OR with C, gives F = A.B + C."
+    "A truth table lists every possibility. With n inputs there are 2ⁿ rows: 2 inputs give 4 rows, 3 give 8.",
+    "List inputs in binary counting order, 00, 01, 10, 11, so nothing is missed, then work out the output for each row.",
+    "To build an equation from a table, take the rows where the output is 1. Write each row as a product, using A' where the input is 0, then add the rows. Output 1 only at 01 and 10 gives F = A'B + AB', the XOR function. To read an equation from a circuit, walk backwards from the output, writing each gate's output from its inputs. An AND making AB feeding an OR with C gives F = AB + C."
    ],
    "examples": [
     {
-     "bn": "3টি চলক A, B, C-এর সত্যক সারণিতে সারি 2^3 = 8টি: 000, 001, 010, 011, 100, 101, 110, 111।",
-     "en": "A truth table for 3 variables A, B, C has 2^3 = 8 rows: 000, 001, 010, 011, 100, 101, 110, 111."
+     "bn": "3টি ইনপুটের সত্যক সারণিতে সারি হবে 2³ = 8টি।",
+     "en": "A truth table with 3 inputs has 2³ = 8 rows."
     },
     {
-     "bn": "F = A.B + C-এর সত্যক সারণি: A=1,B=1 হলে F=1; C=1 হলেও F=1; শুধু A.B=0 ও C=0 হলে F=0, অর্থাৎ সারি 000, 010, 100-এ F=0, বাকি 5 সারিতে F=1।",
-     "en": "Truth table of F = A.B + C: F = 1 when A = B = 1 or C = 1; F = 0 only for rows 000, 010 and 100, and 1 in the other 5 rows."
+     "bn": "F = AB-এর টেবিলে আউটপুট 1 শুধু A=1, B=1 সারিতে।",
+     "en": "For F = AB the output is 1 only in the row A=1, B=1."
     },
     {
-     "bn": "বর্তনী বর্ণনা: A ও B NAND গেটে, তার আউটপুট C-এর সঙ্গে AND গেটে গেলে F = (A.B)'.C = (A' + B').C।",
-     "en": "Circuit description: A and B into a NAND gate, its output ANDed with C, gives F = (A.B)'.C = (A' + B').C."
+     "bn": "বর্তনীতে প্রথমে A+B, তারপর তার সঙ্গে C-এর AND হলে F = (A + B) · C।",
+     "en": "If a circuit makes A+B then ANDs it with C, F = (A + B) · C."
     }
    ],
    "key_points_bn": [
@@ -3089,6 +3218,20 @@
      "model_en": "a. A Boolean function is an expression in Boolean variables taking value 0 or 1. b. When B = 0, B' = 1, allowing the term A.B' to become 1. c. F = A.B' + C. d. The alarm is silent when F = 0, i.e. C = 0 and A.B' = 0, which happens for rows 000, 010 and 110; it sounds in the other 5 situations.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "সব কম্বিনেশন সাজিয়ে আউটপুট বের করা, তারপর 1-এর সারি থেকে সমীকরণ।",
+   "visual_caption_en": "List all combinations, find outputs, build the equation from the 1 rows.",
+   "visual_steps_bn": [
+    "সব কম্বিনেশন",
+    "আউটপুট বের করা",
+    "1-এর সারি বাছাই",
+    "সমীকরণ লেখা"
+   ],
+   "visual_steps_en": [
+    "All combinations",
+    "Find outputs",
+    "Pick the 1 rows",
+    "Write equation"
    ]
   },
   {
@@ -3097,28 +3240,29 @@
    "title_en": "Basic and Special Logic Gates",
    "importance": 5,
    "lecture_bn": [
-    "লজিক গেট হলো ডিজিটাল সার্কিটের সবচেয়ে ছোট বিল্ডিং ব্লক। এটি এক বা একাধিক বাইনারি ইনপুট (0 বা 1) নিয়ে একটি বাইনারি আউটপুট দেয়। মৌলিক গেট তিনটি: AND, OR ও NOT। AND গেটে সব ইনপুট 1 হলেই কেবল আউটপুট 1 হয়, সমীকরণ Y = A·B। OR গেটে যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1 হয়, সমীকরণ Y = A + B। NOT গেটের ইনপুট একটি মাত্র; এটি ইনপুটকে উল্টে দেয়, অর্থাৎ 0 দিলে 1 আর 1 দিলে 0 পাওয়া যায়, সমীকরণ Y = A' (A-এর ওপর বার)। প্রতীক চেনার সহজ উপায়: AND গেটের আকৃতি D-এর মতো (বাম দিক সোজা, ডান দিক বাঁকানো), OR গেটের ইনপুটের দিক বাঁকানো ও আউটপুটের দিক সূঁচালো, আর NOT গেট ত্রিভুজ আকৃতির যার ডগায় ছোট বৃত্ত (বাবল) থাকে।",
-    "বিশেষ বা যৌগিক গেটগুলো মৌলিক গেটের সমন্বয়ে তৈরি। NAND হলো AND-এর পরে NOT: Y = (A·B)', অর্থাৎ AND-এর আউটপুট উল্টে যায়; শুধু দুটি ইনপুটই 1 হলে আউটপুট 0, বাকি সব ক্ষেত্রে 1। NOR হলো OR-এর পরে NOT: Y = (A + B)', অর্থাৎ দুটি ইনপুটই 0 হলেই কেবল আউটপুট 1। প্রতীকে NAND হলো AND-এর ডগায় বাবল, NOR হলো OR-এর ডগায় বাবল; বাবল মানেই আউটপুট উল্টে যাবে। NAND ও NOR-কে সার্বজনীন (universal) গেট বলা হয়, কারণ শুধু এদের দিয়েই সব গেট বানানো যায় (পরের টপিকে দেখব)।",
-    "XOR (Exclusive OR) গেটে দুটি ইনপুট আলাদা হলে আউটপুট 1, একই হলে 0 হয়: Y = A ⊕ B = A'B + AB'। এর প্রতীক OR-এর মতোই, তবে ইনপুটের দিকে বাড়তি একটি বাঁকানো রেখা থাকে। XNOR হলো XOR-এর উল্টো: দুটি ইনপুট একই হলে 1, আলাদা হলে 0; Y = (A ⊕ B)' = AB + A'B'। প্রতীকে XNOR হলো XOR-এর ডগায় বাবল। মনে রাখার কৌশল: XOR মানে 'ভিন্ন হলে 1', XNOR মানে 'একই হলে 1'। সত্যক সারণি (truth table) মুখস্থ না করে নিয়ম দিয়ে বের করা শেখো: প্রথমে ভেতরের গেটের আউটপুট বের করো, বাবল থাকলে শেষে উল্টে দাও।",
-    "দুই ইনপুট A, B-এর জন্য সত্যক সারণি একসঙ্গে দেখো (A B ক্রমে 00, 01, 10, 11): AND = 0,0,0,1; OR = 0,1,1,1; NAND = 1,1,1,0; NOR = 1,0,0,0; XOR = 0,1,1,0; XNOR = 1,0,0,1। খেয়াল করো NAND হলো AND-এর ঠিক উল্টো, NOR হলো OR-এর উল্টো, XNOR হলো XOR-এর উল্টো। বাস্তব উদাহরণ: দুটি সুইচ সিরিজে থাকলে বাতি জ্বলতে দুটোই ON লাগে — এটি AND; প্যারালালে থাকলে যেকোনো একটি ON হলেই বাতি জ্বলে — এটি OR। পরীক্ষায় গেটের প্রতীক এঁকে নাম, সমীকরণ ও সত্যক সারণি লিখতে প্রায়ই বলা হয়, তাই তিনটিই একসঙ্গে অনুশীলন করো।"
+    "লজিক গেট হলো ছোট্ট সিদ্ধান্ত নেওয়ার যন্ত্র। ইনপুটে 0 বা 1 দিলে নিয়ম মেনে আউটপুটে 0 বা 1 দেয়। বাতি জ্বলবে কি জ্বলবে না, এই সিদ্ধান্তই গেট নেয়।",
+    "মৌলিক গেট তিনটি। AND: দুটি ইনপুটই 1 হলে আউটপুট 1। OR: যেকোনো একটি 1 হলেই আউটপুট 1। NOT: ইনপুট উল্টে দেয়, 1 দিলে 0, 0 দিলে 1।",
+    "এরপর যৌগিক গেট: NAND হলো AND-এর উল্টো, NOR হলো OR-এর উল্টো। অর্থাৎ আগে AND বা OR-এর হিসাব, তারপর NOT।",
+    "বিশেষ গেট দুটি মনে রাখো। XOR: ইনপুট দুটি আলাদা হলে আউটপুট 1, একই হলে 0। যেন দুই বন্ধুর মত আলাদা হলেই ঘণ্টা বাজে। XNOR ঠিক উল্টো: ইনপুট একই হলে 1, আলাদা হলে 0।",
+    "পরীক্ষায় গেটের ছবি দেখে নাম চেনা আর সত্যক সারণি লেখা আসে। প্রতিটি গেটের আকৃতি আর এক লাইনের নিয়ম মনে রাখলেই এই প্রশ্নে পূর্ণ নম্বর।"
    ],
    "lecture_en": [
-    "A logic gate is the smallest building block of a digital circuit: it takes one or more binary inputs (0 or 1) and produces one binary output. The three basic gates are AND, OR and NOT. AND gives 1 only when all inputs are 1 (Y = A·B); OR gives 1 when any input is 1 (Y = A + B); NOT has a single input and inverts it (Y = A'). Symbols: AND is D-shaped, OR has a curved input side and pointed output, NOT is a triangle with a small bubble at its tip.",
-    "The special (compound) gates combine basic gates. NAND is AND followed by NOT, Y = (A·B)': output 0 only when both inputs are 1. NOR is OR followed by NOT, Y = (A + B)': output 1 only when both inputs are 0. In symbols, NAND is AND with a bubble and NOR is OR with a bubble; a bubble always means inversion. NAND and NOR are called universal gates because every other gate can be built from them alone.",
-    "XOR gives 1 when the two inputs differ and 0 when they are the same: Y = A ⊕ B = A'B + AB'. Its symbol is like OR with an extra curved line at the input. XNOR is the inverse of XOR: 1 when inputs are equal, 0 when they differ, Y = (A ⊕ B)' = AB + A'B'; its symbol is XOR with a bubble. For inputs AB = 00, 01, 10, 11 the outputs are: AND 0,0,0,1; OR 0,1,1,1; NAND 1,1,1,0; NOR 1,0,0,0; XOR 0,1,1,0; XNOR 1,0,0,1. Notice NAND, NOR and XNOR are exact inverses of AND, OR and XOR."
+    "A logic gate is a tiny decision maker: give it 0s and 1s and it outputs 0 or 1 by its rule.",
+    "The three basic gates: AND outputs 1 only when both inputs are 1; OR outputs 1 when either input is 1; NOT flips its input.",
+    "NAND is AND followed by NOT, and NOR is OR followed by NOT. XOR outputs 1 when the inputs differ; XNOR outputs 1 when they are the same. Learn each gate's shape and one-line rule and these questions become easy marks."
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: A = 1, B = 0 হলে প্রতিটি গেটের আউটপুট বের করো। সমাধান: AND = 1·0 = 0; OR = 1 + 0 = 1; NAND = (1·0)' = 0' = 1; NOR = (1 + 0)' = 1' = 0; XOR = 1 (ইনপুট ভিন্ন); XNOR = 0 (ইনপুট একই নয়)।",
-     "en": "Example 1: For A = 1, B = 0 find every gate output. Solution: AND = 0; OR = 1; NAND = (0)' = 1; NOR = (1)' = 0; XOR = 1 (inputs differ); XNOR = 0 (inputs not equal)."
+     "bn": "A=1, B=0 হলে AND=0, OR=1, NAND=1, NOR=0, XOR=1, XNOR=0।",
+     "en": "With A=1, B=0: AND=0, OR=1, NAND=1, NOR=0, XOR=1, XNOR=0."
     },
     {
-     "bn": "উদাহরণ ২: একটি NAND গেটের আউটপুট 0 পাওয়া গেল। ইনপুট কী ছিল? সমাধান: NAND-এর আউটপুট শুধু তখনই 0 হয় যখন AND অংশ 1 হয়, অর্থাৎ A = 1 এবং B = 1। অন্য সব ক্ষেত্রে (00, 01, 10) আউটপুট 1 হতো।",
-     "en": "Example 2: A NAND gate output is 0. What were the inputs? Solution: NAND is 0 only when its AND part is 1, so A = 1 and B = 1. For 00, 01 and 10 the output would be 1."
+     "bn": "XOR গেটে দুটি ইনপুটই 1 দিলে আউটপুট 0, কারণ ইনপুট আলাদা নয়।",
+     "en": "XOR with both inputs 1 gives 0, because the inputs are not different."
     },
     {
-     "bn": "উদাহরণ ৩: Y = A ⊕ B সমীকরণের সত্যক সারণি তৈরি করো এবং দেখাও এটি কোন গেট। সমাধান: AB = 00 হলে Y = 0; 01 হলে Y = 1; 10 হলে Y = 1; 11 হলে Y = 0। ভিন্ন ইনপুটে 1, একই ইনপুটে 0 — এটি XOR গেট, যার বিস্তারিত রূপ Y = A'B + AB'।",
-     "en": "Example 3: Build the truth table of Y = A ⊕ B. Solution: AB = 00 gives 0; 01 gives 1; 10 gives 1; 11 gives 0. Output 1 for different inputs and 0 for equal inputs means it is an XOR gate, Y = A'B + AB'."
+     "bn": "NOT গেটে 0 দিলে আউটপুট 1, বাতি জ্বলে ওঠে।",
+     "en": "NOT with input 0 gives output 1, the lamp lights."
     }
    ],
    "key_points_bn": [
@@ -3433,6 +3577,20 @@
      "model_en": "a. AND equation: Y = A·B.\nb. NOT inverts its input (0→1, 1→0), hence it is called an inverter.\nc. D-shape means AND. Curved input means the OR family, and the bubble makes the second one NOR. Triangle with bubble is NOT.\nd. NOR: Y = (A + B)'. A = B = 0 gives Y = 1; A = 1, B = 0 gives Y = 0. NOR gives 1 only when both inputs are 0.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ইনপুট বদলালে কোন গেটে বাতি জ্বলে, অ্যানিমেশনে দেখো।",
+   "visual_caption_en": "Watch which gate lights the lamp as inputs change.",
+   "visual_steps_bn": [
+    "ইনপুট দেওয়া",
+    "গেটের নিয়ম",
+    "আউটপুট হিসাব",
+    "বাতি জ্বলা"
+   ],
+   "visual_steps_en": [
+    "Give inputs",
+    "Gate rule",
+    "Compute output",
+    "Lamp lights"
    ]
   },
   {
@@ -3441,28 +3599,29 @@
    "title_en": "Implementation Using Universal Gates NAND and NOR",
    "importance": 5,
    "lecture_bn": [
-    "NAND ও NOR গেটকে সার্বজনীন (universal) গেট বলা হয়, কারণ শুধু NAND গেট দিয়েই, আবার শুধু NOR গেট দিয়েই, যেকোনো লজিক গেট ও যেকোনো বুলিয়ান ফাংশন বাস্তবায়ন করা যায়। এর মূল কারণ: NAND দিয়ে NOT, AND ও OR — তিনটি মৌলিক গেটই বানানো যায়, আর মৌলিক গেট দিয়ে সবকিছু বানানো সম্ভব। বাস্তবে IC চিপে একই ধরনের গেট অনেকগুলো থাকে, তাই এক ধরনের গেট দিয়ে পুরো সার্কিট বানালে খরচ ও জটিলতা কমে। মনে রাখো: ইনপুট দুটি একসঙ্গে জুড়ে (short করে) দিলে NAND গেট NOT-এর মতো কাজ করে, কারণ Y = (A·A)' = A'। একইভাবে NOR-এর ইনপুট জুড়ে দিলে Y = (A + A)' = A' পাওয়া যায়।",
-    "শুধু NAND দিয়ে বাস্তবায়ন: (১) NOT: একটি NAND-এর দুই ইনপুটে A দিলে Y = A' — গেট সংখ্যা ১। (২) AND: প্রথমে NAND দিয়ে (A·B)' বের করে তার আউটপুট আরেকটি NAND (NOT হিসেবে) দিয়ে উল্টে দিলে Y = A·B — গেট সংখ্যা ২। (৩) OR: ডি মরগানের সূত্র অনুযায়ী A + B = (A'·B')'। তাই A ও B-কে আলাদা NAND দিয়ে উল্টে (A', B') তারপর তৃতীয় NAND-এ দিলে OR পাওয়া যায় — গেট সংখ্যা ৩। (৪) NOR: OR বানানোর পর শেষে আরেকটি NAND দিয়ে উল্টে দিলে NOR — গেট সংখ্যা ৪। (৫) XOR: চারটি NAND দিয়ে হয় — প্রথমে D = (A·B)', তারপর (A·D)' ও (B·D)' বের করে শেষ NAND-এ দিলে Y = A ⊕ B — গেট সংখ্যা ৪। XNOR পেতে XOR-এর পরে আরেকটি NOT (NAND) লাগে — মোট ৫টি।",
-    "শুধু NOR দিয়ে বাস্তবায়ন NAND-এর আয়নার মতো: (১) NOT: NOR-এর দুই ইনপুটে A — গেট ১টি। (২) OR: NOR-এর আউটপুট আরেকটি NOR দিয়ে উল্টে দিলে OR — গেট ২টি। (৩) AND: ডি মরগান অনুযায়ী A·B = (A' + B')', তাই A', B' বের করে তৃতীয় NOR-এ দিলে AND — গেট ৩টি। (৪) NAND: AND বানানোর পর উল্টে দিলে NAND — গেট ৪টি। (৫) XNOR: চারটি NOR দিয়ে হয় — D = (A + B)', তারপর (A + D)' ও (B + D)' বের করে শেষ NOR-এ দিলে Y = (A ⊕ B)' — গেট ৪টি। XOR পেতে এর পরে আরেকটি NOT (NOR) লাগে — মোট ৫টি। খেয়াল করো, NAND দিয়ে XOR সহজ (৪টি), NOR দিয়ে XNOR সহজ (৪টি)।",
-    "পরীক্ষার জন্য গেট সংখ্যার ছক মনে রাখো — শুধু NAND দিয়ে: NOT ১, AND ২, OR ৩, NOR ৪, XOR ৪, XNOR ৫। শুধু NOR দিয়ে: NOT ১, OR ২, AND ৩, NAND ৪, XNOR ৪, XOR ৫। কোনো ফাংশন বাস্তবায়নের প্রশ্নে প্রথমে ডি মরগানের সূত্র দিয়ে ফাংশনটিকে NAND বা NOR আকারে সাজাও: (A + B)' = A'·B' এবং (A·B)' = A' + B'। তারপর প্রতিটি ধাপে গেট এঁকে সত্যক সারণি দিয়ে যাচাই করো। একটি সাধারণ ভুল হলো NOT বানাতে ইনপুট জোড়া না দিয়ে এক ইনপুট খালি রাখা — দুই ইনপুটেই একই সিগন্যাল দিতে হয়।"
+    "NAND আর NOR গেটকে সার্বজনীন বা universal গেট বলে। কারণ শুধু NAND দিয়েই, আবার শুধু NOR দিয়েও, সব ধরনের গেট বানানো যায়। যেন একটা যন্ত্র দিয়েই সব কাজ।",
+    "প্রথমে NOT বানানো শেখো। NAND গেটের দুটি ইনপুট একসঙ্গে জুড়ে A দিলে আউটপুট হয় (A·A)' = A'। ব্যস, NOT তৈরি, মাত্র 1টি NAND।",
+    "AND বানাতে NAND-এর পরে আরেকটা NAND দিয়ে উল্টে দাও। মোট 2টি NAND। OR বানাতে আগে দুটি ইনপুটকে আলাদা NAND দিয়ে উল্টাও, তারপর NAND-এ দাও: (A'·B')' = A + B। মোট 3টি NAND।",
+    "NOR দিয়েও একই খেলা উল্টোভাবে: ইনপুট জুড়ে দিলে NOT, NOR-এর পরে NOT দিলে OR, ইনপুট উল্টে NOR দিলে AND।",
+    "বোর্ডে প্রশ্ন আসে: শুধু NAND দিয়ে XOR বা নির্দিষ্ট সমীকরণ বাস্তবায়ন করো। কৌশল হলো সমীকরণকে ডি মরগ্যান দিয়ে NAND-এর আকারে সাজানো, তারপর ছবি আঁকা। গেটের সংখ্যা গুনে উত্তর মিলিয়ে নাও।"
    ],
    "lecture_en": [
-    "NAND and NOR are called universal gates because any logic gate or Boolean function can be built using only NAND gates, or only NOR gates. The reason is that NOT, AND and OR can all be made from NAND (or from NOR), and the basic gates can build everything. Tying both inputs together makes a NAND act as NOT, since Y = (A·A)' = A'; similarly a NOR with tied inputs gives Y = (A + A)' = A'.",
-    "Using only NAND: NOT needs 1 gate (tied inputs). AND needs 2 (NAND followed by NAND-as-NOT). OR needs 3, using De Morgan: A + B = (A'·B')', so invert A and B with two NANDs and feed them into a third. NOR needs 4 (OR construction plus inversion). XOR needs 4: with D = (A·B)', the final NAND of (A·D)' and (B·D)' gives A ⊕ B. XNOR needs 5 (XOR plus inversion).",
-    "Using only NOR is the mirror image: NOT 1, OR 2 (NOR plus inversion), AND 3 by De Morgan A·B = (A' + B')', NAND 4, XNOR 4 (with D = (A + B)', the final NOR of (A + D)' and (B + D)' gives (A ⊕ B)'), and XOR 5. So XOR is cheaper with NAND (4 gates) and XNOR is cheaper with NOR (4 gates). For implementation questions, first rewrite the function in NAND or NOR form using De Morgan's laws, then draw the gates and verify with a truth table."
+    "NAND and NOR are universal gates: using only NAND, or only NOR, you can build every other gate.",
+    "NOT from NAND: join both inputs to A, giving (A·A)' = A'. AND needs a NAND followed by that NOT: 2 NAND gates. OR needs both inputs inverted then a NAND: (A'·B')' = A + B, using 3 NAND gates.",
+    "NOR works in mirror image: joined inputs make NOT, NOR plus NOT makes OR, inverted inputs into NOR make AND. For board questions, reshape the equation with De Morgan into NAND form, draw it, and count the gates."
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: শুধু NAND গেট দিয়ে OR গেট বাস্তবায়ন করো। সমাধান: ডি মরগান অনুযায়ী A + B = (A'·B')'। প্রথম NAND-এ A, A দিয়ে A' এবং দ্বিতীয় NAND-এ B, B দিয়ে B' বের করো। তৃতীয় NAND-এ A' ও B' দিলে আউটপুট (A'·B')' = A + B। মোট গেট ৩টি। যাচাই: A = 0, B = 1 হলে A' = 1, B' = 0, আউটপুট (1·0)' = 1, যা OR-এর সঠিক মান।",
-     "en": "Example 1: Build OR using only NAND gates. Solution: By De Morgan, A + B = (A'·B')'. Make A' and B' with two NANDs (tied inputs), then feed them into a third NAND. Total 3 gates. Check A = 0, B = 1: A' = 1, B' = 0, output (1·0)' = 1, correct for OR."
+     "bn": "শুধু NAND দিয়ে NOT: 1টি গেট, দুটি ইনপুটেই A।",
+     "en": "NOT from NAND: 1 gate, A into both inputs."
     },
     {
-     "bn": "উদাহরণ ২: শুধু NOR গেট দিয়ে AND গেট বাস্তবায়ন করো। সমাধান: A·B = (A' + B')'। দুটি NOR দিয়ে A' ও B' বের করে তৃতীয় NOR-এ দিলে আউটপুট (A' + B')' = A·B। মোট গেট ৩টি। যাচাই: A = B = 1 হলে A' = B' = 0, আউটপুট (0 + 0)' = 1; A = 1, B = 0 হলে A' = 0, B' = 1, আউটপুট (0 + 1)' = 0 — AND-এর সঙ্গে মেলে।",
-     "en": "Example 2: Build AND using only NOR gates. Solution: A·B = (A' + B')'. Make A' and B' with two NORs, feed into a third NOR. Total 3 gates. Check A = B = 1: output (0 + 0)' = 1; A = 1, B = 0: output (0 + 1)' = 0, matching AND."
+     "bn": "শুধু NAND দিয়ে AND: 2টি গেট। প্রথমটা NAND, দ্বিতীয়টা তাকে উল্টে দেয়।",
+     "en": "AND from NAND: 2 gates, the second inverts the first."
     },
     {
-     "bn": "উদাহরণ ৩: চারটি NAND দিয়ে XOR বাস্তবায়ন যাচাই করো, যেখানে A = 1, B = 0। সমাধান: D = (A·B)' = (0)' = 1। (A·D)' = (1·1)' = 0 এবং (B·D)' = (0·1)' = 1। শেষ NAND-এর আউটপুট Y = (0·1)' = 1। ইনপুট ভিন্ন বলে XOR = 1, সঠিক। একইভাবে A = B = 1 হলে D = 0, (A·D)' = 1, (B·D)' = 1, Y = (1·1)' = 0, যা XOR-এর মান।",
-     "en": "Example 3: Verify the 4-NAND XOR for A = 1, B = 0. Solution: D = (A·B)' = 1; (A·D)' = 0; (B·D)' = 1; final Y = (0·1)' = 1, correct since inputs differ. For A = B = 1: D = 0, both middle outputs are 1, Y = (1·1)' = 0, also correct."
+     "bn": "শুধু NOR দিয়ে AND: A আর B উল্টে NOR-এ দিলে (A' + B')' = A·B, মোট 3টি NOR।",
+     "en": "AND from NOR: invert A and B, then NOR: (A' + B')' = A·B, using 3 NOR gates."
     }
    ],
    "key_points_bn": [
@@ -3777,6 +3936,20 @@
      "model_en": "a. NAND and NOR are the universal gates.\nb. One IC type lowers cost, simplifies stock and PCB design, and wastes fewer gates since each IC contains several identical gates.\nc. With NOR: NOT = 1 (tied inputs), OR = 2 (NOR plus inversion), NAND = 4 (AND in 3 plus inversion). Total 1 + 2 + 4 = 7 NOR gates.\nd. With NAND: NOT = 1, OR = 3, NAND = 1 (direct). Total 5 NAND gates, fewer than 7 NOR gates, so buying NAND ICs is better.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "একটিমাত্র NAND গেট দিয়েই NOT, AND, OR বানানোর ধাপ।",
+   "visual_caption_en": "Building NOT, AND and OR from NAND gates alone.",
+   "visual_steps_bn": [
+    "লক্ষ্য গেট",
+    "ইনপুট উল্টানো",
+    "NAND সাজানো",
+    "আউটপুট যাচাই"
+   ],
+   "visual_steps_en": [
+    "Target gate",
+    "Invert inputs",
+    "Arrange NANDs",
+    "Verify output"
    ]
   },
   {
@@ -3785,28 +3958,29 @@
    "title_en": "Encoder, Decoder and Adder",
    "importance": 5,
    "lecture_bn": [
-    "এনকোডার (Encoder) অনেকগুলো ইনপুট লাইনকে কম সংখ্যক আউটপুট লাইনে রূপান্তর করে: 2^nটি ইনপুট থাকলে আউটপুট হয় nটি। যেমন 4-to-2 এনকোডারে ইনপুট I0, I1, I2, I3-এর মধ্যে যেকোনো একটি সক্রিয় (1) হলে আউটপুট Y1Y0-তে সেই ইনপুটের বাইনারি নম্বর পাওয়া যায়: I0 সক্রিয় হলে 00, I1 হলে 01, I2 হলে 10, I3 হলে 11। সত্যক সারণি থেকে সমীকরণ: Y1 = I2 + I3 এবং Y0 = I1 + I3, অর্থাৎ দুটি OR গেট দিয়েই 4-to-2 এনকোডার বানানো যায়। একইভাবে 8-to-3 এনকোডারে ৮টি ইনপুট থেকে ৩ বিটের কোড পাওয়া যায়। কীবোর্ডে কোন কী চাপা হয়েছে তা বাইনারি কোডে রূপান্তর করতে এনকোডার ব্যবহৃত হয়। একাধিক ইনপুট একসঙ্গে সক্রিয় হলে অগ্রাধিকার ঠিক করতে প্রায়োরিটি এনকোডার ব্যবহার করা হয়।",
-    "ডিকোডার (Decoder) এনকোডারের ঠিক উল্টো কাজ করে: nটি ইনপুট থেকে 2^nটি আউটপুট লাইনের মধ্যে ঠিক একটিকে সক্রিয় করে। 2-to-4 ডিকোডারে ইনপুট A (MSB) ও B (LSB) এবং আউটপুট Y0, Y1, Y2, Y3। সমীকরণ: Y0 = A'B', Y1 = A'B, Y2 = AB', Y3 = AB। অর্থাৎ AB = 00 হলে Y0 = 1, 01 হলে Y1 = 1, 10 হলে Y2 = 1, 11 হলে Y3 = 1; বাকি আউটপুটগুলো 0 থাকে। প্রতিটি আউটপুটের জন্য একটি করে AND গেট লাগে, আর A', B' পেতে দুটি NOT গেট লাগে। অনেক ডিকোডারে Enable ইনপুট থাকে; Enable = 0 হলে সব আউটপুট 0 থাকে। মেমোরিতে নির্দিষ্ট ঠিকানা বেছে নিতে এবং সেভেন-সেগমেন্ট ডিসপ্লে চালাতে ডিকোডার ব্যবহৃত হয়।",
-    "অ্যাডার (Adder) বাইনারি যোগ করে। হাফ অ্যাডারে দুটি ইনপুট A, B যোগ হয়: Sum = A ⊕ B এবং Carry = A·B। অর্থাৎ একটি XOR ও একটি AND গেট দিয়ে হাফ অ্যাডার হয়। সত্যক সারণি: 0+0 → Sum 0, Carry 0; 0+1 → 1, 0; 1+0 → 1, 0; 1+1 → Sum 0, Carry 1 (কারণ বাইনারিতে 1+1 = 10)। হাফ অ্যাডারের সীমাবদ্ধতা হলো এটি আগের ধাপের ক্যারি যোগ করতে পারে না।",
-    "ফুল অ্যাডারে তিনটি ইনপুট থাকে: A, B এবং আগের ধাপের ক্যারি Cin। Sum = A ⊕ B ⊕ Cin এবং Cout = A·B + Cin·(A ⊕ B), যাকে Cout = AB + BCin + ACin আকারেও লেখা যায় (তিনটির মধ্যে অন্তত দুটি 1 হলে ক্যারি 1)। ফুল অ্যাডার বানানো যায় দুটি হাফ অ্যাডার ও একটি OR গেট দিয়ে। অনেকগুলো ফুল অ্যাডার পরপর জুড়ে দিলে বহু-বিটের যোগ করা যায়; একে রিপল ক্যারি অ্যাডার বলে, কারণ ক্যারি এক ধাপ থেকে পরের ধাপে 'ঢেউ'-এর মতো এগিয়ে যায়। যেমন 4-বিট অ্যাডারে চারটি ফুল অ্যাডার লাগে। মনে রাখার সহজ ছক: এনকোডার = বেশি লাইন → কম লাইন (কোড তৈরি), ডিকোডার = কম লাইন → বেশি লাইন (একটি লাইন সক্রিয়), অ্যাডার = বাইনারি যোগ। পরীক্ষায় সাধারণত 4-to-2 এনকোডার বা 2-to-4 ডিকোডারের সত্যক সারণি ও সমীকরণ, এবং হাফ/ফুল অ্যাডারের সত্যক সারণি ও গেট দিয়ে বাস্তবায়ন আসে। ইনপুটের ক্রম (কোনটি MSB) খেয়াল রাখবে, নইলে আউটপুট উল্টে যাবে।"
+    "এনকোডার অনেক লাইনকে ছোট কোডে বদলে দেয়। যেমন কীবোর্ডের কোন বোতাম চাপলে তা সংখ্যার কোড হয়ে কম্পিউটারে যায়। 8টি ইনপুট লাইন থাকলে আউটপুট মাত্র 3 বিট, কারণ 2³ = 8। একে বলে 8-to-3 এনকোডার।",
+    "ডিকোডার ঠিক উল্টো কাজ করে: ছোট কোড থেকে অনেক লাইনের একটিকে বেছে নেয়। 2 বিট ইনপুট দিলে 4টি আউটপুট লাইনের ঠিক একটা 1 হয়। যেমন ইনপুট 10 দিলে তৃতীয় লাইনটা চালু হয়। মেমোরিতে ঠিকানা বাছতে ডিকোডার লাগে।",
+    "অ্যাডার যোগ করে। হাফ অ্যাডারে দুটি বিট যোগ হয়, আউটপুট Sum আর Carry। Sum হলো XOR, Carry হলো AND। কিন্তু আগের ঘর থেকে আসা ক্যারি এতে যোগ করা যায় না।",
+    "সেই কাজ করে ফুল অ্যাডার: তিনটি ইনপুট A, B আর আগের ক্যারি Cin। Sum = A ⊕ B ⊕ Cin, আর Carry হয় যখন অন্তত দুটি ইনপুট 1। দুটি হাফ অ্যাডার আর একটি OR গেট জুড়লেই ফুল অ্যাডার তৈরি।",
+    "অনেক ফুল অ্যাডার পাশাপাশি বসালে বড় সংখ্যার যোগ হয়, যেমন 4-বিট অ্যাডারে 4টি ফুল অ্যাডার। কম্পিউটারের সব যোগ-বিয়োগের ভিত্তি এই ছোট্ট বর্তনী।"
    ],
    "lecture_en": [
-    "An encoder converts many input lines into fewer output lines: 2^n inputs give n outputs. In a 4-to-2 encoder, when exactly one of I0, I1, I2, I3 is active, the output Y1Y0 is the binary number of that input: I0→00, I1→01, I2→10, I3→11. The equations are Y1 = I2 + I3 and Y0 = I1 + I3, so two OR gates build it. An 8-to-3 encoder turns 8 inputs into a 3-bit code. Encoders are used in keyboards; a priority encoder resolves cases where several inputs are active together.",
-    "A decoder does the opposite: from n inputs it activates exactly one of 2^n output lines. In a 2-to-4 decoder with inputs A (MSB) and B (LSB), the outputs are Y0 = A'B', Y1 = A'B, Y2 = AB', Y3 = AB. So AB = 00, 01, 10, 11 activate Y0, Y1, Y2, Y3 respectively, all other outputs being 0. It needs four AND gates and two NOT gates. Many decoders have an Enable input; with Enable = 0 all outputs stay 0. Decoders select memory addresses and drive seven-segment displays.",
-    "An adder performs binary addition. A half adder adds A and B: Sum = A ⊕ B, Carry = A·B, using one XOR and one AND gate. Its table: 0+0→Sum 0 Carry 0; 0+1→1,0; 1+0→1,0; 1+1→0,1 (since 1+1 = 10 in binary). It cannot accept a carry from a previous stage. A full adder adds A, B and carry-in Cin: Sum = A ⊕ B ⊕ Cin and Cout = AB + Cin(A ⊕ B) = AB + BCin + ACin. It is built from two half adders and one OR gate. Chaining full adders gives a ripple carry adder for multi-bit addition."
+    "An encoder turns many lines into a short code: 8 input lines become 3 bits, since 2³ = 8. A decoder does the reverse: a 2-bit code selects exactly one of 4 output lines, which is how memory addresses are chosen.",
+    "A half adder adds two bits, giving Sum (XOR) and Carry (AND), but it cannot accept a carry from the previous column.",
+    "A full adder takes A, B and carry-in. Sum = A ⊕ B ⊕ Cin, and carry-out is 1 when at least two inputs are 1. It is built from two half adders and an OR gate, and chaining full adders adds big numbers."
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: 4-to-2 এনকোডারে I2 = 1 এবং বাকি ইনপুট 0 হলে আউটপুট কী? সমাধান: Y1 = I2 + I3 = 1 + 0 = 1; Y0 = I1 + I3 = 0 + 0 = 0। আউটপুট Y1Y0 = 10, যা দশমিকে 2 — ঠিক I2-এর নম্বর।",
-     "en": "Example 1: In a 4-to-2 encoder, I2 = 1 and other inputs are 0. Find the output. Solution: Y1 = I2 + I3 = 1; Y0 = I1 + I3 = 0. Output Y1Y0 = 10 = 2 in decimal, the number of I2."
+     "bn": "8-to-3 এনকোডারে 5 নম্বর লাইন চালু হলে আউটপুট 101, কারণ 5-এর বাইনারি 101।",
+     "en": "In an 8-to-3 encoder, activating line 5 gives output 101."
     },
     {
-     "bn": "উদাহরণ ২: 2-to-4 ডিকোডারে A = 1, B = 0 দিলে কোন আউটপুট সক্রিয় হবে? সমাধান: Y0 = A'B' = 0·1 = 0; Y1 = A'B = 0·0 = 0; Y2 = AB' = 1·1 = 1; Y3 = AB = 1·0 = 0। শুধু Y2 = 1, কারণ AB = 10 = দশমিকে 2।",
-     "en": "Example 2: In a 2-to-4 decoder with A = 1, B = 0, which output is active? Solution: Y0 = A'B' = 0; Y1 = A'B = 0; Y2 = AB' = 1; Y3 = AB = 0. Only Y2 = 1, since AB = 10 = 2 in decimal."
+     "bn": "2-to-4 ডিকোডারে ইনপুট 10 দিলে আউটপুট লাইন Y2 = 1, বাকি সব 0।",
+     "en": "A 2-to-4 decoder with input 10 sets Y2 = 1 and the rest 0."
     },
     {
-     "bn": "উদাহরণ ৩: ফুল অ্যাডারে A = 1, B = 1, Cin = 1 হলে Sum ও Cout বের করো। সমাধান: Sum = A ⊕ B ⊕ Cin = 1 ⊕ 1 ⊕ 1 = 1 (তিনটি 1, বিজোড় সংখ্যক)। Cout = AB + BCin + ACin = 1 + 1 + 1 = 1। অর্থাৎ ফলাফল Cout Sum = 11, দশমিকে 3, যা 1 + 1 + 1 = 3-এর সঙ্গে মেলে।",
-     "en": "Example 3: For a full adder with A = 1, B = 1, Cin = 1, find Sum and Cout. Solution: Sum = 1 ⊕ 1 ⊕ 1 = 1; Cout = AB + BCin + ACin = 1. Result Cout Sum = 11 = 3 in decimal, matching 1 + 1 + 1 = 3."
+     "bn": "ফুল অ্যাডারে A=1, B=1, Cin=1 হলে Sum=1, Carry=1, কারণ 1+1+1 = 3 = বাইনারি 11।",
+     "en": "Full adder with A=1, B=1, Cin=1 gives Sum=1, Carry=1, since 1+1+1 = 3 = binary 11."
     }
    ],
    "key_points_bn": [
@@ -4121,6 +4295,20 @@
      "model_en": "a. A ripple carry adder chains full adders for multi-bit addition; the carry ripples from stage to stage.\nb. Each bit position must also add the carry from the previous stage; only a full adder has a Cin input for this.\nc. Four full adders, one per bit; each stage's Cout feeds the next stage's Cin, with the least significant Cin = 0.\nd. 1011 (11) + 0110 (6): bit0: 1+0+0 → Sum 1, carry 0; bit1: 1+1+0 → Sum 0, carry 1; bit2: 0+1+1 → Sum 0, carry 1; bit3: 1+0+1 → Sum 0, carry 1. Result 10001 = 17, and 11 + 6 = 17, correct.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "অনেক লাইন থেকে কোড, কোড থেকে এক লাইন, আর বিটে বিটে যোগ।",
+   "visual_caption_en": "Many lines to a code, a code to one line, and adding bit by bit.",
+   "visual_steps_bn": [
+    "ইনপুট লাইন",
+    "কোড তৈরি",
+    "লাইন বাছাই",
+    "যোগফল ও ক্যারি"
+   ],
+   "visual_steps_en": [
+    "Input lines",
+    "Make the code",
+    "Select a line",
+    "Sum and carry"
    ]
   },
   {
@@ -4129,28 +4317,29 @@
    "title_en": "Flip-Flop, Register and Counter",
    "importance": 4,
    "lecture_bn": [
-    "ফ্লিপ-ফ্লপ (Flip-Flop) হলো ১ বিট ডেটা সংরক্ষণ করতে পারে এমন বর্তনী; এর আউটপুট Q হয় 0 অথবা 1, এবং ক্লক পালস না এলে তা আগের অবস্থাতেই থাকে। লজিক গেটের আউটপুট শুধু বর্তমান ইনপুটের ওপর নির্ভর করে, কিন্তু ফ্লিপ-ফ্লপের আউটপুট আগের অবস্থার ওপরও নির্ভর করে — এজন্যই একে সিকুয়েনশিয়াল বর্তনী বলে এবং এটি মেমোরির মূল উপাদান। SR ফ্লিপ-ফ্লপে S (Set) = 1, R (Reset) = 0 হলে Q = 1 হয়; S = 0, R = 1 হলে Q = 0 হয়; S = R = 0 হলে আগের অবস্থা থাকে (Hold); কিন্তু S = R = 1 অবস্থাটি নিষিদ্ধ (invalid), কারণ তখন Q ও তার উল্টো আউটপুট একই হয়ে যায়।",
-    "JK ফ্লিপ-ফ্লপ SR-এর নিষিদ্ধ অবস্থার সমস্যা দূর করে। এতে J = K = 0 হলে Hold, J = 1, K = 0 হলে Set (Q = 1), J = 0, K = 1 হলে Reset (Q = 0), আর J = K = 1 হলে Toggle — অর্থাৎ Q উল্টে যায় (0 থাকলে 1, 1 থাকলে 0)। D ফ্লিপ-ফ্লপে একটি মাত্র ইনপুট D থাকে এবং ক্লক এলে Q = D হয়, অর্থাৎ ইনপুটের মানই সংরক্ষিত হয়; রেজিস্টার বানাতে D ফ্লিপ-ফ্লপ সবচেয়ে বেশি ব্যবহৃত হয়। T ফ্লিপ-ফ্লপে T = 0 হলে Hold এবং T = 1 হলে প্রতিটি ক্লকে Toggle হয়; JK-এর J = K = T করে দিলেই T ফ্লিপ-ফ্লপ পাওয়া যায়। কাউন্টারে T বা JK ফ্লিপ-ফ্লপ ব্যবহৃত হয়।",
-    "রেজিস্টার (Register) হলো কয়েকটি ফ্লিপ-ফ্লপের সমষ্টি যা একসঙ্গে কয়েক বিট ডেটা ধরে রাখে: nটি ফ্লিপ-ফ্লপ দিয়ে n-বিট রেজিস্টার হয়। শিফট রেজিস্টারে ক্লক পালসে বিটগুলো এক ঘর করে ডানে বা বামে সরে যায়। যেমন রেজিস্টারে 1010 থাকা অবস্থায় সিরিয়াল ইনপুট 1 দিয়ে ডানে শিফট করলে নতুন মান হয় 1101 এবং সবচেয়ে ডানের 0 বেরিয়ে যায়। ডেটা ঢোকানো ও বের করার ধরন অনুযায়ী শিফট রেজিস্টার চার প্রকার: SISO (সিরিয়াল ইন, সিরিয়াল আউট), SIPO, PISO ও PIPO (প্যারালাল ইন, প্যারালাল আউট)। সিরিয়াল থেকে প্যারালালে বা উল্টো রূপান্তরে শিফট রেজিস্টার কাজে লাগে।",
-    "কাউন্টার (Counter) ক্লক পালস গুনে বাইনারি সংখ্যা আকারে দেখায়। nটি ফ্লিপ-ফ্লপের কাউন্টারে 2^nটি অবস্থা থাকে, অর্থাৎ এটি 0 থেকে 2^n − 1 পর্যন্ত গুনতে পারে; একে mod-2^n কাউন্টার বলে। যেমন 3-বিট কাউন্টার 0 থেকে 7 পর্যন্ত গোনে (mod-8)। Mod-m কাউন্টার mটি অবস্থা গোনে (0 থেকে m − 1); যেমন mod-10 বা ডিকেড কাউন্টার 0 থেকে 9 পর্যন্ত গোনে এবং এর জন্য ৪টি ফ্লিপ-ফ্লপ লাগে (কারণ 2^3 = 8 < 10 ≤ 16 = 2^4), 9-এর পর রিসেট করে 0-তে ফিরিয়ে আনা হয়। অ্যাসিনক্রোনাস বা রিপল কাউন্টারে ক্লক শুধু প্রথম ফ্লিপ-ফ্লপে দেওয়া হয়, পরেরগুলো আগের আউটপুট থেকে ক্লক পায় — বানানো সহজ কিন্তু ধীর, কারণ বিলম্ব জমতে থাকে। সিনক্রোনাস কাউন্টারে সব ফ্লিপ-ফ্লপে একই ক্লক একসঙ্গে দেওয়া হয় — দ্রুত ও নির্ভরযোগ্য। একটি T ফ্লিপ-ফ্লপ প্রতিটি ক্লকে টগল করে বলে আউটপুটের কম্পাঙ্ক ক্লকের অর্ধেক হয়; এভাবে কাউন্টার ফ্রিকোয়েন্সি ডিভাইডার হিসেবেও কাজ করে।"
+    "গেট শুধু হিসাব করে, কিছু মনে রাখতে পারে না। মনে রাখার কাজ করে ফ্লিপ-ফ্লপ। এটি 1 বিট তথ্য ধরে রাখতে পারে, যেন ছোট্ট একটা সুইচ যা অবস্থা মনে রাখে।",
+    "ক্লক পালস হলো ঘড়ির টিকটিক শব্দের মতো সংকেত। ক্লক এলেই ফ্লিপ-ফ্লপ নতুন মান নেয়, তার আগে পুরোনো মানই ধরে রাখে। D ফ্লিপ-ফ্লপ সবচেয়ে সহজ: আউটপুট Q হয় ইনপুট D-এর সমান। SR, JK আর T ফ্লিপ-ফ্লপের নিজস্ব নিয়ম আছে; T ফ্লিপ-ফ্লপ প্রতিটি ক্লকে অবস্থা উল্টে দেয়।",
+    "অনেক ফ্লিপ-ফ্লপ পাশাপাশি বসালে হয় রেজিস্টার। 4টি ফ্লিপ-ফ্লপ মানে 4 বিটের রেজিস্টার, যেখানে 1010-এর মতো পুরো সংখ্যা রাখা যায়। রেজিস্টার বিট সরাতেও পারে, যাকে শিফট রেজিস্টার বলে।",
+    "কাউন্টার গণনা করে। 2-বিট কাউন্টার ক্লক পেলেই এগোয়: 00, 01, 10, 11, তারপর আবার 00। ঘড়ি, টাইমার আর গণনার সব যন্ত্রে কাউন্টার আছে।",
+    "মনে রাখো: ফ্লিপ-ফ্লপ মনে রাখে 1 বিট, রেজিস্টার রাখে অনেক বিট একসঙ্গে, আর কাউন্টার ধাপে ধাপে গোনে। এই তিন লাইনেই অধ্যায়ের শেষ অংশ পরিষ্কার।"
    ],
    "lecture_en": [
-    "A flip-flop stores 1 bit of data: its output Q stays 0 or 1 until a clock pulse changes it. Unlike a logic gate, whose output depends only on present inputs, a flip-flop's output also depends on its previous state, so it is a sequential circuit and the basic memory element. In an SR flip-flop, S = 1, R = 0 sets Q = 1; S = 0, R = 1 resets Q = 0; S = R = 0 holds the previous state; S = R = 1 is invalid because Q and its complement become equal.",
-    "The JK flip-flop removes the invalid state: J = K = 0 holds, J = 1, K = 0 sets, J = 0, K = 1 resets, and J = K = 1 toggles Q (0→1 or 1→0). A D flip-flop has one input D and on each clock Q becomes D, so it stores the input value; D flip-flops are mainly used in registers. A T flip-flop holds when T = 0 and toggles on every clock when T = 1; it is made from JK by setting J = K = T. T and JK flip-flops are used in counters.",
-    "A register is a group of flip-flops holding several bits together: n flip-flops make an n-bit register. In a shift register, bits move one position left or right on each clock; for example 1010 shifted right with serial input 1 becomes 1101, the rightmost 0 shifting out. By input/output style there are SISO, SIPO, PISO and PIPO shift registers, used for serial-parallel conversion. A counter counts clock pulses in binary. With n flip-flops it has 2^n states, counting 0 to 2^n − 1 (mod-2^n); a 3-bit counter counts 0 to 7. A mod-m counter has m states; a mod-10 (decade) counter counts 0 to 9 and needs 4 flip-flops, resetting after 9. In an asynchronous (ripple) counter only the first flip-flop gets the clock, so it is simple but slow; in a synchronous counter all flip-flops share the same clock, so it is faster. A toggling T flip-flop halves the clock frequency, so counters also work as frequency dividers."
+    "Gates calculate but cannot remember. A flip-flop remembers 1 bit, like a tiny switch that keeps its state.",
+    "The clock pulse tells it when to take a new value. A D flip-flop simply copies D to output Q; a T flip-flop toggles on every clock. SR and JK have their own rules.",
+    "Several flip-flops side by side make a register: 4 flip-flops store a 4-bit number like 1010, and shift registers move bits along. A counter steps through numbers with each clock: a 2-bit counter goes 00, 01, 10, 11, then back to 00. Flip-flop remembers a bit, register stores many bits, counter counts."
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: JK ফ্লিপ-ফ্লপে বর্তমানে Q = 1 আছে। J = K = 1 দিয়ে ক্লক পালস দিলে পরের অবস্থা কী হবে? সমাধান: J = K = 1 মানে Toggle, অর্থাৎ Q উল্টে যাবে: Q = 1 থেকে Q = 0 হবে। আরেকটি ক্লক দিলে আবার Q = 1 হবে।",
-     "en": "Example 1: A JK flip-flop currently has Q = 1. With J = K = 1, what happens on a clock pulse? Solution: J = K = 1 means toggle, so Q flips from 1 to 0; the next clock flips it back to 1."
+     "bn": "D ফ্লিপ-ফ্লপে D=1 দিয়ে ক্লক দিলে Q=1 হয়, ক্লক না আসা পর্যন্ত Q=1-ই থাকে।",
+     "en": "With D=1 and a clock pulse, Q becomes 1 and stays 1 until the next clock."
     },
     {
-     "bn": "উদাহরণ ২: একটি 4-বিট শিফট রেজিস্টারে 1010 আছে। সিরিয়াল ইনপুট 1 দিয়ে একবার ডানে শিফট করলে কী হবে? সমাধান: সব বিট এক ঘর ডানে সরবে, বামে নতুন 1 ঢুকবে এবং ডানের 0 বেরিয়ে যাবে। নতুন মান 1101।",
-     "en": "Example 2: A 4-bit shift register holds 1010. Shift right once with serial input 1. Solution: every bit moves one place right, 1 enters at the left and the rightmost 0 leaves, giving 1101."
+     "bn": "4-বিট রেজিস্টারে 1010 রাখা মানে চারটি ফ্লিপ-ফ্লপে যথাক্রমে 1, 0, 1, 0 রাখা।",
+     "en": "Storing 1010 in a 4-bit register means the four flip-flops hold 1, 0, 1, 0."
     },
     {
-     "bn": "উদাহরণ ৩: Mod-10 কাউন্টার বানাতে কয়টি ফ্লিপ-ফ্লপ লাগবে? সমাধান: ১০টি অবস্থা (0–9) দরকার। 3টি ফ্লিপ-ফ্লপে 2^3 = 8টি অবস্থা হয়, যথেষ্ট নয়। 4টিতে 2^4 = 16টি অবস্থা হয়, তাই ৪টি ফ্লিপ-ফ্লপ লাগবে এবং 9-এর পর রিসেট করে 0-তে ফিরতে হবে।",
-     "en": "Example 3: How many flip-flops are needed for a mod-10 counter? Solution: 10 states (0–9) are needed. 3 flip-flops give 2^3 = 8 states, not enough; 4 give 16 states, so 4 flip-flops are needed, resetting to 0 after 9."
+     "bn": "3-বিট কাউন্টার 000 থেকে 111 পর্যন্ত মোট 8টি অবস্থা গুনতে পারে।",
+     "en": "A 3-bit counter counts 8 states, from 000 to 111."
     }
    ],
    "key_points_bn": [
@@ -4465,6 +4654,20 @@
      "model_en": "a. Toggle means the output flips: 0 becomes 1 and 1 becomes 0.\nb. With T = 1, Q flips once per clock; a full Q cycle needs two clock pulses, so the output frequency is half the clock frequency — a frequency divider.\nc. Start Q = 0; after clock 1, Q = 1; clock 2, Q = 0; clock 3, Q = 1; clock 4, Q = 0.\nd. Chaining three T flip-flops halves the frequency at each stage, so the final output is 1/2^3 = 1/8 of the clock frequency. It also works as a 3-bit ripple counter counting 0 to 7 (8 states, mod-8).",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ক্লকের টিকে ফ্লিপ-ফ্লপ মনে রাখে, রেজিস্টার সাজায়, কাউন্টার গোনে।",
+   "visual_caption_en": "On each clock tick the flip-flop remembers, the register stores, the counter counts.",
+   "visual_steps_bn": [
+    "ক্লক পালস",
+    "1 বিট মনে রাখা",
+    "রেজিস্টারে সাজানো",
+    "ধাপে ধাপে গণনা"
+   ],
+   "visual_steps_en": [
+    "Clock pulse",
+    "Remember 1 bit",
+    "Store in register",
+    "Count step by step"
    ]
   }
  ]

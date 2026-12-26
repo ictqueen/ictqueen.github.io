@@ -8,7 +8,7 @@ html[data-theme="dark"]{
   --border:#3a3163; --accent:#a78bfa; --accent2:#2dd4bf; --shadow:0 10px 30px rgba(0,0,0,.4);
 }
 *{box-sizing:border-box}
-body{margin:0;font-family:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px}
+body{margin:0;font-family:"Kalpurush","Hind Siliguri","Noto Sans Bengali",system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.75;font-size:17px}
 a{color:var(--accent);text-decoration:none}
 button{font:inherit;cursor:pointer}
 .container{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
@@ -78,3 +78,23 @@ html[data-theme="dark"] .option.wrong{background:#7f1d1d;color:#fee2e2}
 .modal-close{position:absolute;top:10px;right:14px;border:none;background:none;font-size:26px;color:var(--muted)}
 code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui-monospace,Consolas,monospace;font-size:.92em}
 @media(max-width:640px){.topnav{order:3;width:100%;justify-content:center}.hero{padding:26px 20px}body{font-size:16px}}
+
+/* --- Easy-going lecture visuals (V3) --- */
+.lecture p{font-size:1.06em}
+.visual-card{background:linear-gradient(135deg,var(--surface2),var(--surface));border:1px solid var(--border);border-radius:20px;padding:18px;margin:16px 0;box-shadow:var(--shadow);overflow:hidden}
+.visual-card figcaption{color:var(--muted);text-align:center;margin-top:8px;font-size:.95em}
+.visual-svg{width:100%;height:auto;display:block}
+.visual-svg .node{fill:var(--surface);stroke:var(--accent);stroke-width:2.5}
+.visual-svg .pulse{fill:none;stroke:var(--accent2);stroke-width:2;opacity:.7;transform-origin:center;transform-box:fill-box;animation:vpulse 2.4s ease-out infinite}
+.visual-svg .wire{stroke:var(--accent);stroke-width:3;stroke-dasharray:8 7;animation:vdash 1.2s linear infinite;fill:none}
+.visual-svg .packet{fill:var(--gold);stroke:#b97e00;stroke-width:1.5}
+.visual-svg text{fill:var(--text);font-family:"Kalpurush","Hind Siliguri",sans-serif;font-size:15px;font-weight:600}
+@keyframes vpulse{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.5);opacity:0}}
+@keyframes vdash{to{stroke-dashoffset:-15}}
+.flow-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.flow-step{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;padding:10px 8px;text-align:center;font-weight:600;font-size:.95em;animation:vstep 4.8s ease-in-out infinite}
+.flow-step:nth-child(2){animation-delay:1.2s}.flow-step:nth-child(3){animation-delay:2.4s}.flow-step:nth-child(4){animation-delay:3.6s}
+.flow-step .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;margin-bottom:4px;font-weight:800}
+@keyframes vstep{0%,100%{border-color:var(--border);transform:translateY(0)}12%{border-color:var(--gold);transform:translateY(-4px);box-shadow:0 8px 18px rgba(245,179,1,.35)}30%{border-color:var(--border);transform:translateY(0)}}
+@media(max-width:640px){.flow-steps{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){.visual-svg .pulse,.visual-svg .wire,.flow-step{animation:none}}

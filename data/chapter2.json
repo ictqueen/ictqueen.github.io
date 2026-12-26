@@ -103,16 +103,16 @@
    ],
    "examples": [
     {
-     "bn": "10 MB ছবি 5 Mbps গতিতে পাঠাতে সময় = 10 × 8 = 80 Mb ÷ 5 Mbps = 16 সেকেন্ড।",
-     "en": "Sending a 10 MB photo at 5 Mbps takes 10 × 8 = 80 Mb ÷ 5 Mbps = 16 seconds."
+     "bn": "80 MB ফাইল, 8 Mbps লাইন: 80 × 8 = 640 Mb ÷ 8 = 80 সেকেন্ড।",
+     "en": "80 MB file on 8 Mbps: 80 × 8 = 640 Mb ÷ 8 = 80 seconds."
     },
     {
-     "bn": "টেলিগ্রাফে শুধু ছোট বার্তা যায় বলে ন্যারো ব্যান্ড যথেষ্ট, কিন্তু ভিডিও কলে ছবি ও শব্দ একসাথে যায় বলে ব্রডব্যান্ড লাগে।",
-     "en": "A telegraph carries only short messages so narrow band is enough, but a video call carries picture and sound together so it needs broadband."
+     "bn": "10 MB ছবি 5 Mbps গতিতে: 10 × 8 = 80 Mb ÷ 5 = 16 সেকেন্ড।",
+     "en": "A 10 MB photo at 5 Mbps: 80 Mb ÷ 5 = 16 seconds."
     },
     {
-     "bn": "2 Gbps ফাইবার লাইনে 1 সেকেন্ডে সর্বোচ্চ 2,000 Mb অর্থাৎ 250 MB ডেটা যেতে পারে (2000 ÷ 8 = 250)।",
-     "en": "On a 2 Gbps fibre line, at most 2,000 Mb, i.e. 250 MB, can move in 1 second (2000 ÷ 8 = 250)."
+     "bn": "2 Gbps লাইনে 1 সেকেন্ডে যায় 2,000 Mb = 2,000 ÷ 8 = 250 MB।",
+     "en": "A 2 Gbps line moves 2,000 Mb = 250 MB in one second."
     }
    ],
    "id": "ch2-t1",
@@ -132,15 +132,15 @@
     "Narrow band 45–300 bps, voice band 300 bps–9.6 Kbps, broadband 1 Mbps or more."
    ],
    "lecture_bn": [
-    "ডেটা কমিউনিকেশন মানে এক যন্ত্র থেকে আরেক যন্ত্রে ডেটা পাঠানো। প্রেরক ডেটাকে সংকেতে বদলে মাধ্যমের ভেতর দিয়ে পাঠায়, আর গ্রাহক সেই সংকেতকে আবার ডেটায় বদলে নেয়। তাই এর পাঁচটি অংশ লাগে: বার্তা (message), প্রেরক (sender), গ্রাহক (receiver), মাধ্যম (medium) এবং প্রোটোকল অর্থাৎ নিয়মকানুন। যেকোনো একটি না থাকলে যোগাযোগ ঠিকমতো হয় না; যেমন প্রোটোকল না মিললে গ্রাহক সংকেত পেলেও তার অর্থ বুঝতে পারে না।",
-    "ব্যান্ডউইথ হলো প্রতি সেকেন্ডে কত বিট ডেটা পাঠানো যায়, তার হার। এর একক bps (bits per second)। বড় এককগুলো হলো Kbps = 1,000 bps, Mbps = 1,000 Kbps এবং Gbps = 1,000 Mbps; স্কুলের হিসাবে সাধারণত 1 Kbps = 1000 bps ধরা হয়। মনে রাখতে হবে, ফাইলের আকার সাধারণত Byte-এ দেওয়া থাকে আর ব্যান্ডউইথ bit-এ, এবং 1 Byte = 8 bit। তাই সময় বের করতে আগে ফাইলের আকারকে বিটে বদলে নিতে হয়।",
-    "সময় বের করার সূত্র: সময় (সেকেন্ড) = মোট বিট ÷ ব্যান্ডউইথ (bps)। যেমন 80 MB ফাইল 8 Mbps লাইনে নামাতে সময় লাগবে 80 × 8 = 640 Mb ÷ 8 Mbps = 80 সেকেন্ড। ব্যান্ডউইথ বেশি হলে একই সময়ে বেশি ডেটা যায়, তাই ভিডিও কল বা বড় ফাইল পাঠাতে বেশি ব্যান্ডউইথ সুবিধাজনক। তবে মাধ্যমের ধারণক্ষমতার বেশি ব্যান্ডউইথ চাইলেও পাওয়া যায় না, কারণ মাধ্যমই সর্বোচ্চ হার ঠিক করে দেয়।",
-    "ব্যান্ডউইথের ধরন অনুযায়ী চ্যানেলকে ভাগ করা হয়: ন্যারো ব্যান্ড (সাধারণত 45–300 bps, যেমন টেলিগ্রাফ), ভয়েস ব্যান্ড (300 bps–9.6 Kbps, যেমন টেলিফোন লাইন) এবং ব্রডব্যান্ড (1 Mbps বা তার বেশি, যেমন ফাইবার অপটিক ও কেবল ইন্টারনেট)। কোন কাজে কোন ব্যান্ড লাগবে তা ডেটার পরিমাণ ও গতির প্রয়োজনের ওপর নির্ভর করে; শুধু ছোট টেক্সট পাঠাতে ন্যারো ব্যান্ডই যথেষ্ট, কিন্তু HD ভিডিওর জন্য ব্রডব্যান্ড লাগে।"
+    "মনে করো, তুমি বন্ধুকে একটা চিঠি পাঠাচ্ছ। চিঠি, তুমি, বন্ধু, রাস্তা আর ঠিকানা লেখার নিয়ম — সব মিললেই চিঠি পৌঁছায়। ডেটা কমিউনিকেশনও ঠিক এমন: এক যন্ত্র থেকে আরেক যন্ত্রে তথ্য পাঠানো। এর পাঁচটি অংশ — বার্তা, প্রেরক, গ্রাহক, মাধ্যম আর প্রোটোকল (নিয়মকানুন)। একটা বাদ গেলেই যোগাযোগ আটকে যায়।",
+    "এবার ব্যান্ডউইথ। পানির পাইপ যত মোটা, একসাথে তত বেশি পানি যায়। ব্যান্ডউইথ হলো সেই পাইপের মোটা হওয়ার মতো — প্রতি সেকেন্ডে কত বিট ডেটা যেতে পারে। একক bps। 1 Kbps = 1,000 bps, 1 Mbps = 1,000 Kbps, 1 Gbps = 1,000 Mbps।",
+    "একটা ফাঁদ আছে: ফাইলের মাপ Byte-এ, কিন্তু গতির মাপ bit-এ। আর 1 Byte = 8 bit। তাই হিসাবের আগে ফাইলকে 8 দিয়ে গুণ করে বিটে নিতে হয়। সূত্রটা সহজ: সময় = মোট বিট ÷ ব্যান্ডউইথ।",
+    "ব্যান্ড তিন রকম: ন্যারো ব্যান্ড (45–300 bps, টেলিগ্রাফের মতো ছোট বার্তা), ভয়েস ব্যান্ড (300 bps–9.6 Kbps, টেলিফোন), আর ব্রডব্যান্ড (1 Mbps বা বেশি, ফাইবার ইন্টারনেট)। ছোট টেক্সটে সরু পাইপই চলে, কিন্তু HD ভিডিওতে চাই মোটা পাইপ।"
    ],
    "lecture_en": [
-    "Data communication means sending data from one device to another. The sender converts data into a signal, sends it through a medium, and the receiver converts the signal back into data. It needs five components: message, sender, receiver, medium and protocol (the set of rules). If any one is missing, communication fails; for example, without a matching protocol the receiver may get the signal but cannot understand it.",
-    "Bandwidth is the rate at which bits can be sent per second, measured in bps (bits per second). Larger units are Kbps = 1,000 bps, Mbps = 1,000 Kbps and Gbps = 1,000 Mbps in school-level calculations. File size is usually given in bytes while bandwidth is in bits, and 1 Byte = 8 bits, so convert the file size to bits first. Time (seconds) = total bits ÷ bandwidth (bps); for example, an 80 MB file on an 8 Mbps line takes 80 × 8 = 640 Mb ÷ 8 Mbps = 80 seconds.",
-    "Channels are classified by bandwidth: narrow band (about 45–300 bps, e.g. telegraph), voice band (300 bps–9.6 Kbps, e.g. telephone line) and broadband (1 Mbps or more, e.g. fibre optic and cable internet). The right band depends on how much data must move and how fast; a short text needs very little, while HD video needs broadband."
+    "Think of sending a letter: the letter, you, your friend, the road and the addressing rules must all be there. Data communication is the same — sending information from one device to another, with five parts: message, sender, receiver, medium and protocol. Miss one and it breaks.",
+    "Bandwidth is like a water pipe: the wider the pipe, the more water flows each second. It is how many bits can travel per second, measured in bps (1 Kbps = 1,000 bps, 1 Mbps = 1,000 Kbps).",
+    "Watch the trap: file size is in Bytes, speed in bits, and 1 Byte = 8 bits. So multiply by 8 first, then use: time = total bits ÷ bandwidth. Narrow band suits tiny text; broadband (1 Mbps+) is for video."
    ],
    "mcqs": [
     {
@@ -345,7 +345,21 @@
     }
    ],
    "title_bn": "ডেটা কমিউনিকেশন ও ব্যান্ডউইথ",
-   "title_en": "Data Communication and Bandwidth"
+   "title_en": "Data Communication and Bandwidth",
+   "visual_caption_bn": "পাইপ যত মোটা, ডেটা তত দ্রুত — ব্যান্ডউইথের ছবি",
+   "visual_caption_en": "Wider pipe, faster data — the bandwidth picture",
+   "visual_steps_bn": [
+    "প্রেরক ডেটা পাঠায়",
+    "সংকেত মাধ্যমে যায়",
+    "ব্যান্ডউইথ গতি ঠিক করে",
+    "গ্রাহক ডেটা পায়"
+   ],
+   "visual_steps_en": [
+    "Sender sends data",
+    "Signal travels the medium",
+    "Bandwidth sets the speed",
+    "Receiver gets the data"
+   ]
   },
   {
    "cqs": [
@@ -447,16 +461,16 @@
    ],
    "examples": [
     {
-     "bn": "কিবোর্ডে টাইপ করা: অক্ষর অনিয়মিতভাবে আসে বলে অ্যাসিনক্রোনাস পদ্ধতি ব্যবহৃত হয়।",
-     "en": "Keyboard typing: characters arrive irregularly, so asynchronous transmission is used."
+     "bn": "বড় ফাইল ডাউনলোড: সিনক্রোনাস — ব্লকে ব্লকে দ্রুত যায়।",
+     "en": "Downloading a big file: synchronous — fast blocks."
     },
     {
-     "bn": "দুটি কম্পিউটারের মধ্যে বড় ফাইল একটানা ব্লকে পাঠানো সিনক্রোনাস পদ্ধতির উদাহরণ।",
-     "en": "Sending a large file in continuous blocks between two computers is synchronous transmission."
+     "bn": "কিবোর্ডে টাইপ: অ্যাসিনক্রোনাস — একটা একটা ক্যারেক্টার যায়।",
+     "en": "Typing on a keyboard: asynchronous — one character at a time."
     },
     {
-     "bn": "লাইভ ভিডিও স্ট্রিমিংয়ে ছবি ঠিক ছন্দে পৌঁছাতে আইসোক্রোনাস পদ্ধতি লাগে।",
-     "en": "Live video streaming needs isochronous transmission so frames arrive in rhythm."
+     "bn": "ভিডিও কল: আইসোক্রোনাস — সময়মতো না এলে ছবি আটকে যায়।",
+     "en": "Video call: isochronous — late data freezes the picture."
     }
    ],
    "id": "ch2-t2",
@@ -474,15 +488,15 @@
     "Keyboard input suits asynchronous; file transfer suits synchronous."
    ],
    "lecture_bn": [
-    "ডেটা কীভাবে পাঠানো হবে তার তিনটি পদ্ধতি আছে: অ্যাসিনক্রোনাস, সিনক্রোনাস ও আইসোক্রোনাস। মূল পার্থক্য হলো প্রেরক ও গ্রাহকের ঘড়ি (clock) মেলানো এবং ডেটা ছোট ছোট অংশে নাকি বড় ব্লকে পাঠানো। গ্রাহককে জানতে হয় প্রতিটি বিট কোথা থেকে শুরু আর কোথায় শেষ; এই মেলানোর কাজটাই পদ্ধতিভেদে আলাদা হয়।",
-    "অ্যাসিনক্রোনাস পদ্ধতিতে ডেটা এক অক্ষর (সাধারণত 8 বিট) করে পাঠানো হয়। প্রতিটি অক্ষরের আগে 1টি start bit (0) এবং পরে 1 বা 2টি stop bit (1) থাকে, যাতে গ্রাহক বুঝতে পারে অক্ষর শুরু ও শেষ হলো। দুই অক্ষরের মাঝে যেকোনো বিরতি থাকতে পারে, তাই কিবোর্ড থেকে টাইপ করে পাঠানোর মতো অনিয়মিত ডেটার জন্য এটি উপযোগী। তবে start/stop বিট অতিরিক্ত হওয়ায় দক্ষতা কমে।",
-    "সিনক্রোনাস পদ্ধতিতে ডেটা বড় ব্লকে একটানা পাঠানো হয় এবং প্রেরক-গ্রাহকের ঘড়ি একই ছন্দে চলে। এখানে প্রতি অক্ষরে start/stop বিট লাগে না; ব্লকের শুরু-শেষে শুধু কিছু নিয়ন্ত্রণ বিট থাকে। তাই একই লাইনে বেশি আসল ডেটা যায় এবং গতি বেশি পাওয়া যায়। কম্পিউটার-থেকে-কম্পিউটারে বড় ফাইল পাঠাতে এই পদ্ধতি ব্যবহৃত হয়।",
-    "আইসোক্রোনাস পদ্ধতিতে ডেটা নির্দিষ্ট সময়-ব্যবধানে পাঠানো হয়, যাতে গ্রাহক ঠিক সময়ে ডেটা পায়। ভয়েস ও ভিডিওর মতো রিয়েল-টাইম ডেটায় দেরি বা অনিয়ম হলে শব্দ-ছবি ভেঙে যায়, তাই নির্দিষ্ট ব্যবধান বজায় রাখা জরুরি। লাইভ ভিডিও স্ট্রিমিং ও ইন্টারনেট টেলিফোনিতে এই পদ্ধতি কাজে লাগে।"
+    "ডেটা কীভাবে সারি বেঁধে যাবে, সেটাই ট্রান্সমিশন পদ্ধতি। তিন রকম: সিনক্রোনাস, অ্যাসিনক্রোনাস আর আইসোক্রোনাস। নাম কঠিন, কিন্তু গল্পটা সহজ।",
+    "সিনক্রোনাস মানে ট্রেনের মতো — অনেক ডেটা একসাথে ব্লক আকারে, ঘড়ির তালে তালে যায়। শুরুতে একটু সমন্বয় লাগে, কিন্তু তারপর গতি অনেক বেশি। বড় ফাইল পাঠাতে এটা ভালো।",
+    "অ্যাসিনক্রোনাস মানে একটা একটা করে চিঠি পাঠানো। প্রতিটি ক্যারেক্টারের আগে স্টার্ট বিট, পরে স্টপ বিট থাকে। কিবোর্ড থেকে টাইপ করার মতো ছোট ছোট ডেটায় এটা চলে, তবে বাড়তি বিটে সময় নষ্ট হয়।",
+    "আইসোক্রোনাস হলো লাইভ ভিডিওর মতো — নির্দিষ্ট সময়ের ব্যবধানে ডেটা পৌঁছাতেই হবে, একটু দেরি হলেই ছবি আটকে যায়। তাই ভিডিও কল আর লাইভ স্ট্রিমিংয়ে এই পদ্ধতি।"
    ],
    "lecture_en": [
-    "There are three data transmission methods: asynchronous, synchronous and isochronous. They differ in how sender and receiver clocks are matched and whether data moves in small pieces or large blocks. The receiver must know where each bit starts and ends, and each method solves this differently.",
-    "In asynchronous transmission data is sent one character (usually 8 bits) at a time, with 1 start bit (0) before and 1 or 2 stop bits (1) after each character so the receiver can detect its start and end. Gaps between characters can be irregular, suiting keyboard typing, but the extra start/stop bits reduce efficiency. In synchronous transmission data moves in large continuous blocks with both clocks in step; no start/stop bits per character are needed, only a few control bits per block, so more real data moves faster, as in computer-to-computer file transfer.",
-    "In isochronous transmission data is sent at fixed time intervals so it arrives exactly on time. Real-time voice and video break up if timing is irregular, so live streaming and internet telephony use this method."
+    "Transmission method means how data lines up to travel. There are three: synchronous, asynchronous and isochronous.",
+    "Synchronous is like a train — big blocks of data moving in step with a clock. Fast, and good for large files. Asynchronous sends one character at a time with start and stop bits, like typing on a keyboard; simple, but the extra bits waste time.",
+    "Isochronous is for live video: data must arrive at fixed time gaps, or the picture freezes."
    ],
    "mcqs": [
     {
@@ -687,7 +701,21 @@
     }
    ],
    "title_bn": "ডেটা ট্রান্সমিশন পদ্ধতি",
-   "title_en": "Data Transmission Methods"
+   "title_en": "Data Transmission Methods",
+   "visual_caption_bn": "তিনভাবে ডেটা যায়: ব্লকে, একটা একটা করে, আর ঘড়ি ধরে",
+   "visual_caption_en": "Three ways data travels: in blocks, one by one, on a clock",
+   "visual_steps_bn": [
+    "ডেটা তৈরি হয়",
+    "ব্লক বা ক্যারেক্টার সাজে",
+    "সময় মেনে পাঠানো হয়",
+    "গ্রাহক সাজিয়ে নেয়"
+   ],
+   "visual_steps_en": [
+    "Data is ready",
+    "Packed as blocks or characters",
+    "Sent with timing",
+    "Receiver reassembles it"
+   ]
   },
   {
    "cqs": [
@@ -789,16 +817,16 @@
    ],
    "examples": [
     {
-     "bn": "টিভি সম্প্রচার সিমপ্লেক্স, ওয়াকিটকি হাফ-ডুপ্লেক্স, মোবাইল ফোন ফুল-ডুপ্লেক্স।",
-     "en": "TV broadcast is simplex, walkie-talkie is half-duplex, mobile phone is full-duplex."
+     "bn": "টিভি সম্প্রচার: সিমপ্লেক্স — স্টেশন থেকে বাড়িতে, ফেরত নেই।",
+     "en": "TV broadcast: simplex — station to home, no return."
     },
     {
-     "bn": "8 বিট ডেটা + 1 start + 1 stop = 10 বিট; দক্ষতা = 8/10 × 100% = 80%।",
-     "en": "8 data bits + 1 start + 1 stop = 10 bits; efficiency = 8/10 × 100% = 80%."
+     "bn": "ওয়াকিটকি: হাফ-ডুপ্লেক্স — একজন বলে, অন্যজন শোনে।",
+     "en": "Walkie-talkie: half-duplex — one talks, one listens."
     },
     {
-     "bn": "500 বিট ডেটা ও 10 বিট নিয়ন্ত্রণ বিট হলে দক্ষতা = 500/510 × 100% ≈ 98.04%।",
-     "en": "With 500 data bits and 10 control bits, efficiency = 500/510 × 100% ≈ 98.04%."
+     "bn": "8 বিট ডেটার সাথে 2 বিট বাড়তি গেলে দক্ষতা = 8 ÷ 10 × 100 = 80%।",
+     "en": "8 data bits + 2 extra bits: efficiency = 8 ÷ 10 × 100 = 80%."
     }
    ],
    "id": "ch2-t3",
@@ -818,15 +846,15 @@
     "8 bits + start + stop = 10 bits gives 80% efficiency; less overhead means higher efficiency."
    ],
    "lecture_bn": [
-    "ট্রান্সমিশন মোড বলতে বোঝায় ডেটা কোন দিকে যেতে পারবে। সিমপ্লেক্স মোডে ডেটা শুধু একদিকে যায়, যেমন কিবোর্ড থেকে কম্পিউটারে বা টিভি সম্প্রচারে; গ্রাহক ফিরতি বার্তা পাঠাতে পারে না। হাফ-ডুপ্লেক্সে দুই দিকেই যায়, কিন্তু একই সময়ে একদিকে মাত্র, যেমন ওয়াকিটকিতে একজন বলা শেষ করলে অন্যজন বলতে পারে। ফুল-ডুপ্লেক্সে দুই দিকেই একই সময়ে ডেটা যায়, যেমন মোবাইল ফোনে দুজন একসাথে কথা বলতে ও শুনতে পারে।",
-    "মোড বাছাই নির্ভর করে কাজের ধরনের ওপর। যেখানে ফিরতি বার্তা লাগে না সেখানে সিমপ্লেক্স সস্তা ও সরল; যেখানে পালা করে বললেই চলে সেখানে হাফ-ডুপ্লেক্স যথেষ্ট; আর যেখানে একসাথে দুই দিকের যোগাযোগ লাগে সেখানে ফুল-ডুপ্লেক্স দরকার, যদিও এতে আলাদা পথ বা বেশি ব্যান্ডউইথ লাগতে পারে।",
-    "ট্রান্সমিশন দক্ষতা (efficiency) হলো পাঠানো মোট বিটের মধ্যে আসল (useful) ডেটা বিটের শতকরা হার: দক্ষতা = (আসল বিট ÷ মোট বিট) × 100%। অ্যাসিনক্রোনাসে 8 বিটের অক্ষরের সঙ্গে 1টি start ও 1টি stop bit থাকলে মোট 10 বিট, তাই দক্ষতা = 8/10 × 100% = 80%। অতিরিক্ত বিট যত কম, দক্ষতা তত বেশি; সিনক্রোনাস ব্লকে অতিরিক্ত বিটের অনুপাত কম বলে দক্ষতা বেশি হয়।",
-    "উদাহরণ: সিনক্রোনাস ব্লকে 1000 বিট আসল ডেটার সঙ্গে 20 বিট নিয়ন্ত্রণ বিট থাকলে মোট 1020 বিট, দক্ষতা = 1000/1020 × 100% ≈ 98.04%। আবার অ্যাসিনক্রোনাসে parity bit যোগ হলে 8 বিট ডেটা + start 1 + parity 1 + stop 1 = 11 বিট, দক্ষতা = 8/11 × 100% ≈ 72.73%। তাই হিসাবের সময় আসল বিট ও অতিরিক্ত বিট আলাদা করে চিনতে হয়।"
+    "ডেটা কোন দিকে যেতে পারে, সেটাই মোড। সিমপ্লেক্স মানে একমুখী রাস্তা — শুধু একদিকে। টিভি সম্প্রচার বা কিবোর্ড থেকে কম্পিউটারে ডেটা এমনই; ফেরত আসার পথ নেই।",
+    "হাফ-ডুপ্লেক্স মানে সরু গলি — দুই দিকেই যাওয়া যায়, কিন্তু একসাথে না। ওয়াকিটকিতে একজন বলে, অন্যজন শোনে; তারপর উল্টোটা।",
+    "ফুল-ডুপ্লেক্স মানে দুই লেনের রাস্তা — দুই দিকেই একসাথে চলাচল। মোবাইলে কথা বলার সময় দুজন একসাথে বলতে-শুনতে পারে, এটাই ফুল-ডুপ্লেক্স।",
+    "দক্ষতা মানে আসল ডেটা কতটা, আর বাড়তি বিট কতটা। সূত্র: দক্ষতা = আসল বিট ÷ মোট বিট × 100%। বাড়তি বিট যত কম, দক্ষতা তত বেশি।"
    ],
    "lecture_en": [
-    "Transmission mode describes the direction data can flow. In simplex mode data flows one way only, e.g. keyboard to computer or TV broadcast; the receiver cannot reply. In half-duplex data flows both ways but only one direction at a time, e.g. a walkie-talkie. In full-duplex data flows both ways simultaneously, e.g. a mobile phone call where both can speak and listen at once.",
-    "Transmission efficiency is the percentage of useful data bits among total bits sent: efficiency = (useful bits ÷ total bits) × 100%. In asynchronous mode an 8-bit character with 1 start and 1 stop bit totals 10 bits, so efficiency = 8/10 × 100% = 80%. Fewer overhead bits mean higher efficiency, so synchronous blocks are more efficient.",
-    "For example, a synchronous block with 1000 data bits and 20 control bits totals 1020 bits, giving 1000/1020 × 100% ≈ 98.04%. With a parity bit in asynchronous mode, 8 data + 1 start + 1 parity + 1 stop = 11 bits, so efficiency = 8/11 × 100% ≈ 72.73%."
+    "Mode means which directions data can flow. Simplex is a one-way road: TV broadcast, or keyboard to computer. No way back.",
+    "Half-duplex is a narrow lane: both directions, but not at once — like a walkie-talkie. Full-duplex is a two-lane road: both ways together, like a phone call.",
+    "Efficiency compares real data with total bits sent: efficiency = real bits ÷ total bits × 100%. Fewer extra bits means higher efficiency."
    ],
    "mcqs": [
     {
@@ -1031,7 +1059,21 @@
     }
    ],
    "title_bn": "ট্রান্সমিশন মোড ও দক্ষতা",
-   "title_en": "Transmission Modes and Efficiency"
+   "title_en": "Transmission Modes and Efficiency",
+   "visual_caption_bn": "একমুখী, পালা করে, নাকি দুই দিকেই একসাথে",
+   "visual_caption_en": "One way, turn by turn, or both ways at once",
+   "visual_steps_bn": [
+    "প্রেরক পাঠায়",
+    "মাধ্যম দিক ঠিক করে",
+    "গ্রাহক পায়",
+    "উত্তর ফিরতে পারে কি?"
+   ],
+   "visual_steps_en": [
+    "Sender transmits",
+    "Medium sets direction",
+    "Receiver receives",
+    "Can a reply come back?"
+   ]
   },
   {
    "cqs": [
@@ -1133,16 +1175,16 @@
    ],
    "examples": [
     {
-     "bn": "বাসায় রাউটার থেকে ডেস্কটপ কম্পিউটারে Cat6 UTP ক্যাবল লাগালে Wi-Fi-এর চেয়ে স্থিতিশীল ও দ্রুত সংযোগ পাওয়া যায়।",
-     "en": "Connecting a desktop to a home router with a Cat6 UTP cable gives a more stable and faster link than Wi-Fi."
+     "bn": "বাসার রাউটার থেকে কম্পিউটারে CAT6 ক্যাবল: UTP টুইস্টেড পেয়ার।",
+     "en": "Router to computer CAT6 cable at home: UTP twisted pair."
     },
     {
-     "bn": "স্কুলের কম্পিউটার ল্যাবে কেন্দ্রীয় সুইচ থেকে প্রতিটি কম্পিউটারে 100 মিটারের মধ্যে UTP ক্যাবল টানা হয়।",
-     "en": "In a school computer lab, UTP cables run from a central switch to each computer within 100 metres."
+     "bn": "কারখানায় বেশি নয়েজ থাকলে STP ব্যবহার হয়, ঢাকনা সুরক্ষা দেয়।",
+     "en": "In a noisy factory, STP is used — the shield protects."
     },
     {
-     "bn": "কারখানায় বড় মোটরের পাশ দিয়ে নেটওয়ার্ক ক্যাবল নিতে হলে ব্যাঘাত কমাতে STP ক্যাবল ব্যবহার করা ভালো।",
-     "en": "In a factory, STP cable is preferable where the network cable must pass near large motors that cause interference."
+     "bn": "অফিসের এক তলায় 50 মিটার ক্যাবল: টুইস্টেড পেয়ার যথেষ্ট।",
+     "en": "50 metres of cable on one office floor: twisted pair is enough."
     }
    ],
    "id": "ch2-t4",
@@ -1162,15 +1204,15 @@
     "Maximum segment length is 100 metres; use a switch/repeater or fibre beyond that."
    ],
    "lecture_bn": [
-    "টুইস্টেড পেয়ার ক্যাবলে দুটি অন্তরিত তামার তার একে অপরের চারদিকে পেঁচানো থাকে। বাইরের তড়িৎচুম্বকীয় ব্যাঘাত (EMI) দুটি তারে প্রায় সমানভাবে প্রভাব ফেললেও প্যাঁচের কারণে এক অংশের ব্যাঘাত পরের অংশে বিপরীতভাবে কাজ করে অনেকটা বাতিল হয়ে যায়। এতে পাশের জোড়া থেকে আসা ক্রসটকও কমে, তাই সিগন্যাল তুলনামূলক পরিষ্কার থাকে। সাধারণ LAN ক্যাবলে এমন ৪ জোড়া অর্থাৎ ৮টি তার থাকে।",
-    "UTP (Unshielded Twisted Pair)-এ তারের জোড়াগুলোর বাইরে অতিরিক্ত ধাতব আবরণ থাকে না, তাই এটি সস্তা, হালকা ও বসানো সহজ; বাসা ও অফিসের LAN-এ এটিই বেশি ব্যবহৃত হয়। STP (Shielded Twisted Pair)-এ প্রতিটি জোড়া বা পুরো ক্যাবলের চারদিকে ফয়েল/ব্রেইডের ঢাল থাকে, যা বাইরের ব্যাঘাত আরও ভালোভাবে ঠেকায়। তবে STP দামি, তুলনামূলক শক্ত এবং ঢাল ঠিকমতো আর্থিং না করলে এর সুবিধা পুরোপুরি পাওয়া যায় না।",
-    "ক্যাটাগরি অনুযায়ী ক্যাবলের ব্যান্ডউইথ ও গতি বাড়ে। Cat5e দিয়ে সাধারণত 100 মিটার পর্যন্ত 1 Gbps, Cat6 দিয়ে 100 মিটারে 1 Gbps (কম দূরত্বে 10 Gbps পর্যন্ত), আর Cat6A দিয়ে 100 মিটার পর্যন্ত 10 Gbps পাওয়া যায়। Cat7 আরও বেশি ঢালযুক্ত ও উচ্চ ব্যান্ডউইথের হলেও সাধারণ LAN-এ Cat5e/Cat6/Cat6A-ই বেশি প্রচলিত। ক্যাবল কেনার সময় শুধু গতি নয়, সুইচ ও নেটওয়ার্ক কার্ডের গতিও মিলতে হয়।",
-    "টুইস্টেড পেয়ারের দুই প্রান্তে সাধারণত 8-পিনের RJ45 কানেক্টর লাগানো হয়। বৈদ্যুতিক সিগন্যাল তার বরাবর যেতে যেতে দুর্বল হয় (অ্যাটেনুয়েশন) এবং ব্যাঘাত জমে, তাই একটি সেগমেন্টের সর্বোচ্চ দৈর্ঘ্য ধরা হয় 100 মিটার। এর বেশি দূরত্বে মাঝখানে সুইচ/রিপিটার বসাতে হয় অথবা অপটিক্যাল ফাইবার ব্যবহার করতে হয়। কম খরচ ও সহজ রক্ষণাবেক্ষণের কারণে স্বল্প দূরত্বের তারযুক্ত LAN-এর জন্য এটি প্রথম পছন্দ।"
+    "টুইস্টেড পেয়ার মানে দুটি তামার তার পেঁচিয়ে জোড়া বানানো। কেন পেঁচানো? বাইরের শব্দ (নয়েজ) যাতে ডেটা নষ্ট করতে না পারে। প্যাঁচ যত বেশি, সুরক্ষা তত ভালো।",
+    "দুই রকম: UTP (ঢাকনা ছাড়া) আর STP (ধাতব ঢাকনা দেওয়া)। বাড়ি-অফিসের LAN ক্যাবল, যেটাকে আমরা CAT5/CAT6 বলি, সেটাই UTP। সস্তা আর লাগানো সহজ বলে এটাই সবচেয়ে বেশি ব্যবহৃত।",
+    "সীমাবদ্ধতা হলো দূরত্ব। সাধারণত 100 মিটারের বেশি গেলে সংকেত দুর্বল হয়ে যায়। তাই বড় দূরত্বে এটা চলে না, কিন্তু একটা ভবনের ভেতরে এটাই রাজা।",
+    "মনে রাখো: UTP সস্তা বলে বাসা-অফিসে, STP সুরক্ষিত বলে কারখানার মতো নয়েজের জায়গায়।"
    ],
    "lecture_en": [
-    "A twisted pair cable contains pairs of insulated copper wires twisted around each other. The twisting makes external electromagnetic interference (EMI) affect both wires almost equally and cancel out along successive twists, and it also reduces crosstalk from neighbouring pairs. A typical LAN cable has four pairs, that is, eight wires.",
-    "UTP (Unshielded Twisted Pair) has no extra metal shield, so it is cheap, light and easy to install, making it the common choice for home and office LANs. STP (Shielded Twisted Pair) adds a foil or braided shield around the pairs or the whole cable for better protection in noisy places, but it costs more, is stiffer, and needs proper earthing of the shield.",
-    "Higher categories support more bandwidth: Cat5e normally carries 1 Gbps up to 100 metres, Cat6 carries 1 Gbps over 100 metres (and 10 Gbps over shorter runs), and Cat6A carries 10 Gbps up to 100 metres. The cable ends in an 8-pin RJ45 connector. Because the electrical signal weakens with distance, one segment is limited to 100 metres; beyond that a switch/repeater or optical fibre is needed."
+    "Twisted pair is two copper wires twisted together. The twisting protects the data from outside noise — more twists, better protection.",
+    "There are two kinds: UTP (no shield) and STP (metal shield). The LAN cable at home or office, CAT5/CAT6, is UTP — cheap and easy, so it is everywhere.",
+    "Its limit is distance: beyond about 100 metres the signal fades. Inside one building, though, it is king."
    ],
    "mcqs": [
     {
@@ -1375,7 +1417,21 @@
     }
    ],
    "title_bn": "টুইস্টেড পেয়ার ক্যাবল",
-   "title_en": "Twisted Pair Cable"
+   "title_en": "Twisted Pair Cable",
+   "visual_caption_bn": "পেঁচানো তার নয়েজ আটকায়",
+   "visual_caption_en": "Twisted wires block noise",
+   "visual_steps_bn": [
+    "দুটি তার পেঁচানো",
+    "নয়েজ বাইরে থাকে",
+    "সংকেত পরিষ্কার যায়",
+    "100 মিটারে সীমা"
+   ],
+   "visual_steps_en": [
+    "Two wires twisted",
+    "Noise stays out",
+    "Signal stays clean",
+    "Limit near 100 metres"
+   ]
   },
   {
    "cqs": [
@@ -1477,16 +1533,16 @@
    ],
    "examples": [
     {
-     "bn": "ক্যাবল টিভির লাইন বাড়িতে আনার জন্য কো-অ্যাক্সিয়াল ক্যাবল ব্যবহৃত হয়, কারণ এর ঢাল বাইরের ব্যাঘাত ঠেকিয়ে পরিষ্কার ছবি দেয়।",
-     "en": "Coaxial cable brings cable TV into homes because its shield blocks outside interference and keeps the picture clear."
+     "bn": "ডিশ টিভির তার: কো-অ্যাক্সিয়াল ক্যাবল।",
+     "en": "Dish TV wire: coaxial cable."
     },
     {
-     "bn": "ISP-গুলো শহর থেকে শহরে ও সমুদ্রের নিচে সিঙ্গেল মোড অপটিক্যাল ফাইবার দিয়ে ইন্টারনেট ব্যাকবোন তৈরি করে।",
-     "en": "ISPs build internet backbones between cities and under the sea with single-mode optical fibre."
+     "bn": "বাসায় ফাইবার ইন্টারনেট: আলোর গতিতে ডেটা আসে।",
+     "en": "Fibre internet at home: data at light speed."
     },
     {
-     "bn": "বিশ্ববিদ্যালয়ের দুটি ভবনের মধ্যে 1 কিলোমিটার দূরত্বে ফাইবার লিংক দিলে উচ্চ গতির ব্যাঘাতমুক্ত সংযোগ পাওয়া যায়।",
-     "en": "A fibre link between two university buildings 1 kilometre apart gives a high-speed, interference-free connection."
+     "bn": "সমুদ্রের নিচের ক্যাবলে এক দেশ থেকে আরেক দেশে ইন্টারনেট যায়।",
+     "en": "Undersea fibre carries internet between countries."
     }
    ],
    "id": "ch2-t5",
@@ -1506,15 +1562,15 @@
     "Fibre is fastest and EMI-immune, but fragile and costly to splice."
    ],
    "lecture_bn": [
-    "কো-অ্যাক্সিয়াল ক্যাবলের মাঝখানে একটি তামার পরিবাহী তার থাকে, তার চারদিকে অন্তরক স্তর, তার বাইরে ধাতব জালি/ফয়েলের ঢাল এবং সবশেষে প্লাস্টিকের জ্যাকেট। মাঝের তার ও ঢাল একই অক্ষ বরাবর থাকে বলেই নাম 'কো-অ্যাক্সিয়াল'। ধাতব ঢাল বাইরের ব্যাঘাত ঠেকায় এবং সিগন্যাল বাইরে ছড়াতেও দেয় না, তাই টুইস্টেড পেয়ারের চেয়ে এটি বেশি দূরত্বে ও বেশি ব্যান্ডউইথে কাজ করতে পারে। ক্যাবল টিভি, CCTV ও পুরনো নেটওয়ার্কে এর ব্যবহার দেখা যায়; কানেক্টর সাধারণত BNC ধরনের।",
-    "অপটিক্যাল ফাইবারে ডেটা যায় আলোর পালস হিসেবে। এর মাঝখানে থাকে কাচ/প্লাস্টিকের সরু কোর, চারদিকে অপেক্ষাকৃত কম প্রতিসরাঙ্কের ক্ল্যাডিং এবং বাইরে সুরক্ষামূলক জ্যাকেট। আলো কোর-ক্ল্যাডিং সীমানায় সংকট কোণের চেয়ে বড় কোণে আপতিত হলে বাইরে বেরিয়ে না গিয়ে পুরোপুরি ভেতরে প্রতিফলিত হয়—এটিই পূর্ণ অভ্যন্তরীণ প্রতিফলন (Total Internal Reflection)। এভাবে আলো বারবার প্রতিফলিত হয়ে ফাইবার বরাবর এগিয়ে যায়, এমনকি হালকা বাঁকেও।",
-    "সিঙ্গেল মোড ফাইবারের কোর খুব সরু (প্রায় 9 মাইক্রোমিটার), আলো প্রায় একটিমাত্র পথে যায় এবং লেজার উৎস ব্যবহৃত হয়; ফলে অনেক কিলোমিটার দূরত্বে অতি উচ্চ গতিতে ডেটা যায়—ISP-র ব্যাকবোন ও সাবমেরিন ক্যাবলে এটিই ব্যবহৃত হয়। মাল্টি মোড ফাইবারের কোর মোটা (50/62.5 মাইক্রোমিটার), আলো অনেক পথে যায়, LED উৎস চলে, কিন্তু ভিন্ন পথের আলো ভিন্ন সময়ে পৌঁছানোয় (মোডাল ডিসপারশন) দূরত্ব ও গতি সীমিত থাকে; ভবনের ভেতরে স্বল্প দূরত্বে এটি সুবিধাজনক।",
-    "তুলনায় অপটিক্যাল ফাইবারের গতি ও ব্যান্ডউইথ সবচেয়ে বেশি, দূরত্ব সবচেয়ে লম্বা এবং এটি তড়িৎচুম্বকীয় ব্যাঘাতে আক্রান্ত হয় না, কারণ এতে বিদ্যুৎ নয় আলো যায়। তবে ফাইবার ভঙ্গুর, জোড়া লাগানো (স্প্লাইসিং) ও টার্মিনেশনে দক্ষ লোক ও বিশেষ যন্ত্র লাগে, খরচও বেশি। কো-অ্যাক্সিয়াল শক্তপোক্ত ও মাঝারি খরচের হলেও গতি ও দূরত্বে ফাইবারের ধারেকাছে নয়। তাই দীর্ঘ দূরত্ব ও উচ্চ গতিতে ফাইবার, আর টিভি/CCTV ধরনের কাজে কো-অ্যাক্সিয়াল দেখা যায়।"
+    "কো-অ্যাক্সিয়াল ক্যাবল দেখতে টিভির ডিশের তারের মতো — মাঝখানে তামার তার, চারপাশে ঢাকনা। ঢাকনা থাকায় নয়েজ কম ঢোকে, আর টুইস্টেড পেয়ারের চেয়ে বেশি দূরে যায়।",
+    "অপটিক্যাল ফাইবার একদম আলাদা জিনিস: এখানে বিদ্যুৎ নয়, আলো যায়। কাচের সরু সুতোর ভেতর দিয়ে আলো বারবার প্রতিফলিত হয়ে এগিয়ে যায় — একে বলে পূর্ণ অভ্যন্তরীণ প্রতিফলন।",
+    "ফাইবারের গতি সবচেয়ে বেশি, দূরত্বও অনেক — সমুদ্রের নিচ দিয়ে মহাদেশ জোড়া লাগে ফাইবারেই। দাম বেশি আর লাগানো কঠিন, কিন্তু ইন্টারনেটের মেরুদণ্ড এটাই।",
+    "সহজ তুলনা: কো-অ্যাক্সিয়াল মাঝারি দূরত্বে ভালো, ফাইবার সবচেয়ে দ্রুত আর সবচেয়ে দূরে যায়।"
    ],
    "lecture_en": [
-    "A coaxial cable has a central copper conductor, an insulating layer around it, a metal braid/foil shield, and an outer plastic jacket. The conductor and shield share the same axis, hence the name coaxial. The shield blocks outside interference and keeps the signal in, so coax reaches farther with more bandwidth than twisted pair. It is used for cable TV and CCTV, usually with BNC connectors.",
-    "Optical fibre carries data as pulses of light. It has a thin glass/plastic core, cladding with a lower refractive index around it, and a protective jacket. When light hits the core-cladding boundary at an angle greater than the critical angle, it reflects completely back inside instead of escaping; this is total internal reflection. Repeated reflections guide the light along the fibre, even around gentle bends.",
-    "Single-mode fibre has a very narrow core (about 9 micrometres), light travels in essentially one path from a laser source, and data can go many kilometres at very high speed, so it is used in ISP backbones and submarine cables. Multi-mode fibre has a wider core (50/62.5 micrometres), light takes many paths from an LED, and modal dispersion limits distance and speed, making it suitable for short runs inside buildings. Fibre offers the highest speed and bandwidth, the longest distance, and immunity to electromagnetic interference because it carries light, not electricity. Its drawbacks are fragility, costly and skilled splicing/termination. Coax is tougher and moderately priced but far behind fibre in speed and distance, so fibre is chosen for long, fast links and coax for TV/CCTV-type work."
+    "Coaxial cable looks like a TV dish wire: copper in the middle, shielding around it. Less noise gets in, and it reaches farther than twisted pair.",
+    "Optical fibre is different: light travels, not electricity. Light bounces inside a thin glass thread by total internal reflection, again and again.",
+    "Fibre is the fastest and reaches farthest — continents are joined under the sea by fibre. It costs more, but it is the backbone of the internet."
    ],
    "mcqs": [
     {
@@ -1719,7 +1775,21 @@
     }
    ],
    "title_bn": "কো-অ্যাক্সিয়াল ও অপটিক্যাল ফাইবার",
-   "title_en": "Coaxial Cable and Optical Fibre"
+   "title_en": "Coaxial Cable and Optical Fibre",
+   "visual_caption_bn": "তামার তার বনাম আলোর সুতো",
+   "visual_caption_en": "Copper wire versus a thread of light",
+   "visual_steps_bn": [
+    "সংকেত তৈরি হয়",
+    "ঢাকনা নয়েজ আটকায়",
+    "আলো প্রতিফলিত হয়",
+    "দূরে পৌঁছে যায়"
+   ],
+   "visual_steps_en": [
+    "Signal is created",
+    "Shield blocks noise",
+    "Light reflects inside",
+    "Reaches far away"
+   ]
   },
   {
    "cqs": [
@@ -1821,16 +1891,16 @@
    ],
    "examples": [
     {
-     "bn": "টিভির রিমোট চাপলে ইনফ্রারেড সিগন্যাল সরলরেখায় টিভিতে পৌঁছায়; মাঝখানে বই ধরলে কাজ করে না।",
-     "en": "Pressing a TV remote sends an infrared signal in a straight line to the TV; holding a book in between stops it working."
+     "bn": "FM রেডিও: রেডিও তরঙ্গ ঘরের ভেতরেও পৌঁছায়।",
+     "en": "FM radio: radio waves reach inside the house."
     },
     {
-     "bn": "স্যাটেলাইট টিভির ডিশ আকাশের স্যাটেলাইটের দিকে নির্দিষ্ট কোণে বসানো হয়, কারণ মাইক্রোওয়েভ সিগন্যাল দিকনির্দেশক।",
-     "en": "A satellite TV dish is aimed at a fixed angle towards the satellite because the microwave signal is directional."
+     "bn": "দুই পাহাড়ের টাওয়ারে মাইক্রোওয়েভ লিংক: সোজা লাইন লাগে।",
+     "en": "Microwave link between hill towers: needs a straight line."
     },
     {
-     "bn": "বাসার Wi-Fi রাউটার 2.4/5 GHz মাইক্রোওয়েভ ব্যান্ডে কাজ করে; দেয়াল বেশি হলে সিগন্যাল দুর্বল হয়ে যায়।",
-     "en": "A home Wi-Fi router works in the 2.4/5 GHz microwave bands; many walls weaken its signal."
+     "bn": "টিভির রিমোট: ইনফ্রারেড, সামনে হাত রাখলেই কাজ বন্ধ।",
+     "en": "TV remote: infrared — a hand in front stops it."
     }
    ],
    "id": "ch2-t6",
@@ -1850,15 +1920,15 @@
     "Wireless has more interference and security risk than wired media."
    ],
    "lecture_bn": [
-    "ওয়্যারলেস মাধ্যমে ক্যাবল ছাড়াই তড়িৎচুম্বকীয় তরঙ্গের মাধ্যমে ডেটা যায়। তরঙ্গের কম্পাঙ্ক যত বাড়ে, তরঙ্গদৈর্ঘ্য তত কমে এবং আচরণ বদলে যায়: কম কম্পাঙ্কের তরঙ্গ বাধা পেরিয়ে চারদিকে ছড়ায়, বেশি কম্পাঙ্কের তরঙ্গ প্রায় সরলরেখায় যায়। পাঠ্যবইয়ের আনুমানিক বিভাজনে রেডিও তরঙ্গ প্রায় 10 kHz–1 GHz, মাইক্রোওয়েভ প্রায় 1 GHz–300 GHz এবং ইনফ্রারেড প্রায় 300 GHz–400 THz।",
-    "রেডিও তরঙ্গ সবদিকে ছড়িয়ে পড়ে (omnidirectional) এবং দেয়ালের মতো বাধা অনেকটা ভেদ করতে পারে, তাই রেডিও-টিভি সম্প্রচার ও মোবাইল যোগাযোগে এটি ব্যবহৃত হয়। তবে ব্যান্ডউইথ তুলনামূলক কম এবং একই কম্পাঙ্ক অনেকে ব্যবহার করলে ব্যাঘাত ও নিরাপত্তা ঝুঁকি বাড়ে। অ্যান্টেনা দিয়ে এই তরঙ্গ পাঠানো ও গ্রহণ করা হয়।",
-    "মাইক্রোওয়েভের কম্পাঙ্ক বেশি বলে এটি প্রায় সরলরেখায় চলে এবং দিকনির্দেশক অ্যান্টেনা/ডিশ দিয়ে নির্দিষ্ট দিকে পাঠানো যায়। এজন্য প্রেরক ও গ্রাহকের মধ্যে সরাসরি দৃষ্টিসীমা (line of sight) থাকা দরকার; পাহাড় বা ভবন মাঝখানে থাকলে সিগন্যাল বাধা পায়। টেরেস্ট্রিয়াল মাইক্রোওয়েভ লিংক, স্যাটেলাইট যোগাযোগ, Wi-Fi (2.4/5 GHz) ও ব্লুটুথে মাইক্রোওয়েভ ব্যান্ড ব্যবহৃত হয়। বৃষ্টি ও কুয়াশায় উচ্চ কম্পাঙ্কের সিগন্যাল দুর্বল হতে পারে।",
-    "ইনফ্রারেড তরঙ্গের কম্পাঙ্ক আরও বেশি, কিন্তু এটি অস্বচ্ছ বস্তু ভেদ করতে পারে না এবং দূরত্বও খুব কম—সাধারণত কয়েক মিটার। টিভির রিমোট, পুরনো মোবাইলের IrDA ও কিছু সেন্সরে এটি ব্যবহৃত হয়। সরাসরি দৃষ্টিসীমা লাগলেও এর সুবিধা হলো পাশের ঘরে সিগন্যাল যায় না বলে ব্যাঘাত ও অননুমোদিত প্রবেশ কম। সব মিলিয়ে দূরত্ব, গতি, বাধা ও নিরাপত্তার প্রয়োজন অনুযায়ী মাধ্যম বেছে নিতে হয়।"
+    "তার ছাড়া ডেটা পাঠানো মানে বাতাসে তরঙ্গ পাঠানো। তিনটি পরিচিত তরঙ্গ: রেডিও, মাইক্রোওয়েভ আর ইনফ্রারেড। কোনটা কতদূর যায়, সেটাই মূল পার্থক্য।",
+    "রেডিও তরঙ্গ সব দিকেই ছড়িয়ে যায়, দেয়ালও পার হয়। তাই রেডিও, টিভি আর মোবাইলে এটা কাজ করে। মাইক্রোওয়েভ সোজা লাইনে যায়, তাই দুই টাওয়ারের মাঝে মুখোমুখি থাকতে হয়; দূরত্ব বেশি হলে মাঝে রিপিটার লাগে।",
+    "ইনফ্রারেড সবচেয়ে ছোট দূরত্বের — টিভির রিমোটের মতো। সামনে কিছু থাকলেই আটকে যায়, দেয়াল পার হতে পারে না।",
+    "মনে রাখো: রেডিও সবদিকে ছড়ায়, মাইক্রোওয়েভ সোজা লাইনে যায়, ইনফ্রারেড সামনে বাধা পেলেই থামে।"
    ],
    "lecture_en": [
-    "Wireless media send data through electromagnetic waves without cables. As frequency rises, wavelength falls and behaviour changes: low-frequency waves spread around obstacles, while high-frequency waves travel almost in straight lines. In the textbook's approximate division, radio waves are about 10 kHz–1 GHz, microwaves about 1 GHz–300 GHz, and infrared about 300 GHz–400 THz.",
-    "Radio waves spread in all directions (omnidirectional) and can pass through obstacles such as walls to a good extent, so they are used for radio/TV broadcasting and mobile communication, sent and received with antennas. Their bandwidth is relatively low, and shared frequencies bring interference and security risks.",
-    "Microwaves, with higher frequency, travel nearly in straight lines and can be aimed with directional antennas/dishes, so a clear line of sight between sender and receiver is needed; hills or buildings block the signal. Terrestrial microwave links, satellite communication, Wi-Fi (2.4/5 GHz) and Bluetooth use microwave bands. Rain and fog can weaken high-frequency signals. Infrared has even higher frequency but cannot pass through opaque objects and works over only a few metres, as in TV remotes, older IrDA phone links and some sensors. It needs line of sight, but signals staying within a room reduce interference and unauthorised access. The right medium depends on distance, speed, obstacles and security needs."
+    "Wireless means sending waves through the air: radio, microwave and infrared. The main difference is how far each one goes.",
+    "Radio waves spread in all directions and pass through walls — radio, TV and mobile use them. Microwaves travel in a straight line, so towers must face each other, with repeaters for long distances.",
+    "Infrared is the shortest range, like a TV remote. Anything in front blocks it; it cannot pass walls."
    ],
    "mcqs": [
     {
@@ -2063,7 +2133,21 @@
     }
    ],
    "title_bn": "ওয়্যারলেস মাধ্যম: রেডিও, মাইক্রোওয়েভ, ইনফ্রারেড",
-   "title_en": "Wireless Media: Radio, Microwave and Infrared"
+   "title_en": "Wireless Media: Radio, Microwave and Infrared",
+   "visual_caption_bn": "তরঙ্গ যত ছোট, দূরত্ব তত কম",
+   "visual_caption_en": "Shorter wave, shorter reach",
+   "visual_steps_bn": [
+    "তরঙ্গ ছাড়া হয়",
+    "বাতাসে ছড়িয়ে যায়",
+    "দেয়াল পার হয় কি?",
+    "গ্রাহক ধরে নেয়"
+   ],
+   "visual_steps_en": [
+    "Wave is sent",
+    "Spreads through air",
+    "Passes walls?",
+    "Receiver catches it"
+   ]
   },
   {
    "cqs": [
@@ -2165,16 +2249,16 @@
    ],
    "examples": [
     {
-     "bn": "কানে ব্লুটুথ ইয়ারবাড লাগিয়ে মোবাইল থেকে গান শোনা—দূরত্ব মাত্র কয়েক মিটার, তাই PAN প্রযুক্তিই যথেষ্ট।",
-     "en": "Listening to music from a phone on Bluetooth earbuds — only a few metres apart, so PAN technology is enough."
+     "bn": "ওয়্যারলেস হেডফোন: ব্লুটুথ, পকেটের মোবাইলের সাথে জোড়া।",
+     "en": "Wireless headphones: Bluetooth paired with the phone."
     },
     {
-     "bn": "বাসার রাউটার থেকে সব ঘরে ল্যাপটপ ও মোবাইলে ইন্টারনেট পাওয়া Wi-Fi LAN-এর উদাহরণ।",
-     "en": "Getting internet on laptops and phones in every room from a home router is an example of a Wi-Fi LAN."
+     "bn": "বাসার রাউটার: Wi-Fi দিয়ে সব ঘরে ইন্টারনেট।",
+     "en": "Home router: Wi-Fi internet in every room."
     },
     {
-     "bn": "প্রত্যন্ত এলাকায় তার না টেনে একটি টাওয়ার থেকে কয়েক কিলোমিটার জুড়ে ব্রডব্যান্ড দেওয়া WiMAX MAN-এর কাজ।",
-     "en": "Providing broadband over several kilometres from one tower without cables in a remote area is the job of a WiMAX MAN."
+     "bn": "গ্রামে তার ছাড়া ইন্টারনেট: WiMAX টাওয়ার থেকে আসতে পারে।",
+     "en": "Village internet without cables: can come by WiMAX."
     }
    ],
    "id": "ch2-t7",
@@ -2194,15 +2278,15 @@
     "Pairing is the process of creating a secure link between two Bluetooth devices."
    ],
    "lecture_bn": [
-    "তার ছাড়া কাছাকাছি ডিভাইসের মধ্যে ডেটা পাঠানোর মূল কৌশল হলো রেডিও তরঙ্গ। পাঠানো ডিভাইস ডেটাকে রেডিও সিগন্যালে বদলে বাতাসে ছড়িয়ে দেয়, আর গ্রহণকারী ডিভাইস সেই সিগন্যাল ধরে আবার ডেটায় ফিরিয়ে আনে। দূরত্ব যত বাড়ে, সিগন্যাল তত দুর্বল হয়; তাই কত দূর পর্যন্ত, কত গতিতে এবং কতজন ব্যবহারকারী একসঙ্গে কাজ করবে—এই তিনটি প্রশ্নের উত্তর অনুযায়ী আলাদা আলাদা প্রযুক্তি তৈরি হয়েছে। ব্লুটুথ সবচেয়ে ছোট এলাকার জন্য, Wi-Fi মাঝারি এলাকার জন্য, আর WiMAX সবচেয়ে বড় এলাকার জন্য।",
-    "ব্লুটুথ (IEEE 802.15) ব্যক্তিগত এলাকার নেটওয়ার্ক বা PAN-এর প্রযুক্তি। এটি প্রায় ১০ মিটার পর্যন্ত কাজ করে এবং গতি তুলনামূলক কম, সাধারণত কয়েক Mbps পর্যন্ত। দুটি ডিভাইস প্রথমে একে অপরকে খুঁজে পেয়ারিং করে, তারপর নিরাপদ সংযোগে ডেটা আদান-প্রদান করে। কম শক্তি খরচ হয় বলে হেডফোন, কীবোর্ড, মাউস, স্মার্টওয়াচের মতো ব্যাটারিচালিত ছোট ডিভাইসে ব্লুটুথ আদর্শ।",
-    "Wi-Fi (IEEE 802.11) স্থানীয় এলাকার নেটওয়ার্ক বা LAN-এর বেতার রূপ। এখানে একটি অ্যাক্সেস পয়েন্ট বা রাউটার কেন্দ্র হিসেবে কাজ করে; ল্যাপটপ ও মোবাইল সেই রাউটারের সঙ্গে যুক্ত হয়ে ইন্টারনেট ও পরস্পরের মধ্যে ডেটা পায়। সাধারণত প্রায় ১০০ মিটার পর্যন্ত এলাকায় কাজ করে এবং গতি ব্লুটুথের চেয়ে অনেক বেশি, শত শত Mbps পর্যন্ত হতে পারে। বাসা, স্কুল ও অফিসে Wi-Fi সবচেয়ে বেশি ব্যবহৃত হয়।",
-    "WiMAX (IEEE 802.16) মহানগর এলাকার নেটওয়ার্ক বা MAN-এর প্রযুক্তি। একটি WiMAX বেস স্টেশন কয়েক কিলোমিটার, এমনকি প্রায় ৫০ কিলোমিটার পর্যন্ত এলাকায় ব্রডব্যান্ড সেবা দিতে পারে, যেখানে তার টানা কঠিন। তাই মনে রাখো: PAN মানেই ব্লুটুথ (802.15), LAN মানেই Wi-Fi (802.11), MAN মানেই WiMAX (802.16)। দূরত্ব বাড়ার সঙ্গে সঙ্গে এলাকা ও ব্যবহারকারীর সংখ্যাও বাড়ে।"
+    "তিনটি ওয়্যারলেস প্রযুক্তি, তিনটি আকারের এলাকা। ব্লুটুথ ছোট্ট এলাকার জন্য — হেডফোন, মাউস, কিবোর্ড। দূরত্ব মাত্র প্রায় 10 মিটার, কিন্তু বিদ্যুৎ খরচ খুব কম।",
+    "Wi-Fi হলো বাসা-অফিসের এলাকা, প্রায় 100 মিটার। রাউটার থেকে ল্যাপটপ-মোবাইলে ইন্টারনেট পৌঁছে দেয় এটাই।",
+    "WiMAX সবচেয়ে বড় এলাকা জুড়ে — পুরো শহর পর্যন্ত। যেখানে তার পৌঁছানো কঠিন, সেখানে WiMAX দিয়ে ইন্টারনেট দেওয়া যায়। মনে রাখো: ব্লুটুথ < Wi-Fi < WiMAX, দূরত্বের হিসাবে।",
+    "পরীক্ষায় প্রায়ই দূরত্বের তুলনা আসে — ব্লুটুথ সবচেয়ে কম, WiMAX সবচেয়ে বেশি, এটা মনে রাখলেই অনেক প্রশ্ন সহজ।"
    ],
    "lecture_en": [
-    "Wireless communication works by turning data into radio signals, sending them through the air, and converting them back into data at the receiver. Because signals weaken with distance, different technologies were designed for different ranges: Bluetooth for a very small personal area, Wi-Fi for a local area, and WiMAX for a metropolitan area.",
-    "Bluetooth (IEEE 802.15) serves a Personal Area Network (PAN) over about 10 metres at a few Mbps. Devices first discover and pair with each other, then exchange data over a secure link. Its low power use suits earbuds, keyboards, mice and smartwatches. Wi-Fi (IEEE 802.11) is the wireless form of a Local Area Network (LAN): an access point or router acts as the centre, covering roughly 100 metres at speeds of hundreds of Mbps, as in homes, schools and offices.",
-    "WiMAX (IEEE 802.16) serves a Metropolitan Area Network (MAN). One base station can provide broadband over several kilometres, up to about 50 km, where laying cables is difficult. Remember the pairing: PAN–Bluetooth (802.15), LAN–Wi-Fi (802.11), MAN–WiMAX (802.16)."
+    "Three wireless technologies, three sizes of area. Bluetooth is for tiny areas — headphones, mouse, keyboard — about 10 metres, using very little power.",
+    "Wi-Fi covers a home or office, about 100 metres, carrying internet from the router to laptops and phones.",
+    "WiMAX covers the biggest area, up to a whole city, where cables are hard to lay. Remember the order: Bluetooth < Wi-Fi < WiMAX."
    ],
    "mcqs": [
     {
@@ -2407,7 +2491,21 @@
     }
    ],
    "title_bn": "ব্লুটুথ, Wi-Fi ও WiMAX",
-   "title_en": "Bluetooth, Wi-Fi and WiMAX"
+   "title_en": "Bluetooth, Wi-Fi and WiMAX",
+   "visual_caption_bn": "ছোট এলাকা থেকে পুরো শহর",
+   "visual_caption_en": "From a small area to a whole city",
+   "visual_steps_bn": [
+    "ব্লুটুথ: 10 মিটার",
+    "Wi-Fi: বাসা-অফিস",
+    "WiMAX: শহরজুড়ে",
+    "কাজ অনুযায়ী বাছাই"
+   ],
+   "visual_steps_en": [
+    "Bluetooth: 10 metres",
+    "Wi-Fi: home and office",
+    "WiMAX: city-wide",
+    "Choose by the job"
+   ]
   },
   {
    "cqs": [
@@ -2509,16 +2607,16 @@
    ],
    "examples": [
     {
-     "bn": "বাসে যাওয়ার সময় কথা বলতে বলতে এলাকা বদলালেও কল কাটে না—হ্যান্ডওভারের কারণে সংযোগ নতুন BTS-এ চলে যায়।",
-     "en": "A call does not drop while travelling by bus across areas — handover moves the connection to a new BTS."
+     "bn": "2G ফোনে SMS যেত, কিন্তু ভিডিও কল হতো না।",
+     "en": "2G phones could SMS, but not video call."
     },
     {
-     "bn": "2G যুগে SMS ছিল প্রধান বার্তা সেবা; 4G আসার পর মোবাইলে HD ভিডিও দেখা সাধারণ হয়ে গেল।",
-     "en": "SMS was the main messaging service in the 2G era; after 4G, watching HD video on phones became common."
+     "bn": "4G-তে বাসে বসে HD ভিডিও দেখা যায়।",
+     "en": "On 4G you can watch HD video on a bus."
     },
     {
-     "bn": "ঘনবসতি এলাকায় ছোট ছোট সেল বসালে একই ফ্রিকোয়েন্সি বারবার ব্যবহার করে বেশি ব্যবহারকারীকে সেবা দেওয়া যায়।",
-     "en": "Small cells in a dense area reuse the same frequency repeatedly to serve more users."
+     "bn": "রাস্তায় হাঁটতে হাঁটতে কথা বললেও কল কাটে না: হ্যান্ডওভার।",
+     "en": "Talking while walking, call stays: handover."
     }
    ],
    "id": "ch2-t8",
@@ -2538,15 +2636,15 @@
     "Call path: phone → BTS → BSC → MSC."
    ],
    "lecture_bn": [
-    "মোবাইল নেটওয়ার্কের মূল কৌশল হলো পুরো এলাকাকে অনেক ছোট ছোট কোষ বা সেলে ভাগ করা। প্রতিটি সেলের কেন্দ্রে একটি বেস স্টেশন বা BTS (Base Transceiver Station) থাকে, যার অ্যান্টেনা ওই সেলের মোবাইলগুলোর সঙ্গে রেডিও তরঙ্গে কথা বলে। এলাকা ছোট ছোট সেলে ভাগ করায় একই ফ্রিকোয়েন্সি দূরের অন্য সেলে আবার ব্যবহার করা যায়, ফলে একসঙ্গে অনেক ব্যবহারকারী সেবা পায়। তুমি হাঁটতে হাঁটতে এক সেল থেকে অন্য সেলে গেলে সংযোগ না কেটে নতুন BTS-এর কাছে হস্তান্তর হয়—এটাই হ্যান্ডওভার।",
-    "ব্যবস্থাপনার কাজ ভাগ করা থাকে। BTS শুধু রেডিও সংযোগের কাজ করে। কয়েকটি BTS-কে নিয়ন্ত্রণ করে BSC (Base Station Controller), যা চ্যানেল বণ্টন ও হ্যান্ডওভারের সিদ্ধান্ত নেয়। সব BSC-এর উপরে থাকে MSC (Mobile Switching Center), যা কল কোথায় যাবে তা ঠিক করে, অন্য নেটওয়ার্কের সঙ্গে সংযোগ দেয় এবং ব্যবহারকারীর তথ্য যাচাই করে। অর্থাৎ মোবাইল → BTS → BSC → MSC—এই পথে কল এগিয়ে যায়।",
-    "প্রজন্ম অনুযায়ী সেবা বদলেছে। 1G ছিল অ্যানালগ, শুধু ভয়েস কল। 2G-তে ডিজিটাল পদ্ধতি এলো, সঙ্গে SMS ও কম গতির ডেটা (GPRS/EDGE)। 3G-তে মোবাইল ইন্টারনেট ও ভিডিও কলের মতো সেবা চালু হলো। 4G (LTE) উচ্চগতির ব্রডব্যান্ড দিল, যাতে HD ভিডিও ও অনলাইন ক্লাস সহজ হলো। 5G আরও বেশি গতি, খুব কম বিলম্ব (latency) এবং একসঙ্গে বিপুল সংখ্যক ডিভাইস যুক্ত করার ক্ষমতা এনেছে, যা IoT ও স্মার্ট সেবার ভিত্তি।",
-    "লক্ষ্য করো, প্রতিটি প্রজন্মে শুধু গতি বাড়েনি, সেবার ধরনও বদলেছে: ভয়েস থেকে SMS, তারপর ইন্টারনেট, তারপর ব্রডব্যান্ড, এখন কম বিলম্বের বিশাল সংযোগ। পরীক্ষায় প্রজন্মের বৈশিষ্ট্য, সেল ধারণা, BTS/BSC/MSC-এর ভূমিকা এবং হ্যান্ডওভার—এই চারটি বিষয় সবচেয়ে গুরুত্বপূর্ণ।"
+    "মোবাইল নেটওয়ার্ক প্রজন্মে প্রজন্মে বদলেছে। 1G-তে শুধু কথা, 2G-তে কথা আর SMS, 3G-তে ইন্টারনেট এলো, 4G-তে দ্রুত ভিডিও, আর 5G-তে গতি আরও অনেক বেশি, দেরি প্রায় নেই বললেই চলে।",
+    "ফোনের সংকেত প্রথমে কাছের টাওয়ারে যায়, যাকে বলে BTS। কয়েকটি BTS দেখে BSC, আর পুরো এলাকার কল জোড়া লাগায় MSC। সহজ করে: BTS দরজা, BSC তত্ত্বাবধায়ক, MSC কেন্দ্রীয় অফিস।",
+    "তুমি হাঁটতে হাঁটতে এক টাওয়ার থেকে আরেক টাওয়ারে গেলেও কল কাটে না — এই হস্তান্তরকে বলে হ্যান্ডওভার।",
+    "প্রজন্ম বাড়ার সাথে গতি বেড়েছে আর নতুন সেবা এসেছে — এই ধারাটা মনে রাখলেই 1G থেকে 5G-এর প্রশ্ন সহজ।"
    ],
    "lecture_en": [
-    "A mobile network divides the whole area into many small cells. At the centre of each cell a Base Transceiver Station (BTS) talks to phones in that cell by radio. Splitting the area into cells lets the same frequency be reused in a distant cell, so many users can be served at once. When you move from one cell to another, the connection is handed over to the new BTS without dropping — this is handover.",
-    "Management is layered. The BTS handles only the radio link. A Base Station Controller (BSC) controls several BTSs, allocating channels and deciding handovers. Above the BSCs sits the Mobile Switching Center (MSC), which routes calls, connects to other networks and verifies subscribers. So a call travels: phone → BTS → BSC → MSC.",
-    "Each generation changed the service. 1G was analogue voice only. 2G went digital with SMS and low-speed data (GPRS/EDGE). 3G brought mobile internet and video calls. 4G (LTE) gave high-speed broadband for HD video and online classes. 5G adds much higher speed, very low latency and connection for a huge number of devices, supporting IoT and smart services."
+    "Mobile networks changed generation by generation: 1G voice only, 2G voice and SMS, 3G brought internet, 4G fast video, and 5G much faster with almost no delay.",
+    "Your phone first talks to the nearest tower, the BTS. A BSC looks after several BTS units, and the MSC connects calls across the area. Simply: BTS is the door, BSC the supervisor, MSC the central office.",
+    "Walking from one tower to another without dropping the call is called handover."
    ],
    "mcqs": [
     {
@@ -2751,7 +2849,21 @@
     }
    ],
    "title_bn": "মোবাইল যোগাযোগ: প্রজন্ম 1G–5G",
-   "title_en": "Mobile Communication: Generations 1G–5G"
+   "title_en": "Mobile Communication: Generations 1G–5G",
+   "visual_caption_bn": "ফোন থেকে টাওয়ার, টাওয়ার থেকে কেন্দ্রে",
+   "visual_caption_en": "Phone to tower, tower to the centre",
+   "visual_steps_bn": [
+    "ফোন সংকেত পাঠায়",
+    "BTS ধরে নেয়",
+    "BSC তত্ত্বাবধান করে",
+    "MSC কল জোড়ে"
+   ],
+   "visual_steps_en": [
+    "Phone sends signal",
+    "BTS receives it",
+    "BSC supervises",
+    "MSC connects the call"
+   ]
   },
   {
    "cqs": [
@@ -2853,16 +2965,16 @@
    ],
    "examples": [
     {
-     "bn": "বাসার ডিশ অ্যান্টেনা দিয়ে স্যাটেলাইট টিভি চ্যানেল দেখা ডাউনলিংকের উদাহরণ।",
-     "en": "Watching satellite TV channels with a home dish antenna is an example of a downlink."
+     "bn": "জাহাজ থেকে ইন্টারনেট: স্যাটেলাইট ছাড়া উপায় নেই।",
+     "en": "Internet from a ship: only satellite works."
     },
     {
-     "bn": "সমুদ্রে জাহাজ বা পাহাড়ি এলাকায় তারের সংযোগ না থাকলেও স্যাটেলাইট ফোনে যোগাযোগ করা যায়।",
-     "en": "Ships at sea or people in hilly areas can communicate by satellite phone without cable connections."
+     "bn": "ডিশ টিভি: স্যাটেলাইট থেকে সরাসরি ছবি আসে।",
+     "en": "Dish TV: pictures come straight from satellite."
     },
     {
-     "bn": "ব্যাংকের প্রত্যন্ত শাখা VSAT ডিশের মাধ্যমে প্রধান কার্যালয়ের নেটওয়ার্কের সঙ্গে যুক্ত থাকে।",
-     "en": "A remote bank branch stays linked to the head office network through a VSAT dish."
+     "bn": "মোবাইলে লোকেশন: GPS স্যাটেলাইট বলে দেয় তুমি কোথায়।",
+     "en": "Phone location: GPS satellites say where you are."
     }
    ],
    "id": "ch2-t9",
@@ -2882,15 +2994,15 @@
     "LEO is low orbit with low delay but needs many satellites; MEO is medium height, e.g. GPS."
    ],
    "lecture_bn": [
-    "স্যাটেলাইট যোগাযোগের মূল কৌশল হলো আকাশে একটি কৃত্রিম উপগ্রহকে রিলে স্টেশন হিসেবে ব্যবহার করা। মাটির স্টেশন থেকে সিগন্যাল উপরের দিকে পাঠানো হয়—এটাই আপলিংক। উপগ্রহের ভেতরের ট্রান্সপন্ডার সেই সিগন্যাল গ্রহণ করে, শক্তি বাড়িয়ে এবং ফ্রিকোয়েন্সি বদলে আবার মাটির দিকে পাঠিয়ে দেয়—এটাই ডাউনলিংক। এভাবে পাহাড়, সমুদ্র বা দূরবর্তী এলাকা পেরিয়ে বিশাল দূরত্বে যোগাযোগ সম্ভব হয়, যেখানে তার টানা অসম্ভব।",
-    "উপগ্রহ কোন কক্ষপথে আছে তার উপর সেবা নির্ভর করে। GEO উপগ্রহ প্রায় ৩৬,০০০ কিমি উঁচুতে পৃথিবীর ঘূর্ণনের সঙ্গে তাল মিলিয়ে থাকে, ফলে মাটি থেকে স্থির মনে হয়; একটি GEO উপগ্রহ পৃথিবীর প্রায় এক-তৃতীয়াংশ এলাকা ঢেকে রাখে। MEO মাঝারি উচ্চতায় থাকে, যেমন GPS উপগ্রহ। LEO নিচু কক্ষপথে (কয়েক শত থেকে প্রায় ২,০০০ কিমি) দ্রুত ঘোরে; দূরত্ব কম বলে বিলম্ব কম, কিন্তু পুরো পৃথিবী ঢাকতে অনেক উপগ্রহ লাগে।",
-    "দূরত্ব বেশি বলে GEO যোগাযোগে সিগন্যাল যেতে-আসতে সময় লাগে; এই বিলম্ব বা delay কথোপকথনে টের পাওয়া যায়। তবু টেলিভিশন সম্প্রচার, আবহাওয়ার তথ্য, দূরবর্তী এলাকায় ইন্টারনেট ও জরুরি যোগাযোগে স্যাটেলাইট অপরিহার্য। VSAT হলো ছোট ডিশ অ্যান্টেনাভিত্তিক মাটির স্টেশন, যা ব্যাংক, অফিস বা প্রত্যন্ত শাখাকে কেন্দ্রীয় নেটওয়ার্কের সঙ্গে যুক্ত করে।",
-    "মনে রাখো: আপলিংক মাটি থেকে উপগ্রহে, ডাউনলিংক উপগ্রহ থেকে মাটিতে, আর মাঝখানে ট্রান্সপন্ডার সিগন্যালকে শক্তিশালী করে ফেরত পাঠায়। GEO স্থির ও বিস্তৃত কভারেজ দেয় কিন্তু বিলম্ব বেশি; LEO-তে বিলম্ব কম কিন্তু অনেক উপগ্রহ প্রয়োজন।"
+    "স্যাটেলাইট যোগাযোগ মানে আকাশে থাকা কৃত্রিম উপগ্রহকে মাঝখানে রেখে ডেটা পাঠানো। মাটির স্টেশন সংকেত উপরে পাঠায় (আপলিংক), স্যাটেলাইট সেটা অন্য জায়গায় নামিয়ে দেয় (ডাউনলিংক)।",
+    "সুবিধা হলো বিশাল এলাকা — সমুদ্র, পাহাড়, মরুভূমি যেখানে তার বা টাওয়ার নেই, সেখানেও পৌঁছানো যায়। আবহাওয়ার খবর আর GPS-ও স্যাটেলাইটের কাজ।",
+    "অসুবিধা হলো দেরি। সংকেতকে অনেক দূর উঠে নামতে হয় বলে একটু সময় লাগে। তাই লাইভ কথায় সামান্য বিরতি টের পাওয়া যায়।",
+    "তাই যেখানে তার বা টাওয়ার পৌঁছায় না, সেখানে স্যাটেলাইটই একমাত্র ভরসা — দেরি থাকলেও যোগাযোগ হয়।"
    ],
    "lecture_en": [
-    "Satellite communication uses an artificial satellite in the sky as a relay station. A ground station sends a signal upward — the uplink. Inside the satellite, a transponder receives it, amplifies it, changes its frequency and sends it back to Earth — the downlink. This crosses mountains, seas and remote areas over huge distances where cables cannot go.",
-    "The orbit decides the service. A GEO satellite sits about 36,000 km high, moving with Earth's rotation so it appears fixed; one GEO satellite covers about one-third of Earth. MEO satellites are at medium height, such as GPS. LEO satellites orbit low (a few hundred to about 2,000 km) and move fast; the short distance means low delay, but many satellites are needed for full coverage.",
-    "Because GEO distance is large, signals take time to go and return, and this delay is noticeable in conversation. Still, satellites are essential for television broadcast, weather data, remote internet and emergency communication. VSAT is a small dish-based ground station linking banks, offices or remote branches to a central network."
+    "Satellite communication puts an artificial satellite in the sky as the middleman. A ground station sends the signal up (uplink), and the satellite sends it down elsewhere (downlink).",
+    "The advantage is huge coverage — oceans, mountains and deserts with no cables or towers. Weather reports and GPS also use satellites.",
+    "The drawback is delay: the signal travels so far up and down that live talk has a small pause."
    ],
    "mcqs": [
     {
@@ -3095,7 +3207,21 @@
     }
    ],
    "title_bn": "স্যাটেলাইট যোগাযোগ",
-   "title_en": "Satellite Communication"
+   "title_en": "Satellite Communication",
+   "visual_caption_bn": "মাটি থেকে আকাশ, আকাশ থেকে মাটি",
+   "visual_caption_en": "Ground to sky, sky to ground",
+   "visual_steps_bn": [
+    "স্টেশন সংকেত পাঠায়",
+    "আপলিংক উপরে ওঠে",
+    "স্যাটেলাইট ঘুরিয়ে দেয়",
+    "ডাউনলিংক নেমে আসে"
+   ],
+   "visual_steps_en": [
+    "Station sends signal",
+    "Uplink goes up",
+    "Satellite relays it",
+    "Downlink comes down"
+   ]
   },
   {
    "id": "ch2-t10",
@@ -3103,28 +3229,28 @@
    "title_en": "Types of Networks: PAN, LAN, MAN and WAN",
    "importance": 5,
    "lecture_bn": [
-    "নেটওয়ার্ক মানে দুই বা ততোধিক ডিভাইসকে এমনভাবে যুক্ত করা যাতে তারা তথ্য, ফাইল, প্রিন্টার ও ইন্টারনেট ভাগাভাগি করতে পারে। আকার বা দূরত্ব অনুযায়ী নেটওয়ার্ককে ভাগ করা হয়, কারণ দূরত্ব বাড়লে ক্যাবলের খরচ, সিগন্যাল দুর্বল হওয়া, মালিকানা ও ব্যবস্থাপনার জটিলতা সবই বদলে যায়। ছোট এলাকায় নিজের ক্যাবল বসানো সহজ, কিন্তু শহর বা দেশজুড়ে নেটওয়ার্কে অন্য প্রতিষ্ঠানের লাইন ভাড়া নিতে হয়।",
-    "PAN (Personal Area Network) হলো ব্যক্তির চারপাশে খুব ছোট এলাকার নেটওয়ার্ক, সাধারণত প্রায় ১০ মিটারের মধ্যে। মোবাইলের সঙ্গে ব্লুটুথ হেডফোন, স্মার্টওয়াচ বা ল্যাপটপ যুক্ত করা এর উদাহরণ। LAN (Local Area Network) একটি ভবন, স্কুল, অফিস বা ক্যাম্পাসের ভিতরে সীমাবদ্ধ থাকে, সাধারণত কয়েকশ মিটার থেকে প্রায় ১ কিলোমিটার পর্যন্ত। LAN-এর মালিক সাধারণত ওই প্রতিষ্ঠান নিজেই, গতি বেশি এবং ভুলের হার কম।",
-    "MAN (Metropolitan Area Network) একটি শহর বা বড় নগর এলাকা জুড়ে বিস্তৃত, যেমন একটি শহরের সব শাখা অফিস বা ক্যাবল টিভি নেটওয়ার্ক। WAN (Wide Area Network) দেশ বা মহাদেশ জুড়ে বিস্তৃত হয় এবং এতে টেলিফোন লাইন, অপটিক্যাল ফাইবার, স্যাটেলাইট বা ভাড়া করা লাইন ব্যবহৃত হয়। WAN-এর মালিকানা একক প্রতিষ্ঠানের হাতে থাকে না; বিভিন্ন সেবাদাতা প্রতিষ্ঠান মিলে এটি পরিচালনা করে এবং LAN-এর তুলনায় গতি সাধারণত কম ও খরচ বেশি হয়।",
-    "ইন্টারনেট হলো বিশ্বের সবচেয়ে বড় WAN, আরও নির্দিষ্ট করে বললে এটি অসংখ্য LAN, MAN ও WAN-এর আন্তঃসংযোগ, অর্থাৎ 'নেটওয়ার্কের নেটওয়ার্ক'। কোনো প্রতিষ্ঠান একা ইন্টারনেটের মালিক নয়। বাড়ির Wi-Fi LAN রাউটারের মাধ্যমে ISP-এর নেটওয়ার্কে যুক্ত হয়, সেখান থেকে তথ্য দেশ-বিদেশের সার্ভারে পৌঁছায়। তাই পরীক্ষায় দূরত্ব, মালিকানা, গতি ও উদাহরণ—এই চারটি দিক তুলনা করলেই PAN, LAN, MAN, WAN আলাদা করা সহজ হয়।"
+    "নেটওয়ার্কের আকার বুঝতে ঘরের উদাহরণ নাও। PAN হলো তোমার নিজের ছোট্ট জগৎ — মোবাইল, হেডফোন, ঘড়ি। LAN হলো একটা বাড়ি বা অফিসের ভেতরের নেটওয়ার্ক।",
+    "MAN হলো পুরো শহরজুড়ে — যেমন শহরের কেবল টিভি নেটওয়ার্ক। আর WAN হলো দেশ-মহাদেশ জুড়ে; ইন্টারনেট নিজেই সবচেয়ে বড় WAN।",
+    "মনে রাখার সহজ সারি: PAN < LAN < MAN < WAN। এলাকা যত বড়, গতি আর খরচের হিসাব তত জটিল।",
+    "পরীক্ষায় উদাহরণ দিয়ে ধরন চিনতে বলে — এলাকার আকার দেখলেই উত্তর বেরিয়ে আসে।"
    ],
    "lecture_en": [
-    "A network connects two or more devices so that they can share data, files, printers and internet access. Networks are classified by size or distance because distance changes cable cost, signal weakening, ownership and management complexity. Laying your own cable in a small area is easy, but a city-wide or country-wide network must lease lines from other organisations.",
-    "PAN (Personal Area Network) covers a very small area around a person, usually about 10 metres, such as a phone linked to Bluetooth headphones or a smartwatch. LAN (Local Area Network) stays inside a building, school, office or campus, typically up to about 1 kilometre; it is usually owned by that organisation, is fast and has a low error rate. MAN (Metropolitan Area Network) spans a city, while WAN (Wide Area Network) spans a country or continent using telephone lines, optical fibre, satellite or leased lines, with shared ownership and generally lower speed and higher cost than a LAN.",
-    "The internet is the largest WAN in the world, more precisely an interconnection of countless LANs, MANs and WANs — a 'network of networks' owned by no single organisation. A home Wi-Fi LAN connects through a router to an ISP, from where data reaches servers worldwide. Comparing distance, ownership, speed and examples makes the four types easy to distinguish in exams."
+    "Think of rooms to understand network size. PAN is your own small world — phone, headphones, watch. LAN is inside one home or office.",
+    "MAN covers a whole city, like a city cable TV network. WAN spans countries and continents; the internet itself is the biggest WAN.",
+    "Easy order to remember: PAN < LAN < MAN < WAN. Bigger area means trickier speed and cost."
    ],
    "examples": [
     {
-     "bn": "মোবাইলের সঙ্গে ব্লুটুথ ইয়ারবাড ও স্মার্টওয়াচ যুক্ত করা হলো PAN, কারণ দূরত্ব মাত্র কয়েক মিটার।",
-     "en": "Connecting Bluetooth earbuds and a smartwatch to a phone is a PAN because the distance is only a few metres."
+     "bn": "মোবাইল + ব্লুটুথ হেডফোন: PAN।",
+     "en": "Phone + Bluetooth headphones: PAN."
     },
     {
-     "bn": "কলেজের কম্পিউটার ল্যাবের সব কম্পিউটার ও একটি প্রিন্টার একসঙ্গে যুক্ত করা হলো LAN।",
-     "en": "Linking all computers and one printer in a college computer lab is a LAN."
+     "bn": "স্কুলের কম্পিউটার ল্যাব: LAN।",
+     "en": "School computer lab: LAN."
     },
     {
-     "bn": "একটি ব্যাংকের সারা দেশের শাখাগুলো কেন্দ্রীয় সার্ভারের সঙ্গে যুক্ত থাকা হলো WAN, আর ইন্টারনেট তার সবচেয়ে বড় রূপ।",
-     "en": "A bank's branches across the country linked to a central server form a WAN, and the internet is its largest form."
+     "bn": "ইন্টারনেট: সবচেয়ে বড় WAN।",
+     "en": "The internet: the biggest WAN."
     }
    ],
    "key_points_bn": [
@@ -3439,6 +3565,20 @@
      "model_en": "a) Wide Area Network. b) Short distance, strong signal, own medium. c) LAN small/fast/cheap; WAN large/slower/costlier. d) Choose by task: LAN for a lab, WAN for branches, PAN for personal devices — size alone is not quality.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "নিজের ঘর থেকে সারা পৃথিবী",
+   "visual_caption_en": "From your room to the whole world",
+   "visual_steps_bn": [
+    "PAN: নিজের যন্ত্র",
+    "LAN: বাড়ি-অফিস",
+    "MAN: পুরো শহর",
+    "WAN: দেশ-মহাদেশ"
+   ],
+   "visual_steps_en": [
+    "PAN: personal devices",
+    "LAN: home or office",
+    "MAN: whole city",
+    "WAN: countries"
    ]
   },
   {
@@ -3447,28 +3587,28 @@
    "title_en": "Network Topology and Devices",
    "importance": 5,
    "lecture_bn": [
-    "টপোলজি হলো নেটওয়ার্কে কম্পিউটার ও ক্যাবল সাজানোর জ্যামিতিক বিন্যাস। বিন্যাস বদলালে ক্যাবলের পরিমাণ, খরচ, একটি ক্যাবল বা ডিভাইস নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হবে কিনা এবং নতুন কম্পিউটার যোগ করা কত সহজ—সবই বদলে যায়। তাই টপোলজি বাছাই মানে খরচ ও নির্ভরযোগ্যতার মধ্যে ভারসাম্য বাছাই করা।",
-    "বাস টপোলজিতে সব কম্পিউটার একটি মূল ক্যাবলে (ব্যাকবোন) যুক্ত থাকে; ক্যাবল কম লাগে ও খরচ কম, কিন্তু মূল ক্যাবল নষ্ট হলে পুরো নেটওয়ার্ক বন্ধ হয় এবং একসঙ্গে অনেকে পাঠালে সংঘর্ষ (collision) হয়। স্টার টপোলজিতে সব কম্পিউটার কেন্দ্রীয় হাব/সুইচে যুক্ত থাকে; একটি ক্যাবল নষ্ট হলে শুধু ওই কম্পিউটার বিচ্ছিন্ন হয়, কিন্তু কেন্দ্রীয় ডিভাইস নষ্ট হলে সব বন্ধ হয় এবং ক্যাবল বেশি লাগে। রিং টপোলজিতে কম্পিউটারগুলো বৃত্তাকারে যুক্ত থাকে ও তথ্য একদিকে ঘোরে; একটি সংযোগ ভাঙলে নেটওয়ার্ক ব্যাহত হতে পারে।",
-    "মেশ টপোলজিতে প্রতিটি কম্পিউটার অন্য অনেকের সঙ্গে যুক্ত থাকে, ফলে একটি পথ নষ্ট হলেও বিকল্প পথে তথ্য যায়—নির্ভরযোগ্যতা সবচেয়ে বেশি, কিন্তু ক্যাবল ও খরচ সবচেয়ে বেশি, তাই এটি মূলত গুরুত্বপূর্ণ ব্যাকবোনে ব্যবহৃত হয়। ট্রি টপোলজি বাস ও স্টারের মিশ্রণ, যেখানে শাখা-প্রশাখায় নেটওয়ার্ক বাড়ানো যায়। হাইব্রিড টপোলজিতে দুই বা ততোধিক টপোলজি মিলিয়ে প্রয়োজন অনুযায়ী নেটওয়ার্ক গড়া হয়, বড় প্রতিষ্ঠানে এটিই সাধারণ।",
-    "ডিভাইসগুলোর কাজ আলাদা: NIC (Network Interface Card) কম্পিউটারকে নেটওয়ার্কে যুক্ত করে ও প্রতিটি কার্ডের অনন্য MAC অ্যাড্রেস থাকে। হাব সব পোর্টে তথ্য পাঠিয়ে দেয়, কিন্তু সুইচ MAC অ্যাড্রেস দেখে শুধু নির্দিষ্ট কম্পিউটারে পাঠায়—তাই সুইচ দ্রুত ও নিরাপদ। রাউটার ভিন্ন নেটওয়ার্ককে যুক্ত করে IP অ্যাড্রেস দেখে সেরা পথ বেছে নেয়; গেটওয়ে ভিন্ন প্রোটোকলের নেটওয়ার্কের মধ্যে অনুবাদকের কাজ করে। মডেম ডিজিটাল ও অ্যানালগ সিগন্যালের রূপান্তর করে (modulation-demodulation), আর রিপিটার দুর্বল সিগন্যালকে শক্তিশালী করে দূরে পাঠায়, কারণ ক্যাবলে দূরত্ব বাড়লে সিগন্যাল ক্ষীণ হয়ে যায়।"
+    "টপোলজি মানে কম্পিউটারগুলো কীভাবে সাজানো। বাস টপোলজিতে সবাই একটা মূল তারে ঝুলে থাকে — সস্তা, কিন্তু মূল তার কাটলেই সব বন্ধ। রিং-এ সবাই গোল হয়ে জোড়া; একটা নষ্ট হলেও সমস্যা হতে পারে।",
+    "স্টার টপোলজিতে মাঝখানে থাকে সুইচ, সবাই তার সাথে জোড়া। একটা কম্পিউটার নষ্ট হলে বাকিরা চলে — তাই অফিসে এটাই বেশি। মেশ-এ সবাই সবার সাথে জোড়া, সবচেয়ে নিরাপদ কিন্তু তার লাগে অনেক।",
+    "ডিভাইসগুলোও চিনে রাখো: হাব সবাইকে পাঠায়, সুইচ ঠিক যার কাছে যাবে তাকেই পাঠায়, রাউটার এক নেটওয়ার্ক থেকে আরেক নেটওয়ার্কে পথ দেখায়, আর মডেম ইন্টারনেটের লাইনকে কম্পিউটারের ভাষায় বদলে দেয়।",
+    "সহজ করে মনে রাখো: হাব চেঁচিয়ে সবাইকে বলে, সুইচ ফিসফিস করে ঠিক জনকেই বলে।"
    ],
    "lecture_en": [
-    "Topology is the geometric arrangement of computers and cables in a network. Changing the arrangement changes cable quantity, cost, whether one failed cable or device stops the whole network, and how easily new computers can be added. Choosing a topology is therefore balancing cost against reliability.",
-    "In bus topology all computers connect to one main cable (backbone): little cable and low cost, but if the backbone fails the whole network stops and simultaneous sending causes collisions. In star topology all computers connect to a central hub/switch: one failed cable isolates only that computer, but central device failure stops everything and more cable is needed. In ring topology computers form a circle and data travels one way; a broken link can disrupt the network.",
-    "In mesh topology each computer connects to many others, so data can take an alternative path if one fails — highest reliability but also highest cable cost, so it is used mainly for critical backbones. Tree topology mixes bus and star to grow in branches, and hybrid topology combines two or more topologies as needed, common in large organisations. Devices have distinct jobs: a NIC connects a computer to the network and has a unique MAC address. A hub sends data to all ports, while a switch checks the MAC address and sends only to the destination — faster and safer. A router links different networks choosing the best path by IP address; a gateway translates between networks using different protocols. A modem converts digital and analog signals (modulation-demodulation), and a repeater strengthens a weakened signal for longer distance, since signals fade along cables."
+    "Topology means how computers are arranged. In bus topology all hang on one main cable — cheap, but if it breaks, everything stops. In ring they form a circle.",
+    "In star topology a switch sits in the middle and everyone connects to it; one broken computer does not stop the rest, so offices love it. Mesh connects everyone to everyone — safest, but needs lots of cable.",
+    "Know the devices too: a hub sends to everyone, a switch sends only to the right one, a router guides between networks, and a modem translates the internet line for the computer."
    ],
    "examples": [
     {
-     "bn": "ল্যাবের সব কম্পিউটার মাঝখানের একটি সুইচে যুক্ত থাকলে তা স্টার টপোলজি; একটি ক্যাবল খুলে গেলেও বাকিরা কাজ করে।",
-     "en": "Lab computers all connected to a central switch form a star topology; one unplugged cable does not stop the rest."
+     "bn": "অফিসের LAN: স্টার টপোলজি, মাঝখানে সুইচ।",
+     "en": "Office LAN: star topology with a switch in the middle."
     },
     {
-     "bn": "বাড়ির রাউটার LAN-কে ISP-এর নেটওয়ার্কের সঙ্গে যুক্ত করে সঠিক পথে তথ্য পাঠায়।",
-     "en": "A home router links the LAN to the ISP network and forwards data along the right path."
+     "bn": "বাসায় ইন্টারনেট: মডেম + রাউটার একসাথে কাজ করে।",
+     "en": "Home internet: modem and router work together."
     },
     {
-     "bn": "লম্বা ক্যাবলে সিগন্যাল দুর্বল হয়ে গেলে মাঝপথে রিপিটার বসিয়ে তা আবার শক্তিশালী করা হয়।",
-     "en": "When a signal weakens over a long cable, a repeater in between strengthens it again."
+     "bn": "একটা কম্পিউটার বন্ধ হলেও বাকিরা চলে: স্টারের সুবিধা।",
+     "en": "One computer off, others still work: star advantage."
     }
    ],
    "key_points_bn": [
@@ -3783,6 +3923,20 @@
      "model_en": "a) A mixture of topologies. b) Easy management and fault isolation. c) Star+ring+mesh makes it hybrid. d) No; cost-reliability needs differ by place, so hybrid is practical.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "কম্পিউটার সাজানোর ধরনই টপোলজি",
+   "visual_caption_en": "Topology is how computers are arranged",
+   "visual_steps_bn": [
+    "কম্পিউটারগুলো সাজে",
+    "সুইচ মাঝখানে থাকে",
+    "ডেটা ঠিক পথে যায়",
+    "রাউটার বাইরে পাঠায়"
+   ],
+   "visual_steps_en": [
+    "Computers are arranged",
+    "Switch sits in middle",
+    "Data takes right path",
+    "Router sends it out"
    ]
   },
   {
@@ -3791,28 +3945,28 @@
    "title_en": "OSI Model and Cloud Computing",
    "importance": 4,
    "lecture_bn": [
-    "OSI (Open Systems Interconnection) মডেল হলো নেটওয়ার্কে তথ্য পাঠানোর কাজকে ৭টি স্তরে ভাগ করে বোঝার একটি কাঠামো। স্তরে ভাগ করার সুবিধা হলো প্রতিটি স্তর নিজের কাজ করে, ফলে একটি স্তরের প্রযুক্তি বদলালেও অন্য স্তর বদলাতে হয় না এবং সমস্যা কোন স্তরে তা খুঁজে বের করা সহজ হয়। পাঠানোর সময় তথ্য উপর থেকে নিচের স্তরে নামে ও প্রতিটি স্তর নিজের হেডার যোগ করে (encapsulation); পাওয়ার সময় উল্টোভাবে হেডার খুলে মূল তথ্য বের হয়।",
-    "নিচ থেকে উপরে ৭টি স্তর হলো: ১) ফিজিক্যাল—ক্যাবল/তরঙ্গে বিট (0/1) পাঠানো; ২) ডেটা লিংক—MAC অ্যাড্রেস দিয়ে একই নেটওয়ার্কে ফ্রেম পাঠানো ও ভুল শনাক্তকরণ, সুইচ এই স্তরে কাজ করে; ৩) নেটওয়ার্ক—IP অ্যাড্রেস দিয়ে ভিন্ন নেটওয়ার্কে প্যাকেটের পথ নির্ধারণ, রাউটার এই স্তরের; ৪) ট্রান্সপোর্ট—TCP/UDP দিয়ে নির্ভরযোগ্য ও ক্রমানুসারে ডেলিভারি নিশ্চিত করা; ৫) সেশন—দুই পক্ষের সংযোগ/সেশন শুরু, বজায় ও শেষ করা; ৬) প্রেজেন্টেশন—ডেটার ফরম্যাট রূপান্তর, এনক্রিপশন ও কম্প্রেশন; ৭) অ্যাপ্লিকেশন—ব্যবহারকারীর কাছের স্তর, যেখানে HTTP, FTP, SMTP-এর মতো প্রোটোকল কাজ করে। মনে রাখার কৌশল: Please Do Not Throw Sausage Pizza Away (নিচ থেকে উপরে)।",
-    "ক্লাউড কম্পিউটিং মানে নিজের কম্পিউটারে সফটওয়্যার/সার্ভার না রেখে ইন্টারনেটের মাধ্যমে অন্য প্রতিষ্ঠানের সার্ভার থেকে সেবা নেওয়া। সেবার মডেল তিনটি: SaaS (Software as a Service)—তৈরি সফটওয়্যার সরাসরি ব্যবহার, যেমন Gmail, Google Docs; PaaS (Platform as a Service)—অ্যাপ তৈরির প্ল্যাটফর্ম ও টুল ভাড়া নেওয়া, যেমন Google App Engine; IaaS (Infrastructure as a Service)—ভার্চুয়াল সার্ভার, স্টোরেজ ও নেটওয়ার্ক ভাড়া নেওয়া, যেমন Amazon EC2। SaaS-এ নিয়ন্ত্রণ সবচেয়ে কম কিন্তু ঝামেলা সবচেয়ে কম, IaaS-এ নিয়ন্ত্রণ সবচেয়ে বেশি।",
-    "ব্যবহারের ধরন (deployment) অনুযায়ী ক্লাউড চার রকম: পাবলিক (সবার জন্য উন্মুক্ত, যেমন Google Drive), প্রাইভেট (একটি প্রতিষ্ঠানের নিজস্ব), কমিউনিটি (সমজাতীয় প্রতিষ্ঠানগুলোর যৌথ) ও হাইব্রিড (পাবলিক+প্রাইভেটের মিশ্রণ)। সুবিধা হলো যেকোনো জায়গা থেকে অ্যাক্সেস, প্রাথমিক খরচ কম, সহজে বাড়ানো-কমানো (scalability) ও রক্ষণাবেক্ষণের ঝামেলা কম। ঝুঁকি হলো ইন্টারনেট ছাড়া অচল, ডেটার গোপনীয়তা ও নিরাপত্তা অন্যের হাতে থাকা এবং সেবাদাতার উপর নির্ভরতা।"
+    "OSI মডেল হলো নেটওয়ার্ক যোগাযোগের সাত তলা ভবন। ডেটা পাঠানোর সময় উপর থেকে নিচে নামে, প্রতিটি তলায় একটু করে মোড়ক (হেডার) যোগ হয়। পাওয়ার সময় উল্টো — নিচ থেকে উপরে উঠে মোড়ক খুলতে থাকে।",
+    "তলাগুলোর নাম উপর থেকে: অ্যাপ্লিকেশন, প্রেজেন্টেশন, সেশন, ট্রান্সপোর্ট, নেটওয়ার্ক, ডেটা লিংক, ফিজিক্যাল। প্রতিটি তলার আলাদা কাজ — যেমন নেটওয়ার্ক তলা পথ ঠিক করে (IP), ট্রান্সপোর্ট তলা পৌঁছানো নিশ্চিত করে।",
+    "ক্লাউড কম্পিউটিং মানে নিজের কম্পিউটারে না রেখে ইন্টারনেটের সার্ভারে ফাইল আর সফটওয়্যার রাখা। Google Drive-এ ছবি রাখা বা অনলাইনে ডকুমেন্ট লেখা — এগুলোই ক্লাউড। যেকোনো জায়গা থেকে, যেকোনো যন্ত্রে পাওয়া যায়।",
+    "OSI-এর সাত তলার নাম ক্রমে মনে রাখলেই এই টপিকের অর্ধেক প্রশ্ন সহজ হয়ে যায়।"
    ],
    "lecture_en": [
-    "The OSI (Open Systems Interconnection) model divides network communication into 7 layers. Layering lets each layer do its own job, so changing one layer's technology does not require changing others, and faults are easier to locate. When sending, data moves from top to bottom and each layer adds its header (encapsulation); when receiving, headers are removed in reverse to recover the original data.",
-    "From bottom to top the 7 layers are: 1) Physical — sending bits (0/1) over cable/waves; 2) Data Link — frames within the same network using MAC addresses and error detection, where switches work; 3) Network — routing packets between networks using IP addresses, where routers work; 4) Transport — reliable, ordered delivery via TCP/UDP; 5) Session — starting, maintaining and ending sessions; 6) Presentation — format conversion, encryption and compression; 7) Application — closest to the user, where HTTP, FTP and SMTP work. Mnemonic: Please Do Not Throw Sausage Pizza Away (bottom to top).",
-    "Cloud computing means using services from another organisation's servers over the internet instead of keeping software/servers on your own computer. Three service models: SaaS (Software as a Service) — ready software such as Gmail and Google Docs; PaaS (Platform as a Service) — a platform and tools for building apps, e.g. Google App Engine; IaaS (Infrastructure as a Service) — virtual servers, storage and network, e.g. Amazon EC2. SaaS gives least control but least hassle; IaaS gives most control. By deployment, clouds are public (open to all, e.g. Google Drive), private (one organisation's own), community (shared by similar organisations) and hybrid (public + private). Advantages are access from anywhere, low initial cost, easy scalability and less maintenance. Risks are dependence on the internet, data privacy/security in others' hands, and dependence on the provider."
+    "The OSI model is a seven-floor building for network communication. Sending data goes top to bottom, each floor adding a wrapper (header). Receiving goes bottom to top, unwrapping.",
+    "The floors from the top: Application, Presentation, Session, Transport, Network, Data Link, Physical. Each has its own job — Network chooses the path (IP), Transport makes sure delivery happens.",
+    "Cloud computing means keeping files and software on internet servers instead of your own computer. Google Drive photos or online documents are cloud — reachable anywhere, on any device."
    ],
    "examples": [
     {
-     "bn": "ওয়েবসাইট খোলার সময় HTTP অ্যাপ্লিকেশন স্তরে, IP নেটওয়ার্ক স্তরে এবং ক্যাবলে বিট ফিজিক্যাল স্তরে কাজ করে।",
-     "en": "Opening a website uses HTTP at the application layer, IP at the network layer and bits on cable at the physical layer."
+     "bn": "ইমেইল পাঠানো: ডেটা সাত তলা নেমে তারে যায়।",
+     "en": "Sending email: data goes down seven floors to the wire."
     },
     {
-     "bn": "Gmail ব্যবহার করা SaaS, কারণ তৈরি সফটওয়্যার সরাসরি ইন্টারনেটে ব্যবহার করা হচ্ছে।",
-     "en": "Using Gmail is SaaS because ready-made software is used directly over the internet."
+     "bn": "Google Drive-এ ছবি: ক্লাউডে রাখা, মোবাইল-ল্যাপটপ দুটোতেই পাওয়া যায়।",
+     "en": "Photos on Google Drive: in the cloud, on phone and laptop."
     },
     {
-     "bn": "একটি স্টার্টআপ নিজে সার্ভার না কিনে ক্লাউড থেকে ভার্চুয়াল সার্ভার ভাড়া নিলে তা IaaS।",
-     "en": "A startup renting a virtual server from the cloud instead of buying one is using IaaS."
+     "bn": "IP ঠিকানা দিয়ে পথ ঠিক হয়: নেটওয়ার্ক তলার কাজ।",
+     "en": "IP address chooses the path: Network layer's job."
     }
    ],
    "key_points_bn": [
@@ -4127,6 +4281,20 @@
      "model_en": "a) Sending bits. b) Switch uses MAC (data link), router uses IP (network). c) Cable=physical, switch=data link, router=network — bottom up. d) It isolates the faulty layer, saving time and avoiding needless changes.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "সাত তলা নেমে ডেটা যায়, সাত তলা উঠে আসে",
+   "visual_caption_en": "Data goes down seven floors and up seven",
+   "visual_steps_bn": [
+    "অ্যাপ থেকে ডেটা নামে",
+    "প্রতি তলায় মোড়ক যোগ",
+    "তারে বা বাতাসে যায়",
+    "উল্টো পথে খুলে আসে"
+   ],
+   "visual_steps_en": [
+    "Data leaves the app",
+    "Each layer adds a wrapper",
+    "Travels wire or air",
+    "Unwrapped in reverse"
    ]
   }
  ]

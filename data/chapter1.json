@@ -103,16 +103,16 @@
    ],
    "examples": [
     {
-     "bn": "ঢাকার একজন শিক্ষার্থী ঘরে বসে বিদেশি বিশ্ববিদ্যালয়ের অনলাইন ক্লাসে যোগ দিয়ে প্রশ্ন করছে—দূরত্ব বাধা হয়নি।",
-     "en": "A student in Dhaka joins a foreign university's online class from home and asks questions; distance is no barrier."
+     "bn": "ঢাকায় বসে লন্ডনের শিক্ষকের লাইভ ক্লাস করা — বিশ্বগ্রামের শিক্ষা।",
+     "en": "Joining a live class from London while sitting in Dhaka."
     },
     {
-     "bn": "গ্রামের রোগী মোবাইলে ভিডিও কলে শহরের বিশেষজ্ঞ ডাক্তারের পরামর্শ ও প্রেসক্রিপশন পাচ্ছে—এটি টেলিমেডিসিন।",
-     "en": "A village patient receives advice and a prescription from a city specialist by video call; this is telemedicine."
+     "bn": "গ্রামের রোগী ভিডিও কলে শহরের বিশেষজ্ঞ ডাক্তারের পরামর্শ নিচ্ছেন।",
+     "en": "A village patient consulting a city specialist by video call."
     },
     {
-     "bn": "বাংলাদেশের ফ্রিল্যান্সার বিদেশি ক্লায়েন্টের কাজ করে অনলাইনে পারিশ্রমিক পাচ্ছে—বিশ্বগ্রামে কাজের বাজারও বিশ্বব্যাপী।",
-     "en": "A Bangladeshi freelancer works for a foreign client and is paid online; in a global village the job market is also global."
+     "bn": "বিদেশি ওয়েবসাইট থেকে পণ্য কিনে বিকাশে টাকা পাঠানো।",
+     "en": "Buying from a foreign website and paying by mobile banking."
     }
    ],
    "id": "ch1-t1",
@@ -132,15 +132,16 @@
     "Risks: fake news, data theft, cybercrime and addiction; countered by digital literacy and verification."
    ],
    "lecture_bn": [
-    "বিশ্বগ্রাম মানে পুরো পৃথিবীটা যেন একটা ছোট গ্রামের মতো হয়ে যাওয়া। গ্রামে সবাই সবাইকে চেনে, খবর দ্রুত ছড়ায়। ঠিক তেমনি ইন্টারনেট, মোবাইল, স্যাটেলাইট ও কম্পিউটার নেটওয়ার্কের কারণে ঢাকায় বসে লন্ডনের ক্লাস করা, আমেরিকার ডাক্তারের পরামর্শ নেওয়া বা জাপানের বন্ধুর সঙ্গে ভিডিও কলে কথা বলা এখন মুহূর্তের কাজ। দূরত্ব আছে, কিন্তু যোগাযোগের সময় প্রায় শূন্য হয়ে গেছে—এটাই বিশ্বগ্রামের মূল mechanism। কানাডার দার্শনিক মার্শাল ম্যাকলুহান প্রথম এই ধারণা দেন।",
-    "বিশ্বগ্রাম তৈরি হতে কয়েকটি উপাদান একসঙ্গে কাজ করে। প্রথমত হার্ডওয়্যার: কম্পিউটার, স্মার্টফোন, রাউটার, সার্ভার। দ্বিতীয়ত যোগাযোগ মাধ্যম: ইন্টারনেট, অপটিক্যাল ফাইবার, স্যাটেলাইট, মোবাইল নেটওয়ার্ক। তৃতীয়ত সফটওয়্যার ও প্ল্যাটফর্ম: ওয়েবসাইট, ই-মেইল, সোশ্যাল মিডিয়া, ভিডিও কনফারেন্সিং অ্যাপ। চতুর্থত মানুষ ও তথ্য: ব্যবহারকারী তথ্য তৈরি করে, শেয়ার করে, আবার অন্যের তথ্য ব্যবহার করে। একটি উপাদান বাদ গেলে পুরো ব্যবস্থা দুর্বল হয়ে যায়; যেমন ফোন আছে কিন্তু ইন্টারনেট নেই, তাহলে বিশ্বের সঙ্গে যুক্ত হওয়া যায় না।",
-    "এর ব্যবহার প্রায় সব ক্ষেত্রে। শিক্ষায় অনলাইন ক্লাস ও ই-লার্নিং, চিকিৎসায় টেলিমেডিসিন, ব্যবসায় ই-কমার্স ও ফ্রিল্যান্সিং, ব্যাংকিংয়ে মোবাইল ব্যাংকিং, কৃষিতে আবহাওয়া ও বাজারদরের তথ্য, আর সরকারি সেবায় ই-গভর্ন্যান্স। ফলে সময় ও খরচ কমে, সুযোগ বাড়ে, গ্রামের মানুষও বিশ্বমানের সেবা পায়।",
-    "তবে ঝুঁকিও আছে। ভুয়া খবর দ্রুত ছড়ায়, ব্যক্তিগত তথ্য চুরি হতে পারে, সাইবার অপরাধ ও আসক্তি বাড়ে, নিজের সংস্কৃতি দুর্বল হওয়ার আশঙ্কা থাকে। তাই বিশ্বগ্রামের সুবিধা নিতে হলে ডিজিটাল সাক্ষরতা, পাসওয়ার্ড সুরক্ষা, তথ্য যাচাই করা এবং দায়িত্বশীল ব্যবহার শিখতে হবে।"
+    "মনে করো, তোমার বন্ধু আমেরিকায় থাকে। আগে চিঠি পৌঁছাতে লাগত অনেক দিন। এখন ভিডিও কলে তার মুখ দেখতে পাও এক সেকেন্ডেই। দূরত্ব যেন আর বাধাই নয়!",
+    "এই ধারণাটাই বিশ্বগ্রাম (Global Village)। পুরো পৃথিবী যেন একটা ছোট গ্রাম। সবাই সবার সঙ্গে যুক্ত। এই শব্দটি প্রথম ব্যবহার করেন মার্শাল ম্যাকলুহান।",
+    "বিশ্বগ্রাম গড়তে লাগে পাঁচটি জিনিস: হার্ডওয়্যার, সফটওয়্যার, নেটওয়ার্ক সংযোগ, ডেটা এবং মানুষের দক্ষতা। একটা না থাকলে যোগাযোগ আটকে যায়।",
+    "এর ব্যবহার সব জায়গায়। অনলাইন ক্লাসে পড়াশোনা, ভিডিও কলে চিকিৎসা, ঘরে বসে অফিস, অনলাইনে কেনাকাটা আর ব্যাংকিং।",
+    "পরীক্ষার জন্য মনে রাখো: বিশ্বগ্রামের মূল ভিত্তি ICT ও ইন্টারনেট। সুবিধা অনেক, তবে ভুয়া খবর আর সাংস্কৃতিক আগ্রাসনের ঝুঁকিও আছে।"
    ],
    "lecture_en": [
-    "Global village means the whole world behaves like one small village. Just as news spreads quickly in a village, the Internet, mobile phones, satellites and computer networks let a student in Dhaka join a class in London or talk face-to-face with a friend in Japan in seconds. Distance remains, but communication time has become almost zero. The Canadian philosopher Marshall McLuhan first introduced this idea.",
-    "It works through connected elements: hardware such as computers, smartphones, routers and servers; communication media such as the Internet, optical fibre, satellites and mobile networks; software and platforms such as websites, e-mail and video-conferencing apps; and people who create and share information. If one element is missing, for example a phone without Internet access, the connection breaks.",
-    "Its uses include online education, telemedicine, e-commerce and freelancing, mobile banking, weather and market information for farmers, and e-governance. The risks are fake news, privacy loss, cybercrime and addiction, so digital literacy, strong passwords and checking information before sharing are essential."
+    "Imagine your friend lives in America. Letters once took many days. Now you see their face on a video call in one second. Distance is no longer a barrier!",
+    "This idea is the Global Village: the whole world feels like one small village, everyone connected. Marshall McLuhan first used the term.",
+    "It needs five elements: hardware, software, network connection, data, and people's skill. Missing one breaks the link. We use it everywhere: online classes, telemedicine, work from home, online shopping and banking. Its base is ICT and the internet."
    ],
    "mcqs": [
     {
@@ -345,7 +346,21 @@
     }
    ],
    "title_bn": "বিশ্বগ্রাম ও এর উপাদান/ব্যবহার",
-   "title_en": "Global Village: Elements and Uses"
+   "title_en": "Global Village: Elements and Uses",
+   "visual_caption_bn": "একটি ফোন থেকে সারা বিশ্বে সংযোগ ছড়িয়ে যাচ্ছে",
+   "visual_caption_en": "One phone connecting to the whole world",
+   "visual_steps_bn": [
+    "তুমি",
+    "ইন্টারনেট",
+    "বন্ধু বিদেশে",
+    "ভিডিও কল"
+   ],
+   "visual_steps_en": [
+    "You",
+    "Internet",
+    "Friend abroad",
+    "Video call"
+   ]
   },
   {
    "cqs": [
@@ -447,16 +462,16 @@
    ],
    "examples": [
     {
-     "bn": "পাইলট প্রশিক্ষণার্থী VR সিমুলেটরে বিমান চালনা ও জরুরি অবস্থা সামলানো অনুশীলন করে—ভুল হলেও প্রাণের ঝুঁকি নেই।",
-     "en": "A trainee pilot practises flying and emergencies in a VR simulator; mistakes carry no risk to life."
+     "bn": "পাইলট প্রশিক্ষণে VR সিমুলেটরে বিমান ওড়ানো শেখা।",
+     "en": "Learning to fly in a VR simulator."
     },
     {
-     "bn": "শিক্ষার্থী VR হেডসেট পরে মানব হৃৎপিণ্ডের ভেতরে ঘুরে রক্তপ্রবাহ দেখছে—বইয়ের ছবির চেয়ে অনেক জীবন্ত।",
-     "en": "A student wearing a VR headset moves inside a human heart and watches blood flow, far more vivid than a book picture."
+     "bn": "মেডিকেল শিক্ষার্থীর VR-এ হার্ট অপারেশনের অনুশীলন।",
+     "en": "A medical student practising heart surgery in VR."
     },
     {
-     "bn": "বাড়ি বানানোর আগেই ক্রেতা VR-এ ফ্ল্যাটের ভেতরে হেঁটে ঘরের আকার ও সাজসজ্জা যাচাই করছে।",
-     "en": "Before construction, a buyer walks through a flat in VR to check room sizes and decoration."
+     "bn": "VR হেডসেটে প্রাচীন রোম শহর ঘুরে দেখা।",
+     "en": "Walking through ancient Rome with a VR headset."
     }
    ],
    "id": "ch1-t2",
@@ -476,15 +491,16 @@
     "Limits: cost, eye strain, dizziness, accident and addiction risks."
    ],
    "lecture_bn": [
-    "ভার্চুয়াল রিয়েলিটি (VR) হলো কম্পিউটার দিয়ে তৈরি এমন এক কৃত্রিম জগৎ, যেখানে ঢুকলে মনে হয় তুমি সত্যিই সেখানে আছ। চোখে বিশেষ হেডসেট (HMD) পরলে দুই চোখের সামনে আলাদা ছবি দেখা যায়, ফলে গভীরতা বা 3D অনুভূতি তৈরি হয়। মাথা ঘোরালে সেন্সর তা বুঝে ছবি সঙ্গে সঙ্গে বদলে দেয়, তাই চারদিকে তাকানো যায়। হাতে কন্ট্রোলার বা গ্লাভস থাকলে ভার্চুয়াল বস্তু ধরা, ছোঁড়া বা সরানোও যায়। বাস্তব জগৎ চোখের আড়ালে চলে যায়—এটাই VR-এর মূল mechanism, যাকে বলে immersion বা ডুবে যাওয়া অনুভূতি।",
-    "VR চালাতে লাগে শক্তিশালী কম্পিউটার বা প্রসেসর, VR হেডসেট, সেন্সর, কন্ট্রোলার এবং 3D সফটওয়্যার। সফটওয়্যার প্রতি সেকেন্ডে বহুবার ছবি আপডেট করে; দেরি হলে মাথা ঘোরা বা বমি ভাব হতে পারে। অগমেন্টেড রিয়েলিটি (AR) এর থেকে আলাদা: AR-এ বাস্তব জগতের ওপর ডিজিটাল তথ্য ভেসে ওঠে, যেমন ফোনের ক্যামেরায় আসবাব বসিয়ে দেখা; VR-এ পুরো জগৎটাই কৃত্রিম।",
-    "ব্যবহার অনেক: পাইলট ও সার্জনদের ঝুঁকিহীন প্রশিক্ষণ, মহাকাশ ও বিপজ্জনক কাজের অনুশীলন, শিক্ষায় মানবদেহের ভেতরে ঘুরে দেখা বা ইতিহাসের ঘটনাস্থলে যাওয়া, স্থাপত্যে বাড়ি বানানোর আগেই ভেতরে হেঁটে দেখা, গেম ও বিনোদন, এমনকি মানসিক চিকিৎসায় ভয় কাটানোর থেরাপি। বাস্তবে যা ব্যয়বহুল, বিপজ্জনক বা অসম্ভব, VR-এ তা নিরাপদে বারবার অনুশীলন করা যায়।",
-    "সীমাবদ্ধতাও আছে: যন্ত্রের দাম বেশি, দীর্ঘক্ষণ ব্যবহারে চোখের ক্লান্তি ও মাথা ঘোরা, বাস্তব থেকে বিচ্ছিন্ন হয়ে দুর্ঘটনার ঝুঁকি, আর আসক্তি। তাই নিরাপদ জায়গায়, বিরতি দিয়ে, পরিমিত ব্যবহার করা উচিত।"
+    "মনে করো, চোখে একটা বিশেষ চশমা পরলে। হঠাৎ তুমি মঙ্গল গ্রহে দাঁড়িয়ে আছো! চারদিকে লাল মাটি। আসলে তুমি নিজের ঘরেই আছো। এটাই ভার্চুয়াল রিয়েলিটি (VR)।",
+    "VR-এ কম্পিউটার একটি কৃত্রিম জগৎ বানায়। হেডসেট, গ্লাভস আর সেন্সর তোমার নড়াচড়া বুঝে নেয়। মাথা ঘোরালে দৃশ্যও ঘোরে। তাই মনে হয় সত্যিই সেখানে আছো।",
+    "এর ব্যবহার দারুণ। পাইলটরা বিমান চালানো শেখে ঝুঁকি ছাড়া। ডাক্তাররা অপারেশনের অনুশীলন করেন। শিক্ষার্থীরা ইতিহাসের জায়গা ঘুরে দেখতে পারে।",
+    "তবে সাবধান! বেশি সময় VR ব্যবহারে চোখ ব্যথা, মাথা ঘোরা হতে পারে। বাস্তব জগৎ থেকে বিচ্ছিন্ন হওয়ার ঝুঁকিও থাকে।",
+    "মনে রাখো: VR = কৃত্রিম পরিবেশ + হেডসেট + সেন্সর + বাস্তবের মতো অনুভূতি।"
    ],
    "lecture_en": [
-    "Virtual Reality (VR) is a computer-made artificial world that feels real when you enter it. A headset (HMD) shows a separate image to each eye, creating 3D depth. Sensors track head movement and update the scene instantly, so you can look around; controllers or gloves let you grab and move virtual objects. The real world is blocked out, producing immersion, the feeling of being inside.",
-    "VR needs a powerful processor, a headset, sensors, controllers and 3D software that refreshes images many times per second; delay causes dizziness. Augmented Reality (AR) is different: AR overlays digital information on the real world, while VR replaces the world entirely.",
-    "Uses include risk-free training for pilots and surgeons, exploring the human body or historical places in education, walking through a building before it is built, games, and therapy for phobias. Limits are high cost, eye strain, dizziness, accident risk while cut off from reality, and addiction, so VR should be used in a safe space with breaks."
+    "Imagine wearing special glasses and suddenly standing on Mars, red soil all around — while actually sitting in your room. That is Virtual Reality (VR).",
+    "A computer builds an artificial world. Headset, gloves and sensors track your movement, so turning your head turns the view. It feels real.",
+    "Pilots train without risk, doctors practise surgery, and students can walk through historic places. But too much VR can cause eye strain and dizziness. Remember: VR = artificial world + headset + sensors + real-like feeling."
    ],
    "mcqs": [
     {
@@ -689,7 +705,21 @@
     }
    ],
    "title_bn": "ভার্চুয়াল রিয়েলিটি",
-   "title_en": "Virtual Reality"
+   "title_en": "Virtual Reality",
+   "visual_caption_bn": "হেডসেট পরলেই কৃত্রিম জগতে ঢুকে যাওয়া",
+   "visual_caption_en": "Putting on a headset and entering a virtual world",
+   "visual_steps_bn": [
+    "হেডসেট পরো",
+    "সেন্সর বুঝে নেয়",
+    "কৃত্রিম জগৎ",
+    "বাস্তবের অনুভূতি"
+   ],
+   "visual_steps_en": [
+    "Wear headset",
+    "Sensors track",
+    "Virtual world",
+    "Real feeling"
+   ]
   },
   {
    "cqs": [
@@ -791,16 +821,16 @@
    ],
    "examples": [
     {
-     "bn": "শিক্ষার্থী AI মডেলকে বলল, 'দ্বিঘাত সমীকরণ সহজ বাংলায় উদাহরণসহ বোঝাও'—মডেল ধাপে ধাপে ব্যাখ্যা দিল; শিক্ষার্থী বই মিলিয়ে যাচাই করল।",
-     "en": "A student asks an AI model to explain quadratic equations in easy Bangla with examples; it explains step by step and the student verifies with the textbook."
+     "bn": "ফোনের ফেস আনলক মুখ চিনে খুলে যাওয়া।",
+     "en": "Face unlock recognising your face."
     },
     {
-     "bn": "কৃষক পাতার ছবি তুলে AI অ্যাপে দিলে অ্যাপটি সম্ভাব্য রোগ ও প্রতিকার সাজেস্ট করল—ছবির প্যাটার্ন শিখে এই সিদ্ধান্ত।",
-     "en": "A farmer uploads a leaf photo to an AI app, which suggests the likely disease and remedy by recognising image patterns."
+     "bn": "ChatGPT-কে প্রশ্ন করে প্রবন্ধের খসড়া পাওয়া।",
+     "en": "Getting an essay draft from ChatGPT."
     },
     {
-     "bn": "YouTube তোমার দেখা ভিডিওর ধরন শিখে একই রকম ভিডিও সাজেস্ট করে—এটি AI-ভিত্তিক সুপারিশ ব্যবস্থা।",
-     "en": "YouTube learns the type of videos you watch and suggests similar ones; this is an AI recommendation system."
+     "bn": "ইউটিউবের তোমার পছন্দমতো ভিডিও সাজানো।",
+     "en": "YouTube recommending videos you like."
     }
    ],
    "id": "ch1-t3",
@@ -820,15 +850,16 @@
     "Ethical use: treat AI as an assistant, avoid deepfakes, plagiarism and cheating, protect privacy."
    ],
    "lecture_bn": [
-    "কৃত্রিম বুদ্ধিমত্তা (AI) হলো এমন কম্পিউটার ব্যবস্থা, যা মানুষের মতো শেখা, বোঝা, সিদ্ধান্ত নেওয়া ও সমস্যা সমাধানের কাজ করতে পারে। সাধারণ প্রোগ্রামে মানুষ প্রতিটি নিয়ম লিখে দেয়; AI-তে মেশিন বিশাল তথ্য (data) দেখে নিজে প্যাটার্ন শেখে। যেমন হাজার হাজার বিড়ালের ছবি দেখে মডেল শেখে কোন বৈশিষ্ট্য থাকলে ছবিটি বিড়ালের। এই শেখার পদ্ধতিকে মেশিন লার্নিং, আর বহু স্তরের নিউরাল নেটওয়ার্ক দিয়ে গভীরভাবে শেখাকে ডিপ লার্নিং বলে। প্রশিক্ষণের পর নতুন তথ্য এলে মডেল শেখা প্যাটার্ন দিয়ে উত্তর অনুমান করে।",
-    "ChatGPT, Gemini, Claude জাতীয় AI মডেলগুলো হলো লার্জ ল্যাঙ্গুয়েজ মডেল (LLM)। এরা বিপুল পরিমাণ লেখা পড়ে শিখেছে কোন শব্দের পর কোন শব্দ আসার সম্ভাবনা বেশি। তুমি প্রশ্ন লিখলে (prompt) মডেল সেই অনুযায়ী শব্দের পর শব্দ সাজিয়ে উত্তর তৈরি করে। তাই এরা রচনা লেখা, সারাংশ, অনুবাদ, কোড লেখা, অঙ্ক বোঝানোতে দক্ষ। কিন্তু মনে রাখতে হবে, এরা 'বুঝে' উত্তর দেয় না সবসময়; সম্ভাবনার ভিত্তিতে লেখে বলে মাঝে মাঝে আত্মবিশ্বাসের সঙ্গে ভুল তথ্যও দিতে পারে—একেই hallucination বলে। তাই গুরুত্বপূর্ণ তথ্য যাচাই করা জরুরি।",
-    "AI-এর ব্যবহার সর্বত্র: সার্চ ও সুপারিশ (YouTube/ফেসবুকের সাজেশন), মুখ শনাক্তকরণ, ভাষা অনুবাদ, চিকিৎসায় রোগ শনাক্তে সহায়তা, কৃষিতে ফসলের রোগ ধরা, ব্যাংকে জালিয়াতি শনাক্ত, চালকবিহীন গাড়ি, আর শিক্ষায় ব্যক্তিগত টিউটরের মতো সহায়তা। ভালো prompt দিলে ভালো উত্তর মেলে: স্পষ্ট করে বলো কী চাও, কোন স্তরের জন্য, কতটুকু বড় উত্তর চাও।",
-    "ঝুঁকি ও নৈতিকতা গুরুত্বপূর্ণ। AI দিয়ে ভুয়া ছবি/ভিডিও (deepfake), পরীক্ষায় অসৎ উপায়, অন্যের লেখা নিজের বলে চালানো অন্যায়। তথ্যের গোপনীয়তা, পক্ষপাত (bias) ও চাকরির ওপর প্রভাব নিয়েও ভাবতে হয়। সঠিক ব্যবহার হলো AI-কে সহায়ক হিসেবে নেওয়া: ধারণা বোঝা, খসড়া তৈরি, অনুশীলন—কিন্তু নিজের চিন্তা ও যাচাই বাদ না দেওয়া।"
+    "মনে করো, তোমার ফোন তোমার মুখ চিনে খুলে যায়। ইউটিউব ঠিক তোমার পছন্দের ভিডিও সাজায়। যন্ত্র যেন তোমাকে বুঝতে শিখেছে! এটাই কৃত্রিম বুদ্ধিমত্তা (AI)।",
+    "AI মানে যন্ত্রের শেখার ক্ষমতা। প্রচুর ডেটা দেখে সে নিয়ম শিখে নেয়। তারপর নতুন সমস্যায় সিদ্ধান্ত দেয়। মানুষের মতো ভাবার চেষ্টা করে, তবে মানুষ নয়।",
+    "ChatGPT, Gemini, Claude হলো AI মডেল। তুমি প্রশ্ন লিখলে (prompt) তারা উত্তর সাজায়। লেখা, ছবি, কোড — অনেক কিছু বানাতে পারে।",
+    "কিন্তু সাবধান! AI মাঝে মাঝে ভুল তথ্য আত্মবিশ্বাসের সঙ্গে বলে। একে বলে hallucination। তাই উত্তর যাচাই করে নিতে হয়।",
+    "পরীক্ষায় মনে রাখো: AI-এর ভিত্তি ডেটা ও অ্যালগরিদম। ব্যবহার: চ্যাটবট, অনুবাদ, রোগ নির্ণয়, সুপারিশ ব্যবস্থা।"
    ],
    "lecture_en": [
-    "Artificial Intelligence (AI) is a computer system that can learn, understand, decide and solve problems in human-like ways. In ordinary programs humans write every rule; in AI the machine learns patterns from huge amounts of data. Learning from data is machine learning, and learning deeply through many-layered neural networks is deep learning. After training, the model uses learned patterns to predict answers for new inputs.",
-    "Models such as ChatGPT, Gemini and Claude are Large Language Models (LLMs). They have read enormous amounts of text and learned which words are likely to follow others. Given your prompt, the model generates an answer word by word, so it can write essays, summarise, translate, code and explain maths. But it predicts by probability and can state wrong information confidently; this is called hallucination, so important facts must be verified.",
-    "AI is used in search and recommendations, face recognition, translation, medical diagnosis support, crop-disease detection, fraud detection, self-driving cars and personalised tutoring. Clear prompts get better answers. Risks include deepfakes, cheating, plagiarism, privacy loss and bias. Use AI as an assistant for understanding, drafting and practice, while keeping your own thinking and verification."
+    "Imagine your phone unlocking by recognising your face, and YouTube suggesting exactly your favourite videos. The machine has learned you — that is Artificial Intelligence (AI).",
+    "AI means a machine's ability to learn. It studies lots of data, learns patterns, then decides on new problems. It imitates thinking, but it is not human.",
+    "ChatGPT, Gemini and Claude are AI models. You write a prompt, they compose an answer — text, images, even code. But AI sometimes states wrong facts confidently; this is hallucination. Always verify. AI rests on data and algorithms."
    ],
    "mcqs": [
     {
@@ -1033,7 +1064,21 @@
     }
    ],
    "title_bn": "কৃত্রিম বুদ্ধিমত্তা ও AI মডেল",
-   "title_en": "Artificial Intelligence and AI Models"
+   "title_en": "Artificial Intelligence and AI Models",
+   "visual_caption_bn": "ডেটা থেকে শিখে AI উত্তর দিচ্ছে",
+   "visual_caption_en": "AI learning from data and answering",
+   "visual_steps_bn": [
+    "প্রচুর ডেটা",
+    "শেখা (training)",
+    "তোমার প্রশ্ন",
+    "AI-এর উত্তর"
+   ],
+   "visual_steps_en": [
+    "Lots of data",
+    "Training",
+    "Your prompt",
+    "AI answer"
+   ]
   },
   {
    "cqs": [
@@ -1135,16 +1180,16 @@
    ],
    "examples": [
     {
-     "bn": "গাড়ির কারখানায় রোবটিক বাহু একই নির্ভুলতায় হাজার গাড়িতে ওয়েল্ডিং ও রং করছে, ক্লান্তি ছাড়া।",
-     "en": "In a car factory, robotic arms weld and paint thousands of cars with the same accuracy, without fatigue."
+     "bn": "কারখানায় রোবটের গাড়ি জোড়া লাগানো।",
+     "en": "A robot assembling cars in a factory."
     },
     {
-     "bn": "বোমা নিষ্ক্রিয় করতে রোবট পাঠানো হলো—মানুষ দূর থেকে নিয়ন্ত্রণ করছে, প্রাণের ঝুঁকি কমল।",
-     "en": "A robot is sent to defuse a bomb, controlled from a distance, reducing risk to human life."
+     "bn": "রোবট দিয়ে বোমা নিষ্ক্রিয় করা।",
+     "en": "Defusing a bomb with a robot."
     },
     {
-     "bn": "ঘর পরিষ্কারক রোবট সেন্সর দিয়ে আসবাব চিনে ঘুরে ঘুরে মেঝে পরিষ্কার করে নিজে চার্জে ফিরে যায়।",
-     "en": "A cleaning robot uses sensors to avoid furniture, cleans the floor, and returns to charge by itself."
+     "bn": "হাসপাতালে রোবটিক সার্জারি।",
+     "en": "Robotic surgery in a hospital."
     }
    ],
    "id": "ch1-t4",
@@ -1164,15 +1209,16 @@
     "Drawbacks: cost, maintenance, effect on jobs, accident risk from program errors."
    ],
    "lecture_bn": [
-    "রোবট হলো এমন যন্ত্র, যা সেন্সর দিয়ে পরিবেশ বুঝে, প্রোগ্রাম অনুযায়ী নিজে সিদ্ধান্ত নিয়ে কাজ করতে পারে। রোবটিক্স হলো রোবট তৈরি ও ব্যবহারের বিজ্ঞান ও প্রযুক্তি। একটি রোবটের তিনটি প্রধান অংশ থাকে: সেন্সর (চোখ-কানের মতো—ক্যামেরা, দূরত্ব মাপার সেন্সর, তাপ সেন্সর), নিয়ন্ত্রক বা মস্তিষ্ক (মাইক্রোকন্ট্রোলার/কম্পিউটার ও প্রোগ্রাম), আর অ্যাকচুয়েটর (হাত-পায়ের মতো—মোটর, রোবটিক বাহু, চাকা)। কাজের ধারা সহজ: সেন্সর তথ্য নেয় → প্রোগ্রাম সিদ্ধান্ত নেয় → মোটর/বাহু কাজ করে → আবার সেন্সর নতুন অবস্থা জানায়। এই চক্র চলতে থাকে বলেই রোবট নিজে নিজে কাজ সামলাতে পারে।",
-    "রোবট নানা ধরনের: শিল্প রোবট কারখানায় ওয়েল্ডিং, রং করা ও যন্ত্রাংশ জোড়া দেয়; চিকিৎসা রোবট সূক্ষ্ম অপারেশনে সার্জনকে সাহায্য করে; গৃহস্থালি রোবট ঘর পরিষ্কার করে; কৃষি রোবট বীজ বোনা ও ফসল তোলে; মহাকাশ ও পানির নিচের রোবট বিপজ্জনক জায়গায় তথ্য সংগ্রহ করে; হিউম্যানয়েড রোবট মানুষের আকৃতির। অনেক রোবটে এখন AI যুক্ত হচ্ছে, ফলে তারা শিখে আরও ভালো সিদ্ধান্ত নিতে পারে।",
-    "রোবট ব্যবহারের সুবিধা: বিপজ্জনক, ক্লান্তিকর ও সূক্ষ্ম কাজে নির্ভুলতা, ২৪ ঘণ্টা বিরতিহীন কাজ, মানুষের প্রাণের ঝুঁকি কমা, উৎপাদন গতি ও মান বাড়া। যেমন বোমা নিষ্ক্রিয়করণ, আগুনে উদ্ধার, বা কারখানায় একই মানের হাজার পণ্য তৈরি।",
-    "অসুবিধাও আছে: তৈরির খরচ বেশি, রক্ষণাবেক্ষণ ও দক্ষ জনবল লাগে, কিছু সাধারণ কাজে মানুষের চাকরি কমতে পারে, প্রোগ্রামে ভুল হলে দুর্ঘটনা ঘটতে পারে। তাই রোবটকে মানুষের প্রতিদ্বন্দ্বী না ভেবে সহায়ক হিসেবে ব্যবহার, নতুন দক্ষতা শেখা এবং নিরাপত্তা নিয়ম মানা জরুরি।"
+    "মনে করো, কারখানায় একটা যন্ত্র নিজে নিজে গাড়ির দরজা লাগাচ্ছে। ক্লান্ত হয় না, ভুলও করে না। এটাই রোবট। আর রোবট বানানোর বিজ্ঞান হলো রোবটিক্স।",
+    "রোবটের তিনটি অংশ থাকে। সেন্সর দিয়ে সে দেখে-শোনে। প্রসেসর দিয়ে ভাবে। আর মোটর-হাত দিয়ে কাজ করে। ঠিক মানুষের চোখ, মস্তিষ্ক আর হাতের মতো!",
+    "রোবট কাজ করে বিপজ্জনক জায়গায়। বোমা নিষ্ক্রিয় করা, গভীর সমুদ্রে খোঁজ, মহাকাশে অভিযান। হাসপাতালে সূক্ষ্ম অপারেশনেও রোবট সাহায্য করে।",
+    "সুবিধা হলো গতি ও নির্ভুলতা। তবে রোবটের কারণে কিছু মানুষের চাকরি হারানোর আশঙ্কাও আছে।",
+    "মনে রাখো: সেন্সর + প্রসেসর + অ্যাকচুয়েটর = রোবট।"
    ],
    "lecture_en": [
-    "A robot is a machine that senses its environment and acts by itself following a program. Robotics is the science and technology of making and using robots. A robot has three main parts: sensors like eyes and ears (cameras, distance and heat sensors), a controller or brain (microcontroller/computer with a program), and actuators like arms and legs (motors, robotic arms, wheels). The cycle is: sensors collect data, the program decides, motors act, and sensors report the new state again.",
-    "Types include industrial robots for welding, painting and assembly; medical robots assisting surgeons; household cleaning robots; agricultural robots; space and underwater robots for dangerous places; and humanoid robots shaped like humans. AI is now added to many robots so they can learn and decide better.",
-    "Benefits are accuracy in dangerous, tiring and precise work, non-stop operation, reduced risk to human life, and higher speed and quality. Drawbacks are high cost, maintenance and skilled staff needs, possible job loss in routine work, and accidents from program errors, so robots should be used as assistants with safety rules and new human skills."
+    "Imagine a machine in a factory fitting car doors by itself — never tired, never mistaken. That is a robot, and robotics is the science of building robots.",
+    "A robot has three parts: sensors to see and hear, a processor to think, and motors/arms to act — like human eyes, brain and hands.",
+    "Robots work in dangerous places: defusing bombs, deep-sea search, space missions, and delicate surgery. They bring speed and accuracy, but may replace some human jobs. Remember: sensor + processor + actuator = robot."
    ],
    "mcqs": [
     {
@@ -1377,7 +1423,21 @@
     }
    ],
    "title_bn": "রোবটিক্স",
-   "title_en": "Robotics"
+   "title_en": "Robotics",
+   "visual_caption_bn": "সেন্সর দেখে, প্রসেসর ভাবে, হাত কাজ করে",
+   "visual_caption_en": "Sensors see, processor thinks, arm acts",
+   "visual_steps_bn": [
+    "সেন্সর দেখে",
+    "প্রসেসর ভাবে",
+    "মোটর নড়ে",
+    "কাজ শেষ"
+   ],
+   "visual_steps_en": [
+    "Sensor sees",
+    "Processor thinks",
+    "Motor moves",
+    "Job done"
+   ]
   },
   {
    "id": "ch1-t5",
@@ -1385,28 +1445,29 @@
    "title_en": "Internet of Things (IoT)",
    "importance": 5,
    "lecture_bn": [
-    "ইন্টারনেট অব থিংস (IoT) মানে প্রতিদিনের জিনিসপত্রকে সেন্সর ও ইন্টারনেটের মাধ্যমে একে অপরের সঙ্গে যুক্ত করা, যাতে তারা মানুষের হস্তক্ষেপ ছাড়াই তথ্য সংগ্রহ, পাঠানো ও সেই অনুযায়ী কাজ করতে পারে। এখানে 'থিং' বলতে ফ্রিজ, ঘড়ি, গাড়ি, মাটির আর্দ্রতা মাপার যন্ত্র, এমনকি গরুর গলার কলারও হতে পারে। মূল কৌশলটি হলো: সেন্সর বাস্তব জগতের অবস্থা মাপে, সেই তথ্য নেটওয়ার্ক দিয়ে সার্ভার বা ক্লাউডে যায়, সেখানে বিশ্লেষণ হয়, তারপর অ্যাপে সতর্কবার্তা আসে বা যন্ত্র নিজে চালু-বন্ধ হয়।",
-    "একটি IoT সিস্টেমে সাধারণত চারটি অংশ থাকে। প্রথমে সেন্সর বা অ্যাকচুয়েটর: সেন্সর তাপমাত্রা, আলো, গতি, অবস্থান ইত্যাদি মাপে, আর অ্যাকচুয়েটর মোটর, ভালভ বা সুইচ চালায়। দ্বিতীয়ত সংযোগ: Wi-Fi, মোবাইল নেটওয়ার্ক, Bluetooth বা LoRa দিয়ে তথ্য পাঠানো হয়। তৃতীয়ত ডেটা প্রসেসিং: ক্লাউড বা কাছের কম্পিউটারে তথ্য বিশ্লেষণ করে সিদ্ধান্ত নেওয়া হয়। চতুর্থত ব্যবহারকারীর ইন্টারফেস: মোবাইল অ্যাপ বা ড্যাশবোর্ডে ফলাফল দেখা ও নিয়ন্ত্রণ করা যায়।",
-    "বাংলাদেশের জন্য IoT-র বড় ব্যবহার কৃষি, স্বাস্থ্য ও শহর ব্যবস্থাপনায়। মাঠে মাটির আর্দ্রতা সেন্সর জানালে কৃষক ঠিক সময়ে সেচ দিতে পারেন, ফলে পানি ও বিদ্যুৎ বাঁচে। স্মার্ট মিটার বিদ্যুৎ ব্যবহারের হিসাব স্বয়ংক্রিয়ভাবে পাঠায়। হাসপাতালে রোগীর হার্টরেট মনিটর দূর থেকে দেখা যায়। তবে ঝুঁকিও আছে: দুর্বল পাসওয়ার্ড থাকলে হ্যাকার যন্ত্রের নিয়ন্ত্রণ নিতে পারে, আর ব্যক্তিগত তথ্য ফাঁস হতে পারে। তাই শক্তিশালী পাসওয়ার্ড, আপডেট ও এনক্রিপশন জরুরি।",
-    "মনে রাখার সহজ সূত্র: IoT = সেন্সর + সংযোগ + বিশ্লেষণ + স্বয়ংক্রিয় কাজ। শুধু ইন্টারনেটে যুক্ত থাকলেই IoT হয় না; যন্ত্রকে পরিবেশ থেকে তথ্য নিয়ে কোনো বুদ্ধিমান সিদ্ধান্ত বা কাজে অংশ নিতে হয়। যেমন সাধারণ টিভি নয়, কিন্তু ঘরের তাপমাত্রা বুঝে নিজে ফ্যানের গতি বদলানো স্মার্ট ফ্যান IoT-র উদাহরণ।"
+    "মনে করো, তুমি বাসায় ফেরার আগেই এসি চালু হয়ে গেল। ফ্রিজ নিজেই বলল, দুধ শেষ! যন্ত্রগুলো যেন নিজে নিজে কথা বলছে। এটাই IoT।",
+    "IoT মানে Internet of Things। সাধারণ জিনিসে সেন্সর আর ইন্টারনেট লাগানো থাকে। তারা ডেটা পাঠায়, নির্দেশও নেয়। মানুষ ছাড়াই অনেক কাজ হয়ে যায়।",
+    "স্মার্ট হোমে লাইট-ফ্যান ফোনে নিয়ন্ত্রণ করা যায়। খামারে সেন্সর মাটির আর্দ্রতা মাপে। শহরে স্মার্ট ট্রাফিক লাইট যানজট কমায়।",
+    "তবে ঝুঁকিও আছে। হ্যাকার ঢুকলে ঘরের ক্যামেরা বা তালা বিপদে পড়তে পারে। তাই শক্ত পাসওয়ার্ড জরুরি।",
+    "মনে রাখো: জিনিস + সেন্সর + ইন্টারনেট = IoT।"
    ],
    "lecture_en": [
-    "The Internet of Things (IoT) connects everyday objects through sensors and the internet so they can collect data, send it, and act with little human help. A 'thing' may be a fridge, watch, car, soil-moisture probe, or even a collar on cattle. The mechanism is: a sensor measures the real world, the data travels over a network to a server or cloud, it is analysed there, and then an alert appears in an app or the device switches itself on or off.",
-    "An IoT system usually has four parts: sensors and actuators (sensors measure temperature, light, motion or location; actuators run motors, valves or switches), connectivity (Wi-Fi, mobile network, Bluetooth or LoRa), data processing in the cloud or a nearby computer, and a user interface such as a mobile app or dashboard for viewing and control.",
-    "In Bangladesh, IoT is useful in farming, health and city management: soil sensors guide irrigation and save water, smart meters report electricity use automatically, and patient monitors can be watched remotely. Risks include hacking through weak passwords and leakage of personal data, so strong passwords, updates and encryption are essential. Remember: IoT = sensor + connectivity + analysis + automatic action."
+    "Imagine your AC turning on before you reach home, and your fridge saying the milk is finished. Things are talking to each other — that is IoT.",
+    "IoT means Internet of Things. Everyday objects get sensors and internet. They send data and receive commands, doing work without humans.",
+    "Smart homes control lights by phone, farm sensors measure soil moisture, smart traffic lights reduce jams. But hackers are a risk, so strong passwords matter. Remember: thing + sensor + internet = IoT."
    ],
    "examples": [
     {
-     "bn": "স্মার্ট কৃষি: মাঠের মাটির আর্দ্রতা সেন্সর শুকনো মাটি শনাক্ত করে অ্যাপে বার্তা পাঠায়; কৃষক মোবাইল থেকে পাম্প চালু করেন, ফলে অপ্রয়োজনীয় সেচ কমে।",
-     "en": "Smart farming: a soil-moisture sensor detects dry soil and alerts the farmer's app; the farmer starts the pump from a phone, reducing unnecessary irrigation."
+     "bn": "ফোন দিয়ে বাসার লাইট-এসি নিয়ন্ত্রণ।",
+     "en": "Controlling home lights and AC by phone."
     },
     {
-     "bn": "স্মার্ট হোম: বাড়ি ফেরার আগে মোবাইল অ্যাপে এসি চালু করা যায়, আর দরজার সেন্সর অচেনা প্রবেশে সতর্কবার্তা পাঠায়।",
-     "en": "Smart home: the AC can be switched on from an app before reaching home, and a door sensor sends an alert on unexpected entry."
+     "bn": "খামারে সেন্সর মাটি শুকনো হলে পানি দেয়।",
+     "en": "Farm sensors watering dry soil automatically."
     },
     {
-     "bn": "পরিধানযোগ্য স্বাস্থ্য যন্ত্র: স্মার্টওয়াচ হার্টরেট ও ঘুমের তথ্য মেপে অস্বাভাবিক হলে ব্যবহারকারীকে সতর্ক করে।",
-     "en": "Wearable health device: a smartwatch measures heart rate and sleep and warns the user when values look abnormal."
+     "bn": "স্মার্ট ঘড়ি হার্টের গতি মেপে সতর্ক করে।",
+     "en": "A smartwatch warning about heart rate."
     }
    ],
    "key_points_bn": [
@@ -1721,6 +1782,20 @@
      "model_en": "a) Technology identifying tags by radio waves. b) It reduces loss/theft and speeds supply. c) Tag scans give location, sensors give temperature, data is stored and shown with alerts. d) Temperature deviations are caught before food/medicine spoils, protecting public health.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ঘরের জিনিস ইন্টারনেটে যুক্ত হয়ে কাজ করছে",
+   "visual_caption_en": "Home devices connected to the internet",
+   "visual_steps_bn": [
+    "সেন্সর মাপে",
+    "ইন্টারনেটে পাঠায়",
+    "ফোনে দেখো",
+    "যন্ত্র কাজ করে"
+   ],
+   "visual_steps_en": [
+    "Sensor measures",
+    "Sends online",
+    "See on phone",
+    "Device acts"
    ]
   },
   {
@@ -1729,28 +1804,29 @@
    "title_en": "Big Data",
    "importance": 5,
    "lecture_bn": [
-    "বিগ ডেটা মানে এত বিপুল, দ্রুত ও নানা ধরনের ডেটা যে সাধারণ ডেটাবেস বা স্প্রেডশিট দিয়ে তা সামলানো ও বিশ্লেষণ করা কঠিন হয়ে পড়ে। প্রতিদিন কোটি কোটি মানুষের ফেসবুক পোস্ট, মোবাইল লোকেশন, অনলাইন কেনাকাটা, সেন্সরের তথ্য—সব মিলিয়ে এই ডেটা তৈরি হয়। মনে রাখো, শুধু আকার বড় হলেই বিগ ডেটা নয়; ডেটা কত দ্রুত আসছে এবং কত রকমের, সেটাও গুরুত্বপূর্ণ।",
-    "বিগ ডেটার বৈশিষ্ট্য বোঝাতে বিখ্যাত '5V' ব্যবহার করা হয়। Volume মানে বিপুল পরিমাণ, Velocity মানে দ্রুত গতিতে ডেটা আসা, Variety মানে লেখা, ছবি, ভিডিও, অডিওসহ নানা ধরন, Veracity মানে ডেটার বিশ্বাসযোগ্যতা বা নির্ভুলতা, আর Value মানে বিশ্লেষণ করে পাওয়া উপকার। যেমন আবহাওয়ার স্যাটেলাইট ছবি, সেন্সরের সংখ্যা ও মানুষের রিপোর্ট মিলিয়ে ঘূর্ণিঝড়ের পূর্বাভাস দেওয়া যায়—এখানে পাঁচটি V-ই কাজ করে।",
-    "এত ডেটা রাখা ও বিশ্লেষণের জন্য বিশেষ প্রযুক্তি লাগে। Hadoop ও Spark-এর মতো টুল ডেটাকে অনেক কম্পিউটারে ভাগ করে একসঙ্গে প্রসেস করে, ফলে কাজ দ্রুত হয়। ক্লাউড স্টোরেজে বিশাল ডেটা রাখা যায়। বিশ্লেষণের ফল দিয়ে ব্যবসা বুঝতে পারে কোন পণ্য বেশি চলবে, হাসপাতাল রোগের ধারা আন্দাজ করতে পারে, সরকার যানজট বা দুর্যোগের পরিকল্পনা করতে পারে।",
-    "তবে বিগ ডেটার ঝুঁকিও বড়। ব্যক্তিগত তথ্য অনুমতি ছাড়া ব্যবহার হলে গোপনীয়তা নষ্ট হয়, আর ভুল বা পক্ষপাতদুষ্ট ডেটা থেকে ভুল সিদ্ধান্ত আসতে পারে। তাই ডেটা সংগ্রহে সম্মতি, নিরাপত্তা ও যাচাই জরুরি। সহজ সূত্র: বিগ ডেটা = বিপুল ডেটা + দ্রুত প্রসেসিং + সিদ্ধান্তে কাজে লাগানো অন্তর্দৃষ্টি।"
+    "মনে করো, প্রতিদিন কোটি কোটি মানুষ ফেসবুকে ছবি দিচ্ছে, ভিডিও দেখছে, কেনাকাটা করছে। এই বিশাল ডেটার পাহাড়ই বিগ ডেটা।",
+    "সাধারণ কম্পিউটার দিয়ে এত ডেটা সামলানো যায় না। তাই বিশেষ সফটওয়্যার লাগে। বিগ ডেটার তিনটি বৈশিষ্ট্য: Volume (পরিমাণ), Velocity (গতি), Variety (বৈচিত্র্য)।",
+    "এই ডেটা বিশ্লেষণ করে কোম্পানি বোঝে তুমি কী পছন্দ করো। সরকার বুঝতে পারে কোথায় রোগ ছড়াচ্ছে। আবহাওয়ার পূর্বাভাসও ভালো হয়।",
+    "তবে তোমার ব্যক্তিগত তথ্য অন্যের হাতে গেলে গোপনীয়তা নষ্ট হয়। তাই ডেটা সুরক্ষা জরুরি।",
+    "মনে রাখো: 3V — Volume, Velocity, Variety।"
    ],
    "lecture_en": [
-    "Big Data means data so huge, fast and varied that ordinary databases or spreadsheets cannot easily store or analyse it. Social-media posts, mobile locations, online purchases and sensor readings create it every day. Size alone is not enough; speed and variety also matter.",
-    "Its features are described by the '5Vs': Volume (huge amount), Velocity (fast arrival), Variety (text, image, video, audio), Veracity (trustworthiness) and Value (useful insight from analysis). Cyclone forecasting from satellite images, sensor numbers and public reports uses all five.",
-    "Special tools such as Hadoop and Spark split data across many computers and process it in parallel, while cloud storage holds the huge volume. Analysis helps businesses predict demand, hospitals spot disease patterns, and governments plan for traffic or disasters. Risks include privacy violation and biased or wrong data leading to wrong decisions, so consent, security and verification are essential."
+    "Imagine billions of people posting photos, watching videos and shopping every day. That mountain of data is Big Data.",
+    "Ordinary computers cannot handle it; special software is needed. Big Data has three traits: Volume, Velocity and Variety — the 3Vs.",
+    "Analysing it, companies learn your taste, governments track disease spread, and weather forecasts improve. But personal data leaking destroys privacy, so data protection is essential."
    ],
    "examples": [
     {
-     "bn": "অনলাইন দোকান: লাখো ক্রেতার কেনাকাটা বিশ্লেষণ করে কোন পণ্য কখন বেশি চলবে তা আন্দাজ করে মজুত রাখা হয়।",
-     "en": "Online shop: analysing millions of purchases predicts which products will sell when, guiding stock."
+     "bn": "ইউটিউবের কোটি ভিডিও থেকে তোমার পছন্দ বোঝা।",
+     "en": "YouTube learning your taste from billions of views."
     },
     {
-     "bn": "আবহাওয়া পূর্বাভাস: স্যাটেলাইট ছবি ও সেন্সর ডেটা মিলিয়ে ঘূর্ণিঝড়ের পথ ও শক্তি আন্দাজ করা হয়।",
-     "en": "Weather forecasting: satellite images and sensor data predict a cyclone's path and strength."
+     "bn": "মোবাইল ডেটা দেখে যানজটের পূর্বাভাস।",
+     "en": "Predicting traffic jams from mobile data."
     },
     {
-     "bn": "স্বাস্থ্য: বহু রোগীর তথ্য বিশ্লেষণে ডেঙ্গুর প্রকোপ কোন এলাকায় বাড়তে পারে তা আগে বোঝা যায়।",
-     "en": "Health: analysing many patients' data shows where dengue may rise."
+     "bn": "হাসপাতালের ডেটা থেকে রোগ ছড়ানোর সতর্কতা।",
+     "en": "Disease outbreak alerts from hospital data."
     }
    ],
    "key_points_bn": [
@@ -2065,6 +2141,20 @@
      "model_en": "a) Storing data on internet servers. b) One computer is too slow; splitting speeds processing. c) Collection, cloud storage, Hadoop/Spark analysis, package decisions. d) Encryption, consent, leak prevention and transparent policy are its duties.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "বিশাল ডেটা বিশ্লেষণ করে সিদ্ধান্ত নেওয়া",
+   "visual_caption_en": "Analysing huge data to decide",
+   "visual_steps_bn": [
+    "ডেটা জমে",
+    "বিশ্লেষণ হয়",
+    "ধারা বোঝা যায়",
+    "সিদ্ধান্ত নেওয়া"
+   ],
+   "visual_steps_en": [
+    "Data collects",
+    "Analysis",
+    "Pattern found",
+    "Decision made"
    ]
   },
   {
@@ -2073,28 +2163,29 @@
    "title_en": "Software Engineering & SDLC",
    "importance": 5,
    "lecture_bn": [
-    "সফটওয়্যার ইঞ্জিনিয়ারিং মানে শুধু কোড লেখা নয়; পরিকল্পনা করে, ধাপে ধাপে, দলগতভাবে নির্ভরযোগ্য সফটওয়্যার তৈরি ও রক্ষণাবেক্ষণের বিজ্ঞানসম্মত পদ্ধতি। একটি অ্যাপ বানাতে গেলে আগে বুঝতে হয় ব্যবহারকারী আসলে কী চায়, তারপর নকশা, কোড, পরীক্ষা ও চালু করা—কোনো ধাপ বাদ গেলে পরে বড় সমস্যা হয়। যেমন হাসপাতালের সফটওয়্যারে ভুল হলে রোগীর তথ্য হারাতে পারে, তাই এখানে শৃঙ্খলা অপরিহার্য।",
-    "এই ধাপগুলোর কাঠামোকেই বলে SDLC (Software Development Life Cycle)। সাধারণ ধাপগুলো হলো: ১) চাহিদা বিশ্লেষণ (Requirement Analysis)—ব্যবহারকারীর প্রয়োজন জানা; ২) নকশা (Design)—পর্দা, ডেটাবেস ও গঠন ঠিক করা; ৩) বাস্তবায়ন (Implementation/Coding)—কোড লেখা; ৪) পরীক্ষা (Testing)—ভুল খুঁজে ঠিক করা; ৫) স্থাপন (Deployment)—ব্যবহারকারীর হাতে দেওয়া; ৬) রক্ষণাবেক্ষণ (Maintenance)—আপডেট ও সমস্যা সমাধান।",
-    "SDLC-র বিভিন্ন মডেল আছে। Waterfall মডেলে এক ধাপ শেষ করে পরের ধাপে যাওয়া হয়, ফলে চাহিদা স্থির থাকলে ভালো কাজ করে। Agile মডেলে ছোট ছোট অংশে (sprint) কাজ করে বারবার ব্যবহারকারীর মতামত নেওয়া হয়, ফলে পরিবর্তন সহজে মানিয়ে নেওয়া যায়। কোন মডেল বেছে নেওয়া হবে তা নির্ভর করে প্রকল্পের আকার, সময় ও চাহিদা কতটা বদলাতে পারে তার ওপর।",
-    "ভালো সফটওয়্যারের গুণ হলো সঠিকভাবে কাজ করা, সহজে ব্যবহারযোগ্য, নিরাপদ ও পরে বাড়ানো যায় এমন। Testing-এ unit test (ছোট অংশ পরীক্ষা), integration test (অংশগুলো একসঙ্গে) ও user acceptance test (ব্যবহারকারীর যাচাই) করা হয়। মনে রাখো: SDLC-র মূল কথা—আগে বোঝো, তারপর বানাও, পরীক্ষা করে দাও, আর চালু হওয়ার পরও যত্ন নাও।"
+    "মনে করো, বাড়ি বানাতে আগে নকশা লাগে। নকশা ছাড়া বাড়ি বানালে ভেঙে পড়তে পারে। সফটওয়্যার বানানোও তেমনি — পরিকল্পনা করে ধাপে ধাপে।",
+    "এই পরিকল্পিত পদ্ধতিই সফটওয়্যার ইঞ্জিনিয়ারিং। আর ধাপগুলোর নাম SDLC — Software Development Life Cycle।",
+    "ধাপগুলো হলো: চাহিদা বোঝা, নকশা করা, কোড লেখা, পরীক্ষা (testing) করা, ব্যবহারকারীর হাতে দেওয়া, তারপর রক্ষণাবেক্ষণ।",
+    "এভাবে বানালে ভুল কম হয়, খরচ বাঁচে, সফটওয়্যার টেকে বেশি দিন। বিকাশ বা পাঠাও-এর মতো অ্যাপ এভাবেই তৈরি ও আপডেট হয়।",
+    "মনে রাখো SDLC-এর ধাপের ক্রম — পরীক্ষায় প্রায়ই আসে।"
    ],
    "lecture_en": [
-    "Software engineering is not just coding; it is the disciplined, team-based process of planning, building and maintaining reliable software step by step. Before building an app we must understand what users need, then design, code, test and release it. Skipping a step causes bigger problems later, especially in hospital software where errors can lose patient data.",
-    "The framework of these steps is the SDLC (Software Development Life Cycle): requirement analysis, design, implementation (coding), testing, deployment, and maintenance. Each step has a clear purpose, from learning user needs to updating the software after release.",
-    "Models differ: Waterfall finishes one phase before the next and suits stable requirements, while Agile works in small sprints with frequent user feedback and adapts to change. Testing includes unit, integration and user acceptance tests. Remember: understand first, then build, test before delivery, and maintain after release."
+    "Imagine building a house without a plan — it may collapse. Software is the same: it must be built step by step with a plan.",
+    "That planned method is software engineering, and the steps are called SDLC — Software Development Life Cycle.",
+    "The steps: understand requirements, design, write code, test, deliver to users, then maintain. This reduces errors and cost, and software lasts longer. Remember the SDLC order for exams."
    ],
    "examples": [
     {
-     "bn": "প্রেসক্রিপশন অ্যাপ: আগে ডাক্তারদের চাহিদা শোনা, তারপর পর্দার নকশা, কোড, পরীক্ষা করে চালু করা—এটাই SDLC অনুসরণ।",
-     "en": "Prescription app: listening to doctors first, then design, coding, testing and release follows the SDLC."
+     "bn": "বিকাশ অ্যাপ আপডেটের আগে পরীক্ষা করা।",
+     "en": "Testing a banking app before release."
     },
     {
-     "bn": "ব্যাংকিং সফটওয়্যার: টাকার হিসাবে ভুল মারাত্মক, তাই প্রতিটি ধাপে কঠোর পরীক্ষা ও নিরাপত্তা যাচাই করা হয়।",
-     "en": "Banking software: errors in money are serious, so strict testing and security checks occur at every step."
+     "bn": "স্কুলের ওয়েবসাইট বানাতে আগে চাহিদা শোনা।",
+     "en": "Listening to requirements before building a school website."
     },
     {
-     "bn": "Agile উদাহরণ: একটি শিক্ষা অ্যাপ প্রথমে শুধু কুইজ অংশ চালু করে শিক্ষার্থীদের মতামত নিয়ে পরে ভিডিও অংশ যোগ করে।",
-     "en": "Agile example: a learning app first releases only quizzes, takes student feedback, then adds videos."
+     "bn": "অ্যাপে ভুল পেলে ঠিক করে নতুন সংস্করণ দেওয়া।",
+     "en": "Fixing a bug and releasing an update."
     }
    ],
    "key_points_bn": [
@@ -2409,6 +2500,20 @@
      "model_en": "a) Disciplined software development. b) Deciding structure first makes coding easier with fewer errors. c) Work was divided and verified across phases. d) Rework, time/cost overrun, defects and team confusion increase.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "নকশা থেকে সফটওয়্যার তৈরির ধাপগুলো",
+   "visual_caption_en": "Steps from plan to finished software",
+   "visual_steps_bn": [
+    "চাহিদা বোঝা",
+    "নকশা ও কোড",
+    "পরীক্ষা",
+    "ব্যবহার ও যত্ন"
+   ],
+   "visual_steps_en": [
+    "Requirements",
+    "Design & code",
+    "Testing",
+    "Use & maintain"
    ]
   },
   {
@@ -2417,28 +2522,29 @@
    "title_en": "ICT in Space Exploration & Defence",
    "importance": 5,
    "lecture_bn": [
-    "মহাকাশ অভিযানে ICT অপরিহার্য, কারণ মহাকাশযান মানুষের নাগালের বাইরে থাকে—তাকে দূর থেকে নিয়ন্ত্রণ, তার তথ্য পাওয়া ও সঠিক পথে রাখা সবই কম্পিউটার ও যোগাযোগ প্রযুক্তির কাজ। রকেট উৎক্ষেপণের হিসাব, কক্ষপথ নির্ণয়, স্যাটেলাইটের ছবি পাঠানো—প্রতিটি ধাপে সেন্সর, প্রসেসর ও রেডিও যোগাযোগ ব্যবহৃত হয়। পৃথিবী থেকে পাঠানো নির্দেশ স্যাটেলাইটে পৌঁছায়, আবার স্যাটেলাইটের সংগৃহীত তথ্য গ্রাউন্ড স্টেশনে আসে।",
-    "কৃত্রিম উপগ্রহ (স্যাটেলাইট) আমাদের দৈনন্দিন জীবনেও কাজ করে। আবহাওয়া স্যাটেলাইট মেঘ ও ঘূর্ণিঝড়ের ছবি পাঠায়, যোগাযোগ স্যাটেলাইট টিভি ও ইন্টারনেট সেবা দেয়, GPS স্যাটেলাইট অবস্থান নির্ণয়ে সাহায্য করে, আর পর্যবেক্ষণ স্যাটেলাইট বন্যা, ফসল ও বনভূমির অবস্থা জানায়। বাংলাদেশের বঙ্গবন্ধু স্যাটেলাইট-১ যোগাযোগ সেবায় ব্যবহৃত হয়। দুর্যোগের সময় স্থল নেটওয়ার্ক ভেঙে গেলেও স্যাটেলাইট যোগাযোগ চালু থাকতে পারে।",
-    "প্রতিরক্ষা ক্ষেত্রে ICT ব্যবহৃত হয় নজরদারি, যোগাযোগ ও সিদ্ধান্ত গ্রহণে। রাডার আকাশে বিমান বা বস্তুর অবস্থান শনাক্ত করে, ড্রোন (UAV) মানুষ ছাড়াই আকাশ থেকে ছবি ও তথ্য সংগ্রহ করে, আর সুরক্ষিত নেটওয়ার্কে বিভিন্ন ইউনিট দ্রুত তথ্য আদান-প্রদান করে। সাইবার নিরাপত্তাও এখন প্রতিরক্ষার অংশ, কারণ গুরুত্বপূর্ণ সিস্টেমে হ্যাকিং হলে বড় ক্ষতি হতে পারে।",
-    "তবে এই প্রযুক্তির অপব্যবহার ও ঝুঁকি সম্পর্কেও সচেতন থাকতে হয়। ড্রোন দিয়ে গোপনীয়তা লঙ্ঘন, স্যাটেলাইট ধ্বংসাবশেষ (space debris) থেকে সংঘর্ষের ঝুঁকি, এবং সাইবার আক্রমণ বড় চ্যালেঞ্জ। তাই প্রযুক্তির ব্যবহারে আইন, নৈতিকতা ও নিরাপত্তা মেনে চলা জরুরি। সহজে মনে রাখো: মহাকাশে ICT মানে দূর থেকে নিয়ন্ত্রণ ও তথ্য; প্রতিরক্ষায় ICT মানে দ্রুত শনাক্তকরণ, যোগাযোগ ও সুরক্ষা।"
+    "মনে করো, বাংলাদেশের নিজের স্যাটেলাইট আকাশে ঘুরছে — বঙ্গবন্ধু-১। সে টিভি সম্প্রচার আর যোগাযোগে সাহায্য করে। মহাকাশেও ICT-র জয়জয়কার!",
+    "মহাকাশ অভিযানে কম্পিউটারই সব নিয়ন্ত্রণ করে। রকেটের হিসাব, স্যাটেলাইটের ছবি, আবহাওয়ার খবর — সব ডেটা বিশ্লেষণ করে ICT।",
+    "প্রতিরক্ষায়ও ICT গুরুত্বপূর্ণ। রাডার শত্রুর বিমান খুঁজে পায়। ড্রোন নজরদারি করে। সাইবার আক্রমণ থেকে দেশের তথ্য রক্ষা করাও এখন যুদ্ধের অংশ।",
+    "তবে প্রযুক্তি ভুল হাতে গেলে ধ্বংস ডেকে আনে। তাই শান্তিপূর্ণ ব্যবহারই কাম্য।",
+    "মনে রাখো: স্যাটেলাইট, রাডার, ড্রোন, GPS — মহাকাশ ও প্রতিরক্ষায় ICT-র উদাহরণ।"
    ],
    "lecture_en": [
-    "ICT is essential in space exploration because spacecraft are beyond human reach: remote control, receiving their data and keeping them on course all depend on computers and communication technology. Launch calculations, orbit determination and satellite images use sensors, processors and radio links between spacecraft and ground stations.",
-    "Artificial satellites also serve daily life: weather satellites send cloud and cyclone images, communication satellites provide TV and internet, GPS satellites help locate positions, and observation satellites report floods, crops and forests. Bangladesh's Bangabandhu Satellite-1 provides communication services, and satellite links can survive when ground networks fail in disasters.",
-    "In defence, ICT supports surveillance, communication and decision-making: radar detects aircraft, drones (UAVs) collect images without a pilot onboard, secure networks connect units quickly, and cyber security protects critical systems. Risks include privacy violation by drones, space debris collisions and cyber attacks, so law, ethics and safety must guide use."
+    "Imagine Bangladesh's own satellite, Bangabandhu-1, orbiting above, helping TV broadcast and communication. ICT rules in space too!",
+    "Computers control space missions: rocket calculations, satellite images, weather data — all analysed by ICT.",
+    "In defence, radar finds enemy aircraft, drones keep watch, and protecting national data from cyber attacks is now part of warfare. Remember: satellite, radar, drone and GPS are ICT in space and defence."
    ],
    "examples": [
     {
-     "bn": "ঘূর্ণিঝড় সতর্কতা: আবহাওয়া স্যাটেলাইটের ছবি দেখে উপকূলের মানুষকে আগেভাগে আশ্রয়কেন্দ্রে যাওয়ার বার্তা দেওয়া হয়।",
-     "en": "Cyclone warning: weather-satellite images help warn coastal people to move to shelters early."
+     "bn": "বঙ্গবন্ধু-১ স্যাটেলাইটে টিভি সম্প্রচার।",
+     "en": "TV broadcast via Bangabandhu-1 satellite."
     },
     {
-     "bn": "GPS নেভিগেশন: মোবাইলে মানচিত্রে নিজের অবস্থান ও গন্তব্যের পথ GPS স্যাটেলাইটের সংকেত দিয়ে জানা যায়।",
-     "en": "GPS navigation: phone maps show your position and route using GPS satellite signals."
+     "bn": "স্যাটেলাইট ছবিতে বন্যার এলাকা চেনা।",
+     "en": "Spotting flood areas from satellite images."
     },
     {
-     "bn": "ড্রোন নজরদারি: বন্যাকবলিত এলাকায় ড্রোন দিয়ে ছবি তুলে কোথায় ত্রাণ বেশি দরকার তা দ্রুত বোঝা যায়।",
-     "en": "Drone surveillance: images of flood-hit areas quickly show where relief is most needed."
+     "bn": "রাডারে আকাশে বিমান শনাক্ত করা।",
+     "en": "Radar detecting aircraft in the sky."
     }
    ],
    "key_points_bn": [
@@ -2753,6 +2859,20 @@
      "model_en": "a) A robotic vehicle moving on another planet. b) Distance is huge; even light-speed signals take time. c) Sensors collect data, radio sends it to Earth, analysis, commands return, rover acts. d) Instant obstacle avoidance needs autonomy, though wrong decisions are a risk.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "স্যাটেলাইট থেকে পৃথিবীতে তথ্য আসছে",
+   "visual_caption_en": "Satellite sending data to Earth",
+   "visual_steps_bn": [
+    "স্যাটেলাইট ঘোরে",
+    "ছবি ও তথ্য",
+    "পৃথিবীতে পাঠায়",
+    "কাজে লাগে"
+   ],
+   "visual_steps_en": [
+    "Satellite orbits",
+    "Images & data",
+    "Sent to Earth",
+    "Put to use"
    ]
   },
   {
@@ -2761,28 +2881,29 @@
    "title_en": "Medical Technology: Cryosurgery, Laparoscopy, Biometrics",
    "importance": 5,
    "lecture_bn": [
-    "ক্রায়োসার্জারি হলো প্রচণ্ড ঠান্ডা দিয়ে অসুস্থ টিস্যু ধ্বংস করার চিকিৎসা। 'ক্রায়ো' মানে ঠান্ডা। এখানে তরল নাইট্রোজেনের মতো খুব ঠান্ডা পদার্থ (প্রায় −১৯৬° সেলসিয়াস) একটি বিশেষ যন্ত্রের মাধ্যমে আক্রান্ত জায়গায় দেওয়া হয়। এত ঠান্ডায় কোষের ভেতরের পানি জমে বরফ হয়ে যায়, কোষ ফেটে নষ্ট হয়ে যায়। এভাবে আঁচিল, কিছু ত্বকের টিউমার ও প্রাথমিক পর্যায়ের কিছু ক্যানসার-পূর্ব অবস্থা কাটাছেঁড়া ছাড়াই ধ্বংস করা যায়। বড় কাটা লাগে না বলে রক্তপাত কম, ব্যথা কম এবং রোগী দ্রুত বাড়ি যেতে পারে।",
-    "ল্যাপারোস্কোপি হলো ছোট ছিদ্র দিয়ে পেটের ভেতর দেখা ও অপারেশন করার পদ্ধতি। পেটে বড় করে না কেটে ০.৫–১ সেন্টিমিটার মাপের কয়েকটি ছোট ছিদ্র করা হয়। একটি ছিদ্র দিয়ে ক্যামেরাযুক্ত সরু নল (ল্যাপারোস্কোপ) ঢোকানো হয়; ক্যামেরার ছবি বড় মনিটরে দেখা যায়। অন্য ছিদ্র দিয়ে সরু যন্ত্র ঢুকিয়ে সার্জন অপারেশন করেন। পেটের ভেতরটা স্পষ্ট দেখার জন্য কার্বন ডাই-অক্সাইড গ্যাস দিয়ে পেট কিছুটা ফুলিয়ে নেওয়া হয়। পিত্তথলি, অ্যাপেন্ডিক্স, হার্নিয়া ইত্যাদি অপারেশনে এটি বহুল ব্যবহৃত। ছোট কাটা বলে ক্ষত শুকায় দ্রুত, হাসপাতালে থাকতে হয় কম দিন।",
-    "বায়োমেট্রিক্স হলো মানুষের শরীরের অনন্য বৈশিষ্ট্য দিয়ে তাকে শনাক্ত করার প্রযুক্তি। 'বায়ো' মানে জীবন/শরীর, 'মেট্রিক্স' মানে পরিমাপ। আঙুলের ছাপ, চোখের আইরিস ও রেটিনা, মুখের গঠন, কণ্ঠস্বর, হাতের তালুর রেখা—প্রতিটি মানুষের ক্ষেত্রে আলাদা। যন্ত্র প্রথমে এই বৈশিষ্ট্য স্ক্যান করে ডিজিটাল তথ্য হিসেবে সংরক্ষণ করে; পরে আবার স্ক্যান করে আগের তথ্যের সঙ্গে মিলিয়ে দেখে মানুষটি আসল কিনা। পাসওয়ার্ড ভুলে যাওয়া বা চুরি হওয়ার ভয় নেই, কারণ শরীরের বৈশিষ্ট্য সঙ্গে থাকে। তাই মোবাইল আনলক, অফিসে হাজিরা, ব্যাংক ও জাতীয় পরিচয়পত্রে এটি ব্যবহৃত হয়।",
-    "তিনটি প্রযুক্তির মূল মিল হলো—ICT ও আধুনিক যন্ত্র চিকিৎসা ও নিরাপত্তাকে করেছে নির্ভুল, কম কষ্টের ও দ্রুত। তবে সীমাবদ্ধতাও আছে: ক্রায়োসার্জারি সব টিউমারে চলে না, ল্যাপারোস্কোপিতে দক্ষ সার্জন ও দামি যন্ত্র লাগে, আর বায়োমেট্রিক তথ্য একবার ফাঁস হলে আঙুলের ছাপ বদলানো যায় না—তাই তথ্যের নিরাপত্তা খুব জরুরি।"
+    "মনে করো, অপারেশন হবে কিন্তু বড় কাটাছেঁড়া নেই। ছোট ছিদ্র দিয়ে ক্যামেরা ঢুকিয়ে ডাক্তার ভেতরটা দেখছেন। এটাই ল্যাপারোস্কোপি। রোগী তাড়াতাড়ি সুস্থ হয়।",
+    "ক্রায়োসার্জারিতে প্রচণ্ড ঠান্ডা দিয়ে অসুস্থ কোষ জমিয়ে ধ্বংস করা হয়। তরল নাইট্রোজেন ব্যবহার হয়, যার তাপমাত্রা প্রায় −১৯৬°C।",
+    "বায়োমেট্রিক্স মানে শরীরের বৈশিষ্ট্য দিয়ে পরিচয় চেনা। আঙুলের ছাপ, চোখের আইরিস, মুখ — এগুলো সবার আলাদা। তাই পাসওয়ার্ডের চেয়ে নিরাপদ।",
+    "জাতীয় পরিচয়পত্র, পাসপোর্ট, ফোন আনলক — সবখানে বায়োমেট্রিক্স। তবে এই ডেটা চুরি হলে বদলানো যায় না, তাই সুরক্ষা জরুরি।",
+    "মনে রাখো: ক্রায়ো = ঠান্ডা, ল্যাপারোস্কোপি = ছোট ছিদ্রে ক্যামেরা, বায়োমেট্রিক্স = শরীরের পরিচয়।"
    ],
    "lecture_en": [
-    "Cryosurgery destroys diseased tissue with extreme cold. 'Cryo' means cold: a substance such as liquid nitrogen (about −196°C) is applied through a special probe. Water inside the cells freezes, the cells rupture and die, so warts, some skin tumours and early pre-cancerous lesions can be removed without large cuts, with little bleeding and quick recovery.",
-    "Laparoscopy is keyhole surgery: instead of a large cut, a few 0.5–1 cm holes are made in the abdomen. A thin tube with a camera (the laparoscope) shows the inside on a large monitor, while slim instruments through other holes do the operation; carbon dioxide gas inflates the abdomen for a clear view. It is common for gallbladder, appendix and hernia surgery, with faster healing and shorter hospital stay.",
-    "Biometrics identifies a person by unique body features — fingerprint, iris, retina, face, voice or palm pattern. The system scans and stores the feature as digital data, then matches a fresh scan against it. Unlike a password it cannot be forgotten, so it is used for phone unlock, attendance, banking and national ID. Its risk is that leaked biometric data cannot be changed like a password, so it must be protected carefully."
+    "Imagine surgery without a big cut: a camera enters through a tiny hole and the doctor sees inside. That is laparoscopy, and patients recover fast.",
+    "Cryosurgery freezes diseased cells with extreme cold, using liquid nitrogen at about −196°C.",
+    "Biometrics identifies people by body traits — fingerprint, iris, face — unique to everyone, safer than passwords. It is used in national ID, passports and phone unlock. Remember: cryo = cold, laparoscopy = camera through a small hole, biometrics = body identity."
    ],
    "examples": [
     {
-     "bn": "ত্বকের আঁচিলে তরল নাইট্রোজেন স্প্রে করলে আঁচিলের কোষ জমে নষ্ট হয়ে কয়েক দিনে ঝরে পড়ে—এটি ক্রায়োসার্জারি।",
-     "en": "Liquid nitrogen sprayed on a skin wart freezes its cells so it falls off in a few days — cryosurgery."
+     "bn": "ল্যাপারোস্কোপিতে পিত্তথলির অপারেশন।",
+     "en": "Gallbladder surgery by laparoscopy."
     },
     {
-     "bn": "পিত্তথলির পাথরের অপারেশন বড় কাটা ছাড়া তিনটি ছোট ছিদ্র ও ক্যামেরা দিয়ে করা হলে রোগী ১–২ দিনে বাড়ি যেতে পারে—এটি ল্যাপারোস্কোপি।",
-     "en": "Gallbladder stone surgery through three small holes with a camera lets the patient go home in 1–2 days — laparoscopy."
+     "bn": "আঙুলের ছাপ দিয়ে অফিসে হাজিরা।",
+     "en": "Fingerprint attendance at office."
     },
     {
-     "bn": "অফিসে ঢোকার সময় আঙুলের ছাপ মিলিয়ে হাজিরা নেওয়া—এটি বায়োমেট্রিক্স, কারণ কারও ছাপ অন্যের সঙ্গে মেলে না।",
-     "en": "Attendance by matching a fingerprint at the office gate is biometrics, since no two fingerprints are alike."
+     "bn": "ক্রায়োসার্জারিতে ত্বকের আঁচিল দূর করা।",
+     "en": "Removing a skin wart by cryosurgery."
     }
    ],
    "key_points_bn": [
@@ -3097,6 +3218,20 @@
      "model_en": "a. The coloured part of the eye. b. Iris pattern is highly complex, unique and does not wear out. c. Biometrics and cryosurgery. d. Reasoned opinion: identity/security vs treatment.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছোট ক্যামেরা দিয়ে শরীরের ভেতর দেখা",
+   "visual_caption_en": "Seeing inside the body with a tiny camera",
+   "visual_steps_bn": [
+    "ছোট ছিদ্র",
+    "ক্যামেরা ঢোকে",
+    "মনিটরে দেখা",
+    "নিখুঁত অপারেশন"
+   ],
+   "visual_steps_en": [
+    "Tiny hole",
+    "Camera enters",
+    "Seen on monitor",
+    "Precise surgery"
    ]
   },
   {
@@ -3105,28 +3240,29 @@
    "title_en": "Bioinformatics, Genetic Engineering & Nanotechnology",
    "importance": 5,
    "lecture_bn": [
-    "বায়োইনফরমেটিক্স হলো জীববিজ্ঞানের বিশাল তথ্য কম্পিউটার দিয়ে বিশ্লেষণ করার বিজ্ঞান। আমাদের শরীরের প্রতিটি কোষে DNA-তে লেখা থাকে বংশগতির নির্দেশনা—কোটি কোটি অক্ষরের (A, T, G, C) এক বিশাল বইয়ের মতো। মানুষের পক্ষে এত তথ্য হাতে পড়া অসম্ভব; তাই কম্পিউটার প্রোগ্রাম ও ডাটাবেস দিয়ে DNA/প্রোটিনের সিকোয়েন্স মিলানো, রোগের জিন খোঁজা ও নতুন ওষুধের নকশা করা হয়। অর্থাৎ জীববিজ্ঞান + কম্পিউটার বিজ্ঞান + পরিসংখ্যান = বায়োইনফরমেটিক্স।",
-    "জেনেটিক ইঞ্জিনিয়ারিং হলো জীবের DNA-তে পরিকল্পিতভাবে পরিবর্তন আনার প্রযুক্তি। বিজ্ঞানীরা একটি জীব থেকে কাঙ্ক্ষিত জিন কেটে অন্য জীবের DNA-তে জোড়া দেন—যেন বইয়ের একটি পৃষ্ঠা কেটে অন্য বইয়ে লাগানো। এভাবে ব্যাকটেরিয়ায় মানুষের ইনসুলিন তৈরি, পোকা-প্রতিরোধী Bt তুলা/ভুট্টা, বেশি পুষ্টির গোল্ডেন রাইস এবং রোগ-প্রতিরোধী ফসল তৈরি হয়েছে। বাংলাদেশে Bt বেগুন এর পরিচিত উদাহরণ। তবে পরিবেশ ও স্বাস্থ্যের ওপর দীর্ঘমেয়াদি প্রভাব নিয়ে সতর্ক গবেষণা ও নিয়মকানুন জরুরি।",
-    "ন্যানোটেকনোলজি হলো অত্যন্ত ক্ষুদ্র মাপে—ন্যানোমিটার (এক মিটারের একশ কোটি ভাগের এক ভাগ)—পদার্থ নিয়ে কাজ করা। এই মাপে পদার্থের আচরণ বদলে যায়: সোনা লাল দেখাতে পারে, কার্বন দিয়ে তৈরি ন্যানোটিউব ইস্পাতের চেয়ে শক্ত হয়। ক্ষুদ্র কণা শরীরের ভেতর নির্দিষ্ট কোষে ওষুধ পৌঁছে দিতে পারে, পানি পরিশোধনে, সানস্ক্রিনে, দ্রুতগতির চিপে ও মজবুত হালকা উপকরণে এটি ব্যবহৃত হয়।",
-    "তিনটি প্রযুক্তিই ICT-নির্ভর: বায়োইনফরমেটিক্স তথ্য বিশ্লেষণ করে, জেনেটিক ইঞ্জিনিয়ারিং সেই জ্ঞান দিয়ে জীব বদলায়, আর ন্যানোটেকনোলজি ক্ষুদ্র মাপে নতুন উপকরণ ও যন্ত্র বানায়। কৃষি, চিকিৎসা ও শিল্পে এগুলোর সম্ভাবনা বিশাল, কিন্তু নৈতিকতা, নিরাপত্তা ও পরিবেশের প্রশ্নে দায়িত্বশীল ব্যবহার অপরিহার্য।"
+    "মনে করো, জীবের শরীর একটা বিশাল বই। সেই বইয়ের অক্ষরগুলোই DNA। কম্পিউটার দিয়ে এই বই পড়া ও বোঝাই বায়োইনফরমেটিক্স।",
+    "জেনেটিক ইঞ্জিনিয়ারিংয়ে বিজ্ঞানীরা DNA বদলে দেন। এতে রোগ-প্রতিরোধী ধান, বেশি পুষ্টির ফসল তৈরি হয়। ইনসুলিন ওষুধও এভাবেই বানানো হয়।",
+    "ন্যানোটেকনোলজি মানে অতি ক্ষুদ্র জগতের প্রযুক্তি। এক ন্যানোমিটার চুলের চেয়েও হাজার গুণ সরু! এই মাপে ওষুধ সরাসরি অসুস্থ কোষে পৌঁছে দেওয়া যায়।",
+    "তিনটিই জীবন বাঁচায়, আবার ঝুঁকিও আছে। ভুল প্রয়োগে প্রকৃতি ও মানুষের ক্ষতি হতে পারে। তাই নৈতিক নিয়ম মানা জরুরি।",
+    "মনে রাখো: বায়োইনফরমেটিক্স = জীববিজ্ঞান + কম্পিউটার, ন্যানো = ১০⁻⁹ মিটার।"
    ],
    "lecture_en": [
-    "Bioinformatics analyses huge biological data with computers. DNA holds hereditary instructions in billions of letters (A, T, G, C) — far too much to read by hand. Software and databases compare DNA/protein sequences, find disease genes and design drugs: biology + computer science + statistics.",
-    "Genetic engineering deliberately changes an organism's DNA, cutting a desired gene from one organism and inserting it into another, like moving a page between books. It has produced human insulin in bacteria, insect-resistant Bt cotton/maize, nutrient-rich Golden Rice and, in Bangladesh, Bt brinjal. Long-term health and environmental effects need careful regulation.",
-    "Nanotechnology works at the nanometre scale (one billionth of a metre), where materials behave differently: gold can appear red and carbon nanotubes are stronger than steel. Nanoparticles can deliver drugs to specific cells and are used in water purification, sunscreen, faster chips and light, strong materials. All three fields depend on ICT and demand responsible, ethical use."
+    "Imagine a living body as a huge book whose letters are DNA. Reading that book with computers is bioinformatics.",
+    "In genetic engineering, scientists edit DNA to make disease-resistant rice, nutritious crops, and medicines like insulin.",
+    "Nanotechnology works at a tiny scale: one nanometre is a thousand times thinner than hair. Medicine can be delivered straight to sick cells. All three save lives but carry risks, so ethics matter. Remember: bioinformatics = biology + computer; nano = 10⁻⁹ metre."
    ],
    "examples": [
     {
-     "bn": "কম্পিউটারে হাজারো DNA সিকোয়েন্স মিলিয়ে কোন জিনে ত্রুটি থাকলে রোগ হয়, তা খুঁজে বের করা—বায়োইনফরমেটিক্স।",
-     "en": "Comparing thousands of DNA sequences by computer to find a faulty disease gene is bioinformatics."
+     "bn": "কম্পিউটারে DNA বিশ্লেষণ করে রোগের কারণ খোঁজা।",
+     "en": "Analysing DNA by computer to find disease causes."
     },
     {
-     "bn": "ব্যাকটেরিয়ার DNA-তে মানুষের ইনসুলিনের জিন ঢুকিয়ে ডায়াবেটিসের ইনসুলিন তৈরি—জেনেটিক ইঞ্জিনিয়ারিং।",
-     "en": "Inserting the human insulin gene into bacteria to produce insulin is genetic engineering."
+     "bn": "জেনেটিক ইঞ্জিনিয়ারিংয়ে তৈরি ইনসুলিন।",
+     "en": "Insulin made by genetic engineering."
     },
     {
-     "bn": "ন্যানো কণা দিয়ে ক্যানসারের ওষুধ সরাসরি আক্রান্ত কোষে পৌঁছে দেওয়া—ন্যানোটেকনোলজি।",
-     "en": "Delivering cancer medicine directly to affected cells with nanoparticles is nanotechnology."
+     "bn": "ন্যানো কণায় মোড়া ওষুধ ক্যান্সার কোষে পৌঁছানো।",
+     "en": "Nano-wrapped medicine reaching cancer cells."
     }
    ],
    "key_points_bn": [
@@ -3441,6 +3577,20 @@
      "model_en": "a. Genetically modified crop. b. Beta-carotene provides vitamin A. c. Pest/disease resistance and nutrition. d. Not without testing, labelling and regulation.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "DNA পড়ে কম্পিউটার রোগের রহস্য খুঁজছে",
+   "visual_caption_en": "Computer reading DNA to find disease secrets",
+   "visual_steps_bn": [
+    "DNA সংগ্রহ",
+    "কম্পিউটারে বিশ্লেষণ",
+    "কারণ জানা",
+    "ওষুধ তৈরি"
+   ],
+   "visual_steps_en": [
+    "Collect DNA",
+    "Computer analysis",
+    "Cause found",
+    "Medicine made"
    ]
   },
   {
@@ -3449,28 +3599,29 @@
    "title_en": "ICT Ethics & Cyber Security",
    "importance": 5,
    "lecture_bn": [
-    "ICT নৈতিকতা মানে কম্পিউটার ও ইন্টারনেট ব্যবহারে সঠিক-ভুল মেনে চলা। অন্যের লেখা/ছবি নিজের নামে চালানো (প্লেজিয়ারিজম), অনুমতি ছাড়া সফটওয়্যার/গান/সিনেমা কপি করা (পাইরেসি), অন্যের অ্যাকাউন্টে ঢোকা (হ্যাকিং), ভুয়া খবর ও গুজব ছড়ানো, অনলাইনে কাউকে হয়রানি করা (সাইবার বুলিং)—এসব অনৈতিক ও অনেক ক্ষেত্রে অপরাধ। মনে রাখো: পর্দার আড়ালে থাকলেও কাজটি বাস্তব মানুষকে ক্ষতি করে, আর ডিজিটাল পায়ের ছাপ (ডিজিটাল ফুটপ্রিন্ট) থেকে যায়।",
-    "সাইবার নিরাপত্তা হলো তথ্য ও সিস্টেমকে আক্রমণ থেকে রক্ষা করা। হুমকির মধ্যে আছে ভাইরাস/ম্যালওয়্যার, ফিশিং (ভুয়া ইমেইল/লিংক দিয়ে পাসওয়ার্ড চুরি), র‍্যানসমওয়্যার (তথ্য আটকে মুক্তিপণ দাবি), পাসওয়ার্ড চুরি ও পরিচয় চুরি। আক্রমণকারী প্রায়ই প্রযুক্তির চেয়ে মানুষের অসতর্কতাকে কাজে লাগায়—লোভনীয় অফার বা ভয়ের বার্তায় ক্লিক করানোই তার কৌশল।",
-    "নিজেকে রক্ষার উপায় সহজ কিন্তু নিয়মিত মানতে হয়: শক্ত ও আলাদা পাসওয়ার্ড ব্যবহার, দ্বি-স্তর যাচাইকরণ (2FA/OTP) চালু রাখা, অচেনা লিংক/সংযুক্তিতে ক্লিক না করা, সফটওয়্যার আপডেট রাখা, অ্যান্টিভাইরাস ব্যবহার, গুরুত্বপূর্ণ তথ্যের ব্যাকআপ রাখা এবং ব্যক্তিগত তথ্য (OTP, পিন) কাউকে না দেওয়া। ব্যাংক বা প্রতিষ্ঠান কখনো ফোনে OTP চায় না—চাইলে সেটি প্রতারণা।",
-    "প্রতিষ্ঠান ও রাষ্ট্রের স্তরেও নিরাপত্তা লাগে: ফায়ারওয়াল, এনক্রিপশন (তথ্যকে সাংকেতিক রূপ দেওয়া যাতে চুরি হলেও পড়া না যায়), নিয়মিত নিরাপত্তা যাচাই এবং আইন। বাংলাদেশে ডিজিটাল নিরাপত্তা ও সাইবার নিরাপত্তা সংক্রান্ত আইন রয়েছে; অনলাইনে অপরাধ করলে শাস্তি হতে পারে। সচেতন ব্যবহারকারীই সবচেয়ে শক্তিশালী প্রতিরক্ষা।"
+    "মনে করো, বন্ধুর ফেসবুক পাসওয়ার্ড তুমি জেনে গেলে। ঢুকে দেখা কি ঠিক হবে? না! অন্যের তথ্যে অনুমতি ছাড়া ঢোকা অনৈতিক, আইনত অপরাধও।",
+    "ICT নৈতিকতা মানে প্রযুক্তি ব্যবহারে সৎ থাকা। ভুয়া খবর না ছড়ানো, অন্যের লেখা নিজের বলে না চালানো, সাইবার বুলিং না করা।",
+    "সাইবার নিরাপত্তা মানে নিজের তথ্য রক্ষা করা। শক্ত পাসওয়ার্ড, দুই ধাপের যাচাই (2FA), অচেনা লিংকে ক্লিক না করা — এগুলোই ঢাল।",
+    "হ্যাকিং, ফিশিং, ম্যালওয়্যার — এগুলো সাইবার অপরাধ। বাংলাদেশে ডিজিটাল নিরাপত্তা আইনে এর শাস্তি আছে।",
+    "মনে রাখো: নিজের তথ্য নিজে রক্ষা করো, অন্যের তথ্যে হাত দিও না।"
    ],
    "lecture_en": [
-    "ICT ethics means right and wrong in using computers and the internet. Plagiarism, piracy, hacking, spreading fake news and cyberbullying are unethical and often crimes. Behind a screen, real people are harmed and a digital footprint remains.",
-    "Cyber security protects data and systems from attacks: viruses/malware, phishing (fake messages stealing passwords), ransomware (locking data for ransom) and identity theft. Attackers often exploit human carelessness through tempting or frightening messages.",
-    "Protect yourself with strong unique passwords, two-factor authentication (2FA/OTP), not clicking unknown links, software updates, antivirus, backups, and never sharing OTP/PIN — a bank never asks for OTP by phone. Organisations add firewalls and encryption, and Bangladesh has cyber-security laws; an aware user is the strongest defence."
+    "Imagine you learn a friend's Facebook password. Should you log in? No! Entering others' accounts without permission is unethical and illegal.",
+    "ICT ethics means honesty with technology: no fake news, no plagiarism, no cyberbullying.",
+    "Cyber security protects your data: strong passwords, two-factor authentication (2FA), and avoiding unknown links. Hacking, phishing and malware are cyber crimes punishable by law. Protect your data; never touch others'."
    ],
    "examples": [
     {
-     "bn": "পরীক্ষার অ্যাসাইনমেন্টে ইন্টারনেট থেকে হুবহু কপি করে নিজের নাম দেওয়া—প্লেজিয়ারিজম, অনৈতিক কাজ।",
-     "en": "Copying an assignment from the internet under your own name is plagiarism."
+     "bn": "অচেনা লিংকে ক্লিক না করে ফিশিং এড়ানো।",
+     "en": "Avoiding phishing by not clicking unknown links."
     },
     {
-     "bn": "'আপনি লটারি জিতেছেন, লিংকে ক্লিক করে পাসওয়ার্ড দিন'—এটি ফিশিং প্রতারণা।",
-     "en": "'You won a lottery, click and give your password' is phishing."
+     "bn": "ফেসবুকে 2FA চালু করে অ্যাকাউন্ট রক্ষা।",
+     "en": "Protecting Facebook with 2FA."
     },
     {
-     "bn": "ফেসবুকে লগইনের সময় পাসওয়ার্ডের পর মোবাইলে OTP দেওয়া—দ্বি-স্তর যাচাইকরণ (2FA)।",
-     "en": "Entering an OTP after the password is two-factor authentication."
+     "bn": "অন্যের লেখা কপি না করে নিজে লেখা।",
+     "en": "Writing yourself instead of copying others."
     }
    ],
    "key_points_bn": [
@@ -3785,6 +3936,20 @@
      "model_en": "a. Protecting data/systems from attacks. b. Coded form unreadable without the key. c. Passwords/2FA, spotting phishing, ethics. d. Both technology and awareness needed.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "শক্ত পাসওয়ার্ড আর 2FA দিয়ে অ্যাকাউন্ট রক্ষা",
+   "visual_caption_en": "Protecting accounts with password and 2FA",
+   "visual_steps_bn": [
+    "শক্ত পাসওয়ার্ড",
+    "2FA চালু",
+    "সন্দেহজনক লিংক এড়াও",
+    "অ্যাকাউন্ট নিরাপদ"
+   ],
+   "visual_steps_en": [
+    "Strong password",
+    "Enable 2FA",
+    "Avoid bad links",
+    "Account safe"
    ]
   },
   {
@@ -3793,28 +3958,29 @@
    "title_en": "ICT in Bangladesh, Society-Economy, Employment & Business Models",
    "importance": 5,
    "lecture_bn": [
-    "বাংলাদেশে ICT এখন দৈনন্দিন জীবনের অংশ: মোবাইল ব্যাংকিং (বিকাশ, নগদ), অনলাইন ক্লাস, টেলিমেডিসিন, ই-কমার্স, সরকারি সেবা অনলাইনে (জন্মনিবন্ধন, পাসপোর্ট আবেদন, ভূমি সেবা) এবং ফ্রিল্যান্সিং। গ্রামে বসেও মোবাইলে টাকা পাঠানো, কৃষক আবহাওয়া ও বাজারদর জানা, শিক্ষার্থী দূরের শিক্ষকের ক্লাস করা—এসবই ICT-র প্রভাব। সরকারের 'ডিজিটাল বাংলাদেশ' ও স্মার্ট বাংলাদেশ উদ্যোগে ইন্টারনেট ও ডিজিটাল সেবা ছড়িয়েছে, যদিও ডিজিটাল বিভাজন (শহর-গ্রাম, ধনী-গরিবের সুযোগের ব্যবধান) এখনো চ্যালেঞ্জ।",
-    "সমাজ ও অর্থনীতিতে ICT-র প্রভাব দুই দিকের। ইতিবাচক: তথ্য পাওয়া সহজ, ব্যবসার খরচ কম, নতুন বাজারে পৌঁছানো, স্বচ্ছতা ও দ্রুত সেবা, নারী ও গ্রামের মানুষের অংশগ্রহণ। নেতিবাচক: কিছু প্রচলিত কাজ কমে যাওয়া (অটোমেশন), অনলাইন প্রতারণা, গুজব, স্ক্রিন-আসক্তি ও ব্যক্তিগত তথ্যের ঝুঁকি। তাই প্রযুক্তির পাশাপাশি ডিজিটাল সাক্ষরতা ও নৈতিকতা জরুরি।",
-    "কর্মসংস্থানে ICT নতুন পেশা তৈরি করেছে: সফটওয়্যার ডেভেলপার, ওয়েব/গ্রাফিক ডিজাইনার, ডিজিটাল মার্কেটার, ডাটা বিশ্লেষক, সাইবার নিরাপত্তা বিশেষজ্ঞ, কনটেন্ট ক্রিয়েটর এবং ফ্রিল্যান্সার—যারা ঘরে বসে বিশ্বের ক্লায়েন্টের কাজ করে বৈদেশিক মুদ্রা আয় করেন। আউটসোর্সিংয়ে বাংলাদেশের তরুণরা সক্রিয়। এই কাজগুলোতে ডিগ্রির পাশাপাশি ব্যবহারিক দক্ষতা, ইংরেজি ও নির্ভরযোগ্যতা গুরুত্বপূর্ণ।",
-    "অনলাইন ব্যবসার মডেল বোঝা জরুরি। B2B (Business to Business): এক ব্যবসা অন্য ব্যবসাকে বিক্রি করে, যেমন পাইকারি সরবরাহকারী দোকানকে পণ্য দেয়। B2C (Business to Consumer): ব্যবসা সরাসরি ভোক্তাকে বিক্রি করে, যেমন অনলাইন শপ থেকে তুমি জামা কিনলে। C2C (Consumer to Consumer): ভোক্তা ভোক্তাকে বিক্রি করে, যেমন পুরনো ফোন বিক্রির অনলাইন প্ল্যাটফর্মে একজন আরেকজনের কাছে বিক্রি করে। মডেল চেনার চাবিকাঠি: বিক্রেতা কে, ক্রেতা কে?"
+    "মনে করো, গ্রামের একজন কৃষক ফোনে আবহাওয়া দেখে ফসল বুনছেন। তার মেয়ে ঘরে বসে বিদেশি কোম্পানির কাজ করছে। এটাই ডিজিটাল বাংলাদেশের ছবি।",
+    "ICT বাংলাদেশে নতুন চাকরি এনেছে: ফ্রিল্যান্সিং, সফটওয়্যার, ই-কমার্স, মোবাইল ব্যাংকিং। বিকাশ-নগদে টাকা পাঠানো এখন সবার হাতে।",
+    "বিজনেস মডেল তিন রকম। B2B: কোম্পানি থেকে কোম্পানি। B2C: কোম্পানি থেকে ক্রেতা, যেমন দারাজ। C2C: ক্রেতা থেকে ক্রেতা, যেমন বিক্রয়.কম।",
+    "সমাজেও বদল এসেছে। অনলাইন শিক্ষা, টেলিমেডিসিন, ই-সেবা — সরকারি সেবা এখন ফোনেই। তবে গ্রামে ইন্টারনেটের গতি ও দাম এখনো চ্যালেঞ্জ।",
+    "মনে রাখো B2B, B2C, C2C-এর উদাহরণ — পরীক্ষায় খুব আসে।"
    ],
    "lecture_en": [
-    "ICT is part of daily life in Bangladesh: mobile banking (bKash, Nagad), online classes, telemedicine, e-commerce, online government services and freelancing. Sending money from a village, checking weather/market prices and attending distant classes are all ICT effects, though the digital divide remains a challenge.",
-    "ICT affects society and the economy both ways: easier information, lower business costs, new markets and faster transparent services, but also automation reducing some jobs, online fraud, rumours, screen addiction and privacy risks. Digital literacy and ethics must grow with technology.",
-    "ICT has created jobs — developers, designers, digital marketers, data analysts, cyber-security specialists, content creators and freelancers earning foreign currency from home. Business models: B2B (business to business, e.g. wholesaler to shop), B2C (business to consumer, e.g. online shop to you), C2C (consumer to consumer, e.g. selling a used phone to another person). Ask: who sells, who buys?"
+    "Imagine a village farmer checking weather on his phone, while his daughter works for a foreign company from home. That is Digital Bangladesh.",
+    "ICT created new jobs: freelancing, software, e-commerce and mobile banking. Sending money by bKash or Nagad is now in everyone's hand.",
+    "Business models: B2B company to company, B2C company to customer like Daraz, C2C customer to customer like Bikroy.com. Online education, telemedicine and e-services changed society, though rural internet speed and price remain challenges."
    ],
    "examples": [
     {
-     "bn": "গ্রামের মা বিকাশে ছেলের পাঠানো টাকা মোবাইলে পেয়ে এজেন্ট থেকে তুললেন—মোবাইল ব্যাংকিংয়ে ICT-র প্রভাব।",
-     "en": "A mother in a village receives money by bKash and cashes out — mobile banking."
+     "bn": "দারাজ থেকে কেনাকাটা — B2C মডেল।",
+     "en": "Shopping on Daraz — B2C model."
     },
     {
-     "bn": "ঢাকার তরুণ ঘরে বসে বিদেশি ক্লায়েন্টের ওয়েবসাইট বানিয়ে ডলার আয় করেন—ফ্রিল্যান্সিংয়ে কর্মসংস্থান।",
-     "en": "A young person in Dhaka builds websites for foreign clients from home — freelancing."
+     "bn": "বিক্রয়.কমে পুরনো ফোন বিক্রি — C2C মডেল।",
+     "en": "Selling a used phone on Bikroy — C2C model."
     },
     {
-     "bn": "তুমি অনলাইন শপ থেকে জুতা কিনলে B2C; পুরনো ফোন অন্য ব্যক্তির কাছে অনলাইনে বিক্রি করলে C2C।",
-     "en": "Buying shoes from an online shop is B2C; selling your used phone to another person online is C2C."
+     "bn": "ঘরে বসে ফ্রিল্যান্সিং করে বিদেশি আয়।",
+     "en": "Earning from abroad by freelancing at home."
     }
    ],
    "key_points_bn": [
@@ -4129,6 +4295,20 @@
      "model_en": "a. Buying/selling online. b. Machines do repetitive human work. c. Markets/speed vs fraud/rumours/job loss. d. A blessing with skills, law and awareness.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ফোন হাতে গ্রাম থেকে বিশ্ববাজারে",
+   "visual_caption_en": "From village to world market with a phone",
+   "visual_steps_bn": [
+    "ফোন ও ইন্টারনেট",
+    "অনলাইন কাজ",
+    "মোবাইল ব্যাংকিং",
+    "আয় ঘরে আসে"
+   ],
+   "visual_steps_en": [
+    "Phone & internet",
+    "Online work",
+    "Mobile banking",
+    "Income at home"
    ]
   }
  ]

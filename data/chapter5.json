@@ -103,16 +103,16 @@
       ],
       "examples": [
         {
-          "bn": "একই যোগ তিন প্রজন্মে: মেশিন ভাষায় লম্বা 0-1 এর সারি, অ্যাসেম্বলিতে ADD A, B, আর Python-এ print(5 + 3) — আউটপুট: 8। কাজ একই, কিন্তু মানুষের জন্য পড়া ক্রমশ সহজ হয়েছে।",
-          "en": "The same addition in three generations: a long string of 0s and 1s in machine language, ADD A, B in assembly, and print(5 + 3) in Python — output: 8. The task is identical, but it becomes steadily easier for humans to read."
+          "bn": "উদাহরণ ১: Python কোড লিখলেই ফল দেখা যায়।\nprint('Hello')\nআউটপুট:\nHello",
+          "en": "Example 1: Python shows the result right away.\nprint('Hello')\nOutput:\nHello"
         },
         {
-          "bn": "ইন্টারপ্রেটারের আচরণ: Python-এ print('Hello') লিখলে আউটপুট Hello আসে সঙ্গে সঙ্গে। পরের লাইনে ভুল থাকলে আগের লাইনের আউটপুট দেখা যাবে, তারপর প্রোগ্রাম থামবে — কারণ ইন্টারপ্রেটার লাইন ধরে ধরে চালায়। কম্পাইলার হলে পুরো প্রোগ্রাম আগে যাচাই হতো, ভুল থাকলে কিছুই চলত না।",
-          "en": "Interpreter behaviour: in Python, print('Hello') immediately outputs Hello. If the next line has an error, the first line's output still appears before the program stops, because an interpreter runs line by line. A compiler would check the whole program first and run nothing if an error existed."
+          "bn": "উদাহরণ ২: মাঝের লাইনে ভুল হলে আগের লাইন চলে, তারপর থামে।\nprint('Start')\nprint(10 / 0)\nprint('End')\nআউটপুট:\nStart\nZeroDivisionError",
+          "en": "Example 2: With an error in the middle, earlier lines run first.\nprint('Start')\nprint(10 / 0)\nprint('End')\nOutput:\nStart\nZeroDivisionError"
         },
         {
-          "bn": "4GL-এর উদাহরণ: কলেজের ডেটাবেসে SELECT name FROM students WHERE marks > 80; লিখলেই 80-এর বেশি নম্বর পাওয়া ছাত্রদের নাম আসে। কীভাবে খুঁজতে হবে তা লিখতে হয়নি, শুধু কী চাই তা বলা হয়েছে।",
-          "en": "A 4GL example: in a college database, SELECT name FROM students WHERE marks > 80; returns the names of students scoring above 80. You state what you want, not the steps for finding it."
+          "bn": "উদাহরণ ৩: একই কাজ সহজ ভাষায়।\nmarks = 80\nprint(marks + 5)\nআউটপুট:\n85",
+          "en": "Example 3: The same task in easy language.\nmarks = 80\nprint(marks + 5)\nOutput:\n85"
         }
       ],
       "id": "ch5-t1",
@@ -132,15 +132,15 @@
         "4th generation (SQL): state what you want; 5th generation (Prolog): for AI and logic-based problems."
       ],
       "lecture_bn": [
-        "কম্পিউটারের CPU আসলে শুধু বৈদ্যুতিক সংকেতের দুটি অবস্থা বোঝে — আছে বা নেই। এই দুটি অবস্থাকে আমরা 1 আর 0 দিয়ে লিখি। তাই প্রথম প্রজন্মের ভাষা হলো মেশিন ভাষা (Machine Language), যা শুধু 0 আর 1 দিয়ে তৈরি। যেমন দুটি সংখ্যা যোগ করার নির্দেশও লম্বা বাইনারি সংখ্যার সারি হয়ে যায়। CPU এটি সরাসরি চালাতে পারে, কোনো অনুবাদ লাগে না, তাই এটি সবচেয়ে দ্রুত। কিন্তু মানুষের পক্ষে হাজার হাজার 0-1 মনে রাখা প্রায় অসম্ভব, ভুল হয় প্রচুর, আর এক মেশিনের কোড অন্য মেশিনে চলে না — কারণ প্রতিটি CPU-র নিজস্ব নির্দেশের সেট আছে।",
-        "এই কষ্ট কমাতে এলো দ্বিতীয় প্রজন্ম — অ্যাসেম্বলি ভাষা (Assembly Language)। এখানে বাইনারি নির্দেশের বদলে ছোট ছোট অর্থবোধক সংকেত বা mnemonic ব্যবহার করা হয়, যেমন ADD মানে যোগ, MOV মানে ডেটা সরানো, SUB মানে বিয়োগ। মানুষের জন্য পড়া অনেক সহজ হলো, কিন্তু CPU তো mnemonic বোঝে না। তাই অ্যাসেম্বলার (Assembler) নামের অনুবাদক প্রোগ্রাম অ্যাসেম্বলি কোডকে মেশিন ভাষায় বদলে দেয়। তবু অ্যাসেম্বলি ভাষাও নির্দিষ্ট CPU-র উপর নির্ভরশীল, আর ছোট কাজের জন্যও অনেক লাইন লিখতে হয়।",
-        "তৃতীয় প্রজন্ম হলো উচ্চস্তরের ভাষা (High-Level Language), যেমন Python। এখানে নির্দেশ প্রায় ইংরেজি বাক্যের মতো: print(5 + 3) লিখলেই যোগফল 8 ছাপা হয়। প্রোগ্রামারকে CPU-র ভেতরের খুঁটিনাটি জানতে হয় না, একই প্রোগ্রাম নানা কম্পিউটারে চালানো যায় (portable), ভুল ধরা ও ঠিক করা সহজ। কিন্তু CPU এই ভাষা সরাসরি বোঝে না, তাই অনুবাদক লাগে। কম্পাইলার (Compiler) পুরো প্রোগ্রাম একবারে পড়ে মেশিন ভাষায় অনুবাদ করে একটি আলাদা ফাইল (object/executable program) তৈরি করে; সব ভুল একসাথে দেখায়, আর অনুবাদের পর প্রোগ্রাম দ্রুত চলে। অন্যদিকে ইন্টারপ্রেটার (Interpreter) এক লাইন পড়ে, অনুবাদ করে, চালায়, তারপর পরের লাইনে যায়; ভুল পেলে সেই লাইনেই থেমে যায়। Python সাধারণত ইন্টারপ্রেটার দিয়ে চলে, তাই লাইন ধরে ধরে ফল দেখা যায় এবং শেখা সহজ হয়, তবে একই কাজ বারবার অনুবাদ হওয়ায় গতি তুলনামূলক কম হতে পারে।",
-        "চতুর্থ প্রজন্মের ভাষা (4GL) আরও এক ধাপ এগিয়ে: এখানে 'কীভাবে করবে' না বলে শুধু 'কী চাই' বললেই হয়। যেমন ডেটাবেসের SQL ভাষায় SELECT name FROM students; লিখলেই সব ছাত্রের নাম পাওয়া যায় — ভেতরে কীভাবে খুঁজতে হবে তা সিস্টেম নিজে ঠিক করে। পঞ্চম প্রজন্মের ভাষা (5GL) কৃত্রিম বুদ্ধিমত্তা ও যুক্তিভিত্তিক সমস্যার জন্য, যেখানে প্রোগ্রামার নিয়ম ও তথ্য দিয়ে দেয় আর সিস্টেম নিজে যুক্তি প্রয়োগ করে উত্তর বের করে; Prolog এর পরিচিত উদাহরণ। মনে রাখো: প্রজন্ম যত বাড়ে, ভাষা মানুষের ভাষার তত কাছে আসে, লেখা তত সহজ হয়, কিন্তু CPU পর্যন্ত পৌঁছাতে অনুবাদকের উপর নির্ভরতাও তত বাড়ে।"
+        "ভাবো, তুমি এক বন্ধুকে বাংলায় কথা বলছ, কিন্তু সে শুধু আরেকটি ভাষা বোঝে। মাঝখানে একজন অনুবাদক লাগবে। কম্পিউটারও তেমনই: সে শেষ পর্যন্ত শুধু 0 আর 1-এর ভাষা বোঝে। আমরা সহজ ভাষায় কোড লিখি, তারপর অনুবাদক সেটাকে কম্পিউটারের ভাষায় বদলে দেয়।",
+        "প্রথম প্রজন্ম হলো মেশিন ভাষা—শুধু 0 আর 1। এটা কম্পিউটারের জন্য সহজ, মানুষের জন্য খুব কঠিন। দ্বিতীয় প্রজন্ম অ্যাসেম্বলি ভাষা, যেখানে ADD, MOV-এর মতো ছোট শব্দ ব্যবহার হয়। তৃতীয় প্রজন্মে আসে Python, C, Java-র মতো উচ্চস্তরের ভাষা, যা ইংরেজির কাছাকাছি। চতুর্থ ও পঞ্চম প্রজন্মে কাজ আরও সহজ ও বুদ্ধিমানভাবে বলা যায়।",
+        "অনুবাদক তিন রকম হতে পারে। অ্যাসেম্বলার অ্যাসেম্বলি ভাষাকে মেশিন ভাষায় বদলায়। কম্পাইলার পুরো বইটা একবারে অনুবাদ করে; ভুল থাকলে শেষে জানায়। ইন্টারপ্রেটার দোভাষীর মতো এক লাইন করে পড়ে ও চালায়; ভুল পেলে সেই লাইনেই থামে। Python মূলত ইন্টারপ্রেটার দিয়ে চলে।",
+        "তাই Python শিখতে সুবিধা হলো, কোড লিখেই ফল দেখা যায়। ভুল হলে কোন লাইনে ভুল, সেটাও তাড়াতাড়ি বোঝা যায়। বোর্ডে প্রায়ই কম্পাইলার ও ইন্টারপ্রেটারের পার্থক্য আসে—মনে রাখো: কম্পাইলার পুরোটা একসাথে, ইন্টারপ্রেটার লাইন ধরে ধরে।"
       ],
       "lecture_en": [
-        "A CPU understands only two electrical states, written as 1 and 0. The first generation, machine language, is made only of these binary digits. The CPU can run it directly with no translation, so it is the fastest, but long strings of 0s and 1s are almost impossible for humans to write correctly, and the code works only on the specific CPU it was written for.",
-        "The second generation, assembly language, replaces binary codes with short meaningful mnemonics such as ADD, MOV and SUB. It is easier for humans to read, but the CPU still cannot run it, so a translator called an assembler converts it into machine language. The third generation, high-level languages such as Python, looks almost like English: print(5 + 3) prints 8. Such programs are portable across computers and easier to debug, but they need a translator. A compiler translates the whole program at once into a separate machine-code file and reports errors together, giving fast execution afterwards. An interpreter translates and runs one line at a time and stops at the first error; Python normally runs through an interpreter, which makes learning and testing easy.",
-        "Fourth-generation languages (4GL), such as SQL, let you state what you want rather than how to get it: SELECT name FROM students; fetches every student's name while the system decides the steps. Fifth-generation languages (5GL), such as Prolog, are used for artificial intelligence and logic problems, where the programmer supplies facts and rules and the system reasons out the answer. In short, each new generation moves closer to human language and easier programming, at the cost of depending more on a translator to reach the CPU."
+        "Imagine speaking to a friend through a translator. A computer is similar: deep inside, it understands only 0s and 1s. We write code in an easier language, and a translator converts it for the computer.",
+        "Machine language is the first generation, assembly language the second, and Python-like high-level languages the third. Later generations let us describe tasks more simply and intelligently.",
+        "An assembler converts assembly code. A compiler translates the whole program at once, while an interpreter works line by line, like a live interpreter. Python mainly uses an interpreter, so results and errors appear quickly."
       ],
       "mcqs": [
         {
@@ -345,7 +345,21 @@
         }
       ],
       "title_bn": "প্রোগ্রামিং ভাষার প্রজন্ম ও অনুবাদক",
-      "title_en": "Generations of Programming Languages and Translators"
+      "title_en": "Generations of Programming Languages and Translators",
+      "visual_caption_bn": "ছবিতে দেখো: মানুষের সহজ কোড অনুবাদকের ভেতর দিয়ে গিয়ে কম্পিউটারের 0–1 ভাষা হয়ে যায়।",
+      "visual_caption_en": "Your easy code passes through a translator and becomes the computer's 0–1 language.",
+      "visual_steps_bn": [
+        "সহজ কোড লিখি",
+        "অনুবাদক পড়ে",
+        "0–1 এ বদলায়",
+        "কম্পিউটার চালায়"
+      ],
+      "visual_steps_en": [
+        "Write easy code",
+        "Translator reads it",
+        "Convert to 0–1",
+        "Computer runs it"
+      ]
     },
     {
       "cqs": [
@@ -447,16 +461,16 @@
       ],
       "examples": [
         {
-          "bn": "গড় নম্বর: Python-এ print((80 + 70 + 90) / 3) চালালে আউটপুট 80.0। এখানে ইনপুট 80, 70, 90; প্রসেস যোগ ও ভাগ; আউটপুট 80.0। প্রতিটি ছাত্রের জন্য একই নিয়ম — এটাই প্যাটার্ন রিকগনিশন।",
-          "en": "Average marks: running print((80 + 70 + 90) / 3) in Python outputs 80.0. Input is 80, 70, 90; process is addition and division; output is 80.0. The same rule applies to every student — that is pattern recognition."
+          "bn": "উদাহরণ ১: দুটি সংখ্যার যোগ। ইনপুট 5 ও 3, প্রসেস যোগ, আউটপুট 8।\na = 5\nb = 3\nprint(a + b)\nআউটপুট:\n8",
+          "en": "Example 1: Add two numbers. Input 5 and 3, process addition, output 8.\na = 5\nb = 3\nprint(a + b)\nOutput:\n8"
         },
         {
-          "bn": "ATM-এর IPO: ইনপুট — কার্ড, PIN ও টাকার পরিমাণ; প্রসেস — ব্যালেন্স ও PIN যাচাই; আউটপুট — টাকা ও রসিদ। PIN ভুল দিলে (ভুল ইনপুট) টাকা পাওয়া যাবে না।",
-          "en": "IPO at an ATM: input — card, PIN and amount; process — checking the PIN and balance; output — cash and a receipt. A wrong PIN (wrong input) means no cash."
+          "bn": "উদাহরণ ২: গড় বের করা।\nmarks = [80, 90, 70]\nprint(sum(marks) / 3)\nআউটপুট:\n80.0",
+          "en": "Example 2: Find an average.\nmarks = [80, 90, 70]\nprint(sum(marks) / 3)\nOutput:\n80.0"
         },
         {
-          "bn": "চা বানানোতে ডিকম্পোজিশন ও অ্যালগরিদম: পানি ফোটানো, চা-পাতা দেওয়া, দুধ-চিনি মেশানো, ছেঁকে কাপে ঢালা — বড় কাজ ছোট ধাপে ভাঙা হলো এবং ধাপগুলো সঠিক ক্রমে সাজানো হলো। ক্রম উল্টে গেলে চা হবে না।",
-          "en": "Decomposition and algorithm in making tea: boil water, add tea leaves, mix milk and sugar, strain into a cup — a big task broken into small steps arranged in the correct order. Reverse the order and the tea fails."
+          "bn": "উদাহরণ ৩: বড় সমস্যাকে ছোট ধাপে ভাগ করা।\ntotal = 80 + 90\naverage = total / 2\nprint(average)\nআউটপুট:\n85.0",
+          "en": "Example 3: Break a problem into small steps.\ntotal = 80 + 90\naverage = total / 2\nprint(average)\nOutput:\n85.0"
         }
       ],
       "id": "ch5-t2",
@@ -476,15 +490,15 @@
         "Wrong input produces wrong output — GIGO (Garbage In, Garbage Out)."
       ],
       "lecture_bn": [
-        "কম্পিউটেশনাল থিংকিং (Computational Thinking) মানে কম্পিউটারের মতো করে ভাবা নয়; মানে হলো কোনো সমস্যাকে এমনভাবে সাজানো যাতে কম্পিউটার (বা মানুষ) ধাপে ধাপে সেটি সমাধান করতে পারে। বড় সমস্যা দেখলেই আমরা ঘাবড়ে যাই, কিন্তু সমস্যাটিকে ছোট ছোট অংশে ভেঙে ফেললে প্রতিটি অংশ সহজ হয়ে যায় — একে বলে ডিকম্পোজিশন (Decomposition)। যেমন কলেজের ফলাফল তৈরির কাজকে ভাঙা যায়: নম্বর সংগ্রহ, যোগ করা, গড় বের করা, গ্রেড দেওয়া, রিপোর্ট ছাপানো। প্রতিটি অংশ আলাদাভাবে সমাধান করে পরে জোড়া দিলেই পুরো কাজ শেষ।",
-        "দ্বিতীয় স্তম্ভ হলো প্যাটার্ন রিকগনিশন (Pattern Recognition) — আগের সমস্যার সঙ্গে মিল খুঁজে বের করা। যেমন প্রতিটি ছাত্রের গড় বের করার নিয়ম একই; একবার নিয়ম বুঝলে সবার জন্য একই পদ্ধতি চলবে, নতুন করে ভাবতে হবে না। তৃতীয় স্তম্ভ অ্যাবস্ট্রাকশন (Abstraction) — অপ্রয়োজনীয় খুঁটিনাটি বাদ দিয়ে শুধু দরকারি তথ্যে মনোযোগ দেওয়া। মানচিত্রে বাড়িঘরের সব বিবরণ থাকে না, শুধু রাস্তা আর মোড় থাকে — কারণ পথ চেনার জন্য ওটুকুই দরকার। ফলাফলের হিসাবে ছাত্রের পোশাকের রং অপ্রয়োজনীয়, দরকার শুধু নম্বর। চতুর্থ স্তম্ভ অ্যালগরিদম (Algorithm) — সমাধানের ধাপগুলো স্পষ্ট, সঠিক ক্রমে ও সীমিত সংখ্যায় সাজানো, যাতে যে কেউ বা কম্পিউটার হুবহু অনুসরণ করে একই ফল পায়।",
-        "এবার IPO মডেল: যেকোনো কম্পিউটার সিস্টেম বা প্রোগ্রামকে তিন ভাগে বোঝা যায় — Input (ইনপুট), Process (প্রসেস/প্রক্রিয়াকরণ), Output (আউটপুট)। ইনপুট হলো বাইরে থেকে দেওয়া তথ্য, যেমন কীবোর্ডে টাইপ করা নম্বর। প্রসেস হলো সেই তথ্যের উপর হিসাব বা সিদ্ধান্ত, যা CPU করে। আউটপুট হলো ফলাফল, যা মনিটরে দেখা যায় বা প্রিন্টারে ছাপা হয়। যেমন Python-এ print((80 + 70 + 90) / 3) লিখলে 80, 70, 90 হলো ইনপুট, যোগ ও ভাগ হলো প্রসেস, আর আউটপুট হলো 80.0। ইনপুট ভুল হলে প্রসেস ঠিক থাকলেও আউটপুট ভুল হবে — একে বলে GIGO: Garbage In, Garbage Out।",
-        "দুটি ধারণা একসাথে কাজ করে: কম্পিউটেশনাল থিংকিং দিয়ে আমরা সমস্যা ভাঙি, মিল খুঁজি, অপ্রয়োজনীয় বাদ দিই ও ধাপ সাজাই; তারপর IPO মডেল দিয়ে ঠিক করি প্রোগ্রাম কী তথ্য নেবে, কী হিসাব করবে, কী ফল দেখাবে। যেমন ATM থেকে টাকা তোলা: কার্ড ও PIN এবং টাকার পরিমাণ ইনপুট, ব্যালেন্স যাচাই প্রসেস, টাকা ও রসিদ আউটপুট। প্রোগ্রাম লেখার আগে এই পরিকল্পনা করে নিলে কোড লেখা অনেক সহজ ও ভুল কম হয়।"
+        "চা বানানোর কথা ভাবো। প্রথমে পানি, চা-পাতা আর চিনি নাও—এটা ইনপুট। তারপর ফোটাও ও মেশাও—এটা প্রসেস। শেষে কাপে চা পাও—এটা আউটপুট। প্রায় সব প্রোগ্রামই এমন: কিছু নাও, কিছু করো, ফল দাও। একেই বলে IPO মডেল: Input, Process, Output।",
+        "কম্পিউটেশনাল থিংকিং মানে বড় সমস্যাকে ভয় না পেয়ে ছোট ছোট অংশে ভাগ করা। যেমন পরীক্ষার ফল বের করতে হলে আগে নম্বর নাও, তারপর যোগ করো, গড় বের করো, শেষে গ্রেড ঠিক করো। এক লাফে সব নয়, ধাপে ধাপে।",
+        "এর চারটি সহজ কৌশল আছে। ভাগ করা: বড় কাজ ছোট করা। মিল খোঁজা: আগের একই ধরনের সমস্যা মনে করা। দরকারি অংশ রাখা: অপ্রয়োজনীয় তথ্য বাদ দেওয়া। ধাপ সাজানো: কোন কাজের পর কোনটা হবে তা ঠিক করা।",
+        "কোড লেখার আগে শুধু তিনটি প্রশ্ন করো: ইনপুট কী? প্রসেস কী? আউটপুট কী? এই তিনটি পরিষ্কার হলে প্রোগ্রাম লেখা অনেক সহজ হয়ে যায়।"
       ],
       "lecture_en": [
-        "Computational thinking does not mean thinking like a computer; it means organising a problem so that a computer (or a person) can solve it step by step. Its first pillar is decomposition — breaking a big problem into smaller parts. Preparing college results, for example, splits into collecting marks, adding them, finding the average, assigning grades and printing the report. Each part is solved separately and then combined.",
-        "The second pillar is pattern recognition: noticing that a new problem resembles one solved before. The rule for finding every student's average is the same, so one method works for all. The third pillar is abstraction — ignoring unnecessary detail and keeping only what matters, just as a map shows roads and turns but not every building. For a result calculation, only the marks matter, not the colour of a student's clothes. The fourth pillar is the algorithm: clear steps in the correct order, finite in number, that anyone or any computer can follow to get the same result.",
-        "The IPO model views any computer system or program in three parts: Input, Process and Output. Input is data given from outside, such as marks typed on a keyboard. Process is the calculation or decision performed on that data by the CPU. Output is the result shown on a monitor or printed. In Python, print((80 + 70 + 90) / 3) takes 80, 70 and 90 as input, performs addition and division as process, and outputs 80.0. Wrong input gives wrong output even if the process is correct — Garbage In, Garbage Out (GIGO). Computational thinking plans the solution; the IPO model defines what the program receives, computes and shows, as in an ATM where card, PIN and amount are input, balance checking is process, and cash with a receipt is output."
+        "Think of making tea. Water, tea leaves and sugar are the input. Boiling and mixing are the process. The cup of tea is the output. Most programs follow this IPO model: Input, Process, Output.",
+        "Computational thinking means breaking a big problem into small parts instead of fearing it. To make a result, take marks, add them, find the average, then decide the grade.",
+        "Its tools are decomposition, pattern recognition, abstraction and step-by-step thinking. Before coding, ask: What is the input? What is the process? What is the output?"
       ],
       "mcqs": [
         {
@@ -689,7 +703,21 @@
         }
       ],
       "title_bn": "কম্পিউটেশনাল থিংকিং ও IPO মডেল",
-      "title_en": "Computational Thinking and the IPO Model"
+      "title_en": "Computational Thinking and the IPO Model",
+      "visual_caption_bn": "অ্যানিমেশনে ইনপুট বাক্স থেকে ডেটা প্রসেস বাক্সে যাবে, তারপর আউটপুট হিসেবে বের হবে।",
+      "visual_caption_en": "Data moves from the input box to the process box, then comes out as output.",
+      "visual_steps_bn": [
+        "ইনপুট নাও",
+        "ছোট ধাপে ভাগ করো",
+        "হিসাব করো",
+        "আউটপুট দাও"
+      ],
+      "visual_steps_en": [
+        "Take input",
+        "Break into steps",
+        "Process it",
+        "Show output"
+      ]
     },
     {
       "cqs": [
@@ -791,16 +819,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: দুটি সংখ্যার যোগফল। অ্যালগরিদম: ১) শুরু ২) a ও b ইনপুট নাও ৩) sum = a + b হিসাব করো (আয়তক্ষেত্র) ৪) sum দেখাও ৫) শেষ। Python কোড:\na = 5\nb = 3\ntotal = a + b\nprint(total)\nআউটপুট: 8",
-          "en": "Example 1: Sum of two numbers. Algorithm: 1) Start 2) Input a and b 3) Calculate total = a + b (rectangle) 4) Display total 5) End. Python code:\na = 5\nb = 3\ntotal = a + b\nprint(total)\nOutput: 8"
+          "bn": "উদাহরণ ১: জোড়–বিজোড়ের ধাপ কোডে।\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nআউটপুট:\nOdd",
+          "en": "Example 1: Even–odd steps in code.\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nOutput:\nOdd"
         },
         {
-          "bn": "উদাহরণ ২: সংখ্যা জোড় না বিজোড়—এখানে সিদ্ধান্ত দরকার, তাই ফ্লোচার্টে ডায়মন্ড ব্যবহার হবে: n % 2 == 0 কি? হ্যাঁ হলে 'Even', না হলে 'Odd'। Python কোড:\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nআউটপুট: Odd (কারণ 7 % 2 = 1)",
-          "en": "Example 2: Even or odd — a decision is needed, so the flowchart uses a diamond: Is n % 2 == 0? If yes print 'Even', otherwise 'Odd'. Python code:\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nOutput: Odd (because 7 % 2 = 1)"
+          "bn": "উদাহরণ ২: যোগের অ্যালগরিদম।\na = 4\nb = 6\ntotal = a + b\nprint(total)\nআউটপুট:\n10",
+          "en": "Example 2: An addition algorithm.\na = 4\nb = 6\ntotal = a + b\nprint(total)\nOutput:\n10"
         },
         {
-          "bn": "উদাহরণ ৩: ট্রেসিং—ধাপে ধাপে মান অনুসরণ করা। সিউডোকোড: x = 4, y = x * 2, y = y + 1, PRINT y। ট্রেস: প্রথমে x = 4, তারপর y = 8, তারপর y = 9। Python কোড:\nx = 4\ny = x * 2\ny = y + 1\nprint(y)\nআউটপুট: 9",
-          "en": "Example 3: Tracing — following values step by step. Pseudocode: x = 4, y = x * 2, y = y + 1, PRINT y. Trace: x = 4, then y = 8, then y = 9. Python code:\nx = 4\ny = x * 2\ny = y + 1\nprint(y)\nOutput: 9"
+          "bn": "উদাহরণ ৩: সিদ্ধান্তের ধাপ।\nage = 18\nprint(age >= 18)\nআউটপুট:\nTrue",
+          "en": "Example 3: A decision step.\nage = 18\nprint(age >= 18)\nOutput:\nTrue"
         }
       ],
       "id": "ch5-t3",
@@ -820,15 +848,15 @@
         "Arrows show flow direction; plan with an algorithm/flowchart before coding."
       ],
       "lecture_bn": [
-        "অ্যালগরিদম হলো কোনো সমস্যা সমাধানের ধাপে ধাপে সাজানো নির্দেশনা। যেমন দুটি সংখ্যার যোগফল বের করতে হলে প্রথমে সংখ্যা দুটি নিতে হবে, তারপর যোগ করতে হবে, শেষে ফলাফল দেখাতে হবে। প্রোগ্রাম লেখার আগে অ্যালগরিদম তৈরি করলে ভুল কম হয় এবং সমাধানের পথ পরিষ্কার বোঝা যায়।",
-        "ভালো অ্যালগরিদমের বৈশিষ্ট্য হলো: প্রতিটি ধাপ স্পষ্ট ও দ্ব্যর্থহীন হবে, ধাপের সংখ্যা সীমিত হবে অর্থাৎ একসময় শেষ হবে, ইনপুট ও আউটপুট থাকবে এবং প্রতিটি ধাপ কার্যকর বা বাস্তবায়নযোগ্য হবে। অসীমকাল চলতে থাকা বা অস্পষ্ট নির্দেশনা ভালো অ্যালগরিদম নয়। সিউডোকোড হলো অ্যালগরিদমকে প্রোগ্রামিং ভাষার মতো করে সহজ ইংরেজিতে লেখা রূপ; এটি আসল কোড নয়, কিন্তু কোডে রূপান্তর করা সহজ। যেমন: START, INPUT a, b, sum = a + b, PRINT sum, END।",
-        "ফ্লোচার্ট হলো অ্যালগরিদমের ছবির মতো উপস্থাপনা, যেখানে বিভিন্ন আকৃতির বাক্স ও তীরচিহ্ন ব্যবহার করা হয়। ডিম্বাকৃতি বা ওভাল (oval) দিয়ে শুরু ও শেষ (Start/End), সামান্তরিক বা প্যারালেলোগ্রাম (parallelogram) দিয়ে ইনপুট ও আউটপুট, আয়তক্ষেত্র বা রেক্ট্যাঙ্গল (rectangle) দিয়ে প্রসেসিং বা হিসাব এবং রম্বস বা ডায়মন্ড (diamond) দিয়ে সিদ্ধান্ত (হ্যাঁ/না প্রশ্ন) বোঝানো হয়। তীরচিহ্ন কাজের প্রবাহের দিক দেখায়।",
-        "সিদ্ধান্তের ক্ষেত্রে ডায়মন্ড থেকে দুটি পথ বের হয়, যেমন সংখ্যাটি জোড় কি না—হ্যাঁ হলে এক কাজ, না হলে অন্য কাজ। ফ্লোচার্ট আঁকার সময় উপর থেকে নিচে ধারাবাহিকভাবে সাজাতে হয় এবং প্রতিটি বাক্সে সংক্ষেপে কাজটি লিখতে হয়। অ্যালগরিদম, সিউডোকোড ও ফ্লোচার্ট—তিনটিই একই সমাধানের ভিন্ন রূপ; এরপর সেই অনুযায়ী Python কোড লেখা হয়।"
+        "রান্নার রেসিপি ভাবো: প্রথমে পানি দাও, তারপর চাল দাও, তারপর ঢাকনা দাও। ধাপ উল্টাপাল্টা হলে ভাত নষ্ট হবে। অ্যালগরিদমও তেমনই—কোনো কাজ করার ধাপে ধাপে সাজানো নিয়ম।",
+        "ফ্লোচার্ট হলো সেই ধাপগুলোর ছবি। ডিম্বাকার চিহ্নে শুরু ও শেষ, আয়তক্ষেত্রে কাজ বা হিসাব, সামান্তরিকে ইনপুট-আউটপুট, আর হীরা আকৃতিতে সিদ্ধান্ত—হ্যাঁ নাকি না। তীর চিহ্ন দেখায় এরপর কোথায় যেতে হবে।",
+        "ধরো, সংখ্যা জোড় না বিজোড় বের করব। প্রথমে সংখ্যা নাও। তারপর দেখো 2 দিয়ে ভাগশেষ 0 কি না। হ্যাঁ হলে ‘জোড়’, না হলে ‘বিজোড়’ ছাপাও। এই সিদ্ধান্তের জায়গাটাই ফ্লোচার্টে হীরা আকৃতি পায়।",
+        "কোড লেখার আগে অ্যালগরিদম বা ফ্লোচার্ট বানালে মাথা পরিষ্কার থাকে। কোথায় শর্ত, কোথায় লুপ—সব আগেই দেখা যায়। বোর্ডে ফ্লোচার্ট আঁকতে চিহ্নগুলো ঠিক রাখাই সবচেয়ে জরুরি।"
       ],
       "lecture_en": [
-        "An algorithm is a step-by-step set of instructions for solving a problem. A good algorithm is clear and unambiguous, finite (it must end), has input and output, and every step must be effective and doable. Pseudocode writes the algorithm in simple English resembling a programming language, for example: START, INPUT a, b, sum = a + b, PRINT sum, END.",
-        "A flowchart is the pictorial form of an algorithm using shapes and arrows. An oval means Start/End, a parallelogram means input/output, a rectangle means processing or calculation, and a diamond means a decision (a yes/no question) with two outgoing paths. Arrows show the direction of flow.",
-        "Writing the algorithm, pseudocode or flowchart before coding makes the solution clear and reduces errors. The Python program is then written following those steps."
+        "An algorithm is like a recipe: clear steps in the right order. A flowchart is the picture of those steps.",
+        "Ovals show start and end, rectangles show work, parallelograms show input/output, and diamonds show a yes/no decision. Arrows show where to go next.",
+        "Drawing the plan first makes coding easier. You can already see where a condition or loop is needed."
       ],
       "mcqs": [
         {
@@ -1033,7 +1061,21 @@
         }
       ],
       "title_bn": "অ্যালগরিদম ও ফ্লোচার্ট",
-      "title_en": "Algorithm and Flowchart"
+      "title_en": "Algorithm and Flowchart",
+      "visual_caption_bn": "ছবিতে শুরু থেকে তীর ধরে ইনপুট, সিদ্ধান্ত আর আউটপুট পর্যন্ত যাত্রা দেখানো হবে।",
+      "visual_caption_en": "Follow the arrows from start to input, decision and output.",
+      "visual_steps_bn": [
+        "শুরু",
+        "ইনপুট নাও",
+        "সিদ্ধান্ত নাও",
+        "আউটপুট ও শেষ"
+      ],
+      "visual_steps_en": [
+        "Start",
+        "Take input",
+        "Decide",
+        "Output and end"
+      ]
     },
     {
       "cqs": [
@@ -1135,16 +1177,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: ভ্যারিয়েবলে মান রেখে ছাপানো।\nname = 'Rahim'\nage = 17\nprint(name)\nprint(age)\nআউটপুট:\nRahim\n17",
-          "en": "Example 1: Storing values in variables and printing them.\nname = 'Rahim'\nage = 17\nprint(name)\nprint(age)\nOutput:\nRahim\n17"
+          "bn": "উদাহরণ ১: নাম লেখা বাক্সে মান রাখা।\nname = 'Rahim'\nage = 17\nprint(name, age)\nআউটপুট:\nRahim 17",
+          "en": "Example 1: Put values in labelled boxes.\nname = 'Rahim'\nage = 17\nprint(name, age)\nOutput:\nRahim 17"
         },
         {
-          "bn": "উদাহরণ ২: type() দিয়ে ডেটা টাইপ জানা।\nprint(type(10))\nprint(type(3.14))\nprint(type('Dhaka'))\nprint(type(True))\nআউটপুট:\n<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>",
-          "en": "Example 2: Finding data types with type().\nprint(type(10))\nprint(type(3.14))\nprint(type('Dhaka'))\nprint(type(True))\nOutput:\n<class 'int'>\n<class 'float'>\n<class 'str'>\n<class 'bool'>"
+          "bn": "উদাহরণ ২: বাক্সের মান বদলে দেওয়া।\nscore = 70\nscore = 85\nprint(score)\nআউটপুট:\n85",
+          "en": "Example 2: Replace a box's value.\nscore = 70\nscore = 85\nprint(score)\nOutput:\n85"
         },
         {
-          "bn": "উদাহরণ ৩: ভ্যারিয়েবলের মান ও টাইপ বদলানো এবং ইন্ডেন্টেশন।\nx = 5\nprint(x, type(x))\nx = 'Hi'\nprint(x, type(x))\nif x == 'Hi':\n    print('Hello')\nআউটপুট:\n5 <class 'int'>\nHi <class 'str'>\nHello\nলক্ষ করো, if-এর নিচের print লাইনটি 4টি স্পেস ভেতরে লেখা হয়েছে।",
-          "en": "Example 3: Changing a variable's value and type, with indentation.\nx = 5\nprint(x, type(x))\nx = 'Hi'\nprint(x, type(x))\nif x == 'Hi':\n    print('Hello')\nOutput:\n5 <class 'int'>\nHi <class 'str'>\nHello\nNote the print under if is indented by 4 spaces."
+          "bn": "উদাহরণ ৩: কোন ধরনের মান আছে জানা।\nprint(type(10))\nprint(type('Dhaka'))\nআউটপুট:\n<class 'int'>\n<class 'str'>",
+          "en": "Example 3: Ask what type a value is.\nprint(type(10))\nprint(type('Dhaka'))\nOutput:\n<class 'int'>\n<class 'str'>"
         }
       ],
       "id": "ch5-t4",
@@ -1164,15 +1206,15 @@
         "type() shows the type; a variable's type can change with its value."
       ],
       "lecture_bn": [
-        "Python একটি সহজ ও জনপ্রিয় প্রোগ্রামিং ভাষা। এটি ইন্টারপ্রেটেড ভাষা, অর্থাৎ ইন্টারপ্রেটার কোড লাইন ধরে ধরে পড়ে ও চালায়; আলাদা করে পুরো প্রোগ্রাম আগে কম্পাইল করতে হয় না। Python-এ কোডের ব্লক বোঝাতে ইন্ডেন্টেশন বা লাইনের শুরুতে ফাঁকা জায়গা (সাধারণত 4টি স্পেস) ব্যবহার করা হয়। যেমন if-এর নিচের লাইনটি ভেতরে সরিয়ে লিখতে হয়, নইলে IndentationError হতে পারে।",
-        "ভ্যারিয়েবল হলো মান রাখার জন্য নাম দেওয়া জায়গা, যেমন age = 17 লিখলে age নামে 17 মানটি রাখা হলো। এখানে = মানে সমান নয়, ডানদিকের মান বামদিকের ভ্যারিয়েবলে রাখা। ভ্যারিয়েবলের নাম অক্ষর বা আন্ডারস্কোর (_) দিয়ে শুরু হতে হবে, নামে অক্ষর, সংখ্যা ও আন্ডারস্কোর থাকতে পারে, কিন্তু নাম সংখ্যা দিয়ে শুরু হতে পারবে না, নামে স্পেস বা হাইফেন (-) থাকতে পারবে না এবং Python-এর সংরক্ষিত শব্দ বা কিওয়ার্ড (যেমন if, for, class) নাম হিসেবে ব্যবহার করা যাবে না। যেমন student_name ও marks2 সঠিক, কিন্তু 2marks, student-name ও class ভুল।",
-        "Python-এর প্রধান ডেটা টাইপ হলো: int (পূর্ণসংখ্যা, যেমন 10, -5), float (দশমিক সংখ্যা, যেমন 3.14, 5.0), str (লেখা বা স্ট্রিং, যেমন 'Dhaka' বা \"Rahim\"—উদ্ধৃতি চিহ্নের মধ্যে থাকে) এবং bool (সত্য/মিথ্যা, শুধু True বা False—প্রথম অক্ষর বড় হাতের)। কোনো মানের টাইপ জানতে type() ফাংশন ব্যবহার করা হয়, যেমন type(10) দিলে int পাওয়া যায়।",
-        "Python-এ ভ্যারিয়েবলের টাইপ আগে থেকে ঘোষণা করতে হয় না; যে মান রাখা হয়, টাইপ সেভাবেই নির্ধারিত হয় এবং পরে অন্য টাইপের মানও রাখা যায়। যেমন x = 5 লিখলে x int, আবার x = 'Hi' লিখলে x str হয়ে যায়। print() দিয়ে আউটপুট দেখানো হয়।"
+        "Python-কে ভাবো একজন বন্ধুসুলভ সহকারী। তুমি সহজ ইংরেজির মতো করে বলো, সে কাজ করে দেয়। print('Hello') লিখলেই সে Hello ছাপিয়ে দেয়। কঠিন চিহ্নের ঝামেলা কম, তাই নতুনদের জন্য Python খুব ভালো।",
+        "ভ্যারিয়েবল হলো নাম লেখা একটি বাক্স। age = 17 মানে age নামের বাক্সে 17 রেখে দিলাম। পরে age বললেই 17 পাওয়া যাবে। বাক্সের জিনিস বদলানোও যায়: age = 18 লিখলে পুরোনো মান মুছে নতুন মান বসে।",
+        "বাক্সে কী ধরনের জিনিস আছে, সেটাই ডেটা টাইপ। পূর্ণসংখ্যা int, দশমিক float, লেখা str, আর সত্য–মিথ্যা bool। যেমন 10 হলো int, 3.5 float, 'Dhaka' str, True bool। type() দিয়ে জিজ্ঞেস করা যায়, ‘তুমি কোন ধরনের?’",
+        "Python-এ লাইনের শুরুতে ফাঁকা জায়গা খুব গুরুত্বপূর্ণ। একে বলে ইন্ডেন্টেশন। if-এর ভেতরের লাইন একটু ভেতরে সরিয়ে লিখতে হয়। আর ভ্যারিয়েবলের নাম সংখ্যা দিয়ে শুরু করা যায় না; student_name ঠিক, কিন্তু 2name ভুল।"
       ],
       "lecture_en": [
-        "Python is a simple, popular, interpreted language: the interpreter reads and runs code line by line without a separate compilation step. Blocks of code are shown by indentation, usually 4 spaces; wrong indentation causes an IndentationError.",
-        "A variable is a named place to store a value, such as age = 17, where = assigns the right-hand value to the variable. Names must start with a letter or underscore, may contain letters, digits and underscores, must not start with a digit, contain spaces or hyphens, or be a keyword such as if, for or class. So student_name and marks2 are valid, but 2marks, student-name and class are not.",
-        "The main data types are int (whole numbers like 10), float (decimals like 3.14), str (text in quotes like 'Dhaka') and bool (True or False). The type() function tells the type of a value, and a variable's type is decided by the value assigned, so it can change later."
+        "Python is like a friendly helper. You write simple instructions, and it does the work. print('Hello') simply prints Hello.",
+        "A variable is a labelled box. age = 17 puts 17 in the box named age. Later, age = 18 replaces the old value.",
+        "The kind of value is its data type: int for whole numbers, float for decimals, str for text and bool for True or False. type() tells you the kind."
       ],
       "mcqs": [
         {
@@ -1377,7 +1419,21 @@
         }
       ],
       "title_bn": "Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ",
-      "title_en": "Introduction to Python, Variables and Data Types"
+      "title_en": "Introduction to Python, Variables and Data Types",
+      "visual_caption_bn": "অ্যানিমেশনে নাম লেখা বাক্সে মান ঢুকবে, তারপর মান বদলে যাবে।",
+      "visual_caption_en": "A value goes into a labelled box, then gets replaced by a new value.",
+      "visual_steps_bn": [
+        "বাক্স বানাও",
+        "মান রাখো",
+        "মান ব্যবহার করো",
+        "মান বদলাও"
+      ],
+      "visual_steps_en": [
+        "Make a box",
+        "Store a value",
+        "Use the value",
+        "Replace it"
+      ]
     },
     {
       "cqs": [
@@ -1479,16 +1535,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: ইনপুট নিয়ে যোগ করা।\nকোড:\na = int(input('প্রথম সংখ্যা: '))\nb = int(input('দ্বিতীয় সংখ্যা: '))\nprint('যোগফল =', a + b)\nইনপুট: 10 এবং 25\nআউটপুট:\nযোগফল = 35",
-          "en": "Example 1: Adding two inputs.\nCode:\na = int(input('First number: '))\nb = int(input('Second number: '))\nprint('Sum =', a + b)\nInput: 10 and 25\nOutput:\nSum = 35"
+          "bn": "উদাহরণ ১: নাম নিয়ে শুভেচ্ছা দেওয়া।\nname = input('Name: ')\nprint('Hello', name)\nইনপুট: Rahim\nআউটপুট:\nHello Rahim",
+          "en": "Example 1: Take a name and greet.\nname = input('Name: ')\nprint('Hello', name)\nInput: Rahim\nOutput:\nHello Rahim"
         },
         {
-          "bn": "উদাহরণ ২: ভাগ, পূর্ণ ভাগফল, ভাগশেষ ও ঘাত।\nকোড:\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)\nআউটপুট:\n3.5\n3\n1\n8",
-          "en": "Example 2: Division, floor division, remainder and power.\nCode:\nprint(7 / 2)\nprint(7 // 2)\nprint(7 % 2)\nprint(2 ** 3)\nOutput:\n3.5\n3\n1\n8"
+          "bn": "উদাহরণ ২: লেখাকে সংখ্যায় বদলে হিসাব।\nage = int(input('Age: '))\nprint(age + 1)\nইনপুট: 17\nআউটপুট:\n18",
+          "en": "Example 2: Convert text to a number.\nage = int(input('Age: '))\nprint(age + 1)\nInput: 17\nOutput:\n18"
         },
         {
-          "bn": "উদাহরণ ৩: sep, end ও f-string।\nকোড:\nname = 'Rahim'\nage = 17\nprint(f'{name} is {age} years old')\nprint('A', 'B', sep='-')\nprint('Hi', end=' ')\nprint('there')\nআউটপুট:\nRahim is 17 years old\nA-B\nHi there",
-          "en": "Example 3: sep, end and f-string.\nCode:\nname = 'Rahim'\nage = 17\nprint(f'{name} is {age} years old')\nprint('A', 'B', sep='-')\nprint('Hi', end=' ')\nprint('there')\nOutput:\nRahim is 17 years old\nA-B\nHi there"
+          "bn": "উদাহরণ ৩: ভাগশেষ বের করা।\nprint(17 // 5)\nprint(17 % 5)\nআউটপুট:\n3\n2",
+          "en": "Example 3: Quotient and remainder.\nprint(17 // 5)\nprint(17 % 5)\nOutput:\n3\n2"
         }
       ],
       "id": "ch5-t5",
@@ -1508,15 +1564,15 @@
         "and needs both conditions true, or needs one true, not reverses the result; x += 3 means x = x + 3."
       ],
       "lecture_bn": [
-        "পাইথনে ব্যবহারকারীর কাছ থেকে তথ্য নেওয়ার জন্য input() ফাংশন ব্যবহার করা হয়। মনে রাখতে হবে, input() সবসময় লেখা অর্থাৎ str (string) হিসেবে তথ্য ফেরত দেয়, সংখ্যা লিখলেও তা লেখা হিসেবেই আসে। তাই সংখ্যা দিয়ে হিসাব করতে হলে int() দিয়ে পূর্ণসংখ্যায় বা float() দিয়ে দশমিক সংখ্যায় বদলে নিতে হয়। যেমন: age = int(input('বয়স লিখুন: ')) লিখলে ব্যবহারকারী 17 লিখলে age-এর মান হবে পূর্ণসংখ্যা 17। আবার price = float(input()) লিখলে 99.5-এর মতো দশমিক মান নেওয়া যাবে।",
-        "আউটপুট দেখানোর জন্য print() ফাংশন ব্যবহার করা হয়। print()-এ একাধিক মান কমা দিয়ে দিলে মাঝখানে ফাঁকা জায়গা (space) বসে। sep দিয়ে এই মাঝের চিহ্ন বদলানো যায়, যেমন print('A', 'B', sep='-') দিলে আউটপুট হবে A-B। print() সাধারণত শেষে নতুন লাইন তৈরি করে; end দিয়ে তা বদলানো যায়, যেমন print('Hi', end=' ') লিখলে পরের print() একই লাইনে ছাপা হবে। লেখার ভিতরে চলকের মান বসানোর সহজ উপায় হলো f-string: name = 'Rahim' হলে print(f'Hello {name}') দিলে আউটপুট হবে Hello Rahim।",
-        "হিসাবের জন্য arithmetic operator ব্যবহার করা হয়: যোগ +, বিয়োগ -, গুণ *, ভাগ /, পূর্ণসংখ্যা ভাগফল //, ভাগশেষ %, আর ঘাত **। যেমন 7 / 2 = 3.5, কিন্তু 7 // 2 = 3 (শুধু পূর্ণ অংশ), 7 % 2 = 1 (ভাগশেষ), আর 2 ** 3 = 8 (2-এর ঘাত 3)। কোনো সংখ্যা জোড় না বিজোড় তা বোঝার জন্য % খুব কাজে লাগে, কারণ জোড় সংখ্যাকে 2 দিয়ে ভাগ করলে ভাগশেষ 0 হয়।",
-        "তুলনা করার জন্য comparison operator ব্যবহার করা হয়: সমান ==, অসমান !=, বড় >, ছোট <, বড় বা সমান >=, ছোট বা সমান <=। তুলনার ফল সবসময় True বা False হয়। একাধিক শর্ত জোড়া দিতে logical operator and, or, not ব্যবহার করা হয়: and-এ দুটি শর্তই সত্য হতে হয়, or-এ যেকোনো একটি সত্য হলেই চলে, আর not সত্যকে মিথ্যা ও মিথ্যাকে সত্য করে দেয়। মান বসানোর assignment operator হলো =, আর সংক্ষেপে x += 3 মানে x = x + 3, একইভাবে x -= 3, x *= 3 ইত্যাদি লেখা যায়।"
+        "প্রোগ্রামের সঙ্গে কথা বলার দুটি দরজা আছে। input() দিয়ে তুমি প্রোগ্রামকে কিছু বলো, আর print() দিয়ে প্রোগ্রাম তোমাকে উত্তর দেয়। যেমন দোকানদারকে টাকা দিলে সে জিনিস ফেরত দেয়।",
+        "একটা জরুরি কথা: input() সবসময় লেখা বা str হিসেবে নেয়। তুমি 5 লিখলেও Python ভাবে এটা '5' লেখা। হিসাব করতে হলে int() দিয়ে সংখ্যায় বদলে নিতে হয়। এটা ভুলে গেলেই অনেকের প্রোগ্রাম আটকে যায়।",
+        "অপারেটর হলো হিসাবের চিহ্ন: + যোগ, - বিয়োগ, * গুণ, / ভাগ, // ভাগফলের পূর্ণ অংশ, % ভাগশেষ, ** ঘাত। তুলনার চিহ্নও আছে: == সমান কি না, != সমান নয়, > বড়, < ছোট। মনে রাখো, = মানে মান রাখা, আর == মানে সমান কি না জিজ্ঞেস করা।",
+        "and, or, not দিয়ে একাধিক শর্ত জোড়া যায়। যেমন বয়স 18 বা বেশি এবং টিকিট আছে—দুটোই সত্য হলে ঢুকতে পারবে। হিসাবের সময় আগে বন্ধনী, তারপর ঘাত, গুণ-ভাগ, শেষে যোগ-বিয়োগ।"
       ],
       "lecture_en": [
-        "In Python, input() takes data from the user, but it always returns a string (str), even if the user types digits. To calculate with numbers, convert the input using int() for whole numbers or float() for decimal numbers. For example, age = int(input('Enter age: ')) stores the integer 17 if the user types 17, and price = float(input()) can store 99.5.",
-        "The print() function shows output. Values separated by commas are printed with a space between them; sep changes that separator, so print('A', 'B', sep='-') prints A-B. Normally print() ends with a new line; end changes this, so print('Hi', end=' ') keeps the next output on the same line. An f-string inserts values inside text easily: if name = 'Rahim', then print(f'Hello {name}') prints Hello Rahim.",
-        "Arithmetic operators are + - * / // % **. For example, 7 / 2 = 3.5, 7 // 2 = 3 (integer part only), 7 % 2 = 1 (remainder), and 2 ** 3 = 8 (power). Comparison operators (==, !=, >, <, >=, <=) always give True or False. Logical operators and, or, not combine conditions, and assignment operators such as = and += store or update values; x += 3 means x = x + 3."
+        "input() lets you speak to the program, and print() lets the program answer you.",
+        "input() always returns text. Even if you type 5, Python receives '5'. Use int() before doing maths with it.",
+        "Operators do calculations and comparisons. Remember: = stores a value, while == asks whether two values are equal."
       ],
       "mcqs": [
         {
@@ -1721,7 +1777,21 @@
         }
       ],
       "title_bn": "ইনপুট-আউটপুট ও অপারেটর",
-      "title_en": "Input-Output and Operators"
+      "title_en": "Input-Output and Operators",
+      "visual_caption_bn": "ছবিতে ব্যবহারকারীর ইনপুট প্রোগ্রামে ঢুকবে, হিসাব হবে, তারপর উত্তর বের হবে।",
+      "visual_caption_en": "User input enters the program, gets processed, and an answer comes out.",
+      "visual_steps_bn": [
+        "ইনপুট দাও",
+        "সংখ্যায় বদলাও",
+        "হিসাব করো",
+        "উত্তর দেখাও"
+      ],
+      "visual_steps_en": [
+        "Give input",
+        "Convert to number",
+        "Calculate",
+        "Show answer"
+      ]
     },
     {
       "cqs": [
@@ -1823,16 +1893,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: জোড় না বিজোড়।\nকোড:\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nআউটপুট:\nOdd",
-          "en": "Example 1: Even or odd.\nCode:\nn = 7\nif n % 2 == 0:\n    print('Even')\nelse:\n    print('Odd')\nOutput:\nOdd"
+          "bn": "উদাহরণ ১: পাস না ফেল।\nmarks = 55\nif marks >= 40:\n    print('Pass')\nelse:\n    print('Fail')\nআউটপুট:\nPass",
+          "en": "Example 1: Pass or fail.\nmarks = 55\nif marks >= 40:\n    print('Pass')\nelse:\n    print('Fail')\nOutput:\nPass"
         },
         {
-          "bn": "উদাহরণ ২: নম্বর অনুযায়ী গ্রেড।\nকোড:\nmarks = 85\nif marks >= 80:\n    print('A')\nelif marks >= 70:\n    print('B')\nelif marks >= 60:\n    print('C')\nelse:\n    print('F')\nআউটপুট:\nA",
-          "en": "Example 2: Grade from marks.\nCode:\nmarks = 85\nif marks >= 80:\n    print('A')\nelif marks >= 70:\n    print('B')\nelif marks >= 60:\n    print('C')\nelse:\n    print('F')\nOutput:\nA"
+          "bn": "উদাহরণ ২: গ্রেড বের করা।\nmarks = 75\nif marks >= 80:\n    print('A')\nelif marks >= 70:\n    print('B')\nelse:\n    print('C')\nআউটপুট:\nB",
+          "en": "Example 2: Find a grade.\nmarks = 75\nif marks >= 80:\n    print('A')\nelif marks >= 70:\n    print('B')\nelse:\n    print('C')\nOutput:\nB"
         },
         {
-          "bn": "উদাহরণ ৩: লিপ ইয়ার যাচাই।\nকোড:\nyear = 2024\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print('Leap year')\nelse:\n    print('Not leap year')\nআউটপুট:\nLeap year",
-          "en": "Example 3: Checking a leap year.\nCode:\nyear = 2024\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print('Leap year')\nelse:\n    print('Not leap year')\nOutput:\nLeap year"
+          "bn": "উদাহরণ ৩: জোড় না বিজোড়।\nn = 10\nprint('Even' if n % 2 == 0 else 'Odd')\nআউটপুট:\nEven",
+          "en": "Example 3: Even or odd.\nn = 10\nprint('Even' if n % 2 == 0 else 'Odd')\nOutput:\nEven"
         }
       ],
       "id": "ch5-t6",
@@ -1852,15 +1922,15 @@
         "An if inside an if is a nested if; use == to test equality, not =."
       ],
       "lecture_bn": [
-        "প্রোগ্রামে সিদ্ধান্ত নেওয়ার জন্য if ব্যবহার করা হয়। if-এর পরে একটি শর্ত লিখতে হয় এবং শেষে কোলন (:) দিতে হয়। শর্ত সত্য (True) হলে if-এর ভিতরের লাইনগুলো চলবে, মিথ্যা (False) হলে চলবে না। শর্ত মিথ্যা হলে বিকল্প কাজের জন্য else ব্যবহার করা হয়। যেমন n = 7 হলে if n % 2 == 0: print('Even') else: print('Odd') লিখলে আউটপুট হবে Odd, কারণ 7-কে 2 দিয়ে ভাগ করলে ভাগশেষ 1 থাকে।",
-        "পাইথনে কোন লাইন কোন ব্লকের ভিতরে আছে তা বোঝা যায় indentation দিয়ে, অর্থাৎ লাইনের শুরুতে দেওয়া ফাঁকা জায়গা দিয়ে। সাধারণত 4টি space দেওয়া হয়। if-এর ভিতরের সব লাইনে সমান indentation থাকতে হবে, না হলে IndentationError আসতে পারে বা প্রোগ্রাম ভুল ফল দিতে পারে। অন্য অনেক ভাষার মতো পাইথনে ব্লক বোঝাতে { } চিহ্ন ব্যবহার করা হয় না।",
-        "একাধিক শর্ত একে একে যাচাই করতে elif ব্যবহার করা হয়, যা else if-এর সংক্ষেপ। পাইথন উপর থেকে নিচে শর্তগুলো যাচাই করে; প্রথম যে শর্তটি সত্য হয়, শুধু তার ব্লকই চলে, বাকিগুলো আর যাচাই করা হয় না। কোনো শর্তই সত্য না হলে শেষের else ব্লক চলে। যেমন নম্বর 85 হলে marks >= 80 সত্য বলে গ্রেড A ছাপা হবে, পরের elif আর দেখা হবে না। তাই শর্তগুলো সঠিক ক্রমে সাজানো খুব জরুরি।",
-        "একটি if-এর ভিতরে আরেকটি if লিখলে তাকে nested if বলে। যেমন প্রথমে দেখা হলো সংখ্যাটি ধনাত্মক কি না, তারপর ভিতরে দেখা হলো সেটি জোড় না বিজোড়। লিপ ইয়ার যাচাইয়েও শর্তের খেলা আছে: কোনো বছর 400 দিয়ে বিভাজ্য হলে লিপ ইয়ার, আবার 4 দিয়ে বিভাজ্য কিন্তু 100 দিয়ে বিভাজ্য নয় এমন বছরও লিপ ইয়ার। এই শর্তটি এক লাইনে লেখা যায়: (year % 4 == 0 and year % 100 != 0) or year % 400 == 0।"
+        "রাস্তার মোড়ে ট্রাফিক পুলিশের কথা ভাবো। সবুজ বাতি হলে যাও, লাল হলে থামো। প্রোগ্রামেও এমন সিদ্ধান্ত লাগে। if মানে ‘যদি’—শর্ত সত্য হলে ভেতরের কাজ হবে, না হলে হবে না।",
+        "শর্ত সত্য না হলে অন্য কাজ করতে else ব্যবহার হয়। যেমন নম্বর 40 বা বেশি হলে ‘Pass’, না হলে ‘Fail’। দুটির একটা হবেই।",
+        "অনেকগুলো পছন্দ থাকলে elif আসে। নম্বর 80+ হলে A, 70+ হলে B, 60+ হলে C, না হলে D। Python উপর থেকে নিচে দেখে; প্রথম যে শর্ত মিলবে, সেটাই চলবে, বাকিগুলো আর দেখবে না।",
+        "শর্তের শেষে কোলন (:) দিতে হয়, আর ভেতরের লাইন ইন্ডেন্ট করে লিখতে হয়। == আর = গুলিয়ে ফেলো না। শর্তে সবসময় ==, >=, <= জাতীয় তুলনার চিহ্ন বসে।"
       ],
       "lecture_en": [
-        "Programs make decisions with if. Write a condition after if and end the line with a colon (:). If the condition is True, the indented block runs; if it is False, it is skipped. Use else for the alternative action. For example, with n = 7, if n % 2 == 0: print('Even') else: print('Odd') prints Odd, because 7 leaves remainder 1 when divided by 2.",
-        "In Python, indentation (spaces at the start of a line, usually 4) shows which lines belong to a block. All lines inside an if must have the same indentation, otherwise an IndentationError may occur or the program may behave wrongly. Python does not use { } to mark blocks.",
-        "Use elif (short for else if) to test several conditions one by one. Python checks from top to bottom; only the first true condition's block runs, and the rest are skipped. If no condition is true, the final else block runs. For example, with marks = 85, marks >= 80 is true, so grade A is printed and later elif conditions are not checked. Ordering conditions correctly is therefore essential. An if inside another if is called a nested if, such as first checking whether a number is positive and then whether it is even or odd. Leap years also need careful conditions: a year divisible by 400 is a leap year, and a year divisible by 4 but not by 100 is also a leap year. This can be written as (year % 4 == 0 and year % 100 != 0) or year % 400 == 0."
+        "A traffic light makes a decision: green means go, red means stop. if does the same in a program.",
+        "else gives the other path when the condition is false. elif checks more choices, from top to bottom, and runs the first one that matches.",
+        "End the condition with a colon and indent the lines inside. In conditions, use == for comparison, not =."
       ],
       "mcqs": [
         {
@@ -2065,7 +2135,21 @@
         }
       ],
       "title_bn": "শর্ত: if-elif-else",
-      "title_en": "Conditions: if-elif-else"
+      "title_en": "Conditions: if-elif-else",
+      "visual_caption_bn": "অ্যানিমেশনে একটি পথ শর্তের কাছে এসে হ্যাঁ বা না অনুযায়ী দুই দিকে ভাগ হবে।",
+      "visual_caption_en": "A path reaches a condition and splits into yes and no branches.",
+      "visual_steps_bn": [
+        "শর্ত দেখো",
+        "সত্য হলে if",
+        "মিথ্যা হলে else",
+        "ফল দেখাও"
+      ],
+      "visual_steps_en": [
+        "Check condition",
+        "If true, run if",
+        "If false, run else",
+        "Show result"
+      ]
     },
     {
       "cqs": [
@@ -2167,16 +2251,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: range দিয়ে 1 থেকে 5 ছাপানো।\nfor i in range(1, 6):\n    print(i)\nআউটপুট:\n1\n2\n3\n4\n5\nব্যাখ্যা: start = 1, stop = 6, তাই 6 আসে না; i-এর মান হয় 1, 2, 3, 4, 5।",
-          "en": "Example 1: Printing 1 to 5 with range.\nfor i in range(1, 6):\n    print(i)\nOutput:\n1\n2\n3\n4\n5\nExplanation: start = 1 and stop = 6, so 6 is excluded; i takes the values 1, 2, 3, 4, 5."
+          "bn": "উদাহরণ ১: 1 থেকে 5 ছাপানো।\nfor i in range(1, 6):\n    print(i)\nআউটপুট:\n1\n2\n3\n4\n5",
+          "en": "Example 1: Print 1 to 5.\nfor i in range(1, 6):\n    print(i)\nOutput:\n1\n2\n3\n4\n5"
         },
         {
-          "bn": "উদাহরণ ২: accumulator দিয়ে 1 থেকে 10-এর যোগফল।\ns = 0\nfor i in range(1, 11):\n    s = s + i\nprint(s)\nআউটপুট: 55\nTrace: s-এর মান ধাপে ধাপে হয় 1, 3, 6, 10, 15, 21, 28, 36, 45, 55।",
-          "en": "Example 2: Sum of 1 to 10 using an accumulator.\ns = 0\nfor i in range(1, 11):\n    s = s + i\nprint(s)\nOutput: 55\nTrace: s becomes 1, 3, 6, 10, 15, 21, 28, 36, 45, 55 step by step."
+          "bn": "উদাহরণ ২: while দিয়ে গোনা।\ni = 1\nwhile i <= 3:\n    print(i)\n    i += 1\nআউটপুট:\n1\n2\n3",
+          "en": "Example 2: Count with while.\ni = 1\nwhile i <= 3:\n    print(i)\n    i += 1\nOutput:\n1\n2\n3"
         },
         {
-          "bn": "উদাহরণ ৩: while লুপ দিয়ে 5-এর factorial।\nn = 5\nfact = 1\nwhile n > 0:\n    fact = fact * n\n    n = n - 1\nprint(fact)\nআউটপুট: 120\nTrace: fact হয় 5, 20, 60, 120, 120 এবং n কমে 4, 3, 2, 1, 0 হলে শর্ত মিথ্যা হয়ে লুপ থামে। n = n - 1 না লিখলে infinite loop হতো।",
-          "en": "Example 3: Factorial of 5 using a while loop.\nn = 5\nfact = 1\nwhile n > 0:\n    fact = fact * n\n    n = n - 1\nprint(fact)\nOutput: 120\nTrace: fact becomes 5, 20, 60, 120, 120 while n decreases to 4, 3, 2, 1, 0, when the condition becomes false and the loop stops. Without n = n - 1 it would be an infinite loop."
+          "bn": "উদাহরণ ৩: 1 থেকে 4-এর যোগফল।\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nআউটপুট:\n10",
+          "en": "Example 3: Sum 1 to 4.\ntotal = 0\nfor i in range(1, 5):\n    total += i\nprint(total)\nOutput:\n10"
         }
       ],
       "id": "ch5-t7",
@@ -2196,15 +2280,15 @@
         "A while loop runs zero times if its condition is false at the start."
       ],
       "lecture_bn": [
-        "লুপ মানে একই কাজ বারবার করা। যেমন ১ থেকে ১০০ পর্যন্ত সংখ্যা ছাপানো বা যোগ করা হাতে লিখতে গেলে অনেক লাইন লাগবে, কিন্তু লুপ দিয়ে মাত্র কয়েক লাইনেই করা যায়। Python-এ প্রধান দুই ধরনের লুপ আছে: for লুপ ও while লুপ। কতবার কাজটি হবে তা আগে থেকে জানা থাকলে সাধারণত for লুপ ব্যবহার করা হয়, আর শর্ত সত্য থাকা পর্যন্ত কাজ চলবে এমন হলে while লুপ ব্যবহার করা হয়।",
-        "for লুপে range() ফাংশন খুব বেশি ব্যবহৃত হয়। range(stop) দিলে 0 থেকে stop-এর আগের সংখ্যা পর্যন্ত পাওয়া যায়, যেমন range(5) দেয় 0, 1, 2, 3, 4। range(start, stop) দিলে start থেকে শুরু হয় কিন্তু stop অন্তর্ভুক্ত হয় না, যেমন range(1, 6) দেয় 1, 2, 3, 4, 5। range(start, stop, step) দিলে step পরিমাণ করে বাড়ে বা কমে; যেমন range(1, 10, 2) দেয় 1, 3, 5, 7, 9 এবং range(10, 0, -2) দেয় 10, 8, 6, 4, 2। মনে রাখতে হবে, stop-এর মান কখনোই সিরিজে আসে না।",
-        "যোগফল বা গুণফল বের করতে accumulator বা জমাকারী চলক ব্যবহার করা হয়। যোগের জন্য শুরুতে sum = 0 ধরে প্রতিবার sum = sum + i করা হয়, কারণ 0 যোগ করলে মান বদলায় না। গুণ বা factorial-এর জন্য শুরুতে fact = 1 ধরা হয়, কারণ 1 দিয়ে গুণ করলে মান বদলায় না। যেমন 5! = 5 × 4 × 3 × 2 × 1 = 120। প্রতিটি ধাপে চলকের মান কীভাবে বদলাচ্ছে তা কাগজে trace করে দেখা পরীক্ষার জন্য খুব উপকারী।",
-        "while লুপে প্রথমে শর্ত পরীক্ষা করা হয়; শর্ত সত্য হলে ভেতরের কাজ হয়, তারপর আবার শর্ত পরীক্ষা করা হয়। তাই while লুপের ভেতরে শর্তের সঙ্গে জড়িত চলকের মান অবশ্যই বদলাতে হবে, নাহলে শর্ত কখনো মিথ্যা হবে না এবং লুপ অনন্তকাল চলতে থাকবে — একে infinite loop বলে। যেমন n = 5 রেখে while n > 0: print(n) লিখে n কমাতে ভুলে গেলে প্রোগ্রাম থামবে না। শর্ত শুরু থেকেই মিথ্যা হলে while লুপ একবারও চলবে না।"
+        "মাঠে পাঁচবার চক্কর দেওয়ার কথা ভাবো। একই কাজ বারবার। প্রোগ্রামে একই কাজ বারবার করাতে লুপ ব্যবহার হয়। দশবার print লেখার বদলে লুপকে বললেই হয়, ‘দশবার করো।’",
+        "কতবার চলবে আগে থেকে জানা থাকলে for লুপ ভালো। range(5) মানে 0, 1, 2, 3, 4—মোট পাঁচবার। range(1, 6) মানে 1 থেকে 5। শেষ সংখ্যাটা ধরা হয় না, এটা মনে রাখো।",
+        "কতবার চলবে জানা না থাকলে while লুপ। শর্ত সত্য থাকা পর্যন্ত চলতে থাকে। যেমন ব্যাটারি 100 না হওয়া পর্যন্ত চার্জ দাও। তবে শর্ত বদলানোর ব্যবস্থা না থাকলে লুপ কখনো থামবে না—একে বলে অসীম লুপ।",
+        "লুপের ভেতরে হিসাব জমা করা যায়। total = 0 দিয়ে শুরু করে প্রতিবার সংখ্যা যোগ করলেই যোগফল পাওয়া যায়। বোর্ডে লুপের আউটপুট বের করতে কাগজে ধাপে ধাপে মান লিখে যাও।"
       ],
       "lecture_en": [
-        "A loop repeats the same task many times. Python has two main loops: the for loop and the while loop. Use for when the number of repetitions is known in advance, and while when repetition depends on a condition staying true. The range() function generates sequences: range(stop) gives 0 up to but not including stop, range(start, stop) starts at start and excludes stop, and range(start, stop, step) increases or decreases by step. For example, range(1, 10, 2) gives 1, 3, 5, 7, 9 and range(10, 0, -2) gives 10, 8, 6, 4, 2.",
-        "An accumulator variable collects a result step by step. For a sum, start with total = 0 and repeatedly add each value; for a product or factorial, start with fact = 1 and repeatedly multiply. Tracing how the accumulator changes in each iteration is the safest way to predict output. In a while loop the condition is checked before every iteration, so the loop may run zero times if the condition is false at the start.",
-        "The biggest danger with while is the infinite loop: if the variable in the condition never changes inside the loop, the condition never becomes false and the program never stops. Always make sure the loop body moves the condition towards becoming false, for example by decreasing a counter with n = n - 1."
+        "A loop repeats the same work, like running laps around a field. Instead of writing print ten times, tell the loop to repeat.",
+        "Use for when you know how many times. range(5) gives 0 to 4. Use while when repetition depends on a condition.",
+        "Always make sure a while condition can become false, or the loop will never stop."
       ],
       "mcqs": [
         {
@@ -2409,7 +2493,21 @@
         }
       ],
       "title_bn": "লুপ: for ও while",
-      "title_en": "Loops: for and while"
+      "title_en": "Loops: for and while",
+      "visual_caption_bn": "ছবিতে একটি বল বৃত্তাকার পথে ঘুরবে আর প্রতিবার কাউন্টার এক করে বাড়বে।",
+      "visual_caption_en": "A ball moves around a circle while the counter increases each round.",
+      "visual_steps_bn": [
+        "শুরু করো",
+        "কাজটা করো",
+        "কাউন্টার বাড়াও",
+        "শর্ত মিললে থামো"
+      ],
+      "visual_steps_en": [
+        "Start",
+        "Do the work",
+        "Increase counter",
+        "Stop when done"
+      ]
     },
     {
       "cqs": [
@@ -2511,16 +2609,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: তারা দিয়ে ত্রিভুজ প্যাটার্ন।\nfor i in range(1, 5):\n    print('*' * i)\nআউটপুট:\n*\n**\n***\n****\nব্যাখ্যা: i = 1, 2, 3, 4 হলে প্রতি সারিতে যথাক্রমে 1, 2, 3, 4টি তারা ছাপা হয়।",
-          "en": "Example 1: Star triangle pattern.\nfor i in range(1, 5):\n    print('*' * i)\nOutput:\n*\n**\n***\n****\nExplanation: For i = 1, 2, 3, 4, each row prints 1, 2, 3, 4 stars respectively."
+          "bn": "উদাহরণ ১: তারার ত্রিভুজ।\nfor row in range(1, 4):\n    print('*' * row)\nআউটপুট:\n*\n**\n***",
+          "en": "Example 1: A star triangle.\nfor row in range(1, 4):\n    print('*' * row)\nOutput:\n*\n**\n***"
         },
         {
-          "bn": "উদাহরণ ২: নেস্টেড লুপে গুণের টেবিল (1 থেকে 3)।\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=' ')\n    print()\nআউটপুট:\n1 2 3\n2 4 6\n3 6 9\nব্যাখ্যা: বাইরের লুপ সারি i ও ভেতরের লুপ কলাম j নিয়ন্ত্রণ করে; end=' ' একই লাইনে ছাপায় এবং print() নতুন সারিতে নেয়।",
-          "en": "Example 2: Multiplication table (1 to 3) with nested loops.\nfor i in range(1, 4):\n    for j in range(1, 4):\n        print(i * j, end=' ')\n    print()\nOutput:\n1 2 3\n2 4 6\n3 6 9\nExplanation: The outer loop controls row i and the inner loop column j; end=' ' keeps values on one line and print() starts a new row."
+          "bn": "উদাহরণ ২: পেয়ে গেলে থেমে যাওয়া।\nfor n in [2, 4, 6, 8]:\n    if n == 6:\n        break\n    print(n)\nআউটপুট:\n2\n4",
+          "en": "Example 2: Stop when found.\nfor n in [2, 4, 6, 8]:\n    if n == 6:\n        break\n    print(n)\nOutput:\n2\n4"
         },
         {
-          "bn": "উদাহরণ ৩: break ও continue একসঙ্গে।\nfor i in range(1, 11):\n    if i == 5:\n        continue\n    if i == 8:\n        break\n    print(i)\nআউটপুট:\n1\n2\n3\n4\n6\n7\nব্যাখ্যা: i = 5 হলে continue ছাপানো বাদ দেয়, আর i = 8 হলে break লুপ পুরোপুরি থামিয়ে দেয়, তাই 8, 9, 10 ছাপা হয় না।",
-          "en": "Example 3: break and continue together.\nfor i in range(1, 11):\n    if i == 5:\n        continue\n    if i == 8:\n        break\n    print(i)\nOutput:\n1\n2\n3\n4\n6\n7\nExplanation: When i = 5, continue skips printing; when i = 8, break stops the loop completely, so 8, 9, 10 are never printed."
+          "bn": "উদাহরণ ৩: একটা বাদ দিয়ে বাকিগুলো।\nfor n in range(1, 6):\n    if n == 3:\n        continue\n    print(n)\nআউটপুট:\n1\n2\n4\n5",
+          "en": "Example 3: Skip one value.\nfor n in range(1, 6):\n    if n == 3:\n        continue\n    print(n)\nOutput:\n1\n2\n4\n5"
         }
       ],
       "id": "ch5-t8",
@@ -2540,15 +2638,15 @@
         "In nested loops, break exits only the inner loop; the outer loop continues."
       ],
       "lecture_bn": [
-        "একটি লুপের ভেতরে আরেকটি লুপ থাকলে তাকে নেস্টেড লুপ (nested loop) বলে। বাইরের লুপ একবার চললে ভেতরের লুপ পুরোটা শেষ হয়। যেমন বাইরের লুপ 3 বার ও ভেতরের লুপ 4 বার চললে ভেতরের কাজ মোট 3 × 4 = 12 বার হবে। ঘড়ির কাঁটার মতো ভাবা যায়: মিনিটের কাঁটা পুরো ঘুরলেই ঘণ্টার কাঁটা এক ধাপ এগোয়। নামতার টেবিল, সারি-কলাম আকারের তথ্য ও প্যাটার্ন ছাপাতে নেস্টেড লুপ ব্যবহার হয়।",
-        "প্যাটার্ন ছাপাতে সাধারণত বাইরের লুপ সারি (row) নিয়ন্ত্রণ করে এবং ভেতরের লুপ প্রতি সারিতে কয়টি চিহ্ন বা সংখ্যা ছাপা হবে তা নিয়ন্ত্রণ করে। যেমন তারা (*) দিয়ে ত্রিভুজ বানাতে i-তম সারিতে i-টি তারা ছাপা হয়; Python-এ print('*' * i) দিয়েও একই কাজ সহজে করা যায়। একই লাইনে পাশাপাশি ছাপাতে print()-এর ভেতরে end=' ' ব্যবহার করা হয়, আর সারি শেষে শুধু print() দিলে নতুন লাইনে যাওয়া যায়। সংখ্যার প্যাটার্নেও একই নিয়ম: সারি নম্বর i হলে 1 থেকে i পর্যন্ত সংখ্যা ছাপা হয়।",
-        "break নির্দেশ লুপকে সঙ্গে সঙ্গে পুরোপুরি থামিয়ে দেয়; লুপের বাকি পুনরাবৃত্তি আর হয় না। continue নির্দেশ চলতি পুনরাবৃত্তির বাকি অংশ বাদ দিয়ে পরের পুনরাবৃত্তিতে চলে যায়, কিন্তু লুপ থামে না। যেমন 1 থেকে 10-এর মধ্যে 5 বাদ দিতে continue এবং 8-এ পৌঁছালে থামতে break ব্যবহার করা যায়। কোনো মান খুঁজে পেলেই থামা বা নির্দিষ্ট মান এড়িয়ে যাওয়ার কাজে এগুলো খুব উপকারী।",
-        "মনে রাখতে হবে, নেস্টেড লুপে break শুধু সবচেয়ে ভেতরের (নিজের) লুপটিকে থামায়, বাইরের লুপ চলতে থাকে। আরেকটি সাধারণ ভুল হলো indentation বা ফাঁক ঠিক না রাখা: ভেতরের লুপের লাইনগুলো বাইরের লুপের চেয়ে বেশি ভেতরে থাকতে হবে, নাহলে Python error দেবে বা ভুল আউটপুট আসবে। প্যাটার্নের প্রশ্নে প্রথমে সারি সংখ্যা ও প্রতি সারির উপাদান সংখ্যার সম্পর্কটি বের করলেই কোড লেখা সহজ হয়।"
+        "সিনেমা হলের আসন ভাবো। প্রথমে সারি ঠিক করো, তারপর সেই সারির প্রতিটি আসন দেখো। সারি শেষ হলে পরের সারি। লুপের ভেতরে আরেকটা লুপ থাকলে তাকে বলে নেস্টেড লুপ। বাইরের লুপ একবার ঘুরলে ভেতরের লুপ পুরোটা ঘুরে শেষ হয়।",
+        "তারা দিয়ে ত্রিভুজ বানাতে নেস্টেড লুপ খুব কাজের। প্রথম সারিতে 1টা তারা, দ্বিতীয় সারিতে 2টা, তৃতীয় সারিতে 3টা। বাইরের লুপ সারি গোনে, ভেতরের লুপ তারা ছাপায়।",
+        "break মানে ‘এখানেই থামো’। খুঁজতে খুঁজতে জিনিস পেয়ে গেলে আর খোঁজার দরকার নেই। continue মানে ‘এইবারটা বাদ দিয়ে পরেরবারে যাও’। যেমন 1 থেকে 5-এর মধ্যে 3 বাদ দিয়ে বাকিগুলো ছাপানো।",
+        "প্যাটার্নের প্রশ্নে আগে সারি আর কলামের সম্পর্ক খুঁজো। সারি নম্বর বাড়লে তারা কয়টা বাড়ছে? এই সম্পর্ক ধরতে পারলেই কোড সহজ।"
       ],
       "lecture_en": [
-        "A nested loop is a loop inside another loop. For each single run of the outer loop, the inner loop runs completely. If the outer loop runs 3 times and the inner loop 4 times, the inner body executes 3 × 4 = 12 times in total. Nested loops are used for multiplication tables, row-column data, and printing patterns.",
-        "In pattern printing, the outer loop usually controls the rows and the inner loop controls how many symbols or numbers appear in each row. For a star triangle, row i prints i stars, which can also be done simply with print('*' * i). Use end=' ' inside print() to keep items on the same line, and a bare print() to move to a new line at the end of a row.",
-        "The break statement stops a loop immediately and completely, while continue skips only the rest of the current iteration and moves to the next one without stopping the loop. In a nested loop, break exits only the innermost loop that contains it; the outer loop keeps running. Correct indentation is essential: inner-loop lines must be indented further than the outer loop, otherwise Python raises an error or produces wrong output."
+        "Think of cinema seats: choose a row, check every seat in it, then move to the next row. A loop inside a loop is a nested loop.",
+        "Nested loops make star patterns: the outer loop counts rows, the inner loop prints stars.",
+        "break stops the loop completely. continue skips only the current round and moves to the next."
       ],
       "mcqs": [
         {
@@ -2753,7 +2851,21 @@
         }
       ],
       "title_bn": "নেস্টেড লুপ, প্যাটার্ন, break/continue",
-      "title_en": "Nested Loops, Patterns, break/continue"
+      "title_en": "Nested Loops, Patterns, break/continue",
+      "visual_caption_bn": "অ্যানিমেশনে সারি ধরে ধরে তারা জ্বলবে, এক সারি শেষ হলে পরের সারি শুরু হবে।",
+      "visual_caption_en": "Stars light up row by row; when one row ends, the next begins.",
+      "visual_steps_bn": [
+        "সারি বেছে নাও",
+        "সারির সব ঘর দেখো",
+        "পরের সারিতে যাও",
+        "সব সারি শেষ"
+      ],
+      "visual_steps_en": [
+        "Choose a row",
+        "Visit every seat",
+        "Move to next row",
+        "Finish all rows"
+      ]
     },
     {
       "cqs": [
@@ -2855,16 +2967,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: Index ও slicing\nmarks = [80, 75, 90, 65, 88]\nprint(marks[0])\nprint(marks[-1])\nprint(marks[1:3])\nআউটপুট:\n80\n88\n[75, 90]\nব্যাখ্যা: প্রথম মানের index 0, শেষ মানের index -1, আর [1:3] মানে index 1 ও 2-এর মান।",
-          "en": "Example 1: Indexing and slicing\nmarks = [80, 75, 90, 65, 88]\nprint(marks[0])\nprint(marks[-1])\nprint(marks[1:3])\nOutput:\n80\n88\n[75, 90]\nExplanation: The first item has index 0, the last item has index -1, and [1:3] takes the items at index 1 and 2."
+          "bn": "উদাহরণ ১: ব্যাগ থেকে জিনিস বের করা।\nfruits = ['mango', 'banana', 'apple']\nprint(fruits[0])\nprint(fruits[-1])\nআউটপুট:\nmango\napple",
+          "en": "Example 1: Take items from the bag.\nfruits = ['mango', 'banana', 'apple']\nprint(fruits[0])\nprint(fruits[-1])\nOutput:\nmango\napple"
         },
         {
-          "bn": "উদাহরণ ২: মান যোগ ও মোছা\nfruits = ['apple', 'banana', 'mango']\nfruits.append('orange')\nfruits.insert(1, 'grape')\nfruits.remove('banana')\nprint(fruits)\nprint(fruits.pop())\nprint(fruits)\nআউটপুট:\n['apple', 'grape', 'mango', 'orange']\norange\n['apple', 'grape', 'mango']\nব্যাখ্যা: append শেষে যোগ করেছে, insert index 1-এ বসিয়েছে, remove 'banana' মুছেছে, আর pop() শেষ মান 'orange' মুছে ফেরত দিয়েছে।",
-          "en": "Example 2: Adding and removing items\nfruits = ['apple', 'banana', 'mango']\nfruits.append('orange')\nfruits.insert(1, 'grape')\nfruits.remove('banana')\nprint(fruits)\nprint(fruits.pop())\nprint(fruits)\nOutput:\n['apple', 'grape', 'mango', 'orange']\norange\n['apple', 'grape', 'mango']\nExplanation: append added at the end, insert placed at index 1, remove deleted 'banana', and pop() removed and returned the last item 'orange'."
+          "bn": "উদাহরণ ২: নতুন জিনিস যোগ করা।\nfruits = ['mango', 'banana']\nfruits.append('apple')\nprint(fruits)\nprint(len(fruits))\nআউটপুট:\n['mango', 'banana', 'apple']\n3",
+          "en": "Example 2: Add a new item.\nfruits = ['mango', 'banana']\nfruits.append('apple')\nprint(fruits)\nprint(len(fruits))\nOutput:\n['mango', 'banana', 'apple']\n3"
         },
         {
-          "bn": "উদাহরণ ৩: Loop দিয়ে যোগফল ও সবচেয়ে বড় মান\nmarks = [80, 75, 90, 65, 88]\ntotal = 0\nfor m in marks:\n    total = total + m\nprint('যোগফল:', total)\nprint('সবচেয়ে বড়:', max(marks))\nprint('মোট বিষয়:', len(marks))\nআউটপুট:\nযোগফল: 398\nসবচেয়ে বড়: 90\nমোট বিষয়: 5\nব্যাখ্যা: for loop লিস্টের প্রতিটি নম্বর একে একে total-এর সঙ্গে যোগ করেছে। একই কাজ sum(marks) দিয়েও করা যায়।",
-          "en": "Example 3: Sum and maximum using a loop\nmarks = [80, 75, 90, 65, 88]\ntotal = 0\nfor m in marks:\n    total = total + m\nprint('Total:', total)\nprint('Maximum:', max(marks))\nprint('Subjects:', len(marks))\nOutput:\nTotal: 398\nMaximum: 90\nSubjects: 5\nExplanation: The for loop added each mark to total one by one. The same total can be found with sum(marks)."
+          "bn": "উদাহরণ ৩: সব নম্বর যোগ করা।\nmarks = [80, 90, 70]\nprint(sum(marks))\nprint(max(marks))\nআউটপুট:\n240\n90",
+          "en": "Example 3: Add all marks.\nmarks = [80, 90, 70]\nprint(sum(marks))\nprint(max(marks))\nOutput:\n240\n90"
         }
       ],
       "id": "ch5-t9",
@@ -2884,14 +2996,15 @@
         "len(), sum(), max() and min() compute summaries, and a for loop traverses every item."
       ],
       "lecture_bn": [
-        "লিস্ট হলো Python-এ একসঙ্গে অনেকগুলো মান সাজিয়ে রাখার একটি উপায়। যেমন একজন শিক্ষার্থীর পাঁচটি বিষয়ের নম্বর আলাদা আলাদা ভ্যারিয়েবলে না রেখে একটি লিস্টে রাখা যায়: marks = [80, 75, 90, 65, 88]। লিস্ট লেখা হয় তৃতীয় বন্ধনী [ ] দিয়ে, আর মানগুলো কমা দিয়ে আলাদা করা হয়। একই লিস্টে সংখ্যা, লেখা (string) ইত্যাদি বিভিন্ন ধরনের মানও রাখা যায়। লিস্টের মানগুলো যে ক্রমে রাখা হয়, সেই ক্রম বজায় থাকে।",
-        "লিস্টের প্রতিটি মানের একটি অবস্থান নম্বর থাকে, যাকে index বলে। Index শুরু হয় 0 থেকে, তাই প্রথম মানের index 0, দ্বিতীয় মানের index 1। যেমন marks[0] দিলে 80 এবং marks[2] দিলে 90 পাওয়া যাবে। শেষের দিক থেকে মান পেতে negative index ব্যবহার করা হয়: marks[-1] মানে শেষ মান 88, marks[-2] মানে শেষের আগের মান 65। লিস্টের একটি অংশ কেটে নেওয়াকে slicing বলে। marks[1:3] দিলে index 1 থেকে index 3-এর আগ পর্যন্ত, অর্থাৎ [75, 90] পাওয়া যাবে। মনে রাখতে হবে, slicing-এ শেষ index-এর মানটি ধরা হয় না।",
-        "লিস্ট mutable, অর্থাৎ তৈরি করার পরেও এর মান বদলানো, যোগ করা বা মুছে ফেলা যায়। append() দিয়ে লিস্টের শেষে নতুন মান যোগ করা হয়, insert() দিয়ে নির্দিষ্ট জায়গায় মান বসানো হয়। remove() দিয়ে নির্দিষ্ট মানটি মুছে ফেলা হয়, আর pop() দিয়ে নির্দিষ্ট index-এর মান মুছে ফেলা হয়; pop()-এ index না দিলে শেষ মানটি মুছে যায় এবং মুছে যাওয়া মানটি ফেরতও পাওয়া যায়। sort() লিস্টকে ছোট থেকে বড় ক্রমে সাজায়, আর reverse() লিস্টের ক্রম উল্টে দেয়। সরাসরি marks[0] = 85 লিখেও প্রথম মানটি বদলে দেওয়া যায়।",
-        "লিস্ট নিয়ে হিসাব করার জন্য কিছু তৈরি ফাংশন আছে: len() দিয়ে মোট কয়টি মান আছে, sum() দিয়ে সব সংখ্যার যোগফল, max() দিয়ে সবচেয়ে বড় মান এবং min() দিয়ে সবচেয়ে ছোট মান পাওয়া যায়। for loop দিয়ে লিস্টের প্রতিটি মান একে একে ঘুরে দেখা যায়, যাকে traversal বলে। যেমন for m in marks: লিখে প্রতিটি নম্বর ছাপানো বা যোগ করা যায়। নম্বরের গড় বের করা, পাস-ফেল গোনা ইত্যাদি কাজে লিস্ট ও loop একসঙ্গে খুব কাজে লাগে।"
+        "বাজারের ব্যাগের কথা ভাবো। ব্যাগে চাল, ডাল, তেল—অনেক জিনিস একসাথে রাখা যায়। Python-এর লিস্টও তেমন একটি ব্যাগ, যেখানে অনেক মান একসাথে সাজিয়ে রাখা যায়: fruits = ['আম', 'কলা', 'আপেল']।",
+        "ব্যাগের প্রতিটি জিনিসের একটি নম্বর আছে, যাকে বলে ইনডেক্স। গোনা শুরু হয় 0 থেকে। তাই fruits[0] মানে প্রথম জিনিস ‘আম’, fruits[1] মানে ‘কলা’। শেষেরটা পেতে fruits[-1] ব্যবহার করা যায়।",
+        "লিস্ট বদলানো যায়। append() দিয়ে শেষে নতুন জিনিস যোগ হয়, remove() দিয়ে জিনিস বাদ যায়, আর fruits[0] = 'লিচু' লিখলে প্রথম জিনিস বদলে যায়। len() বলে ব্যাগে মোট কয়টা জিনিস আছে।",
+        "লিস্টের ওপর for লুপ চালিয়ে প্রতিটি জিনিস একে একে দেখা যায়। নম্বরের লিস্ট হলে sum() দিয়ে যোগফল আর max() দিয়ে সবচেয়ে বড়টা সহজে পাওয়া যায়।"
       ],
       "lecture_en": [
-        "A list is Python's way of storing many values together in order, written with square brackets: marks = [80, 75, 90, 65, 88]. Each value has a position called its index, starting from 0, so marks[0] is 80. Negative indexes count from the end: marks[-1] is the last value, 88. Slicing takes a part of the list: marks[1:3] gives [75, 90], because the ending index is not included.",
-        "Lists are mutable, meaning they can be changed after creation. append() adds a value at the end, insert() places a value at a chosen position, remove() deletes a given value, and pop() deletes by index (the last item by default) and returns it. sort() arranges the list in ascending order and reverse() flips the order. Built-in functions len(), sum(), max() and min() give the count, total, largest and smallest values, and a for loop can traverse every item one by one."
+        "A list is like a shopping bag holding many items together: fruits = ['mango', 'banana', 'apple'].",
+        "Each item has an index starting from 0, so fruits[0] is the first item and fruits[-1] is the last.",
+        "Lists can change: append adds, remove deletes, and len counts the items. A for loop can visit every item."
       ],
       "mcqs": [
         {
@@ -3096,7 +3209,21 @@
         }
       ],
       "title_bn": "লিস্ট",
-      "title_en": "List"
+      "title_en": "List",
+      "visual_caption_bn": "ছবিতে ব্যাগের ভেতরে জিনিসগুলো 0, 1, 2 নম্বর নিয়ে সাজানো থাকবে।",
+      "visual_caption_en": "Items sit inside the bag with index numbers 0, 1 and 2.",
+      "visual_steps_bn": [
+        "ব্যাগ বানাও",
+        "নম্বর দিয়ে বের করো",
+        "নতুন জিনিস যোগ করো",
+        "সবগুলো গোনো"
+      ],
+      "visual_steps_en": [
+        "Make the bag",
+        "Take by index",
+        "Add an item",
+        "Count them all"
+      ]
     },
     {
       "cqs": [
@@ -3198,16 +3325,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: টাপল তৈরি ও মান পড়া\ndays = ('শনি', 'রবি', 'সোম', 'মঙ্গল')\nprint(days[0])\nprint(days[-1])\nprint(days[1:3])\nprint(len(days))\nআউটপুট:\nশনি\nমঙ্গল\n('রবি', 'সোম')\n4\nব্যাখ্যা: Index ও slicing লিস্টের মতোই কাজ করে, তবে slice করলে নতুন টাপল পাওয়া যায়।",
-          "en": "Example 1: Creating a tuple and reading values\ndays = ('Sat', 'Sun', 'Mon', 'Tue')\nprint(days[0])\nprint(days[-1])\nprint(days[1:3])\nprint(len(days))\nOutput:\nSat\nTue\n('Sun', 'Mon')\n4\nExplanation: Indexing and slicing work as in a list, but a slice gives a new tuple."
+          "bn": "উদাহরণ ১: টাপল থেকে মান পড়া।\npoint = (10, 20)\nprint(point[0])\nprint(point[1])\nআউটপুট:\n10\n20",
+          "en": "Example 1: Read values from a tuple.\npoint = (10, 20)\nprint(point[0])\nprint(point[1])\nOutput:\n10\n20"
         },
         {
-          "bn": "উদাহরণ ২: টাপল বদলানো যায় না\npoint = (10, 20)\nprint(point)\npoint[0] = 15\nআউটপুট:\n(10, 20)\nTypeError: 'tuple' object does not support item assignment\nব্যাখ্যা: টাপল immutable বলে এর মান বদলাতে গেলে Python error দেয়। এতে স্থির তথ্য ভুল করে বদলে যাওয়া থেকে রক্ষা পায়।",
-          "en": "Example 2: A tuple cannot be changed\npoint = (10, 20)\nprint(point)\npoint[0] = 15\nOutput:\n(10, 20)\nTypeError: 'tuple' object does not support item assignment\nExplanation: Because a tuple is immutable, trying to change its item makes Python raise an error. This protects fixed data from accidental changes."
+          "bn": "উদাহরণ ২: মান আলাদা বাক্সে ভাগ করা।\nx, y = (10, 20)\nprint(x + y)\nআউটপুট:\n30",
+          "en": "Example 2: Unpack values into variables.\nx, y = (10, 20)\nprint(x + y)\nOutput:\n30"
         },
         {
-          "bn": "উদাহরণ ৩: Unpacking ও মান অদলবদল\nstudent = ('রাফি', 17, 'ঢাকা')\nname, age, city = student\nprint(name, age, city)\na, b = 5, 9\na, b = b, a\nprint(a, b)\nআউটপুট:\nরাফি 17 ঢাকা\n9 5\nব্যাখ্যা: Unpacking-এ টাপলের মানগুলো ক্রম অনুযায়ী আলাদা ভ্যারিয়েবলে চলে যায়। a, b = b, a দিয়ে অতিরিক্ত ভ্যারিয়েবল ছাড়াই মান অদলবদল হয়।",
-          "en": "Example 3: Unpacking and swapping values\nstudent = ('Rafi', 17, 'Dhaka')\nname, age, city = student\nprint(name, age, city)\na, b = 5, 9\na, b = b, a\nprint(a, b)\nOutput:\nRafi 17 Dhaka\n9 5\nExplanation: In unpacking, the tuple items go into separate variables in order. a, b = b, a swaps the values without an extra variable."
+          "bn": "উদাহরণ ৩: কমার জাদু।\nprint(type((5,)))\nprint(type((5)))\nআউটপুট:\n<class 'tuple'>\n<class 'int'>",
+          "en": "Example 3: The magic comma.\nprint(type((5,)))\nprint(type((5)))\nOutput:\n<class 'tuple'>\n<class 'int'>"
         }
       ],
       "id": "ch5-t10",
@@ -3227,14 +3354,15 @@
         "A one-item tuple needs a comma: (5,) is a tuple, (5) is just a number. Use tuples for fixed data, lists for changing data."
       ],
       "lecture_bn": [
-        "টাপল (tuple) হলো লিস্টের মতোই অনেকগুলো মান ক্রম অনুযায়ী রাখার একটি উপায়, তবে এটি লেখা হয় প্রথম বন্ধনী ( ) দিয়ে। যেমন point = (10, 20) বা days = ('শনি', 'রবি', 'সোম')। লিস্টের সঙ্গে টাপলের সবচেয়ে বড় পার্থক্য হলো, টাপল immutable — একবার তৈরি করার পর এর মান বদলানো, যোগ করা বা মোছা যায় না। point[0] = 15 লিখলে Python error দেবে। তাই যে তথ্য কখনো বদলানো উচিত নয়, যেমন সপ্তাহের দিনের নাম, একটি বিন্দুর স্থানাঙ্ক বা জন্মতারিখ, সেগুলো টাপলে রাখা ভালো।",
-        "মান বদলানো না গেলেও টাপল থেকে মান পড়া যায় লিস্টের মতোই। Index শুরু হয় 0 থেকে, negative index দিয়ে শেষের দিক থেকে মান পাওয়া যায়, আর slicing দিয়ে অংশ কেটে নেওয়া যায় — তবে slice করলে নতুন টাপলই পাওয়া যায়। len() দিয়ে মোট মানের সংখ্যা, আর for loop দিয়ে প্রতিটি মান ঘুরে দেখা যায়। টাপলের দুটি পরিচিত method হলো count(), যা একটি মান কতবার আছে তা বলে, এবং index(), যা একটি মান প্রথম কোন index-এ আছে তা বলে।",
-        "টাপলের একটি মজার ব্যবহার হলো unpacking: টাপলের মানগুলো এক লাইনে আলাদা আলাদা ভ্যারিয়েবলে ভাগ করে দেওয়া। যেমন x, y = (10, 20) লিখলে x-এর মান 10 এবং y-এর মান 20 হয়ে যায়। এভাবে দুটি ভ্যারিয়েবলের মান অদলবদলও সহজে করা যায়: a, b = b, a। খেয়াল রাখতে হবে, একটি মাত্র মানের টাপল লিখতে হলে কমা দিতেই হয়: (5,) হলো টাপল, কিন্তু (5) শুধু একটি সংখ্যা 5।",
-        "লিস্ট ও টাপলের মধ্যে বাছাই করার নিয়ম সহজ: তথ্য বদলাতে হতে পারে এমন হলে লিস্ট, আর তথ্য স্থির থাকলে টাপল। যেমন কেনাকাটার তালিকা বা শিক্ষার্থীদের নম্বর বদলাতে পারে বলে লিস্ট, কিন্তু সপ্তাহের দিন বা মানচিত্রের একটি জায়গার অক্ষাংশ-দ্রাঘিমাংশ বদলায় না বলে টাপল। টাপল ব্যবহার করলে ভুল করে মান বদলে ফেলার ঝুঁকি থাকে না, আর প্রোগ্রাম পড়লেই বোঝা যায় এই তথ্য স্থির।"
+        "টাপল হলো সিল করা প্যাকেটের মতো। ভেতরে জিনিস রাখা যায়, দেখা যায়, কিন্তু প্যাকেট খুলে বদলানো যায় না। যেমন সপ্তাহের দিন বা রঙের নির্দিষ্ট মান—যা বদলানোর দরকার নেই, সেখানে টাপল ভালো।",
+        "টাপল লেখা হয় বন্ধনীর মধ্যে: point = (10, 20)। লিস্টের মতোই ইনডেক্স দিয়ে জিনিস পাওয়া যায়: point[0] মানে 10। কিন্তু point[0] = 30 লিখলে ভুল হবে, কারণ টাপল বদলানো যায় না। একে বলে immutable।",
+        "একটিমাত্র জিনিসের টাপলে কমা দিতেই হবে: (5,) হলো টাপল, কিন্তু (5) শুধু একটি সংখ্যা। এই ছোট্ট কমাটা বোর্ডে প্রায়ই ধরা হয়।",
+        "টাপলের জিনিস আলাদা ভ্যারিয়েবলে ভাগ করে নেওয়া যায়: x, y = point লিখলে x পায় 10, y পায় 20। count() দিয়ে কোনো মান কয়বার আছে আর index() দিয়ে কোথায় আছে জানা যায়।"
       ],
       "lecture_en": [
-        "A tuple stores several values in order like a list, but it is written with parentheses: point = (10, 20). The big difference is that a tuple is immutable — once created, its items cannot be changed, added or removed, and point[0] = 15 raises an error. Tuples suit data that must never change, such as the days of the week, the coordinates of a point, or a date of birth.",
-        "Reading a tuple works like reading a list: indexing starts at 0, negative indexes count from the end, and slicing returns a new tuple. len() gives the number of items and a for loop can traverse them. The two common tuple methods are count(), which tells how many times a value appears, and index(), which tells the first position of a value. Unpacking splits a tuple into separate variables in one line, x, y = (10, 20), which also makes swapping easy: a, b = b, a. A one-item tuple needs a comma: (5,) is a tuple but (5) is just the number 5."
+        "A tuple is like a sealed packet. You can look inside, but you cannot change what is there.",
+        "Write it with brackets: point = (10, 20). Indexing works like a list, but changing an item gives an error because tuples are immutable.",
+        "A one-item tuple needs a comma: (5,) is a tuple, while (5) is just a number."
       ],
       "mcqs": [
         {
@@ -3439,7 +3567,21 @@
         }
       ],
       "title_bn": "টাপল",
-      "title_en": "Tuple"
+      "title_en": "Tuple",
+      "visual_caption_bn": "ছবিতে সিল করা প্যাকেটের ভেতরের জিনিস দেখা যাবে, কিন্তু বদলানোর চেষ্টায় তালা দেখাবে।",
+      "visual_caption_en": "You can see inside the sealed packet, but a lock stops any change.",
+      "visual_steps_bn": [
+        "প্যাকেট বানাও",
+        "মান পড়ো",
+        "বদলাতে গেলে বাধা",
+        "মান ভাগ করে নাও"
+      ],
+      "visual_steps_en": [
+        "Make the packet",
+        "Read values",
+        "Change is blocked",
+        "Unpack values"
+      ]
     },
     {
       "cqs": [
@@ -3541,16 +3683,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: ইনডেক্সিং, স্লাইসিং ও len()\nকোড:\ns = \"Python\"\nprint(s[0], s[-1], s[0:3], s[2:], len(s))\nআউটপুট:\nP n Pyt thon 6\nব্যাখ্যা: s[0] প্রথম অক্ষর 'P', s[-1] শেষ অক্ষর 'n', s[0:3] প্রথম তিনটি অক্ষর 'Pyt', s[2:] ইনডেক্স 2 থেকে শেষ পর্যন্ত 'thon' এবং len(s) = 6।",
-          "en": "Example 1: Indexing, slicing and len()\nCode:\ns = \"Python\"\nprint(s[0], s[-1], s[0:3], s[2:], len(s))\nOutput:\nP n Pyt thon 6\nExplanation: s[0] is the first character 'P', s[-1] is the last character 'n', s[0:3] gives the first three characters 'Pyt', s[2:] gives 'thon' from index 2 to the end, and len(s) is 6."
+          "bn": "উদাহরণ ১: অক্ষর বের করা।\nword = 'Python'\nprint(word[0])\nprint(word[-1])\nআউটপুট:\nP\nn",
+          "en": "Example 1: Pick letters.\nword = 'Python'\nprint(word[0])\nprint(word[-1])\nOutput:\nP\nn"
         },
         {
-          "bn": "উদাহরণ ২: কনক্যাটেনেশন, strip(), upper() ও lower()\nকোড:\nprint(\"Hello\" + \" \" + \"World\")\nname = \"  Dhaka  \"\nprint(name.strip().upper(), name.strip().lower())\nআউটপুট:\nHello World\nDHAKA dhaka\nব্যাখ্যা: + দিয়ে তিনটি স্ট্রিং জোড়া লেগে \"Hello World\" হয়েছে। strip() দুই পাশের স্পেস মুছেছে, তারপর upper() বড় হাতের ও lower() ছোট হাতের করেছে।",
-          "en": "Example 2: Concatenation, strip(), upper() and lower()\nCode:\nprint(\"Hello\" + \" \" + \"World\")\nname = \"  Dhaka  \"\nprint(name.strip().upper(), name.strip().lower())\nOutput:\nHello World\nDHAKA dhaka\nExplanation: The + operator joins three strings into \"Hello World\". strip() removes the spaces from both ends, then upper() makes it uppercase and lower() makes it lowercase."
+          "bn": "উদাহরণ ২: অংশ কেটে নেওয়া।\nword = 'Python'\nprint(word[0:3])\nprint(len(word))\nআউটপুট:\nPyt\n6",
+          "en": "Example 2: Slice a part.\nword = 'Python'\nprint(word[0:3])\nprint(len(word))\nOutput:\nPyt\n6"
         },
         {
-          "bn": "উদাহরণ ৩: replace(), split(), join() ও find()\nকোড:\nprint(\"I love Java\".replace(\"Java\", \"Python\"))\nprint(\"apple,banana,mango\".split(\",\"))\nprint(\"-\".join([\"2028\", \"HSC\", \"ICT\"]))\nprint(\"Bangladesh\".find(\"desh\"), \"Bangladesh\".find(\"xyz\"))\nআউটপুট:\nI love Python\n['apple', 'banana', 'mango']\n2028-HSC-ICT\n6 -1\nব্যাখ্যা: replace() \"Java\" বদলে \"Python\" বসিয়েছে, split(\",\") কমা দিয়ে ভেঙে লিস্ট বানিয়েছে, join() হাইফেন দিয়ে জোড়া দিয়েছে এবং find() \"desh\"-এর ইনডেক্স 6 দিয়েছে, কিন্তু \"xyz\" না পাওয়ায় -1 দিয়েছে।",
-          "en": "Example 3: replace(), split(), join() and find()\nCode:\nprint(\"I love Java\".replace(\"Java\", \"Python\"))\nprint(\"apple,banana,mango\".split(\",\"))\nprint(\"-\".join([\"2028\", \"HSC\", \"ICT\"]))\nprint(\"Bangladesh\".find(\"desh\"), \"Bangladesh\".find(\"xyz\"))\nOutput:\nI love Python\n['apple', 'banana', 'mango']\n2028-HSC-ICT\n6 -1\nExplanation: replace() substitutes \"Python\" for \"Java\", split(\",\") breaks the string at commas into a list, join() connects the items with hyphens, and find() returns 6 for \"desh\" but -1 because \"xyz\" is not found."
+          "bn": "উদাহরণ ৩: লেখা জোড়া ও বড় করা।\nname = 'ict' + ' queen'\nprint(name.upper())\nআউটপুট:\nICT QUEEN",
+          "en": "Example 3: Join and shout.\nname = 'ict' + ' queen'\nprint(name.upper())\nOutput:\nICT QUEEN"
         }
       ],
       "id": "ch5-t11",
@@ -3570,15 +3712,15 @@
         "+ concatenates and * repeats a string; upper(), lower(), strip(), replace(), split(), join() and find() return new results without changing the original, and find() returns -1 when the part is absent."
       ],
       "lecture_bn": [
-        "স্ট্রিং (String) হলো অক্ষরের একটি ক্রম বা সিরিজ। Python-এ একক উদ্ধৃতি ('...') বা দ্বৈত উদ্ধৃতি (\"...\")-এর ভেতরে লেখা যেকোনো টেক্সটই স্ট্রিং, যেমন name = \"Rahim\" বা city = 'Dhaka'। সংখ্যাও উদ্ধৃতির ভেতরে থাকলে তা স্ট্রিং হয়, যেমন \"2028\" একটি স্ট্রিং, সংখ্যা নয়। স্ট্রিংয়ের দৈর্ঘ্য অর্থাৎ মোট অক্ষরের সংখ্যা জানতে len() ফাংশন ব্যবহার করা হয়; যেমন len(\"Python\")-এর মান 6। স্পেসও একটি অক্ষর হিসেবে গণনা হয়।",
-        "স্ট্রিংয়ের প্রতিটি অক্ষরের একটি নির্দিষ্ট অবস্থান বা ইনডেক্স (index) থাকে, যা 0 থেকে শুরু হয়। যেমন s = \"Python\" হলে s[0] = 'P', s[1] = 'y' এবং s[5] = 'n'। ঋণাত্মক ইনডেক্স দিয়ে শেষ দিক থেকে অক্ষর পাওয়া যায়: s[-1] = 'n' (শেষ অক্ষর), s[-2] = 'o'। স্ট্রিংয়ের একটি অংশ কেটে নেওয়াকে স্লাইসিং (slicing) বলে: s[start:stop] লিখলে start থেকে stop-এর আগের অক্ষর পর্যন্ত পাওয়া যায়। যেমন s[0:3] = 'Pyt', s[2:] = 'thon' (2 থেকে শেষ পর্যন্ত), s[:3] = 'Pyt' (শুরু থেকে 3-এর আগে পর্যন্ত)। মনে রাখবে, stop ইনডেক্সের অক্ষরটি অন্তর্ভুক্ত হয় না।",
-        "স্ট্রিং অপরিবর্তনীয় (immutable), অর্থাৎ তৈরি করার পর এর কোনো অক্ষর সরাসরি বদলানো যায় না। যেমন s = \"Python\" লিখে s[0] = 'J' লিখলে এরর (TypeError) আসবে। অক্ষর বদলাতে চাইলে নতুন স্ট্রিং তৈরি করতে হয়, যেমন s = \"J\" + s[1:] লিখলে s-এর মান হবে \"Jython\"। দুটি স্ট্রিং জোড়া দেওয়াকে কনক্যাটেনেশন (concatenation) বলে এবং এটি + চিহ্ন দিয়ে করা হয়, যেমন \"Hello\" + \" \" + \"World\" = \"Hello World\"। আবার * চিহ্ন দিয়ে স্ট্রিং পুনরাবৃত্তি করা যায়, যেমন \"Ha\" * 3 = \"HaHaHa\"।",
-        "Python-এ স্ট্রিং নিয়ে কাজ করার অনেক তৈরি মেথড আছে। upper() সব অক্ষর বড় হাতের এবং lower() সব অক্ষর ছোট হাতের করে। strip() স্ট্রিংয়ের দুই পাশের অপ্রয়োজনীয় স্পেস মুছে দেয়। replace(old, new) একটি অংশ বদলে নতুন অংশ বসায়, যেমন \"I love Java\".replace(\"Java\", \"Python\") = \"I love Python\"। split() স্ট্রিংকে ভেঙে লিস্ট বানায়, যেমন \"apple,banana,mango\".split(\",\") = ['apple', 'banana', 'mango']। এর উল্টো কাজ করে join(), যা লিস্টের উপাদানগুলোকে একটি স্ট্রিংয়ে জোড়া দেয়, যেমন \"-\".join([\"2028\", \"HSC\", \"ICT\"]) = \"2028-HSC-ICT\"। find() কোনো অংশ কোথায় আছে তার ইনডেক্স দেয়, আর না পেলে -1 দেয়; যেমন \"Bangladesh\".find(\"desh\") = 6 এবং \"Bangladesh\".find(\"xyz\") = -1। এই মেথডগুলো মূল স্ট্রিং বদলায় না, নতুন স্ট্রিং ফেরত দেয়।"
+        "স্ট্রিং হলো অক্ষরের মালা। 'Dhaka' লিখলে D, h, a, k, a—পাঁচটি অক্ষর এক সুতোয় গাঁথা। উদ্ধৃতি চিহ্নের মধ্যে যা থাকে, Python সেটাকেই লেখা বা str মনে করে।",
+        "মালার প্রতিটি অক্ষরের নম্বর আছে, 0 থেকে শুরু। word = 'Python' হলে word[0] হলো 'P', word[-1] হলো 'n'। মাঝখান থেকে অংশ কেটে নেওয়াকে বলে স্লাইসিং: word[0:3] দিলে 'Pyt' পাওয়া যায়। শেষ নম্বরের আগ পর্যন্ত নেওয়া হয়।",
+        "দুটি লেখা + দিয়ে জোড়া যায়, * দিয়ে বারবার লেখা যায়। len() অক্ষর গোনে। upper() সব বড় হাতের, lower() সব ছোট হাতের করে। strip() দুই পাশের বাড়তি ফাঁকা জায়গা মুছে দেয়।",
+        "স্ট্রিং বদলানো যায় না; বদলাতে হলে নতুন স্ট্রিং বানাতে হয়। নাম, ঠিকানা, বার্তা—যেখানেই লেখা, সেখানেই স্ট্রিং।"
       ],
       "lecture_en": [
-        "A string is a sequence of characters. In Python, any text written inside single quotes ('...') or double quotes (\"...\") is a string, such as name = \"Rahim\" or city = 'Dhaka'. Even digits inside quotes form a string, so \"2028\" is a string, not a number. The len() function gives the length of a string, that is, the total number of characters; for example, len(\"Python\") is 6. A space also counts as a character.",
-        "Every character in a string has a position called an index, starting from 0. If s = \"Python\", then s[0] = 'P', s[1] = 'y' and s[5] = 'n'. Negative indexes count from the end: s[-1] = 'n' (the last character) and s[-2] = 'o'. Taking a part of a string is called slicing: s[start:stop] gives the characters from start up to, but not including, stop. For example, s[0:3] = 'Pyt', s[2:] = 'thon' and s[:3] = 'Pyt'. Strings are immutable, meaning a character cannot be changed directly after creation; s[0] = 'J' raises a TypeError. To change a character, build a new string, such as s = \"J\" + s[1:], which gives \"Jython\". Joining strings with + is called concatenation, for example \"Hello\" + \" \" + \"World\" = \"Hello World\", and * repeats a string, for example \"Ha\" * 3 = \"HaHaHa\".",
-        "Python provides many ready-made string methods. upper() converts all letters to uppercase and lower() converts them to lowercase. strip() removes unnecessary spaces from both ends. replace(old, new) substitutes one part with another, for example \"I love Java\".replace(\"Java\", \"Python\") gives \"I love Python\". split() breaks a string into a list, for example \"apple,banana,mango\".split(\",\") gives ['apple', 'banana', 'mango'], while join() does the opposite by joining list items into one string, for example \"-\".join([\"2028\", \"HSC\", \"ICT\"]) gives \"2028-HSC-ICT\". find() returns the index where a part begins, or -1 if it is not found; \"Bangladesh\".find(\"desh\") is 6 and \"Bangladesh\".find(\"xyz\") is -1. These methods never change the original string; they return a new string."
+        "A string is a garland of letters. In 'Dhaka', five letters are joined in one thread of text.",
+        "Letters have indexes from 0. Slicing cuts out a part: 'Python'[0:3] gives 'Pyt'.",
+        "Join strings with +, repeat with *, count with len(), and change case with upper() or lower()."
       ],
       "mcqs": [
         {
@@ -3783,7 +3925,21 @@
         }
       ],
       "title_bn": "স্ট্রিং",
-      "title_en": "String"
+      "title_en": "String",
+      "visual_caption_bn": "অ্যানিমেশনে অক্ষরের মালা থেকে একটি অংশ কেটে আলাদা হয়ে আসবে।",
+      "visual_caption_en": "A slice cuts away from the garland of letters.",
+      "visual_steps_bn": [
+        "মালা বানাও",
+        "অক্ষর বেছে নাও",
+        "অংশ কাটো",
+        "নতুন লেখা বানাও"
+      ],
+      "visual_steps_en": [
+        "Make the garland",
+        "Pick a letter",
+        "Slice a part",
+        "Build new text"
+      ]
     },
     {
       "cqs": [
@@ -3885,16 +4041,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: ডিকশনারি থেকে key দিয়ে মান পাওয়া ও get()\nকোড:\nstudent = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}\nprint(student[\"name\"], student.get(\"age\"), student.get(\"city\", \"Not found\"))\nআউটপুট:\nRahim 17 Not found\nব্যাখ্যা: student[\"name\"] দিয়েছে \"Rahim\", get(\"age\") দিয়েছে 17 এবং \"city\" key না থাকায় get() ডিফল্ট মান \"Not found\" দিয়েছে, এরর দেয়নি।",
-          "en": "Example 1: Getting values from a dictionary by key and with get()\nCode:\nstudent = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}\nprint(student[\"name\"], student.get(\"age\"), student.get(\"city\", \"Not found\"))\nOutput:\nRahim 17 Not found\nExplanation: student[\"name\"] gives \"Rahim\", get(\"age\") gives 17, and since the key \"city\" is absent, get() returns the default value \"Not found\" instead of raising an error."
+          "bn": "উদাহরণ ১: নাম ধরে তথ্য খোঁজা।\nstudent = {'name': 'Rahim', 'age': 17}\nprint(student['name'])\nআউটপুট:\nRahim",
+          "en": "Example 1: Look up by key.\nstudent = {'name': 'Rahim', 'age': 17}\nprint(student['name'])\nOutput:\nRahim"
         },
         {
-          "bn": "উদাহরণ ২: keys(), values(), items() এবং যোগ/আপডেট/মোছা\nকোড:\nstudent = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}\nprint(list(student.keys()), list(student.values()))\nprint(list(student.items()))\nstudent[\"age\"] = 18\nstudent[\"city\"] = \"Dhaka\"\ndel student[\"class\"]\nprint(student)\nআউটপুট:\n['name', 'age', 'class'] ['Rahim', 17, 'XI']\n[('name', 'Rahim'), ('age', 17), ('class', 'XI')]\n{'name': 'Rahim', 'age': 18, 'city': 'Dhaka'}\nব্যাখ্যা: keys() সব key, values() সব value ও items() key-value জোড়া দিয়েছে। তারপর age আপডেট হয়ে 18, নতুন city যোগ হয়েছে এবং class মুছে গেছে।",
-          "en": "Example 2: keys(), values(), items(), and add/update/delete\nCode:\nstudent = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}\nprint(list(student.keys()), list(student.values()))\nprint(list(student.items()))\nstudent[\"age\"] = 18\nstudent[\"city\"] = \"Dhaka\"\ndel student[\"class\"]\nprint(student)\nOutput:\n['name', 'age', 'class'] ['Rahim', 17, 'XI']\n[('name', 'Rahim'), ('age', 17), ('class', 'XI')]\n{'name': 'Rahim', 'age': 18, 'city': 'Dhaka'}\nExplanation: keys() gives all keys, values() gives all values and items() gives the key-value pairs. Then age is updated to 18, a new city is added, and class is deleted."
+          "bn": "উদাহরণ ২: নতুন তথ্য যোগ করা।\nstudent = {'name': 'Rahim'}\nstudent['marks'] = 85\nprint(student)\nআউটপুট:\n{'name': 'Rahim', 'marks': 85}",
+          "en": "Example 2: Add new information.\nstudent = {'name': 'Rahim'}\nstudent['marks'] = 85\nprint(student)\nOutput:\n{'name': 'Rahim', 'marks': 85}"
         },
         {
-          "bn": "উদাহরণ ৩: সেটের অনন্যতা ও union, intersection, difference\nকোড:\na = {1, 2, 3, 3, 2}\nb = {3, 4, 5}\nprint(sorted(a))\nprint(sorted(a | b), sorted(a & b), sorted(a - b))\nআউটপুট:\n[1, 2, 3]\n[1, 2, 3, 4, 5] [3] [1, 2]\nব্যাখ্যা: a-তে 3 ও 2 দুইবার থাকলেও সেটে প্রতিটি উপাদান একবারই আছে, তাই a = {1, 2, 3}। a | b (union) সব উপাদান, a & b (intersection) 공통 উপাদান {3} এবং a - b (difference) শুধু a-তে থাকা {1, 2} দিয়েছে। সেট ক্রমহীন বলে sorted() দিয়ে সাজিয়ে দেখানো হয়েছে।",
-          "en": "Example 3: Uniqueness of sets and union, intersection, difference\nCode:\na = {1, 2, 3, 3, 2}\nb = {3, 4, 5}\nprint(sorted(a))\nprint(sorted(a | b), sorted(a & b), sorted(a - b))\nOutput:\n[1, 2, 3]\n[1, 2, 3, 4, 5] [3] [1, 2]\nExplanation: Although 3 and 2 appear twice in a, each element is kept only once, so a = {1, 2, 3}. a | b (union) gives all elements, a & b (intersection) gives the common element {3}, and a - b (difference) gives {1, 2}, which are only in a. Since sets are unordered, sorted() is used to display them in order."
+          "bn": "উদাহরণ ৩: বাড়তি জিনিস নিজে থেকে বাদ।\nnums = {1, 2, 2, 3}\nprint(len(nums))\nআউটপুট:\n3",
+          "en": "Example 3: Duplicates disappear.\nnums = {1, 2, 2, 3}\nprint(len(nums))\nOutput:\n3"
         }
       ],
       "id": "ch5-t12",
@@ -3914,15 +4070,15 @@
         "Set elements are unique and unordered with no index; | is used for union, & for intersection and - for difference, and an empty set is written as set()."
       ],
       "lecture_bn": [
-        "ডিকশনারি (Dictionary) হলো key-value জোড়ায় তথ্য রাখার একটি ডেটা স্ট্রাকচার। এটি কোঁকড়া বন্ধনী { } দিয়ে তৈরি হয় এবং প্রতিটি আইটেমে একটি key (চাবি) ও তার value (মান) থাকে, মাঝে কোলন (:) দিয়ে আলাদা করা হয়। যেমন student = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}। এখানে \"name\", \"age\", \"class\" হলো key এবং \"Rahim\", 17, \"XI\" হলো তাদের value। লিস্টে ইনডেক্স দিয়ে মান পাওয়া যায়, কিন্তু ডিকশনারিতে key দিয়ে মান পাওয়া যায়: student[\"name\"] দিলে \"Rahim\" পাওয়া যাবে। প্রতিটি key অবশ্যই অনন্য (unique) হতে হবে; একই key দুইবার থাকলে শেষের মানটিই থাকবে।",
-        "ডিকশনারি থেকে নিরাপদে মান পেতে get() মেথড ব্যবহার করা হয়। student.get(\"age\") দিলে 17 পাওয়া যায়, আর key না থাকলে student.get(\"city\") এরর না দিয়ে None দেয়; চাইলে ডিফল্ট মানও দেওয়া যায়, যেমন student.get(\"city\", \"Not found\") দিলে \"Not found\" পাওয়া যায়। কিন্তু student[\"city\"] লিখলে key না থাকায় KeyError আসবে। সব key পেতে keys(), সব value পেতে values() এবং key-value জোড়া পেতে items() মেথড ব্যবহার হয়। যেমন list(student.keys()) = ['name', 'age', 'class'], list(student.values()) = ['Rahim', 17, 'XI'] এবং list(student.items()) = [('name', 'Rahim'), ('age', 17), ('class', 'XI')]।",
-        "ডিকশনারিতে নতুন আইটেম যোগ করা ও পুরনো মান বদলানো (update) একইভাবে হয়: student[\"city\"] = \"Dhaka\" লিখলে নতুন key \"city\" যোগ হয়, আর student[\"age\"] = 18 লিখলে \"age\"-এর মান 17 থেকে বদলে 18 হয়। আইটেম মুছতে del ব্যবহার হয়, যেমন del student[\"class\"] লিখলে \"class\" আইটেমটি মুছে যায়। উপরের কাজগুলোর পর student-এর মান হবে {'name': 'Rahim', 'age': 18, 'city': 'Dhaka'}। ডিকশনারি পরিবর্তনযোগ্য (mutable), অর্থাৎ তৈরি করার পরও এতে যোগ, বদল ও মোছা যায়।",
-        "সেট (Set) হলো অনন্য (unique) ও ক্রমহীন (unordered) উপাদানের সংগ্রহ, যা কোঁকড়া বন্ধনী দিয়ে তৈরি হয়, যেমন a = {1, 2, 3}। সেটে একই উপাদান একাধিকবার থাকতে পারে না; {1, 2, 3, 3, 2} লিখলেও সেটে থাকবে শুধু {1, 2, 3}। সেটে ইনডেক্স নেই, তাই a[0] লেখা যায় না এবং উপাদানের ক্রম নির্দিষ্ট নয়। সেটের প্রধান কাজ গাণিতিক সেট অপারেশন: ইউনিয়ন (union, | চিহ্ন) দুই সেটের সব উপাদান দেয়, ইন্টারসেকশন (intersection, & চিহ্ন) দুই সেটে 공통 উপাদান দেয় এবং ডিফারেন্স (difference, - চিহ্ন) প্রথম সেটে আছে কিন্তু দ্বিতীয়তে নেই এমন উপাদান দেয়। যেমন a = {1, 2, 3} ও b = {3, 4, 5} হলে a | b = {1, 2, 3, 4, 5}, a & b = {3} এবং a - b = {1, 2}। খালি সেট বানাতে set() লিখতে হয়, কারণ {} হলো খালি ডিকশনারি।"
+        "ফোনবুকের কথা ভাবো। নাম খুঁজলেই নম্বর পাওয়া যায়। ডিকশনারিও তেমন: প্রতিটি তথ্যের একটি নাম বা key থাকে, আর তার সঙ্গে থাকে মান বা value। যেমন student = {'name': 'Rahim', 'age': 17}।",
+        "মান পেতে key ব্যবহার করো: student['name'] দিলে 'Rahim' পাবে। নতুন তথ্য যোগ করা সহজ: student['marks'] = 85। key না থাকলে ভুল হবে, তাই get() ব্যবহার করলে নিরাপদে None পাওয়া যায়।",
+        "সেট হলো এমন ব্যাগ যেখানে একই জিনিস দুবার থাকে না। {1, 2, 2, 3} লিখলে Python নিজেই বাড়তি 2 ফেলে দেয়, থাকে {1, 2, 3}। ছাত্রদের অনন্য রোল নম্বর রাখতে সেট দারুণ।",
+        "মনে রাখার সহজ উপায়: নাম ধরে খুঁজতে হলে ডিকশনারি, আর অনন্য জিনিসের সংগ্রহ হলে সেট। দুটোতেই দ্বিতীয় বন্ধনী {} ব্যবহার হয়, কিন্তু ডিকশনারিতে key:value জোড়া থাকে।"
       ],
       "lecture_en": [
-        "A dictionary is a data structure that stores information in key-value pairs. It is created with curly braces { }, and each item has a key and its value separated by a colon (:). For example, student = {\"name\": \"Rahim\", \"age\": 17, \"class\": \"XI\"}. Here \"name\", \"age\" and \"class\" are the keys, and \"Rahim\", 17 and \"XI\" are their values. In a list, values are accessed by index, but in a dictionary they are accessed by key: student[\"name\"] gives \"Rahim\". Every key must be unique; if the same key appears twice, only the last value remains.",
-        "The get() method retrieves a value safely. student.get(\"age\") gives 17, and if the key is absent, student.get(\"city\") returns None instead of raising an error; a default value can also be given, so student.get(\"city\", \"Not found\") returns \"Not found\". In contrast, student[\"city\"] raises a KeyError when the key is absent. The keys() method gives all keys, values() gives all values, and items() gives the key-value pairs. For example, list(student.keys()) is ['name', 'age', 'class'], list(student.values()) is ['Rahim', 17, 'XI'], and list(student.items()) is [('name', 'Rahim'), ('age', 17), ('class', 'XI')]. Adding a new item to a dictionary and updating an existing value are done in the same way: student[\"city\"] = \"Dhaka\" adds the new key \"city\", while student[\"age\"] = 18 changes the value of \"age\" from 17 to 18. An item is deleted with del, for example del student[\"class\"] removes the \"class\" item. After these operations, student becomes {'name': 'Rahim', 'age': 18, 'city': 'Dhaka'}. Dictionaries are mutable, meaning items can be added, changed and deleted after creation.",
-        "A set is a collection of unique and unordered elements, created with curly braces, such as a = {1, 2, 3}. A set cannot contain duplicates; even if {1, 2, 3, 3, 2} is written, the set keeps only {1, 2, 3}. Sets have no index, so a[0] is not allowed, and the order of elements is not fixed. The main use of sets is mathematical set operations: union (|) gives all elements of both sets, intersection (&) gives the elements common to both sets, and difference (-) gives the elements that are in the first set but not in the second. For example, if a = {1, 2, 3} and b = {3, 4, 5}, then a | b = {1, 2, 3, 4, 5}, a & b = {3} and a - b = {1, 2}. An empty set is created with set(), because {} is an empty dictionary."
+        "A dictionary is like a phonebook: look up a name (key) and get the number (value).",
+        "student['name'] returns the value for that key. Adding is easy: student['marks'] = 85.",
+        "A set keeps only unique items. {1, 2, 2, 3} becomes {1, 2, 3} because duplicates are removed."
       ],
       "mcqs": [
         {
@@ -4127,7 +4283,21 @@
         }
       ],
       "title_bn": "ডিকশনারি ও সেট",
-      "title_en": "Dictionary and Set"
+      "title_en": "Dictionary and Set",
+      "visual_caption_bn": "ছবিতে ফোনবুকে নাম খুঁজলে নম্বর জ্বলে উঠবে, আর সেটে একই জিনিস দুবার ঢুকতে পারবে না।",
+      "visual_caption_en": "Search a name in the phonebook to light up its number; duplicates cannot enter the set.",
+      "visual_steps_bn": [
+        "নাম খোঁজো",
+        "মান পাও",
+        "নতুন তথ্য যোগ করো",
+        "অনন্য জিনিস রাখো"
+      ],
+      "visual_steps_en": [
+        "Search the key",
+        "Get the value",
+        "Add information",
+        "Keep unique items"
+      ]
     },
     {
       "cqs": [
@@ -4229,16 +4399,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: প্যারামিটার ও return ব্যবহার করে শুভেচ্ছা বানানো।\n\ndef greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Rahim\"))\n\nআউটপুট:\nHello, Rahim!\n\nব্যাখ্যা: name হলো প্যারামিটার, \"Rahim\" হলো আর্গুমেন্ট। return মানটি ফেরত পাঠায় এবং print তা পর্দায় দেখায়।",
-          "en": "Example 1: Building a greeting with a parameter and return.\n\ndef greet(name):\n    return f\"Hello, {name}!\"\n\nprint(greet(\"Rahim\"))\n\nOutput:\nHello, Rahim!\n\nExplanation: name is the parameter and \"Rahim\" is the argument. return sends the value back and print displays it."
+          "bn": "উদাহরণ ১: শুভেচ্ছার মেশিন।\ndef greet(name):\n    print('Hello', name)\ngreet('Rahim')\nআউটপুট:\nHello Rahim",
+          "en": "Example 1: A greeting machine.\ndef greet(name):\n    print('Hello', name)\ngreet('Rahim')\nOutput:\nHello Rahim"
         },
         {
-          "bn": "উদাহরণ ২: ডিফল্ট প্যারামিটার।\n\ndef power(base, exp=2):\n    return base ** exp\n\nprint(power(5))\nprint(power(2, 3))\n\nআউটপুট:\n25\n8\n\nব্যাখ্যা: প্রথম ডাকে exp-এর মান পাঠানো হয়নি, তাই ডিফল্ট মান 2 ব্যবহার হয়েছে (5² = 25)। দ্বিতীয় ডাকে exp = 3, তাই 2³ = 8।",
-          "en": "Example 2: A default parameter.\n\ndef power(base, exp=2):\n    return base ** exp\n\nprint(power(5))\nprint(power(2, 3))\n\nOutput:\n25\n8\n\nExplanation: In the first call no value is sent for exp, so the default value 2 is used (5 squared = 25). In the second call exp = 3, so 2 cubed = 8."
+          "bn": "উদাহরণ ২: ফল ফেরত দেওয়া।\ndef add(a, b):\n    return a + b\nprint(add(3, 4))\nআউটপুট:\n7",
+          "en": "Example 2: Return a result.\ndef add(a, b):\n    return a + b\nprint(add(3, 4))\nOutput:\n7"
         },
         {
-          "bn": "উদাহরণ ৩: লোকাল ও গ্লোবাল স্কোপ এবং বিল্ট-ইন ফাংশন len()।\n\nx = 10\n\ndef show():\n    x = 5\n    print(x)\n\nshow()\nprint(x)\nprint(len(\"Python\"))\n\nআউটপুট:\n5\n10\n6\n\nব্যাখ্যা: ফাংশনের ভেতরের x লোকাল, তাই ভেতরে 5 ছাপা হয়। বাইরের গ্লোবাল x আগের মতোই 10 থাকে। len(\"Python\") শব্দটির দৈর্ঘ্য 6 দেয়।",
-          "en": "Example 3: Local and global scope and the built-in function len().\n\nx = 10\n\ndef show():\n    x = 5\n    print(x)\n\nshow()\nprint(x)\nprint(len(\"Python\"))\n\nOutput:\n5\n10\n6\n\nExplanation: The x inside the function is local, so 5 is printed inside. The global x outside remains 10. len(\"Python\") gives the length 6."
+          "bn": "উদাহরণ ৩: একই মেশিন বারবার।\ndef square(n):\n    return n * n\nprint(square(3), square(5))\nআউটপুট:\n9 25",
+          "en": "Example 3: Reuse the machine.\ndef square(n):\n    return n * n\nprint(square(3), square(5))\nOutput:\n9 25"
         }
       ],
       "id": "ch5-t13",
@@ -4258,15 +4428,15 @@
         "A local variable exists only inside its function, a global variable is available outside; len(), max() and sum() are built-in functions."
       ],
       "lecture_bn": [
-        "ফাংশন হলো একটি নির্দিষ্ট কাজ করার জন্য সাজানো কোডের একটি ব্লক, যাকে নাম ধরে বারবার ডাকা যায়। একই কাজ অনেকবার করতে হলে কোড বারবার না লিখে একবার ফাংশন বানিয়ে নিলে প্রোগ্রাম ছোট, পরিষ্কার ও সহজে ঠিক করা যায়। Python-এ ফাংশন বানাতে def কীওয়ার্ড ব্যবহার করা হয়, তারপর ফাংশনের নাম, প্রথম বন্ধনী ও কোলন (:) দিতে হয়। ফাংশনের ভেতরের লাইনগুলো ইনডেন্ট (সাধারণত ৪টি স্পেস) দিয়ে লিখতে হয়। শুধু ফাংশন বানালেই তা চলবে না; নামের পরে বন্ধনী দিয়ে ডাকতে (call করতে) হয়, যেমন greet()।",
-        "ফাংশনে বাইরে থেকে মান পাঠানো যায়। ফাংশন বানানোর সময় বন্ধনীর ভেতরে যে নামগুলো লেখা হয় সেগুলোকে প্যারামিটার (parameter) বলে, আর ডাকার সময় যে আসল মানগুলো পাঠানো হয় সেগুলোকে আর্গুমেন্ট (argument) বলে। যেমন def add(a, b): লিখলে a ও b প্যারামিটার, আর add(2, 3) ডাকলে 2 ও 3 আর্গুমেন্ট। প্যারামিটারে আগে থেকে একটি মান দিয়ে রাখা যায়, একে ডিফল্ট প্যারামিটার বলে, যেমন def power(base, exp=2):। তখন exp-এর মান না পাঠালে 2 ধরা হবে, আর মান পাঠালে সেই মানই ব্যবহার হবে। মনে রাখতে হবে, ডিফল্ট প্যারামিটার সাধারণ প্যারামিটারের পরে লিখতে হয়।",
-        "ফাংশন থেকে মান ফেরত পাঠাতে return ব্যবহার করা হয়। return আর print এক জিনিস নয়। print শুধু পর্দায় দেখায়, কিন্তু সেই মান দিয়ে পরে আর হিসাব করা যায় না। return মানটি ফাংশন যেখান থেকে ডাকা হয়েছে সেখানে ফেরত পাঠায়, তাই সেটি ভ্যারিয়েবলে রাখা বা অন্য হিসাবে ব্যবহার করা যায়। return চলার পর ফাংশনের কাজ সেখানেই শেষ হয়ে যায়। কোনো return না থাকলে ফাংশন None ফেরত দেয়।",
-        "ভ্যারিয়েবল কোথা থেকে ব্যবহার করা যাবে, তাকে স্কোপ (scope) বলে। ফাংশনের ভেতরে বানানো ভ্যারিয়েবল লোকাল (local), তা শুধু ওই ফাংশনের ভেতরেই পাওয়া যায়। ফাংশনের বাইরে বানানো ভ্যারিয়েবল গ্লোবাল (global), তা প্রোগ্রামের অনেক জায়গা থেকে পড়া যায়। ফাংশনের ভেতরে গ্লোবাল ভ্যারিয়েবলের মান বদলাতে চাইলে global কীওয়ার্ড লিখতে হয়, নইলে একই নামে নতুন লোকাল ভ্যারিয়েবল তৈরি হয়। এ ছাড়া Python-এ অনেক তৈরি ফাংশন আছে, যাদের বিল্ট-ইন ফাংশন বলে, যেমন print(), input(), len(), int(), float(), str(), max(), min(), sum() ও range()।"
+        "জুস বানানোর মেশিনের কথা ভাবো। ফল দাও, বোতাম টেপো, জুস বের হয়। ফাংশনও তেমন একটি মেশিন: একবার বানিয়ে রাখলে বারবার ব্যবহার করা যায়। একই হিসাব দশ জায়গায় লাগলে দশবার না লিখে ফাংশন বানাও।",
+        "def দিয়ে ফাংশন বানানো হয়। def greet(): লিখে ভেতরে কাজগুলো ইন্ডেন্ট করে লিখতে হয়। তারপর greet() বলে ডাকলেই কাজটা হয়। বন্ধনীর ভেতরে যে তথ্য পাঠানো হয় তাকে বলে প্যারামিটার বা আর্গুমেন্ট।",
+        "return দিয়ে ফাংশন ফল ফেরত দেয়। যেমন add(3, 4) ফেরত দেয় 7, যেটা অন্য হিসাবে ব্যবহার করা যায়। print শুধু দেখায়, কিন্তু return ফলটা হাতে তুলে দেয়—এই পার্থক্যটা বোর্ডে খুব আসে।",
+        "ফাংশনের ভেতরের ভ্যারিয়েবল সাধারণত বাইরে পাওয়া যায় না। বাইরে থেকে তথ্য পাঠাও, ভেতরে কাজ করো, return দিয়ে ফল নাও—এই অভ্যাসটাই পরিষ্কার প্রোগ্রাম বানায়।"
       ],
       "lecture_en": [
-        "A function is a named block of code that performs a specific task and can be called again and again. Instead of rewriting the same code many times, we define it once, which makes the program shorter, cleaner and easier to fix. In Python a function is defined with the def keyword, followed by the function name, parentheses and a colon. The lines inside the function must be indented, usually by four spaces. Defining a function does not run it; it runs only when it is called by its name with parentheses, such as greet().",
-        "Values can be passed into a function. The names written in the parentheses while defining the function are called parameters, while the actual values sent while calling it are called arguments. For example, in def add(a, b): the names a and b are parameters, and in add(2, 3) the values 2 and 3 are arguments. A parameter may be given a ready value, called a default parameter, as in def power(base, exp=2):. If no value is sent for exp, Python uses 2; if a value is sent, that value is used. Default parameters must come after ordinary parameters. The return statement sends a value back to the place where the function was called, so it can be stored in a variable or used in further calculation. This is different from print, which only displays a value on the screen. After return runs, the function ends; a function with no return gives back None.",
-        "The region where a variable can be used is called its scope. A variable created inside a function is local and exists only inside that function. A variable created outside is global and can be read from many places. To change a global variable inside a function, the global keyword is needed; otherwise Python creates a new local variable with the same name. Python also provides many ready-made built-in functions, such as print(), input(), len(), int(), float(), str(), max(), min(), sum() and range()."
+        "A function is like a juice machine: build it once, then use it again and again instead of repeating code.",
+        "Define it with def, call it by name, and pass information through parameters.",
+        "return hands the result back for later use, while print only shows it on screen."
       ],
       "mcqs": [
         {
@@ -4471,7 +4641,21 @@
         }
       ],
       "title_bn": "ফাংশন",
-      "title_en": "Function"
+      "title_en": "Function",
+      "visual_caption_bn": "অ্যানিমেশনে ইনপুট মেশিনে ঢুকবে, ভেতরে কাজ হবে, আউটপুট বের হবে—বারবার।",
+      "visual_caption_en": "Input enters the machine, work happens inside, and output comes out—again and again.",
+      "visual_steps_bn": [
+        "মেশিন বানাও",
+        "তথ্য পাঠাও",
+        "ভেতরে কাজ করো",
+        "ফল ফেরত নাও"
+      ],
+      "visual_steps_en": [
+        "Build the machine",
+        "Send information",
+        "Work inside",
+        "Return the result"
+      ]
     },
     {
       "cqs": [
@@ -4573,16 +4757,16 @@
       ],
       "examples": [
         {
-          "bn": "উদাহরণ ১: with ব্যবহার করে ফাইলে লেখা ও ফাইল থেকে পড়া।\n\nwith open(\"note.txt\", \"w\") as f:\n    f.write(\"Hello Python\")\n\nwith open(\"note.txt\", \"r\") as f:\n    data = f.read()\n\nprint(data)\n\nআউটপুট:\nHello Python\n\nব্যাখ্যা: প্রথমে \"w\" মোডে note.txt ফাইলে লেখা হয়েছে, তারপর \"r\" মোডে খুলে read() দিয়ে পুরো লেখা পড়ে ছাপানো হয়েছে। with ব্লক শেষে ফাইল নিজে থেকেই বন্ধ হয়েছে।",
-          "en": "Example 1: Writing to a file and reading from it using with.\n\nwith open(\"note.txt\", \"w\") as f:\n    f.write(\"Hello Python\")\n\nwith open(\"note.txt\", \"r\") as f:\n    data = f.read()\n\nprint(data)\n\nOutput:\nHello Python\n\nExplanation: First the text is written to note.txt in \"w\" mode, then the file is opened in \"r\" mode and the whole contents are read with read() and printed. The file closes automatically at the end of each with block."
+          "bn": "উদাহরণ ১: খাতায় লিখে রাখা।\nwith open('note.txt', 'w') as f:\n    f.write('Hello ICT')\nprint('Saved')\nআউটপুট:\nSaved",
+          "en": "Example 1: Write in the notebook.\nwith open('note.txt', 'w') as f:\n    f.write('Hello ICT')\nprint('Saved')\nOutput:\nSaved"
         },
         {
-          "bn": "উদাহরণ ২: \"a\" মোডে আগের লেখা না মুছে শেষে যোগ করা। ধরা যাক note.txt ফাইলে আগে থেকে \"Hello Python\" লেখা আছে।\n\nwith open(\"note.txt\", \"a\") as f:\n    f.write(\"\\nWelcome\")\n\nwith open(\"note.txt\", \"r\") as f:\n    print(f.read())\n\nআউটপুট:\nHello Python\nWelcome\n\nব্যাখ্যা: \"a\" মোড আগের লেখা রেখে শেষে নতুন লেখা যোগ করে। \"w\" মোড ব্যবহার করলে আগের লেখা মুছে যেত। \\n দেওয়ায় নতুন লেখা পরের লাইনে বসেছে।",
-          "en": "Example 2: Adding at the end with \"a\" mode without erasing old contents. Suppose note.txt already contains \"Hello Python\".\n\nwith open(\"note.txt\", \"a\") as f:\n    f.write(\"\\nWelcome\")\n\nwith open(\"note.txt\", \"r\") as f:\n    print(f.read())\n\nOutput:\nHello Python\nWelcome\n\nExplanation: \"a\" mode keeps the old contents and adds new text at the end. With \"w\" mode the old contents would have been erased. The \\n puts the new text on the next line."
+          "bn": "উদাহরণ ২: খাতা পড়া।\nwith open('note.txt', 'r') as f:\n    print(f.read())\nআউটপুট:\nHello ICT",
+          "en": "Example 2: Read the notebook.\nwith open('note.txt', 'r') as f:\n    print(f.read())\nOutput:\nHello ICT"
         },
         {
-          "bn": "উদাহরণ ৩: ক্লাস, অবজেক্ট, অ্যাট্রিবিউট, মেথড, __init__ ও self।\n\nclass Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def show(self):\n        print(f\"{self.name}: {self.marks}\")\n\ns1 = Student(\"Ayesha\", 85)\ns1.show()\n\nআউটপুট:\nAyesha: 85\n\nব্যাখ্যা: Student হলো ক্লাস (ছাঁচ), s1 হলো তার একটি অবজেক্ট। name ও marks অ্যাট্রিবিউট, show() একটি মেথড। অবজেক্ট বানানোর সময় __init__ নিজে থেকে চলে মান বসিয়েছে, আর self বলতে s1 অবজেক্টটিকেই বোঝাচ্ছে।",
-          "en": "Example 3: Class, object, attribute, method, __init__ and self.\n\nclass Student:\n    def __init__(self, name, marks):\n        self.name = name\n        self.marks = marks\n\n    def show(self):\n        print(f\"{self.name}: {self.marks}\")\n\ns1 = Student(\"Ayesha\", 85)\ns1.show()\n\nOutput:\nAyesha: 85\n\nExplanation: Student is the class (the mould) and s1 is an object of it. name and marks are attributes and show() is a method. __init__ ran automatically when the object was created and set the values, and self refers to the object s1 itself."
+          "bn": "উদাহরণ ৩: নকশা থেকে অবজেক্ট।\nclass Student:\n    def __init__(self, name):\n        self.name = name\ns = Student('Rahim')\nprint(s.name)\nআউটপুট:\nRahim",
+          "en": "Example 3: An object from a plan.\nclass Student:\n    def __init__(self, name):\n        self.name = name\ns = Student('Rahim')\nprint(s.name)\nOutput:\nRahim"
         }
       ],
       "id": "ch5-t14",
@@ -4602,15 +4786,15 @@
         "An object's data are attributes and its actions are methods; __init__ runs when the object is created and self refers to the current object."
       ],
       "lecture_bn": [
-        "প্রোগ্রাম বন্ধ হলে ভ্যারিয়েবলের মান হারিয়ে যায়। তথ্য স্থায়ীভাবে রাখতে ফাইলে লিখতে হয় এবং পরে ফাইল থেকে পড়তে হয়; একে ফাইল হ্যান্ডলিং বলে। Python-এ ফাইল খুলতে open() ফাংশন ব্যবহার করা হয়, যেমন open(\"note.txt\", \"r\")। প্রথম অংশটি ফাইলের নাম, দ্বিতীয় অংশটি মোড (mode), অর্থাৎ ফাইলটি কী কাজে খোলা হচ্ছে। কাজ শেষে ফাইল বন্ধ করা জরুরি, নইলে লেখা ঠিকমতো সেভ নাও হতে পারে।",
-        "তিনটি প্রধান মোড মনে রাখতে হবে। \"r\" মোডে ফাইল শুধু পড়া যায়; ফাইলটি আগে থেকে না থাকলে এরর আসে। \"w\" মোডে ফাইলে লেখা যায়; ফাইল না থাকলে নতুন তৈরি হয়, কিন্তু ফাইল থাকলে আগের সব লেখা মুছে গিয়ে নতুন লেখা বসে। \"a\" মোডে আগের লেখা না মুছে ফাইলের শেষে নতুন লেখা যোগ হয়; ফাইল না থাকলে এটিও নতুন ফাইল তৈরি করে। পড়ার জন্য read() পুরো ফাইলের লেখা একসঙ্গে দেয়, আর লেখার জন্য write() স্ট্রিং লেখে। write() নিজে থেকে নতুন লাইন দেয় না, দরকার হলে \\n যোগ করতে হয়।",
-        "ফাইল খোলার সবচেয়ে নিরাপদ উপায় হলো with ব্যবহার করা, যেমন with open(\"note.txt\", \"r\") as f:। with-এর ব্লক শেষ হলেই Python নিজে থেকে ফাইল বন্ধ করে দেয়, এরর হলেও। তাই আলাদা করে close() লিখতে ভুলে যাওয়ার ভয় থাকে না। সাধারণত ফাইল হ্যান্ডলিংয়ের কোডে with ব্যবহার করাই ভালো অভ্যাস।",
-        "OOP বা Object-Oriented Programming হলো প্রোগ্রাম সাজানোর একটি ধারণা, যেখানে তথ্য ও সেই তথ্যের ওপর কাজ একসঙ্গে রাখা হয়। ক্লাস (class) হলো একটি ছাঁচ বা নকশা, আর অবজেক্ট (object) হলো সেই ছাঁচ দিয়ে বানানো আসল জিনিস। যেমন Student একটি ক্লাস হলে রাহিম ও আয়েশা তার দুটি অবজেক্ট। অবজেক্টের তথ্যকে অ্যাট্রিবিউট (attribute) বলে, যেমন name ও marks, আর অবজেক্টের কাজ বা ফাংশনকে মেথড (method) বলে। ক্লাস বানাতে class কীওয়ার্ড ব্যবহার করা হয়। অবজেক্ট বানানোর সময় নিজে থেকে যে বিশেষ মেথড চলে তাকে __init__ বলে; এটি অবজেক্টের শুরুর মান বসায়। মেথডের প্রথম প্যারামিটার self বর্তমান অবজেক্টটিকেই বোঝায়, তাই self.name লিখলে ওই অবজেক্টের নিজের name বোঝায়।"
+        "খাতার কথা ভাবো। প্রোগ্রাম বন্ধ করলে ভ্যারিয়েবলের মান হারিয়ে যায়, কিন্তু খাতায় লিখে রাখলে পরে আবার পড়া যায়। ফাইল হলো সেই খাতা। open() দিয়ে ফাইল খুলতে হয়, কাজ শেষে বন্ধ করতে হয়।",
+        "ফাইল খোলার ধরনকে বলে মোড। 'r' মানে শুধু পড়া, 'w' মানে নতুন করে লেখা (পুরোনো লেখা মুছে যায়), 'a' মানে শেষে যোগ করা। with open(...) ব্যবহার করলে ফাইল নিজে থেকেই বন্ধ হয়ে যায়—এটাই নিরাপদ উপায়।",
+        "এবার OOP বা অবজেক্ট-ভিত্তিক ধারণা। ক্লাস হলো বাড়ির নকশা, আর অবজেক্ট হলো সেই নকশা দিয়ে বানানো আসল বাড়ি। এক নকশা দিয়ে অনেক বাড়ি হয়, প্রতিটির রঙ আলাদা হতে পারে। তেমনি Student ক্লাস দিয়ে Rahim, Karim—অনেক ছাত্র অবজেক্ট বানানো যায়।",
+        "ক্লাসের ভেতরে তথ্যকে বলে অ্যাট্রিবিউট, আর কাজকে বলে মেথড। __init__ হলো অবজেক্ট জন্মের সময়কার সেটআপ, যেখানে নাম, বয়স বসিয়ে দেওয়া হয়। self মানে ‘এই অবজেক্টটা নিজে’।"
       ],
       "lecture_en": [
-        "When a program ends, the values in variables are lost. To keep information permanently, we write it to a file and read it back later; this is called file handling. In Python a file is opened with the open() function, such as open(\"note.txt\", \"r\"). The first part is the file name and the second part is the mode, which says what the file is opened for. The file should be closed after the work, otherwise the writing may not be saved properly.",
-        "Three main modes must be remembered. In \"r\" mode the file can only be read, and an error occurs if the file does not already exist. In \"w\" mode we can write to the file; a new file is created if it does not exist, but if it exists, all its old contents are erased and replaced. In \"a\" mode new writing is added at the end without erasing the old contents, and a new file is created if needed. The read() method gives the whole contents of the file at once, while write() writes a string. write() does not add a new line by itself, so \\n must be added when needed. The safest way to open a file is with the with statement, as in with open(\"note.txt\", \"r\") as f:. When the with block ends, Python closes the file automatically, even if an error occurs, so there is no fear of forgetting close().",
-        "OOP, or Object-Oriented Programming, is a way of organising a program in which data and the work on that data are kept together. A class is a mould or blueprint, and an object is a real thing made from that mould. For example, if Student is a class, Rahim and Ayesha are two objects of it. The data of an object, such as name and marks, are called attributes, and the functions or actions of an object are called methods. A class is created with the class keyword. The special method that runs automatically when an object is created is called __init__; it sets the starting values of the object. The first parameter of a method, self, refers to the current object itself, so self.name means the name belonging to that object."
+        "Variables forget their values when a program ends, but a file is like a notebook that keeps writing for later.",
+        "Open files with modes: 'r' to read, 'w' to write fresh, 'a' to append. Using with closes the file automatically.",
+        "In OOP, a class is a house plan and an object is a real house built from it. Attributes hold data, methods do work, and __init__ sets up each new object."
       ],
       "mcqs": [
         {
@@ -4815,7 +4999,21 @@
         }
       ],
       "title_bn": "ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)",
-      "title_en": "File Handling and OOP Concepts (Class/Object)"
+      "title_en": "File Handling and OOP Concepts (Class/Object)",
+      "visual_caption_bn": "ছবিতে নকশা থেকে একে একে বাড়ি তৈরি হবে, আর পাশে খাতায় তথ্য লেখা ও পড়া দেখানো হবে।",
+      "visual_caption_en": "Houses rise from one plan while a notebook is written and read beside them.",
+      "visual_steps_bn": [
+        "নকশা বানাও",
+        "অবজেক্ট তৈরি করো",
+        "ফাইলে লেখো",
+        "ফাইল থেকে পড়ো"
+      ],
+      "visual_steps_en": [
+        "Draw the plan",
+        "Create objects",
+        "Write to file",
+        "Read from file"
+      ]
     }
   ]
 }

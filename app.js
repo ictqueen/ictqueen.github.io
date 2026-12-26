@@ -128,6 +128,24 @@ function viewChapter(n){
     <div class="topic-list">${(ch.topics||[]).map(tp=>topicRow({...tp,chapter:ch.chapter})).join("")}</div>
     <p style="margin-top:22px"><a class="btn" href="#/assessment?mode=chapter&chapter=${ch.chapter}">${t("modeChapter")} ${t("assessment")} →</a></p>`;
 }
+
+function visualHTML(tp){
+  const steps = (lang==="bn" ? tp.visual_steps_bn : tp.visual_steps_en) || (L(tp,"key_points")||[]).slice(0,4);
+  const caption = (lang==="bn" ? tp.visual_caption_bn : tp.visual_caption_en) || L(tp,"title");
+  const cx=[90,270,450,630];
+  const nodes = cx.map((x,i)=>`
+    <circle class="pulse" cx="${x}" cy="80" r="34" style="animation-delay:${i*0.6}s"/>
+    <circle class="node" cx="${x}" cy="80" r="30"/>
+    <text x="${x}" y="87" text-anchor="middle">${i+1}</text>`).join("");
+  const wires = [0,1,2].map(i=>`<path class="wire" d="M ${cx[i]+32} 80 L ${cx[i+1]-32} 80"/>
+    <circle class="packet" r="7"><animateMotion dur="2.4s" begin="${i*0.6}s" repeatCount="indefinite" path="M ${cx[i]+32} 80 L ${cx[i+1]-32} 80"/></circle>`).join("");
+  return `<figure class="visual-card">
+    <svg class="visual-svg" viewBox="0 0 720 160" role="img" aria-label="${esc(caption)}">${wires}${nodes}</svg>
+    <div class="flow-steps">${steps.map((st,i)=>`<div class="flow-step"><span class="n">${i+1}</span><br>${esc(st)}</div>`).join("")}</div>
+    <figcaption>${esc(caption)}</figcaption>
+  </figure>`;
+}
+
 function viewTopic(id){
   const tp = topicById(id);
   if(!tp) return viewHome();
@@ -137,6 +155,7 @@ function viewTopic(id){
     <p><a href="#/chapter/${tp.chapter}">← ${t("chapter")} ${tp.chapter}: ${esc(lang==="bn"?tp.chapterTitle_bn:tp.chapterTitle_en)}</a></p>
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
+    ${visualHTML(tp)}
     ${(L(tp,"lecture")||[]).map(p=>`<p>${nl(p)}</p>`).join("")}
     <h2>${t("examples")}</h2>
     ${(tp.examples||[]).map(ex=>`<div class="example">${nl(lang==="bn"?ex.bn:ex.en)}</div>`).join("")}

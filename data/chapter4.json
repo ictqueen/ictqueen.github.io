@@ -9,28 +9,28 @@
    "title_en": "Internet and the Web (WWW, Browser, Server)",
    "importance": 5,
    "lecture_bn": [
-    "ইন্টারনেট হলো সারা বিশ্বের অসংখ্য কম্পিউটার নেটওয়ার্কের একটি বিশাল আন্তঃসংযোগ, যার মাধ্যমে কম্পিউটারগুলো একে অপরের সঙ্গে তথ্য আদান-প্রদান করতে পারে। এটি কোনো একটি মেশিন নয়, বরং তার, রাউটার, সার্ভার ও বিভিন্ন প্রোটোকলের সমন্বয়ে গড়ে ওঠা একটি ব্যবস্থা। ইন্টারনেটের ওপর দিয়ে ই-মেইল, ফাইল স্থানান্তর, ভিডিও কলসহ অনেক সেবা চলে; ওয়েব তার মধ্যে মাত্র একটি সেবা।",
-    "WWW বা World Wide Web হলো ইন্টারনেটে ছড়িয়ে থাকা পরস্পর-সংযুক্ত ওয়েবপেজ ও ওয়েবসাইটের সমষ্টি। একটি পেজ থেকে অন্য পেজে যাওয়ার সংযোগকে হাইপারলিংক বলে, আর এই লিংকের জালই ওয়েবকে 'জাল' বা Web নাম দিয়েছে। ওয়েবের পেজ সাধারণত HTML দিয়ে তৈরি হয় এবং HTTP বা HTTPS প্রোটোকল দিয়ে পাঠানো হয়। HTTPS-এ তথ্য এনক্রিপ্ট করা থাকে বলে এটি বেশি নিরাপদ।",
-    "ওয়েব ব্রাউজার হলো ব্যবহারকারীর কম্পিউটার বা মোবাইলে চলা সফটওয়্যার, যেমন Chrome, Firefox, Edge ও Safari। ব্রাউজারের কাজ হলো সার্ভারের কাছে পেজ চাওয়া, পাওয়া HTML কোড পড়ে তা সুন্দরভাবে সাজিয়ে দেখানো এবং লিংকে ক্লিক, ফর্ম পূরণ ইত্যাদি কাজ সামলানো। অর্থাৎ ব্রাউজার হলো ক্লায়েন্ট, যে অনুরোধ পাঠায়।",
-    "ওয়েব সার্ভার হলো শক্তিশালী কম্পিউটার ও সফটওয়্যার, যেখানে ওয়েবসাইটের ফাইল সংরক্ষিত থাকে এবং যা সবসময় চালু থেকে অনুরোধের জবাব দেয়। তুমি ঠিকানা লিখে Enter চাপলেই ব্রাউজার সার্ভারের কাছে অনুরোধ পাঠায়, সার্ভার পেজটি খুঁজে পাঠিয়ে দেয়, ব্রাউজার তা দেখায়। এই অনুরোধ-উত্তরের প্রক্রিয়াকেই ক্লায়েন্ট-সার্ভার মডেল বলে।"
+    "ভাবো, ইন্টারনেট একটা বিশাল শহর। শহরের রাস্তাঘাট দিয়ে যেমন মানুষ এক বাড়ি থেকে আরেক বাড়ি যায়, ইন্টারনেট দিয়ে তেমনি এক কম্পিউটার থেকে আরেক কম্পিউটারে তথ্য যায়। এই পুরো জালটাই ইন্টারনেট।",
+    "এই শহরে ওয়েব হলো বাড়িগুলোর সংগ্রহ—অর্থাৎ ওয়েবপেজগুলো। WWW (World Wide Web) মানে এই পেজগুলোর বিশ্বজোড়া জাল। একটা পেজ থেকে লিংকে ক্লিক করে আরেক পেজে যাওয়া যায়, ঠিক যেন এক বাড়ির দরজা দিয়ে আরেক বাড়িতে ঢোকা।",
+    "তুমি যে অ্যাপ দিয়ে পেজ দেখো, সেটা ব্রাউজার—Chrome, Firefox, Edge। ব্রাউজার হলো তোমার গাড়ি: ঠিকানা দিলে সে পেজটা এনে সাজিয়ে দেখায়। আর পেজগুলো যেখানে জমা থাকে, সেটা সার্ভার—শহরের গুদামঘর। তুমি চাইলে (request) সার্ভার পাঠিয়ে দেয় (response)।",
+    "মনে রাখো: ইন্টারনেট = রাস্তার জাল, ওয়েব = বাড়িগুলো, ব্রাউজার = গাড়ি, সার্ভার = গুদাম। পরীক্ষায় প্রায়ই জিজ্ঞেস করে ইন্টারনেট আর ওয়েব এক জিনিস কি না—না, ওয়েব ইন্টারনেটের ওপর চলা একটা সেবা মাত্র।"
    ],
    "lecture_en": [
-    "The Internet is a vast interconnection of computer networks worldwide through which computers exchange information. It is not a single machine but a system of cables, routers, servers and protocols. Many services run over the Internet, such as e-mail, file transfer and video calls; the Web is only one of them.",
-    "The WWW (World Wide Web) is the collection of interlinked webpages and websites spread over the Internet. A connection from one page to another is a hyperlink, and this web of links gives the Web its name. Pages are usually written in HTML and transferred using HTTP or HTTPS; HTTPS encrypts data, so it is more secure.",
-    "A web browser, such as Chrome, Firefox, Edge or Safari, is software on the user's device that requests pages from a server, renders the received HTML for display, and handles clicks and forms. The web server stores website files and stays on to answer requests. This request-response process is the client-server model."
+    "Imagine the internet as a huge city. Just as roads connect houses, the internet connects computers so information can travel between them.",
+    "The web is the collection of houses in that city—the web pages. WWW (World Wide Web) is this worldwide web of pages, linked so you can click from one page to another.",
+    "Your browser (Chrome, Firefox, Edge) is like your car: give it an address and it fetches and displays the page. Pages live on a server, like a warehouse. You send a request; the server sends back a response. Remember: internet = the road network, web = the houses, browser = the car, server = the warehouse. The web is a service that runs on the internet—they are not the same thing."
    ],
    "examples": [
     {
-     "bn": "তুমি ব্রাউজারে একটি শিক্ষামূলক ওয়েবসাইটের ঠিকানা লিখলে ব্রাউজার (ক্লায়েন্ট) সার্ভারের কাছে অনুরোধ পাঠায়, সার্ভার HTML পেজ পাঠায়, ব্রাউজার তা সাজিয়ে দেখায়।",
-     "en": "When you type an educational website address, the browser (client) sends a request, the server returns the HTML page, and the browser renders it."
+     "bn": "ব্রাউজারে ictqueen.github.io লিখলে ব্রাউজার সার্ভারের কাছে পেজ চায়, সার্ভার HTML পাঠায়, ব্রাউজার সাজিয়ে দেখায়।",
+     "en": "Typing ictqueen.github.io makes the browser request the page; the server sends HTML and the browser displays it."
     },
     {
-     "bn": "একটি পেজে 'পরবর্তী অধ্যায়' লেখায় ক্লিক করলে অন্য পেজ খুলে যায় — এটাই হাইপারলিংক, যা ওয়েবের পেজগুলোকে জালের মতো যুক্ত করে।",
-     "en": "Clicking 'Next chapter' on a page opens another page — that is a hyperlink, linking webpages like a web."
+     "bn": "Facebook, YouTube, Google—সবই ওয়েবের পেজ/সেবা, কিন্তু এগুলো চলছে ইন্টারনেটের রাস্তা দিয়ে।",
+     "en": "Facebook, YouTube and Google are web services travelling over the internet's roads."
     },
     {
-     "bn": "ই-মেইল পাঠানো ইন্টারনেটের সেবা, কিন্তু ব্রাউজারে ওয়েবসাইট দেখা হলো ওয়েবের সেবা; তাই ইন্টারনেট আর ওয়েব এক জিনিস নয়।",
-     "en": "Sending e-mail is an Internet service, while viewing websites in a browser is a Web service; the Internet and the Web are not the same."
+     "bn": "ইন্টারনেট ছাড়া ব্রাউজার পেজ আনতে পারে না—গাড়ি থাকলেও রাস্তা বন্ধ হলে যাওয়া যায় না।",
+     "en": "Without the internet the browser cannot fetch pages—like a car when the roads are closed."
     }
    ],
    "key_points_bn": [
@@ -345,6 +345,20 @@
      "model_en": "a. Software for viewing pages. b. HTML. c. Request-response-render steps. d. Page fails to load, error, service disrupted.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে দেখো: তুমি → ব্রাউজার → ইন্টারনেট → সার্ভার → আবার তোমার কাছে পেজ ফিরে আসে।",
+   "visual_caption_en": "Picture the journey: you → browser → internet → server → the page comes back to you.",
+   "visual_steps_bn": [
+    "তুমি ঠিকানা লেখো",
+    "ব্রাউজার অনুরোধ পাঠায়",
+    "সার্ভার পেজ পাঠায়",
+    "ব্রাউজার সাজিয়ে দেখায়"
+   ],
+   "visual_steps_en": [
+    "You type the address",
+    "Browser sends a request",
+    "Server sends the page",
+    "Browser displays it"
    ]
   },
   {
@@ -353,28 +367,28 @@
    "title_en": "Types and Structure of Websites (Static/Dynamic; Linear/Hierarchical/Network/Hybrid, Homepage)",
    "importance": 5,
    "lecture_bn": [
-    "ওয়েবসাইট হলো একই ডোমেইনের অধীনে থাকা সম্পর্কিত ওয়েবপেজের সমষ্টি। বিষয়বস্তু বদলানোর ধরন অনুযায়ী ওয়েবসাইট দুই ধরনের: স্ট্যাটিক ও ডাইনামিক। স্ট্যাটিক ওয়েবসাইটের পেজ আগে থেকে তৈরি থাকে; সব ব্যবহারকারী একই বিষয়বস্তু দেখে এবং বদলাতে হলে কোড সম্পাদনা করতে হয়। ছোট প্রতিষ্ঠানের পরিচিতি বা পোর্টফোলিওর জন্য এটি সহজ, দ্রুত ও সস্তা।",
-    "ডাইনামিক ওয়েবসাইটে সার্ভার ব্যবহারকারীর অনুরোধ, লগইন বা ডাটাবেসের তথ্য অনুযায়ী সেই মুহূর্তে পেজ তৈরি করে পাঠায়। ফলে একেকজন একেক বিষয়বস্তু দেখতে পারে, যেমন ফেসবুকের নিউজফিড, অনলাইন ব্যাংকিং বা ফলাফল প্রকাশের সাইট। এতে ডাটাবেস ও সার্ভার-সাইড প্রোগ্রামিং লাগে বলে তৈরি ও রক্ষণাবেক্ষণ তুলনামূলক জটিল, কিন্তু হালনাগাদ সহজ।",
-    "পেজগুলো কীভাবে সাজানো ও যুক্ত, তা-ই ওয়েবসাইটের কাঠামো। লিনিয়ার কাঠামোতে পেজ একটার পর একটা ধারাবাহিকভাবে আসে, যেমন অনলাইন পরীক্ষা বা ধাপে ধাপে টিউটোরিয়াল। হায়ারার্কিক্যাল বা ট্রি কাঠামোতে হোমপেজ থেকে শাখা-প্রশাখার মতো বিভাগ ও উপবিভাগে যাওয়া যায়, যেমন কলেজের ওয়েবসাইটে বিভাগ → শিক্ষক → প্রোফাইল। নেটওয়ার্ক কাঠামোতে প্রায় প্রতিটি পেজ থেকে অন্য অনেক পেজে যাওয়া যায়, যেমন উইকিপিডিয়া।",
-    "বাস্তবে বেশিরভাগ বড় ওয়েবসাইটে একাধিক কাঠামো মিশে থাকে, একে হাইব্রিড বা মিশ্র কাঠামো বলে। ওয়েবসাইটের প্রথম বা প্রধান পেজকে হোমপেজ বলে; সাধারণত এর ফাইলের নাম index.html হয়। হোমপেজ থেকে মেনু ও লিংকের মাধ্যমে বাকি পেজে যাওয়া যায়, তাই এটি সাইটের দরজা ও মানচিত্র দুটোই। ভালো কাঠামো মানে ব্যবহারকারী কম ক্লিকে কাঙ্ক্ষিত পেজে পৌঁছাতে পারে।"
+    "ওয়েবসাইটকে একটা বই ভাবো। স্ট্যাটিক ওয়েবসাইট হলো ছাপানো বই—সবার জন্য একই লেখা, নিজে নিজে বদলায় না। দোকানের পরিচিতি বা স্কুলের তথ্যের পেজ এমনই। বদলাতে হলে মালিককে কোড বদলাতে হয়।",
+    "ডাইনামিক ওয়েবসাইট হলো জীবন্ত ডায়েরি—প্রতিজনের জন্য আলাদা। Facebook-এ তোমার ফিড আর বন্ধুর ফিড আলাদা, কারণ সার্ভার ডেটাবেজ থেকে তোমার তথ্য এনে পেজ বানিয়ে দেয়। লগইন, কমেন্ট, অনলাইন কেনাকাটা—এসব ডাইনামিক।",
+    "এবার বইয়ের পেজ সাজানো: লিনিয়ার মানে একটার পর একটা—গল্পের বইয়ের মতো। হায়ারার্কিক্যাল মানে গাছের ডাল—হোমপেজ থেকে বিভাগ, বিভাগ থেকে পেজ। নেটওয়ার্ক মানে জাল—যেকোনো পেজ থেকে যেকোনো পেজে লিংক। হাইব্রিড মানে মিশ্রণ।",
+    "হোমপেজ হলো বইয়ের প্রচ্ছদ ও সূচিপত্র—সাইটে ঢুকলেই প্রথম যে পেজ আসে। ভালো হোমপেজ দেখেই বোঝা যায় সাইটটা কী নিয়ে।"
    ],
    "lecture_en": [
-    "A website is a collection of related webpages under one domain. By how content changes, websites are static or dynamic. A static site has pre-made pages; every visitor sees the same content, and changes require editing code. It is simple, fast and cheap for small sites.",
-    "In a dynamic website, the server generates the page at request time using user input, login or database data, so different users see different content, as in a social feed, online banking or result sites. It needs a database and server-side programming, but updates are easy.",
-    "Structure describes how pages are arranged and linked. Linear structure goes page by page in sequence, like an online exam. Hierarchical (tree) structure branches from the homepage into sections and subsections, like a college site. Network structure links almost every page to many others, like Wikipedia. Hybrid structure mixes several types, as most large sites do. The homepage, usually index.html, is the main entry page."
+    "Think of a website as a book. A static website is a printed book—the same for everyone, changing only when the owner edits the code.",
+    "A dynamic website is a living diary—different for each person. Your Facebook feed differs from your friend's because the server builds the page from a database. Login, comments and online shopping are dynamic.",
+    "Page arrangement: linear is one-after-another like a storybook; hierarchical branches like a tree from the homepage; network links every page to others like a web; hybrid mixes them. The homepage is the cover and contents page—the first page you see, telling you what the site is about."
    ],
    "examples": [
     {
-     "bn": "একটি ছোট দোকানের পরিচিতি, ঠিকানা ও ছবির পেজ সবার জন্য একই থাকে — এটি স্ট্যাটিক ওয়েবসাইট।",
-     "en": "A small shop's introduction, address and photo pages are the same for everyone — a static website."
+     "bn": "ছোট দোকানের ঠিকানা-ছবির পেজ সবার জন্য একই—স্ট্যাটিক।",
+     "en": "A small shop's address-and-photo page is the same for all—static."
     },
     {
-     "bn": "শিক্ষার্থী রোল নম্বর দিলে তার নিজের ফলাফল দেখায় — ডাটাবেস থেকে তৈরি হওয়ায় এটি ডাইনামিক ওয়েবসাইট।",
-     "en": "Entering a roll number shows that student's own result — generated from a database, this is a dynamic website."
+     "bn": "YouTube-এ তোমার সাজেশন আর বন্ধুর সাজেশন আলাদা—ডাইনামিক।",
+     "en": "Your YouTube suggestions differ from your friend's—dynamic."
     },
     {
-     "bn": "কলেজ সাইটে হোমপেজ → বিজ্ঞান বিভাগ → পদার্থবিজ্ঞান → শিক্ষক তালিকা: এটি হায়ারার্কিক্যাল কাঠামো, আর হোমপেজটি সাধারণত index.html।",
-     "en": "College site: homepage → Science → Physics → teacher list is a hierarchical structure, and the homepage is usually index.html."
+     "bn": "অনলাইন কোর্সে Lesson 1 → 2 → 3 পরপর পড়তে হয়—লিনিয়ার কাঠামো।",
+     "en": "An online course going Lesson 1 → 2 → 3 is a linear structure."
     }
    ],
    "key_points_bn": [
@@ -689,6 +703,20 @@
      "model_en": "a. Collection of related pages. b. Pages are pre-made. c. Static — simple, cheap, rare updates. d. Orders/payment need dynamic features and a database.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে চার ধরনের কাঠামো: সোজা লাইন, গাছ, জাল আর মিশ্রণ—হোমপেজ থেকে শুরু।",
+   "visual_caption_en": "The picture shows four structures: a straight line, a tree, a web and a mix—all starting from the homepage.",
+   "visual_steps_bn": [
+    "হোমপেজ",
+    "বিভাগের পেজ",
+    "বিস্তারিত পেজ",
+    "লিংকে ঘোরা"
+   ],
+   "visual_steps_en": [
+    "Homepage",
+    "Section pages",
+    "Detail pages",
+    "Moving via links"
    ]
   },
   {
@@ -697,28 +725,28 @@
    "title_en": "Domain, Hosting, URL, IP, DNS and Publishing a Website",
    "importance": 5,
    "lecture_bn": [
-    "ওয়েবসাইট প্রকাশ করতে হলে দুটি জিনিস লাগে: ঠিকানা ও জায়গা। ডোমেইন নেম হলো মানুষের মনে রাখার মতো ঠিকানা, যেমন example.com; শেষের .com, .org, .edu, .bd অংশকে ডোমেইন এক্সটেনশন বা TLD বলে। ডোমেইন নির্দিষ্ট মেয়াদের জন্য রেজিস্ট্রারের কাছ থেকে নিবন্ধন করে নিতে হয় এবং মেয়াদ শেষে নবায়ন করতে হয়।",
-    "হোস্টিং হলো সার্ভারে ওয়েবসাইটের ফাইল রাখার জায়গা ভাড়া নেওয়া। ফাইলগুলো সার্ভারে তুলে দেওয়াকে আপলোড বলে, সাধারণত FTP বা হোস্টিং প্যানেল দিয়ে করা হয়। ডোমেইনকে হোস্টিং সার্ভারের সঙ্গে যুক্ত করে দিলেই ঠিকানা লিখলে সাইট খোলে। ডোমেইন ছাড়া শুধু হোস্টিং বা হোস্টিং ছাড়া শুধু ডোমেইনে ওয়েবসাইট চলবে না।",
-    "প্রতিটি সার্ভারের একটি সংখ্যাসূচক ঠিকানা থাকে, যাকে IP অ্যাড্রেস বলে, যেমন 192.168.1.1 ধরনের সংখ্যা। সংখ্যা মনে রাখা কঠিন বলে ডোমেইন ব্যবহার করা হয়। DNS (Domain Name System) হলো ইন্টারনেটের ফোনবুক: এটি ডোমেইন নেমকে সংশ্লিষ্ট IP অ্যাড্রেসে রূপান্তর করে দেয়, যাতে ব্রাউজার সঠিক সার্ভারে পৌঁছাতে পারে।",
-    "URL (Uniform Resource Locator) হলো কোনো নির্দিষ্ট পেজ বা ফাইলের পূর্ণ ঠিকানা। যেমন https://www.example.com/notice.html — এখানে https হলো প্রোটোকল, www.example.com হলো ডোমেইন, আর /notice.html হলো সার্ভারে ফাইলের পথ। ওয়েবসাইট প্রকাশের ধাপ: পেজ তৈরি → ডোমেইন নিবন্ধন → হোস্টিং কেনা → ফাইল আপলোড → ডোমেইন-হোস্টিং সংযোগ → ব্রাউজারে পরীক্ষা।"
+    "নিজের ওয়েবসাইট মানে নিজের একটা বাড়ি। বাড়ির নামফলক হলো ডোমেইন—যেমন ictqueen.github.io। মানুষ নাম মনে রাখে, নম্বর নয়। ডোমেইনের শেষ অংশ (.com, .org, .edu.bd) বলে দেয় এটা কী ধরনের সাইট।",
+    "বাড়ি রাখার জমি হলো হোস্টিং—সার্ভারে জায়গা ভাড়া নেওয়া, যেখানে তোমার ফাইলগুলো থাকে। GitHub Pages-এ এই জমি ফ্রি পাওয়া যায়, যেমন আমাদের ICT Queen সাইট।",
+    "প্রতিটা সার্ভারের আসল ঠিকানা IP address—সংখ্যার ঠিকানা, যেমন 192.168.0.1। DNS হলো ফোনবুক: তুমি নাম (ডোমেইন) দাও, DNS নম্বর (IP) খুঁজে দেয়। আর URL হলো পুরো ঠিকানা—কোন বাড়ির কোন ঘর, যেমন https://ictqueen.github.io/#/chapter/3।",
+    "ওয়েবসাইট প্রকাশের ধাপ: পেজ বানাও → ডোমেইন নাও → হোস্টিংয়ে ফাইল তোলো (upload) → সবাই দেখতে পাবে।"
    ],
    "lecture_en": [
-    "Publishing a website needs an address and a place. The domain name is the human-friendly address, such as example.com; endings like .com, .org, .edu and .bd are domain extensions (TLDs). A domain is registered for a fixed period through a registrar and must be renewed.",
-    "Hosting is rented space on a server where website files are kept. Uploading files to the server is usually done via FTP or a hosting panel. The domain is then connected to the hosting server so the address opens the site. Neither domain alone nor hosting alone is enough.",
-    "Every server has a numeric IP address, which is hard to remember, so domain names are used. DNS (Domain Name System) works like the Internet's phonebook, converting a domain name into its IP address so the browser reaches the right server. A URL (Uniform Resource Locator) is the full address of a specific page or file, e.g. https://www.example.com/notice.html: https is the protocol, www.example.com the domain, and /notice.html the file path. Publishing steps: create pages, register domain, buy hosting, upload files, connect domain to hosting, and test in a browser."
+    "Your website is like your own house. The nameplate is the domain, e.g. ictqueen.github.io. Endings like .com, .org, .edu.bd hint at the site's type.",
+    "Hosting is the land—the rented server space where your files live. GitHub Pages gives this land free, as with our ICT Queen site.",
+    "Every server has a numeric IP address. DNS is the phonebook: you give a name (domain), it finds the number (IP). A URL is the full address down to the room, e.g. https://ictqueen.github.io/#/chapter/3. Publishing steps: build pages → get a domain → upload files to hosting → everyone can visit."
    ],
    "examples": [
     {
-     "bn": "example.com ডোমেইন, .com তার এক্সটেনশন; একটি শিক্ষাপ্রতিষ্ঠানের জন্য .edu.bd ধরনের ডোমেইন মানানসই।",
-     "en": "In example.com, .com is the extension; an educational institution suits a .edu.bd type domain."
+     "bn": "google.com নামটা মনে রাখা সহজ, কিন্তু কম্পিউটার আসলে IP নম্বরে যায়—মাঝখানে DNS অনুবাদ করে।",
+     "en": "google.com is easy to remember, but computers go to an IP number—DNS translates in between."
     },
     {
-     "bn": "https://www.example.com/notice.html ঠিকানায় https প্রোটোকল, www.example.com ডোমেইন এবং /notice.html ফাইলের পথ।",
-     "en": "In https://www.example.com/notice.html, https is the protocol, www.example.com the domain, and /notice.html the file path."
+     "bn": "ফাইল নিজের কম্পিউটারে থাকলে শুধু তুমিই দেখবে; হোস্টিংয়ে তুললেই সারা বিশ্ব দেখবে।",
+     "en": "Files on your own computer are private; uploaded to hosting, the whole world can see them."
     },
     {
-     "bn": "তুমি ডোমেইন লিখলে DNS তা IP অ্যাড্রেসে বদলে দেয়, ব্রাউজার সেই IP-এর সার্ভার থেকে পেজ আনে — ঠিক ফোনবুকে নাম দেখে নম্বর বের করার মতো।",
-     "en": "When you type a domain, DNS converts it to an IP address and the browser fetches the page from that server — like finding a number from a name in a phonebook."
+     "bn": "https://www.example.com/page.html — এখানে https নিয়ম, example.com ডোমেইন, page.html নির্দিষ্ট পেজ।",
+     "en": "In https://www.example.com/page.html, https is the rule, example.com the domain, page.html the page."
     }
    ],
    "key_points_bn": [
@@ -1033,6 +1061,20 @@
      "model_en": "a. Sending files to a server. b. File transfer protocol. c. Create, domain, hosting, upload, connect, test. d. Catch errors, keep data current, build trust.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে: নাম (ডোমেইন) → ফোনবুক (DNS) → নম্বর (IP) → বাড়ি (হোস্টিং সার্ভার)।",
+   "visual_caption_en": "In the picture: name (domain) → phonebook (DNS) → number (IP) → house (hosting server).",
+   "visual_steps_bn": [
+    "ডোমেইন নাম লেখো",
+    "DNS IP খোঁজে",
+    "সার্ভারে পৌঁছাও",
+    "পেজ খুলে যায়"
+   ],
+   "visual_steps_en": [
+    "Type the domain",
+    "DNS finds the IP",
+    "Reach the server",
+    "Page opens"
    ]
   },
   {
@@ -1041,28 +1083,28 @@
    "title_en": "HTML Structure: Tags, Elements, Attributes (DOCTYPE, html/head/title/body, Container/Empty Tags)",
    "importance": 5,
    "lecture_bn": [
-    "HTML (HyperText Markup Language) হলো ওয়েবপেজ তৈরির ভাষা। এটি প্রোগ্রামিং ভাষা নয়, মার্কআপ ভাষা: ট্যাগ দিয়ে ব্রাউজারকে বলা হয় কোন অংশ শিরোনাম, কোন অংশ অনুচ্ছেদ, কোনটি ছবি। ট্যাগ লেখা হয় কোণ-বন্ধনীর মধ্যে, যেমন <p>। বেশিরভাগ ট্যাগ জোড়ায় আসে: শুরুর ট্যাগ <p> এবং শেষের ট্যাগ </p>, যেখানে স্ল্যাশ থাকে।",
-    "শুরুর ট্যাগ, ভেতরের বিষয়বস্তু ও শেষের ট্যাগ মিলে একটি এলিমেন্ট হয়, যেমন <p>আমি ICT পড়ি</p> একটি অনুচ্ছেদ এলিমেন্ট। অ্যাট্রিবিউট হলো শুরুর ট্যাগের ভেতরে লেখা অতিরিক্ত তথ্য, যা এলিমেন্টের আচরণ বা রূপ বদলায়; যেমন <p align='center'> লিখলে অনুচ্ছেদ মাঝখানে আসে। এখানে align অ্যাট্রিবিউটের নাম আর center তার মান।",
-    "প্রতিটি HTML ফাইলের কাঠামো নির্দিষ্ট: প্রথম লাইনে <!DOCTYPE html> লিখে ব্রাউজারকে জানানো হয় এটি HTML5 ডকুমেন্ট। তারপর <html> ট্যাগের ভেতরে দুটি অংশ থাকে: <head> অংশে পেজের তথ্য থাকে, যার মধ্যে <title> ট্যাগের লেখা ব্রাউজারের ট্যাবে দেখায়; আর <body> অংশে থাকে যা পেজে চোখে দেখা যায় — লেখা, ছবি, লিংক সবকিছু।",
-    "যেসব ট্যাগের শুরুর ও শেষের ট্যাগ দুটোই আছে এবং মাঝখানে বিষয়বস্তু থাকে, সেগুলো কনটেইনার ট্যাগ, যেমন <html>, <head>, <body>, <p>, <h1>। আর যেসব ট্যাগের শেষের ট্যাগ লাগে না এবং মাঝখানে বিষয়বস্তু থাকে না, সেগুলো এম্পটি বা খালি ট্যাগ, যেমন লাইন ভাঙার <br>, অনুভূমিক রেখার <hr> এবং ছবির <img>। ট্যাগ ঠিকমতো বন্ধ না করলে পেজের সাজ ভেঙে যেতে পারে।"
+    "HTML দিয়ে ওয়েবপেজের কঙ্কাল বানানো হয়—বাড়ির ইট-কাঠামোর মতো। HTML কোনো প্রোগ্রামিং ভাষা নয়, এটা markup ভাষা: ট্যাগ দিয়ে ব্রাউজারকে বলা হয় কোনটা শিরোনাম, কোনটা অনুচ্ছেদ, কোনটা ছবি।",
+    "প্রতিটা পেজের একটা নির্দিষ্ট গঠন আছে। <!DOCTYPE html> বলে 'এটা HTML5 পেজ'। <html> পুরো পেজ, <head>-এ থাকে লুকানো তথ্য যেমন <title> (ব্রাউজারের ট্যাবে দেখায়), আর <body>-তে থাকে যা চোখে দেখা যায়।",
+    "ট্যাগ হলো নির্দেশের লেবেল, যেমন <p>...</p>। শুরু ট্যাগ, মাঝের লেখা আর শেষ ট্যাগ মিলে এলিমেন্ট। যেসব ট্যাগের শেষ ট্যাগ লাগে তারা কনটেইনার ট্যাগ; <br>, <img>-এর মতো একা ট্যাগ এম্পটি ট্যাগ।",
+    "অ্যাট্রিবিউট হলো ট্যাগের বাড়তি তথ্য—যেমন <a href=\"...\">-এ href বলে দেয় লিংক কোথায় যাবে। বাড়ির উদাহরণে: ট্যাগ = ঘর, অ্যাট্রিবিউট = ঘরের রং বা দরজার দিক।"
    ],
    "lecture_en": [
-    "HTML (HyperText Markup Language) is the language for making webpages. It is a markup language, not a programming language: tags tell the browser which part is a heading, a paragraph or an image. Tags are written in angle brackets, such as <p>, and most come in pairs: an opening tag <p> and a closing tag </p> with a slash.",
-    "An element consists of the opening tag, content and closing tag, e.g. <p>I study ICT</p>. An attribute is extra information inside the opening tag that changes behaviour or appearance, e.g. <p align='center'> centres the paragraph; align is the attribute name and center its value.",
-    "Every HTML file has a fixed structure: <!DOCTYPE html> first declares an HTML5 document. Inside <html> there are two parts: <head> holds page information, including <title> shown on the browser tab, and <body> holds everything visible on the page. Container tags have opening and closing tags with content between them, such as <html>, <head>, <body>, <p> and <h1>. Empty tags need no closing tag and hold no content, such as <br> for a line break, <hr> for a horizontal line and <img> for an image."
+    "HTML builds the skeleton of a web page, like the frame of a house. It is a markup language, not programming: tags tell the browser what is a heading, a paragraph or an image.",
+    "Every page has a fixed structure. <!DOCTYPE html> declares HTML5. <html> wraps everything, <head> holds hidden info like <title> (shown in the browser tab), and <body> holds what you see.",
+    "A tag is a label like <p>...</p>. Start tag + content + end tag = an element. Tags needing an end tag are container tags; lone tags like <br> and <img> are empty tags. An attribute is extra information, e.g. href in <a href=\"...\"> says where the link goes—like the colour or door direction of a room."
    ],
    "examples": [
     {
-     "bn": "কোড: <!DOCTYPE html> <html> <head> <title>আমার পেজ</title> </head> <body> <h1>স্বাগতম</h1> <p>আমি ICT পড়ি।</p> </body> </html> — আউটপুট: ব্রাউজারের ট্যাবে 'আমার পেজ' দেখাবে, পেজে বড় শিরোনাম 'স্বাগতম' ও তার নিচে অনুচ্ছেদ 'আমি ICT পড়ি।'",
-     "en": "Code: <!DOCTYPE html> <html> <head> <title>My Page</title> </head> <body> <h1>Welcome</h1> <p>I study ICT.</p> </body> </html> — Output: the browser tab shows 'My Page', and the page shows a large heading 'Welcome' with the paragraph 'I study ICT.' below it."
+     "bn": "কোড: <title>ICT Queen</title> — আউটপুট: ব্রাউজারের ট্যাবে 'ICT Queen' লেখা দেখাবে।",
+     "en": "Code: <title>ICT Queen</title> — Output: 'ICT Queen' appears in the browser tab."
     },
     {
-     "bn": "কোড: <p align='center'>ICT Queen</p> — আউটপুট: 'ICT Queen' লেখাটি পেজের মাঝখানে দেখাবে, কারণ align অ্যাট্রিবিউটের মান center।",
-     "en": "Code: <p align='center'>ICT Queen</p> — Output: the text 'ICT Queen' appears centred on the page because the align attribute value is center."
+     "bn": "কোড: <body><h1>স্বাগতম</h1></body> — আউটপুট: পেজে বড় করে 'স্বাগতম'।",
+     "en": "Code: <body><h1>Welcome</h1></body> — Output: 'Welcome' in large letters on the page."
     },
     {
-     "bn": "কোড: প্রথম লাইন<br>দ্বিতীয় লাইন<hr> — আউটপুট: 'প্রথম লাইন' লেখার পর লাইন ভেঙে 'দ্বিতীয় লাইন' আসবে এবং নিচে একটি অনুভূমিক রেখা টানা হবে; <br> ও <hr> এম্পটি ট্যাগ বলে শেষের ট্যাগ লাগে না।",
-     "en": "Code: First line<br>Second line<hr> — Output: 'Second line' starts on a new line after 'First line', with a horizontal line below; <br> and <hr> are empty tags, so no closing tag is needed."
+     "bn": "কোড: প্রথম লাইন<br>দ্বিতীয় লাইন — আউটপুট: দুটি লাইন আলাদা সারিতে, কারণ <br> লাইন ভাঙে।",
+     "en": "Code: First line<br>Second line — Output: two lines on separate rows because <br> breaks the line."
     }
    ],
    "key_points_bn": [
@@ -1377,6 +1419,20 @@
      "model_en": "a. Largest heading. b. align='center' changes position. c. DOCTYPE, html, head/title, body, h1, centred p, hr. d. Roles of structure, heading, paragraph and line.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে বাড়ির মতো পেজ: ছাদে title, ভেতরে body, ঘরগুলো ট্যাগ।",
+   "visual_caption_en": "The picture shows the page as a house: title on the roof, body inside, tags as rooms.",
+   "visual_steps_bn": [
+    "DOCTYPE ঘোষণা",
+    "head-এ title",
+    "body-তে লেখা",
+    "ব্রাউজারে পেজ"
+   ],
+   "visual_steps_en": [
+    "DOCTYPE declaration",
+    "Title in head",
+    "Content in body",
+    "Page in browser"
    ]
   },
   {
@@ -1385,28 +1441,28 @@
    "title_en": "Headings, Paragraphs and Text Formatting",
    "importance": 5,
    "lecture_bn": [
-    "ওয়েবপেজে শিরোনাম দেখাতে heading tag ব্যবহার করা হয়। HTML-এ ছয়টি heading আছে: <h1> থেকে <h6> পর্যন্ত। <h1> সবচেয়ে বড় ও গুরুত্বপূর্ণ শিরোনাম, আর <h6> সবচেয়ে ছোট। সাধারণত একটি পেজে মূল শিরোনামের জন্য <h1>, উপ-শিরোনামের জন্য <h2>, <h3> এভাবে ধারাবাহিকভাবে ব্যবহার করা ভালো। প্রতিটি heading নতুন লাইনে শুরু হয় এবং এর আগে-পরে কিছুটা ফাঁকা জায়গা থাকে।",
-    "অনুচ্ছেদ বা paragraph লেখার জন্য <p>...</p> tag ব্যবহার করা হয়। ব্রাউজার প্রতিটি paragraph-এর আগে ও পরে ফাঁকা জায়গা দেয়। একই paragraph-এর ভিতরে লাইন ভাঙতে <br> tag ব্যবহার করা হয়; এর closing tag নেই। বিষয়বস্তু আলাদা করতে অনুভূমিক রেখা টানতে <hr> tag ব্যবহার করা হয়, এরও closing tag নেই। <br> ও <hr>-কে empty tag বলা হয়।",
-    "লেখাকে মোটা করতে <b> বা <strong>, বাঁকা (italic) করতে <i> বা <em>, নিচে দাগ দিতে <u> ব্যবহার করা হয়। <strong> ও <em> শুধু দেখতেই নয়, অর্থের দিক থেকেও গুরুত্ব বোঝায়। রাসায়নিক সংকেতে নিচে ছোট লেখার জন্য <sub> যেমন H<sub>2</sub>O, আর ঘাত বা উপরে ছোট লেখার জন্য <sup> যেমন x<sup>2</sup> ব্যবহার করা হয়।",
-    "লেখা বামে, মাঝে বা ডানে সাজাতে align attribute ব্যবহার করা যায়, যেমন <p align=\"center\">। লেখার রং বদলাতে পুরোনো HTML-এ <font color=\"red\"> ব্যবহার হতো, তবে আধুনিক ওয়েবসাইটে রং ও সাজসজ্জার জন্য CSS ব্যবহার করা হয়, যেমন style=\"color:red; text-align:center;\"। পরীক্ষার জন্য align ও color-এর ধারণা জানা জরুরি, আর বাস্তবে CSS ব্যবহার করা উত্তম।"
+    "খবরের কাগজের কথা ভাবো: সবচেয়ে বড় শিরোনাম, তার নিচে ছোট শিরোনাম, তারপর মূল লেখা। HTML-এও ঠিক তাই—<h1> সবচেয়ে বড়, <h6> সবচেয়ে ছোট। এক পেজে সাধারণত একটাই <h1> থাকে, বইয়ের নামের মতো।",
+    "অনুচ্ছেদের জন্য <p>। ব্রাউজার নিজে থেকে অনুচ্ছেদের আগে-পরে ফাঁকা জায়গা দেয়। লাইন ভাঙতে <br>, আর আড়াআড়ি দাগ টানতে <hr>।",
+    "লেখা সাজাতে: <b> বা <strong> মোটা, <i> বা <em> বাঁকা, <u> নিচে দাগ। রসায়নের H<sub>2</sub>O-তে 2 নিচে নামে sub দিয়ে, আর x<sup>2</sup>-এ 2 ওপরে ওঠে sup দিয়ে।",
+    "মনে রাখো, শিরোনাম বড় করার জন্য নয়—গুরুত্ব বোঝানোর জন্য। শুধু বড় দেখাতে চাইলে CSS ব্যবহার হয়, সেটা শেষ টপিকে আসবে।"
    ],
    "lecture_en": [
-    "Headings are shown with heading tags. HTML has six headings, <h1> to <h6>. <h1> is the largest and most important, while <h6> is the smallest. Use <h1> for the main title and <h2>, <h3> and so on for sub-headings in order. Each heading starts on a new line with some space around it.",
-    "Use <p>...</p> for a paragraph; the browser adds space before and after it. Use <br> to break a line inside a paragraph and <hr> to draw a horizontal line that separates sections. Both <br> and <hr> are empty tags with no closing tag.",
-    "Use <b> or <strong> for bold text, <i> or <em> for italic text and <u> for underlined text. <strong> and <em> also carry meaning of importance or emphasis. Use <sub> for subscript, as in H<sub>2</sub>O, and <sup> for superscript, as in x<sup>2</sup>. The align attribute aligns text, for example <p align=\"center\">. Older HTML used <font color=\"red\"> for text colour, but modern websites use CSS such as style=\"color:red; text-align:center;\". Know align and color for exams, and prefer CSS in real work."
+    "Think of a newspaper: biggest headline, smaller sub-headline, then the main text. HTML is the same—<h1> is largest, <h6> smallest, usually one <h1> per page like a book title.",
+    "Use <p> for paragraphs; the browser adds space around them. <br> breaks a line and <hr> draws a horizontal rule.",
+    "Formatting: <b>/<strong> bold, <i>/<em> italic, <u> underline. In H<sub>2</sub>O the 2 drops with sub; in x<sup>2</sup> it rises with sup. Headings show importance, not just size. For pure size, use CSS—coming in the last topic."
    ],
    "examples": [
     {
-     "bn": "কোড: <h1>আমার কলেজ</h1> <h2>বিজ্ঞান বিভাগ</h2> <p>আমাদের কলেজে বিজ্ঞান, মানবিক ও ব্যবসায় শিক্ষা বিভাগ আছে।</p> — আউটপুট: 'আমার কলেজ' সবচেয়ে বড় শিরোনাম, তার নিচে ছোট শিরোনাম 'বিজ্ঞান বিভাগ', তার নিচে একটি অনুচ্ছেদ দেখা যাবে।",
-     "en": "Code: <h1>My College</h1> <h2>Science Group</h2> <p>Our college has Science, Humanities and Business Studies groups.</p> — Output: 'My College' appears as the largest heading, 'Science Group' as a smaller heading below it, then a paragraph."
+     "bn": "কোড: <h1>আমার কলেজ</h1><h2>বিজ্ঞান বিভাগ</h2> — আউটপুট: বড় শিরোনামের নিচে ছোট শিরোনাম।",
+     "en": "Code: <h1>My College</h1><h2>Science Group</h2> — Output: a smaller heading under the big one."
     },
     {
-     "bn": "কোড: <p>প্রথম লাইন<br>দ্বিতীয় লাইন</p> <hr> <p>নতুন অংশ</p> — আউটপুট: 'প্রথম লাইন' ও 'দ্বিতীয় লাইন' একই অনুচ্ছেদে আলাদা লাইনে আসবে, তারপর একটি অনুভূমিক রেখা, তার নিচে 'নতুন অংশ' অনুচ্ছেদ দেখা যাবে।",
-     "en": "Code: <p>First line<br>Second line</p> <hr> <p>New section</p> — Output: 'First line' and 'Second line' appear on separate lines in one paragraph, then a horizontal line, then the 'New section' paragraph."
+     "bn": "কোড: পানির সংকেত H<sub>2</sub>O — আউটপুট: 2 সংখ্যাটি একটু নিচে নেমে দেখাবে।",
+     "en": "Code: Water is H<sub>2</sub>O — Output: the 2 sits slightly below the line."
     },
     {
-     "bn": "কোড: <p align=\"center\">পানির সংকেত H<sub>2</sub>O এবং <b>x<sup>2</sup></b> একটি <i>বর্গ</i> রাশি। <u>গুরুত্বপূর্ণ</u></p> — আউটপুট: লেখাটি মাঝখানে সাজানো হবে; 2 নিচে ছোট, x²-এর 2 উপরে ছোট ও মোটা, 'বর্গ' বাঁকা এবং 'গুরুত্বপূর্ণ' শব্দের নিচে দাগ থাকবে।",
-     "en": "Code: <p align=\"center\">Water is H<sub>2</sub>O and <b>x<sup>2</sup></b> is a <i>square</i> term. <u>Important</u></p> — Output: the text is centred; the 2 in H2O is small and low, the 2 in x² is small, raised and bold, 'square' is italic and 'Important' is underlined."
+     "bn": "কোড: <p>আমি <b>ICT</b> ভালোবাসি</p> — আউটপুট: শুধু ICT শব্দটি মোটা হবে।",
+     "en": "Code: <p>I love <b>ICT</b></p> — Output: only the word ICT is bold."
     }
    ],
    "key_points_bn": [
@@ -1721,6 +1777,20 @@
      "model_en": "Model outline: a. The ending tag in </tag> form. b. The browser misreads the structure and styling breaks. c. <h1>Result</h1> <p>Everyone <b>passed</b></p>. d. Correct structure renders consistently and makes debugging easier.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে শিরোনামের সিঁড়ি: h1 সবচেয়ে বড় ধাপ, h6 সবচেয়ে ছোট।",
+   "visual_caption_en": "The picture shows a heading staircase: h1 the biggest step, h6 the smallest.",
+   "visual_steps_bn": [
+    "h1 বড় শিরোনাম",
+    "h2 ছোট শিরোনাম",
+    "p অনুচ্ছেদ",
+    "b/i দিয়ে সাজানো"
+   ],
+   "visual_steps_en": [
+    "h1 main heading",
+    "h2 sub-heading",
+    "p paragraph",
+    "b/i formatting"
    ]
   },
   {
@@ -1729,28 +1799,28 @@
    "title_en": "Lists (Ordered, Unordered and Definition Lists)",
    "importance": 4,
    "lecture_bn": [
-    "ওয়েবপেজে একই ধরনের তথ্য সাজিয়ে দেখাতে list ব্যবহার করা হয়। প্রধানত তিন ধরনের list আছে: ordered list, unordered list এবং definition list। Ordered list-এ ক্রম গুরুত্বপূর্ণ, যেমন পরীক্ষার ধাপ বা মেধাতালিকা; এটি <ol>...</ol> দিয়ে লেখা হয় এবং প্রতিটি আইটেম <li>...</li> দিয়ে ঘেরা থাকে। ব্রাউজার নিজে থেকেই 1, 2, 3 নম্বর বসিয়ে দেয়।",
-    "ক্রম গুরুত্বপূর্ণ না হলে unordered list ব্যবহার করা হয়, যেমন পছন্দের বিষয়ের তালিকা। এটি <ul>...</ul> দিয়ে লেখা হয় এবং প্রতিটি আইটেমের আগে bullet চিহ্ন আসে। <ol>-এর type attribute দিয়ে নম্বরের ধরন বদলানো যায়: type=\"1\" (সংখ্যা), type=\"A\" (বড় হাতের অক্ষর), type=\"a\" (ছোট হাতের অক্ষর), type=\"I\" (বড় রোমান), type=\"i\" (ছোট রোমান)। <ul>-এর type হতে পারে disc, circle বা square।",
-    "Ordered list কোন নম্বর থেকে শুরু হবে তা start attribute দিয়ে ঠিক করা যায়, যেমন <ol start=\"5\"> লিখলে তালিকা 5, 6, 7 এভাবে চলবে। একটি list-এর ভিতরে আরেকটি list রাখাকে nested list বলে; যেমন বিষয়ের তালিকার ভিতরে প্রতিটি বিষয়ের অধ্যায়ের তালিকা। Nested list লেখার সময় ভিতরের list-টি সংশ্লিষ্ট <li>-এর ভিতরে রাখতে হয়।",
-    "শব্দ ও তার অর্থ/ব্যাখ্যা দেখাতে definition list ব্যবহার করা হয়: <dl>...</dl>-এর ভিতরে শব্দের জন্য <dt> এবং ব্যাখ্যার জন্য <dd> ব্যবহার হয়। List ব্যবহার করলে তথ্য পড়া সহজ হয় এবং পেজের গঠন পরিষ্কার থাকে। আধুনিক ওয়েবসাইটে মেনু তৈরিতেও <ul> বহুল ব্যবহৃত হয়।"
+    "বাজারের ফর্দের কথা ভাবো। ক্রম গুরুত্বপূর্ণ হলে নম্বর দাও—পরীক্ষার রুটিন, ধাপে ধাপে রান্না। HTML-এ এটা অর্ডারড লিস্ট <ol>, প্রতিটা আইটেম <li>।",
+    "ক্রম গুরুত্বপূর্ণ না হলে শুধু বুলেট—বাজারের জিনিস, প্রিয় ফল। এটা আনঅর্ডারড লিস্ট <ul>। type দিয়ে নম্বরের ধরন বদলানো যায়: 1, A, a, I, i; বুলেটে disc, circle, square।",
+    "শব্দ আর তার অর্থ জোড়া করে দেখাতে ডেফিনিশন লিস্ট: <dl>-এর ভেতরে <dt> শব্দ, <dd> অর্থ। অভিধানের মতো।",
+    "লিস্টের ভেতরে লিস্টও হয়—অধ্যায়ের ভেতরে টপিকের মতো। একে নেস্টেড লিস্ট বলে।"
    ],
    "lecture_en": [
-    "Lists display related items in an organised way. There are three main types: ordered, unordered and definition lists. In an ordered list the sequence matters, such as steps or a merit list. It uses <ol>...</ol> with each item in <li>...</li>, and the browser adds numbers 1, 2, 3 automatically.",
-    "When order does not matter, use an unordered list <ul>...</ul>, where each item gets a bullet. The type attribute of <ol> changes numbering: type=\"1\" (numbers), \"A\" (uppercase letters), \"a\" (lowercase letters), \"I\" (uppercase Roman) and \"i\" (lowercase Roman). For <ul>, type can be disc, circle or square.",
-    "The start attribute sets where an ordered list begins, for example <ol start=\"5\"> gives 5, 6, 7. A list inside another list is a nested list, such as chapters listed under each subject; the inner list goes inside the related <li>. A definition list shows terms and their meanings: inside <dl>...</dl>, <dt> holds the term and <dd> its description. Lists make information easy to read, and <ul> is widely used for website menus."
+    "Think of a shopping list. When order matters—exam routine, cooking steps—use numbers: an ordered list <ol> with <li> items.",
+    "When order does not matter, use bullets: an unordered list <ul>. The type attribute changes numbering (1, A, a, I, i) or bullets (disc, circle, square).",
+    "For word-and-meaning pairs, use a definition list: <dl> containing <dt> for the term and <dd> for its meaning, like a dictionary. Lists can nest inside lists—topics inside a chapter."
    ],
    "examples": [
     {
-     "bn": "কোড: <ol><li>বাংলা</li><li>ইংরেজি</li><li>ICT</li></ol> — আউটপুট: 1. বাংলা 2. ইংরেজি 3. ICT — এভাবে নম্বরসহ তালিকা দেখা যাবে।",
-     "en": "Code: <ol><li>Bangla</li><li>English</li><li>ICT</li></ol> — Output: a numbered list: 1. Bangla 2. English 3. ICT."
+     "bn": "কোড: <ol><li>বাংলা</li><li>ICT</li></ol> — আউটপুট: 1. বাংলা 2. ICT",
+     "en": "Code: <ol><li>Bangla</li><li>ICT</li></ol> — Output: 1. Bangla 2. ICT"
     },
     {
-     "bn": "কোড: <ul type=\"square\"><li>আম</li><li>কাঁঠাল</li><li>লিচু</li></ul> — আউটপুট: প্রতিটি ফলের নামের আগে বর্গাকার (■) bullet চিহ্ন আসবে, কোনো নম্বর থাকবে না।",
-     "en": "Code: <ul type=\"square\"><li>Mango</li><li>Jackfruit</li><li>Litchi</li></ul> — Output: each fruit name appears with a square (■) bullet and no numbers."
+     "bn": "কোড: <ul><li>আম</li><li>কাঁঠাল</li></ul> — আউটপুট: বুলেটসহ দুটি ফলের নাম।",
+     "en": "Code: <ul><li>Mango</li><li>Jackfruit</li></ul> — Output: two fruit names with bullets."
     },
     {
-     "bn": "কোড: <ol type=\"A\" start=\"3\"><li>তৃতীয় ধাপ</li><li>চতুর্থ ধাপ</li></ol> <dl><dt>HTML</dt><dd>ওয়েবপেজ তৈরির ভাষা</dd></dl> — আউটপুট: তালিকা C. তৃতীয় ধাপ D. চতুর্থ ধাপ এভাবে শুরু হবে; নিচে 'HTML' শব্দ ও তার নিচে একটু ভিতরে ব্যাখ্যা দেখা যাবে।",
-     "en": "Code: <ol type=\"A\" start=\"3\"><li>Third step</li><li>Fourth step</li></ol> <dl><dt>HTML</dt><dd>Language for making webpages</dd></dl> — Output: the list starts C. Third step D. Fourth step; below, 'HTML' appears with its indented description."
+     "bn": "কোড: <dl><dt>HTML</dt><dd>ওয়েবপেজের ভাষা</dd></dl> — আউটপুট: শব্দের নিচে একটু সরে তার অর্থ।",
+     "en": "Code: <dl><dt>HTML</dt><dd>Language of web pages</dd></dl> — Output: the term with its meaning indented below."
     }
    ],
    "key_points_bn": [
@@ -2065,6 +2135,20 @@
      "model_en": "Model outline: a. It sets the starting sequence. b. Letters advance according to the start number. c. B. First C. Second. d. Both are needed to continue a list from the middle.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে তিন রকম তালিকা: নম্বর, বুলেট আর শব্দ-অর্থ জোড়া।",
+   "visual_caption_en": "The picture shows three list kinds: numbered, bulleted and word-meaning pairs.",
+   "visual_steps_bn": [
+    "ol নম্বর তালিকা",
+    "ul বুলেট তালিকা",
+    "dl শব্দ-অর্থ",
+    "li প্রতিটা আইটেম"
+   ],
+   "visual_steps_en": [
+    "ol numbered list",
+    "ul bulleted list",
+    "dl term-meaning",
+    "li each item"
    ]
   },
   {
@@ -2073,28 +2157,28 @@
    "title_en": "Hyperlinks",
    "importance": 5,
    "lecture_bn": [
-    "এক ওয়েবপেজ থেকে অন্য পেজে যাওয়ার সংযোগকে hyperlink বা link বলে। HTML-এ link তৈরি করতে anchor tag <a>...</a> ব্যবহার করা হয়। কোন ঠিকানায় যাওয়া হবে তা href attribute-এ লেখা হয়, যেমন <a href=\"https://www.example.com\">ওয়েবসাইটে যাও</a>। <a> ও </a>-এর মাঝের লেখাটি clickable হয় এবং সাধারণত নীল রঙ ও আন্ডারলাইনসহ দেখা যায়।",
-    "Link দুই ধরনের হতে পারে। External link অন্য ওয়েবসাইটে নিয়ে যায়, যেখানে পুরো ঠিকানা (https:// সহ) লিখতে হয়। Internal link একই ওয়েবসাইটের অন্য পেজে নিয়ে যায়, যেখানে শুধু ফাইলের নাম লিখলেই চলে, যেমন <a href=\"result.html\">ফলাফল</a>। একই পেজের নির্দিষ্ট অংশে যেতে # ব্যবহার করা হয়, যেমন <a href=\"#notice\">নোটিশে যাও</a>, আর সেই অংশে id=\"notice\" থাকতে হয়।",
-    "Link কোথায় খুলবে তা target attribute দিয়ে ঠিক করা যায়। target=\"_blank\" দিলে link নতুন tab/window-তে খোলে, আর target=\"_self\" (default) দিলে একই tab-এ খোলে। External link-এ সাধারণত _blank ব্যবহার করা হয় যাতে নিজের পেজটি খোলা থাকে। নিরাপত্তার জন্য _blank-এর সঙ্গে rel=\"noopener\" যোগ করা ভালো অভ্যাস।",
-    "শুধু লেখা নয়, ছবিকেও link করা যায়: <img> tag-কে <a>...</a>-এর ভিতরে রাখলেই ছবিতে click করে অন্য পেজে যাওয়া যায়। এছাড়া ইমেইল link-এর জন্য href=\"mailto:example@mail.com\" এবং ফোনের জন্য href=\"tel:+8801XXXXXXXXX\" ব্যবহার করা হয়। Link-এর লেখা অর্থবহ হওয়া উচিত, যেমন 'এখানে click করো'-এর বদলে 'ফলাফল দেখো' লেখা ভালো।"
+    "লিংক হলো এক বাড়ি থেকে আরেক বাড়িতে যাওয়ার দরজা। লেখা বা ছবিতে ক্লিক করলেই অন্য পেজ খুলে যায়—এটাই ওয়েবকে 'জাল' বানিয়েছে।",
+    "লিংকের ট্যাগ <a>, আর কোথায় যাবে তা বলে href অ্যাট্রিবিউট: <a href=\"https://...\">লেখা</a>। মাঝের লেখাটাই ক্লিক করা যায়, সাধারণত নীল ও আন্ডারলাইন থাকে।",
+    "নিজের সাইটের অন্য পেজে গেলে internal link, অন্য ওয়েবসাইটে গেলে external link। একই পেজের নির্দিষ্ট জায়গায় যেতে #id ব্যবহার হয়—বইয়ের সূচি থেকে অধ্যায়ে লাফ দেওয়ার মতো।",
+    "target=\"_blank\" দিলে লিংক নতুন ট্যাবে খোলে, তোমার পেজটা হারায় না। ছবিকেও লিংক বানানো যায়—<a>-এর ভেতরে <img> রাখলেই হলো।"
    ],
    "lecture_en": [
-    "A hyperlink (link) connects one webpage to another. In HTML it is made with the anchor tag <a>...</a>. The destination address goes in the href attribute, for example <a href=\"https://www.example.com\">Visit the website</a>. The text between <a> and </a> becomes clickable, usually blue and underlined.",
-    "Links can be external or internal. An external link goes to another website and needs the full address including https://. An internal link goes to another page of the same website, so only the file name is needed, such as <a href=\"result.html\">Result</a>. To jump to a section of the same page use #, as in <a href=\"#notice\">Go to notice</a>, with id=\"notice\" on that section.",
-    "The target attribute decides where the link opens. target=\"_blank\" opens a new tab/window, while target=\"_self\" (the default) opens in the same tab. External links often use _blank so the current page stays open; adding rel=\"noopener\" with _blank is good security practice. Images can also be links: placing an <img> tag inside <a>...</a> makes the image clickable. Email links use href=\"mailto:example@mail.com\" and phone links href=\"tel:+8801XXXXXXXXX\". Link text should be meaningful, such as 'See the result' instead of 'Click here'."
+    "A link is a door from one house to another. Clicking text or an image opens another page—this is what makes the web a web.",
+    "The link tag is <a>, and href says where it goes: <a href=\"https://...\">text</a>. The text is clickable, usually blue and underlined.",
+    "Links within your site are internal; to other websites, external. #id jumps to a spot on the same page, like a contents page jumping to a chapter. target=\"_blank\" opens the link in a new tab. Images can be links too—put <img> inside <a>."
    ],
    "examples": [
     {
-     "bn": "কোড: <a href=\"https://www.example.com\">উদাহরণ ওয়েবসাইট</a> — আউটপুট: 'উদাহরণ ওয়েবসাইট' লেখাটি নীল ও আন্ডারলাইনসহ আসবে; click করলে ওই ওয়েবসাইট খুলবে (external link)।",
-     "en": "Code: <a href=\"https://www.example.com\">Example Website</a> — Output: 'Example Website' appears blue and underlined; clicking opens that website (external link)."
+     "bn": "কোড: <a href=\"https://www.google.com\">Google</a> — আউটপুট: নীল 'Google' লেখা, ক্লিকে Google খুলবে।",
+     "en": "Code: <a href=\"https://www.google.com\">Google</a> — Output: blue 'Google' text; clicking opens Google."
     },
     {
-     "bn": "কোড: <a href=\"notice.html\">নোটিশ দেখো</a> এবং <a href=\"#top\">উপরে যাও</a> — আউটপুট: প্রথম link-এ click করলে একই ওয়েবসাইটের notice.html পেজ খুলবে (internal link); দ্বিতীয়টিতে click করলে একই পেজের id=\"top\" অংশে স্ক্রল হবে।",
-     "en": "Code: <a href=\"notice.html\">See Notice</a> and <a href=\"#top\">Go to Top</a> — Output: the first link opens notice.html on the same website (internal link); the second scrolls to the id=\"top\" section of the same page."
+     "bn": "কোড: <a href=\"about.html\">আমাদের কথা</a> — আউটপুট: একই সাইটের about পেজে যাবে (internal)।",
+     "en": "Code: <a href=\"about.html\">About us</a> — Output: goes to the about page of the same site (internal)."
     },
     {
-     "bn": "কোড: <a href=\"gallery.html\" target=\"_blank\"><img src=\"photo.jpg\" alt=\"গ্যালারি\"></a> — আউটপুট: ছবিটি দেখা যাবে এবং ছবিতে click করলে gallery.html পেজ নতুন tab-এ খুলবে (image link)।",
-     "en": "Code: <a href=\"gallery.html\" target=\"_blank\"><img src=\"photo.jpg\" alt=\"Gallery\"></a> — Output: the image is shown, and clicking it opens gallery.html in a new tab (image link)."
+     "bn": "কোড: <a href=\"https://example.com\" target=\"_blank\">নতুন ট্যাবে খুলুন</a> — আউটপুট: ক্লিকে নতুন ট্যাবে পেজ খুলবে।",
+     "en": "Code: <a href=\"https://example.com\" target=\"_blank\">Open in new tab</a> — Output: the page opens in a new tab."
     }
    ],
    "key_points_bn": [
@@ -2409,6 +2493,20 @@
      "model_en": "Model outline: a. A link to another website. b. The browser treats it as a local file and cannot find it. c. <a href=\"https://www.example.com\">Website</a>. d. Broken links destroy user trust, so testing is essential.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে দরজা (লিংক) দিয়ে এক পেজ থেকে আরেক পেজে যাওয়া দেখানো হয়েছে।",
+   "visual_caption_en": "The picture shows moving through a door (link) from one page to another.",
+   "visual_steps_bn": [
+    "লেখায় ক্লিক",
+    "href ঠিকানা",
+    "নতুন পেজ লোড",
+    "ফিরে আসা যায়"
+   ],
+   "visual_steps_en": [
+    "Click the text",
+    "href address",
+    "New page loads",
+    "You can go back"
    ]
   },
   {
@@ -2417,28 +2515,28 @@
    "title_en": "Images",
    "importance": 5,
    "lecture_bn": [
-    "ওয়েবপেজে ছবি যোগ করতে <img> tag ব্যবহার করা হয়। এটি একটি empty tag, অর্থাৎ এর closing tag নেই। ছবির ফাইলের ঠিকানা src attribute-এ লিখতে হয়, যেমন <img src=\"college.jpg\">। ছবির ফাইলটি HTML ফাইলের একই ফোল্ডারে থাকলে শুধু নাম লিখলেই চলে; অন্য ফোল্ডারে থাকলে পথ (path) লিখতে হয়, যেমন src=\"images/college.jpg\"।",
-    "alt attribute-এ ছবির বিকল্প লেখা দেওয়া হয়, যেমন alt=\"কলেজ ভবন\"। ছবি লোড না হলে এই লেখা দেখা যায় এবং দৃষ্টিপ্রতিবন্ধী ব্যবহারকারীর screen reader এই লেখা পড়ে শোনায়। তাই প্রতিটি ছবিতে অর্থবহ alt লেখা দেওয়া ভালো অভ্যাস এবং পরীক্ষায়ও গুরুত্বপূর্ণ।",
-    "ছবির আকার ঠিক করতে width (প্রস্থ) ও height (উচ্চতা) attribute ব্যবহার করা হয়, যেমন width=\"300\" height=\"200\" (একক pixel)। শুধু width দিলে height অনুপাত অনুযায়ী নিজে থেকে ঠিক হয়ে যায়, ফলে ছবি বিকৃত হয় না। দুটোই ভুল অনুপাতে দিলে ছবি চ্যাপ্টা বা লম্বা দেখাতে পারে। আধুনিক ওয়েবসাইটে আকারের জন্য CSS-ও ব্যবহার করা হয়।",
-    "ওয়েবের প্রচলিত ছবির format হলো JPG/JPEG, PNG ও GIF। JPG ছবির (photograph) জন্য ভালো এবং ফাইলের আকার ছোট হয়। PNG লোগো ও স্বচ্ছ (transparent) background-এর জন্য ভালো। GIF ছোট animation-এর জন্য ব্যবহৃত হয়। এছাড়া আধুনিক format হিসেবে WebP ও SVG-ও ব্যবহৃত হয়। ছবির ফাইল বড় হলে পেজ ধীরে লোড হয়, তাই উপযুক্ত format ও আকার বেছে নেওয়া জরুরি।"
+    "শুধু লেখার পেজ একঘেয়ে; ছবি পেজকে জীবন্ত করে। ছবি বসানোর ট্যাগ <img>, এটা এম্পটি ট্যাগ—শেষ ট্যাগ লাগে না।",
+    "src অ্যাট্রিবিউট বলে ছবির ফাইল কোথায়: <img src=\"college.jpg\">। ফাইলের নাম বা পথ ভুল হলে ছবি আসবে না—ঠিকানা ভুল হলে চিঠি পৌঁছায় না যেমন।",
+    "alt হলো ছবির বিকল্প লেখা। ছবি লোড না হলে বা দৃষ্টিপ্রতিবন্ধী কেউ স্ক্রিন রিডার ব্যবহার করলে এই লেখাই ছবির পরিচয় দেয়। তাই alt দেওয়া ভালো অভ্যাস, পরীক্ষায়ও আসে।",
+    "width ও height দিয়ে ছবির আকার ঠিক করা যায়। সাধারণ ফরম্যাট: ছবির জন্য JPG, স্বচ্ছ ব্যাকগ্রাউন্ডে PNG, ছোট অ্যানিমেশনে GIF।"
    ],
    "lecture_en": [
-    "Use the <img> tag to add an image to a webpage. It is an empty tag with no closing tag. The image file address goes in the src attribute, for example <img src=\"college.jpg\">. If the image is in the same folder as the HTML file, the name alone is enough; otherwise give the path, such as src=\"images/college.jpg\".",
-    "The alt attribute holds alternative text, such as alt=\"College building\". If the image fails to load, this text is shown, and screen readers read it aloud for visually impaired users. Meaningful alt text on every image is good practice and important for exams.",
-    "The width and height attributes set the image size, for example width=\"300\" height=\"200\" (in pixels). Giving only width lets height adjust proportionally so the image is not distorted. Giving both in the wrong ratio can squash or stretch the image. Modern sites also use CSS for sizing. Common web image formats are JPG/JPEG, PNG and GIF. JPG suits photographs and keeps file size small. PNG suits logos and transparent backgrounds. GIF is used for small animations. WebP and SVG are modern alternatives. Large image files slow page loading, so choose a suitable format and size."
+    "Text-only pages are dull; images bring them alive. The image tag is <img>, an empty tag with no end tag.",
+    "The src attribute says where the image file is: <img src=\"college.jpg\">. A wrong name or path means no image—like a letter with a wrong address.",
+    "alt is the alternative text. If the image fails to load, or a screen reader is used, this text describes the image. Always write alt—it is also asked in exams. width and height set the size. Common formats: JPG for photos, PNG for transparency, GIF for small animations."
    ],
    "examples": [
     {
-     "bn": "কোড: <img src=\"college.jpg\" alt=\"কলেজ ভবন\"> — আউটপুট: college.jpg ছবিটি পেজে দেখা যাবে; ছবি না পাওয়া গেলে 'কলেজ ভবন' লেখাটি দেখা যাবে।",
-     "en": "Code: <img src=\"college.jpg\" alt=\"College building\"> — Output: the college.jpg image appears on the page; if it cannot be found, the text 'College building' is shown instead."
+     "bn": "কোড: <img src=\"cat.jpg\" alt=\"বিড়াল\"> — আউটপুট: বিড়ালের ছবি; না পেলে 'বিড়াল' লেখা।",
+     "en": "Code: <img src=\"cat.jpg\" alt=\"Cat\"> — Output: the cat image, or the word 'Cat' if missing."
     },
     {
-     "bn": "কোড: <img src=\"images/student.png\" alt=\"ছাত্র\" width=\"300\" height=\"200\"> — আউটপুট: images ফোল্ডারের student.png ছবিটি 300 pixel চওড়া ও 200 pixel উঁচু হয়ে দেখা যাবে।",
-     "en": "Code: <img src=\"images/student.png\" alt=\"Student\" width=\"300\" height=\"200\"> — Output: student.png from the images folder appears 300 pixels wide and 200 pixels high."
+     "bn": "কোড: <img src=\"logo.png\" width=\"100\"> — আউটপুট: লোগো ১০০ পিক্সেল চওড়া হয়ে দেখাবে।",
+     "en": "Code: <img src=\"logo.png\" width=\"100\"> — Output: the logo shown 100 pixels wide."
     },
     {
-     "bn": "কোড: <img src=\"logo.png\" alt=\"কলেজ লোগো\" width=\"150\"> <img src=\"dance.gif\" alt=\"নাচের অ্যানিমেশন\"> — আউটপুট: লোগোটি 150 pixel চওড়া (উচ্চতা অনুপাতে) দেখা যাবে এবং GIF ছবিটি ছোট animation হিসেবে চলবে।",
-     "en": "Code: <img src=\"logo.png\" alt=\"College logo\" width=\"150\"> <img src=\"dance.gif\" alt=\"Dancing animation\"> — Output: the logo appears 150 pixels wide with proportional height, and the GIF plays as a small animation."
+     "bn": "ছবি আর HTML ফাইল একই ফোল্ডারে রাখলে শুধু ফাইলের নাম লিখলেই চলে।",
+     "en": "If the image sits in the same folder as the HTML file, just the file name is enough."
     }
    ],
    "key_points_bn": [
@@ -2753,6 +2851,20 @@
      "model_en": "Model outline: a. A clickable image. b. The page loads fast and many images fit together. c. <a href=\"big.jpg\"><img src=\"small.jpg\" alt=\"College building\" width=\"150\"></a><p>College building</p>. d. The page slows down and mobile data use increases.",
      "source": "তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)"
     }
+   ],
+   "visual_caption_bn": "ছবিতে দেখো: src ঠিকানা ধরে ছবি আসে, না এলে alt লেখা দেখায়।",
+   "visual_caption_en": "The picture shows the image arriving via its src address, with alt text as backup.",
+   "visual_steps_bn": [
+    "src ঠিকানা",
+    "ছবি লোড",
+    "পেজে দেখা",
+    "না এলে alt"
+   ],
+   "visual_steps_en": [
+    "src address",
+    "Image loads",
+    "Shown on page",
+    "alt if missing"
    ]
   },
   {
@@ -2855,16 +2967,16 @@
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: সাধারণ টেবিল। কোড: <table border='1'><tr><th>নাম</th><th>নম্বর</th></tr><tr><td>রাফি</td><td>৮৫</td></tr><tr><td>মিম</td><td>৯২</td></tr></table> — আউটপুট: ৩ সারি ও ২ কলামের একটি টেবিল দেখাবে; প্রথম সারির 'নাম' ও 'নম্বর' মোটা অক্ষরে শিরোনাম হিসেবে থাকবে, নিচে দুজন শিক্ষার্থীর নাম ও নম্বর থাকবে এবং সব ঘরের চারপাশে রেখা থাকবে।",
-     "en": "Example 1: A simple table. Code: <table border='1'><tr><th>Name</th><th>Marks</th></tr><tr><td>Rafi</td><td>85</td></tr><tr><td>Mim</td><td>92</td></tr></table> — Output: a table with 3 rows and 2 columns; 'Name' and 'Marks' appear bold as headings, followed by two students' names and marks, with borders around every cell."
+     "bn": "কোড: <table border=\"1\"><tr><th>নাম</th><th>নম্বর</th></tr><tr><td>মিম</td><td>৯২</td></tr></table> — আউটপুট: শিরোনামসহ ২ সারির টেবিল।",
+     "en": "Code: <table border=\"1\"><tr><th>Name</th><th>Marks</th></tr><tr><td>Mim</td><td>92</td></tr></table> — Output: a two-row table with headings."
     },
     {
-     "bn": "উদাহরণ ২: caption, cellpadding ও cellspacing। কোড: <table border='1' cellpadding='10' cellspacing='5'><caption>ক্লাস রুটিন</caption><tr><th>দিন</th><th>বিষয়</th></tr><tr><td>রবিবার</td><td>ICT</td></tr></table> — আউটপুট: টেবিলের উপরে 'ক্লাস রুটিন' শিরোনাম দেখাবে, ঘরের ভিতরে লেখার চারপাশে বেশি ফাঁক (cellpadding) এবং ঘরগুলোর মাঝেও ফাঁক (cellspacing) দেখা যাবে।",
-     "en": "Example 2: Caption, cellpadding and cellspacing. Code: <table border='1' cellpadding='10' cellspacing='5'><caption>Class Routine</caption><tr><th>Day</th><th>Subject</th></tr><tr><td>Sunday</td><td>ICT</td></tr></table> — Output: 'Class Routine' appears above the table, with generous space inside each cell (cellpadding) and gaps between cells (cellspacing)."
+     "bn": "কোড: <td colspan=\"2\">মোট</td> — আউটপুট: 'মোট' ঘরটি দুই কলামের জায়গা নেবে।",
+     "en": "Code: <td colspan=\"2\">Total</td> — Output: the 'Total' cell spans two columns."
     },
     {
-     "bn": "উদাহরণ ৩: colspan ও rowspan। কোড: <table border='1'><tr><th colspan='2'>শিক্ষার্থীর তথ্য</th></tr><tr><td rowspan='2'>রাফি</td><td>বাংলা: ৮০</td></tr><tr><td>ICT: ৯৫</td></tr></table> — আউটপুট: প্রথম সারিতে 'শিক্ষার্থীর তথ্য' ঘরটি ২ কলাম জুড়ে বড় হবে, আর 'রাফি' ঘরটি ২ সারি জুড়ে লম্বা হবে, তার পাশে দুই সারিতে দুই বিষয়ের নম্বর থাকবে।",
-     "en": "Example 3: Colspan and rowspan. Code: <table border='1'><tr><th colspan='2'>Student Information</th></tr><tr><td rowspan='2'>Rafi</td><td>Bangla: 80</td></tr><tr><td>ICT: 95</td></tr></table> — Output: 'Student Information' stretches across 2 columns in the first row, while 'Rafi' stretches down 2 rows beside the two subject marks."
+     "bn": "কোড: <td rowspan=\"2\">বিজ্ঞান</td> — আউটপুট: 'বিজ্ঞান' ঘরটি দুই সারি জুড়ে থাকবে।",
+     "en": "Code: <td rowspan=\"2\">Science</td> — Output: the 'Science' cell spans two rows."
     }
    ],
    "id": "ch4-t9",
@@ -2884,15 +2996,15 @@
     "Colspan merges columns; rowspan merges rows."
    ],
    "lecture_bn": [
-    "ওয়েবপেজে সারি (row) ও কলামে (column) তথ্য সাজাতে টেবিল ব্যবহার হয়। যেমন ক্লাস রুটিন, ফলাফল, দামের তালিকা। টেবিল শুরু হয় <table> ট্যাগ দিয়ে এবং শেষ হয় </table> দিয়ে। এর ভিতরে প্রতিটি সারির জন্য <tr> (table row), শিরোনাম ঘরের জন্য <th> (table heading) এবং সাধারণ তথ্যের ঘরের জন্য <td> (table data) ব্যবহার হয়। <th>-এর লেখা সাধারণত মোটা (bold) ও মাঝখানে (center) দেখায়।",
-    "টেবিলের শিরোনাম দিতে <caption> ট্যাগ <table>-এর ঠিক পরে লেখা হয়। টেবিলের চারপাশে ও ঘরগুলোর মাঝে রেখা দেখাতে border অ্যাট্রিবিউট ব্যবহার হয়, যেমন <table border='1'>। border='0' হলে কোনো রেখা দেখা যায় না।",
-    "ঘরের ভিতরের লেখা ও ঘরের সীমানার মাঝের ফাঁককে cellpadding বলে, আর দুটি ঘরের মাঝের ফাঁককে cellspacing বলে। দুটোই পিক্সেলে মাপা হয়। যেমন <table border='1' cellpadding='10' cellspacing='5'> দিলে প্রতিটি ঘরে ভিতরে ১০ পিক্সেল ফাঁক এবং ঘরগুলোর মাঝে ৫ পিক্সেল ফাঁক থাকবে।",
-    "কখনো একটি ঘরকে একাধিক কলাম বা সারি জুড়ে বড় করতে হয়। একাধিক কলাম জুড়তে colspan এবং একাধিক সারি জুড়তে rowspan ব্যবহার হয়। যেমন <td colspan='2'> মানে ঘরটি ২টি কলামের জায়গা নেবে, আর <td rowspan='3'> মানে ঘরটি ৩টি সারির জায়গা নেবে। মনে রাখো: colspan = কলাম জোড়া, rowspan = সারি জোড়া।"
+    "রুটিন বা রেজাল্ট শিটের কথা ভাবো—সারি আর কলামে সাজানো তথ্য। HTML টেবিল ঠিক সেটাই: <table> পুরো টেবিল, <tr> প্রতিটা সারি, <td> সাধারণ ঘর, <th> শিরোনামের ঘর (মোটা ও মাঝখানে)।",
+    "border=\"1\" দিলে ঘরগুলোর চারপাশে রেখা আসে। cellpadding ঘরের ভেতরের ফাঁক, cellspacing ঘরগুলোর মাঝের ফাঁক বাড়ায়।",
+    "দুটি ঘর জোড়া দিতে colspan (পাশাপাশি) আর rowspan (উপর-নিচে)। যেমন 'মোট নম্বর' শিরোনাম দুই কলাম জুড়ে থাকলে colspan=\"2\"।",
+    "টেবিল লেখার সহজ কৌশল: আগে সারি ঠিক করো, তারপর প্রতি সারিতে ঘর গুনে গুনে লেখো। colspan/rowspan থাকলে মোট ঘরের হিসাব মিলিয়ে নাও—পরীক্ষায় এখানেই ভুল হয় বেশি।"
    ],
    "lecture_en": [
-    "Tables arrange data in rows and columns, such as class routines, results, or price lists. A table starts with <table> and ends with </table>. Inside it, <tr> creates a row, <th> creates a heading cell (usually bold and centred), and <td> creates a normal data cell.",
-    "The <caption> tag, written just after <table>, gives the table a title. The border attribute draws lines, for example <table border='1'>; border='0' shows no lines. Cellpadding is the space inside a cell around its content, while cellspacing is the space between cells, both measured in pixels.",
-    "To merge cells, use colspan to span columns and rowspan to span rows. For example, <td colspan='2'> occupies two columns and <td rowspan='3'> occupies three rows."
+    "Think of a class routine or result sheet—information in rows and columns. An HTML table is exactly that: <table> the whole table, <tr> each row, <td> a normal cell, <th> a heading cell (bold, centred).",
+    "border=\"1\" draws lines around cells. cellpadding adds space inside cells; cellspacing adds space between cells.",
+    "colspan merges cells side by side; rowspan merges up and down. A 'Total marks' heading spanning two columns uses colspan=\"2\". Easy method: decide the rows first, then count cells in each row. With colspan/rowspan, check the total cell count—this is where exam mistakes happen."
    ],
    "mcqs": [
     {
@@ -3097,7 +3209,21 @@
     }
    ],
    "title_bn": "টেবিল (Table)",
-   "title_en": "Tables in HTML"
+   "title_en": "Tables in HTML",
+   "visual_caption_bn": "ছবিতে টেবিলের সারি-কলাম আর জোড়া ঘর (colspan/rowspan) দেখানো হয়েছে।",
+   "visual_caption_en": "The picture shows table rows and columns with merged cells (colspan/rowspan).",
+   "visual_steps_bn": [
+    "table শুরু",
+    "tr সারি",
+    "th/td ঘর",
+    "border রেখা"
+   ],
+   "visual_steps_en": [
+    "table starts",
+    "tr rows",
+    "th/td cells",
+    "border lines"
+   ]
   },
   {
    "cqs": [
@@ -3199,16 +3325,16 @@
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: লগইন ফর্ম। কোড: <form><label for='u'>ব্যবহারকারীর নাম:</label> <input type='text' id='u'><br><label for='p'>পাসওয়ার্ড:</label> <input type='password' id='p'><br><input type='submit' value='লগইন'></form> — আউটপুট: নাম লেখার ঘর, পাসওয়ার্ড লেখার ঘর (লিখলে বিন্দু দেখাবে) এবং 'লগইন' লেখা একটি বোতাম দেখাবে।",
-     "en": "Example 1: A login form. Code: <form><label for='u'>Username:</label> <input type='text' id='u'><br><label for='p'>Password:</label> <input type='password' id='p'><br><input type='submit' value='Login'></form> — Output: a username field, a password field (typed characters appear as dots), and a button labelled 'Login'."
+     "bn": "কোড: নাম: <input type=\"text\"> — আউটপুট: নাম লেখার খালি ঘর।",
+     "en": "Code: Name: <input type=\"text\"> — Output: an empty box for the name."
     },
     {
-     "bn": "উদাহরণ ২: radio ও checkbox। কোড: <form>লিঙ্গ: <input type='radio' name='g'> ছেলে <input type='radio' name='g'> মেয়ে<br>শখ: <input type='checkbox'> খেলা <input type='checkbox'> গান <input type='checkbox'> বই পড়া</form> — আউটপুট: লিঙ্গের ক্ষেত্রে ছেলে/মেয়ের মধ্যে একটিই বেছে নেওয়া যাবে (একই name বলে), কিন্তু শখের ক্ষেত্রে একাধিক checkbox-এ টিক দেওয়া যাবে।",
-     "en": "Example 2: Radio and checkbox. Code: <form>Gender: <input type='radio' name='g'> Male <input type='radio' name='g'> Female<br>Hobbies: <input type='checkbox'> Sports <input type='checkbox'> Music <input type='checkbox'> Reading</form> — Output: only one gender can be chosen (same name), but several hobby checkboxes can be ticked."
+     "bn": "কোড: <input type=\"password\"> — আউটপুট: লিখলে অক্ষরের বদলে বিন্দু দেখাবে।",
+     "en": "Code: <input type=\"password\"> — Output: typed characters appear as dots."
     },
     {
-     "bn": "উদাহরণ ৩: select ও textarea। কোড: <form><label for='cls'>শ্রেণি:</label> <select id='cls'><option>একাদশ</option><option>দ্বাদশ</option></select><br><label for='cm'>মন্তব্য:</label><br><textarea id='cm' rows='4' cols='30'></textarea><br><input type='submit' value='জমা দাও'></form> — আউটপুট: শ্রেণি বেছে নেওয়ার ড্রপডাউন তালিকা, ৪ সারি উঁচু বড় মন্তব্য লেখার ঘর এবং 'জমা দাও' বোতাম দেখাবে।",
-     "en": "Example 3: Select and textarea. Code: <form><label for='cls'>Class:</label> <select id='cls'><option>Class XI</option><option>Class XII</option></select><br><label for='cm'>Comment:</label><br><textarea id='cm' rows='4' cols='30'></textarea><br><input type='submit' value='Submit'></form> — Output: a dropdown to choose the class, a large comment box 4 rows tall, and a 'Submit' button."
+     "bn": "কোড: <input type=\"submit\" value=\"জমা দিন\"> — আউটপুট: 'জমা দিন' লেখা বোতাম।",
+     "en": "Code: <input type=\"submit\" value=\"Submit\"> — Output: a button labelled 'Submit'."
     }
    ],
    "id": "ch4-t10",
@@ -3228,15 +3354,15 @@
     "Matching <label for='x'> with <input id='x'> lets clicking the label focus the field."
    ],
    "lecture_bn": [
-    "ওয়েবপেজে ব্যবহারকারীর কাছ থেকে তথ্য নিতে ফর্ম (form) ব্যবহার হয়। যেমন লগইন, রেজিস্ট্রেশন, আবেদন ফর্ম। ফর্ম শুরু হয় <form> ট্যাগ দিয়ে, শেষ হয় </form> দিয়ে। ফর্মের ভিতরে তথ্য লেখার ঘর, বোতাম ইত্যাদি থাকে।",
-    "তথ্য লেখার ঘর তৈরি হয় <input> ট্যাগ দিয়ে এবং এর type অ্যাট্রিবিউট দিয়ে ঘরের ধরন ঠিক হয়। type='text' হলে সাধারণ লেখা, type='password' হলে লেখা তারা/বিন্দু আকারে লুকানো থাকে, type='radio' হলে অনেক অপশনের মধ্যে একটি বেছে নেওয়া যায়, type='checkbox' হলে একাধিক অপশন বেছে নেওয়া যায়, আর type='submit' হলে ফর্ম জমা দেওয়ার বোতাম তৈরি হয়। radio বোতামগুলোর name একই দিলে সেগুলো একটি দল হয় এবং একটিই বেছে নেওয়া যায়।",
-    "ড্রপডাউন তালিকা থেকে একটি অপশন বেছে নিতে <select> ও তার ভিতরে <option> ব্যবহার হয়। বড় মন্তব্য বা ঠিকানা লিখতে <textarea> ব্যবহার হয়, যেখানে rows ও cols দিয়ে ঘরের আকার ঠিক করা যায়।",
-    "প্রতিটি ইনপুট ঘরের পাশে পরিচিতিমূলক লেখা দিতে <label> ট্যাগ ব্যবহার হয়। label-এর for অ্যাট্রিবিউট ও input-এর id অ্যাট্রিবিউট একই মান দিলে লেবেলে ক্লিক করলেই ঘরটি নির্বাচিত হয়। যেমন <label for='nm'>নাম:</label> <input type='text' id='nm'>।"
+    "ফর্ম হলো কাগজের আবেদনপত্রের ডিজিটাল রূপ—নাম, পাসওয়ার্ড, মতামত লিখে জমা দেওয়া। লগইন, রেজিস্ট্রেশন, সার্চ—সবই ফর্ম।",
+    "<form> দিয়ে ফর্ম শুরু। লেখার ঘর <input type=\"text\">, পাসওয়ার্ডের ঘর type=\"password\" (লিখলে বিন্দু দেখায়), ইমেইলের জন্য type=\"email\"।",
+    "একটা বেছে নিতে radio বোতাম (ছেলে/মেয়ে), একাধিক বেছে নিতে checkbox (প্রিয় বিষয়)। বড় লেখার জন্য <textarea>, তালিকা থেকে বাছতে <select>।",
+    "শেষে submit বোতাম চাপলে তথ্য সার্ভারে যায়। label দিলে ঘরের পাশে পরিচয় লেখা থাকে—ব্যবহারকারীর জন্য সহজ হয়।"
    ],
    "lecture_en": [
-    "Forms collect information from users, such as login, registration, or application data. A form starts with <form> and ends with </form>, containing input fields and buttons.",
-    "Input fields are created with <input>, and the type attribute decides the kind: type='text' for normal text, type='password' for hidden characters, type='radio' to choose one option, type='checkbox' to choose several options, and type='submit' for a submit button. Radio buttons sharing the same name form one group where only one can be selected.",
-    "A <select> element with <option> items creates a dropdown list. A <textarea> allows long text such as comments or addresses, sized with rows and cols. The <label> tag describes a field; matching its for attribute with the input's id lets users click the label to focus the field."
+    "A form is the digital version of a paper application—write your name, password or opinion and submit. Login, registration and search are all forms.",
+    "<form> starts it. Text fields use <input type=\"text\">, passwords type=\"password\" (shown as dots), email type=\"email\".",
+    "Radio buttons pick one option; checkboxes pick many. <textarea> is for long text and <select> for choosing from a list. Pressing submit sends the data to the server. A label beside each field tells users what to write."
    ],
    "mcqs": [
     {
@@ -3441,7 +3567,21 @@
     }
    ],
    "title_bn": "ফর্ম ও ইনপুট (Form and Input)",
-   "title_en": "Forms and Input"
+   "title_en": "Forms and Input",
+   "visual_caption_bn": "ছবিতে আবেদনপত্রের মতো ফর্ম: ঘর পূরণ → জমা → সার্ভারে পৌঁছানো।",
+   "visual_caption_en": "The picture shows a form like an application: fill fields → submit → reaches the server.",
+   "visual_steps_bn": [
+    "ঘর পূরণ",
+    "submit চাপ",
+    "তথ্য সার্ভারে",
+    "উত্তর ফিরে আসে"
+   ],
+   "visual_steps_en": [
+    "Fill the fields",
+    "Press submit",
+    "Data to server",
+    "Reply comes back"
+   ]
   },
   {
    "cqs": [
@@ -3543,16 +3683,16 @@
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: বাংলা পেজের কাঠামো। কোড: <!DOCTYPE html><html><head><meta charset='UTF-8'><title>আমার পেজ</title></head><body><h1>স্বাগতম</h1><p>এটি একটি বাংলা ওয়েবপেজ।</p></body></html> — আউটপুট: ব্রাউজারের ট্যাবে 'আমার পেজ', পেজে বড় করে 'স্বাগতম' এবং নিচে বাংলা বাক্যটি ঠিকমতো দেখাবে, কোনো ভাঙা চিহ্ন আসবে না।",
-     "en": "Example 1: Structure of a Bangla page. Code: <!DOCTYPE html><html><head><meta charset='UTF-8'><title>আমার পেজ</title></head><body><h1>স্বাগতম</h1><p>এটি একটি বাংলা ওয়েবপেজ।</p></body></html> — Output: 'আমার পেজ' in the browser tab, 'স্বাগতম' as a large heading, and the Bangla sentence displayed correctly with no broken symbols."
+     "bn": "কোড: <meta charset=\"UTF-8\"> — আউটপুট: বাংলা লেখা ভাঙা ছাড়াই ঠিকমতো দেখাবে।",
+     "en": "Code: <meta charset=\"UTF-8\"> — Output: Bangla text displays correctly, unbroken."
     },
     {
-     "bn": "উদাহরণ ২: div দিয়ে অংশ ভাগ। কোড: <div style='background:lightblue'><h2>আমাদের কলেজ</h2><p>ঢাকা, বাংলাদেশ</p></div><div><p>ভর্তি চলছে।</p></div> — আউটপুট: প্রথম div-এর শিরোনাম ও ঠিকানা হালকা নীল পটভূমিতে একটি বাক্সের মতো দেখাবে, তার নিচে নতুন লাইনে দ্বিতীয় div-এর লেখা 'ভর্তি চলছে।' দেখাবে।",
-     "en": "Example 2: Dividing sections with div. Code: <div style='background:lightblue'><h2>Our College</h2><p>Dhaka, Bangladesh</p></div><div><p>Admission is open.</p></div> — Output: the heading and address appear as a box with a light-blue background, and 'Admission is open.' appears below it on a new line in the second div."
+     "bn": "কোড: <div><h2>খবর</h2><p>আজকের খবর...</p></div> — আউটপুট: খবরের অংশটা আলাদা ব্লক হিসেবে থাকবে।",
+     "en": "Code: <div><h2>News</h2><p>Today's news...</p></div> — Output: the news section sits as its own block."
     },
     {
-     "bn": "উদাহরণ ৩: span দিয়ে অংশের রং। কোড: <p>আমার প্রিয় বিষয় <span style='color:red'>ICT</span> এবং বাংলা।</p> — আউটপুট: পুরো বাক্যটি এক লাইনেই থাকবে, শুধু 'ICT' শব্দটি লাল রঙে দেখাবে; লাইন ভাঙবে না।",
-     "en": "Example 3: Colouring part of a line with span. Code: <p>My favourite subject is <span style='color:red'>ICT</span> and Bangla.</p> — Output: the whole sentence stays on one line, with only the word 'ICT' shown in red; no line break occurs."
+     "bn": "কোড: আমি <span style=\"color:red\">ICT</span> পড়ি — আউটপুট: শুধু ICT শব্দটি লাল হবে।",
+     "en": "Code: I study <span style=\"color:red\">ICT</span> — Output: only the word ICT turns red."
     }
    ],
    "id": "ch4-t11",
@@ -3572,15 +3712,15 @@
     "Without a charset, Bangla text may appear as broken or strange symbols."
    ],
    "lecture_bn": [
-    "ওয়েবপেজে বাংলা লেখা ঠিকমতো দেখাতে হলে পেজের অক্ষরের এনকোডিং (encoding) জানিয়ে দিতে হয়। এজন্য <head> অংশে <meta charset='UTF-8'> লিখতে হয়। charset না দিলে বাংলা লেখা ভাঙা বা অদ্ভুত চিহ্ন আকারে দেখাতে পারে।",
-    "Unicode হলো বিশ্বের সব ভাষার অক্ষরকে একটি নির্দিষ্ট নম্বর (code point) দেওয়ার আন্তর্জাতিক মান। বাংলা, ইংরেজি, আরবি—সব ভাষাই Unicode-এ আছে। UTF-8 হলো Unicode অক্ষর সংরক্ষণের সবচেয়ে প্রচলিত পদ্ধতি। তাই meta charset='UTF-8' দিলে একই পেজে বাংলা ও ইংরেজি দুটোই ঠিকমতো দেখায়।",
-    "<div> হলো একটি block-level উপাদান। এটি নতুন লাইন থেকে শুরু হয় এবং পুরো প্রস্থ জুড়ে থাকে। পেজের বড় অংশ—যেমন শিরোনাম অংশ, মেনু, মূল লেখা—আলাদা আলাদা ভাগে সাজাতে div ব্যবহার হয়। প্রতিটি div-কে আলাদা স্টাইলও দেওয়া যায়।",
-    "<span> হলো একটি inline উপাদান। এটি নতুন লাইন শুরু করে না; লাইনের ভিতরেই থাকে। বাক্যের একটি অংশের রং বা আকার বদলাতে span ব্যবহার হয়। সহজ মনে রাখো: div = বড় বাক্স/অংশ (block), span = লাইনের ভিতরের ছোট অংশ (inline)।"
+    "আগে বাংলা লেখা কম্পিউটারে ভেঙে যেত, কারণ প্রতিটা ভাষার আলাদা কোড ছিল। Unicode সব ভাষার অক্ষরকে এক নিয়মে নম্বর দিয়েছে—তাই এখন বাংলা, ইংরেজি, ইমোজি সব একসাথে চলে।",
+    "পেজে বাংলা ঠিকমতো দেখাতে head-এ <meta charset=\"UTF-8\"> লিখতে হয়। এটা ব্রাউজারকে বলে, 'এই পেজের লেখা Unicode-এ পড়ো।' না দিলে ভাঙা চিহ্ন আসতে পারে।",
+    "<div> হলো বড় বাক্স—পুরো একটা অংশকে ঘিরে রাখে, নতুন লাইন থেকে শুরু হয়। যেমন হেডার, মেনু, ফুটার—প্রতিটা আলাদা div।",
+    "<span> হলো ছোট বাক্স—লাইনের ভেতরে কয়েকটা শব্দকে আলাদা করে সাজাতে। যেমন একটা শব্দকে লাল করা। মনে রাখো: div = পুরো ব্লক, span = লাইনের ভেতরের অংশ।"
    ],
    "lecture_en": [
-    "To display Bangla correctly on a webpage, the character encoding must be declared with <meta charset='UTF-8'> inside the <head>. Without it, Bangla text may appear broken or as strange symbols.",
-    "Unicode is the international standard that assigns a unique code point to every character of every language, including Bangla, English, and Arabic. UTF-8 is the most common way of storing Unicode characters, so meta charset='UTF-8' lets Bangla and English appear correctly on the same page.",
-    "<div> is a block-level element: it starts on a new line and takes the full width. It groups large sections of a page, such as a header, menu, or main content, and each div can be styled separately. <span> is an inline element: it stays within a line and is used to style part of a sentence, such as changing its colour or size."
+    "Bangla text used to break on computers because every language had its own code. Unicode numbers every character of every language in one system—so Bangla, English and emoji now work together.",
+    "To show Bangla correctly, write <meta charset=\"UTF-8\"> in the head. It tells the browser to read the page as Unicode; without it, broken symbols may appear.",
+    "<div> is a big box wrapping a whole section, starting on a new line—header, menu and footer are each a div. <span> is a small box inside a line, for styling a few words, like making one word red. Remember: div = whole block, span = part of a line."
    ],
    "mcqs": [
     {
@@ -3785,7 +3925,21 @@
     }
    ],
    "title_bn": "বাংলা লেখা, Unicode, div ও span",
-   "title_en": "Bangla Text, Unicode, div and span"
+   "title_en": "Bangla Text, Unicode, div and span",
+   "visual_caption_bn": "ছবিতে বড় বাক্স div আর লাইনের ভেতরে ছোট বাক্স span দেখানো হয়েছে।",
+   "visual_caption_en": "The picture shows a big div box and a small span box inside a line.",
+   "visual_steps_bn": [
+    "UTF-8 ঘোষণা",
+    "বাংলা ঠিকমতো",
+    "div বড় বাক্স",
+    "span ছোট অংশ"
+   ],
+   "visual_steps_en": [
+    "UTF-8 declaration",
+    "Bangla displays well",
+    "div big box",
+    "span small part"
+   ]
   },
   {
    "cqs": [
@@ -3887,16 +4041,16 @@
    ],
    "examples": [
     {
-     "bn": "উদাহরণ ১: Inline CSS। কোড: <p style='color:red; font-size:20px'>এটি লাল ও বড় লেখা।</p><p>এটি সাধারণ লেখা।</p> — আউটপুট: প্রথম অনুচ্ছেদটি লাল রঙে ও ২০ পিক্সেল আকারে দেখাবে, দ্বিতীয় অনুচ্ছেদটি সাধারণ কালো লেখায় থাকবে, কারণ inline স্টাইল শুধু ওই ট্যাগেই কাজ করে।",
-     "en": "Example 1: Inline CSS. Code: <p style='color:red; font-size:20px'>This is red, large text.</p><p>This is normal text.</p> — Output: the first paragraph appears red at 20px, while the second stays normal black, because inline style affects only that tag."
+     "bn": "কোড: <p style=\"color:red\">লাল লেখা</p> — আউটপুট: অনুচ্ছেদটি লাল হবে (inline)।",
+     "en": "Code: <p style=\"color:red\">Red text</p> — Output: the paragraph turns red (inline)."
     },
     {
-     "bn": "উদাহরণ ২: Internal CSS ও element selector। কোড: <head><style>h1 { color: blue; text-align: center; } p { font-size: 18px; }</style></head><body><h1>আমাদের কলেজ</h1><p>স্বাগতম।</p><p>ভর্তি চলছে।</p></body> — আউটপুট: শিরোনামটি নীল রঙে পেজের মাঝখানে দেখাবে এবং দুটি অনুচ্ছেদের লেখাই ১৮ পিক্সেল আকারের হবে।",
-     "en": "Example 2: Internal CSS with element selectors. Code: <head><style>h1 { color: blue; text-align: center; } p { font-size: 18px; }</style></head><body><h1>Our College</h1><p>Welcome.</p><p>Admission is open.</p></body> — Output: the heading appears blue and centred, and both paragraphs appear at 18px."
+     "bn": "কোড: <style>p{color:blue}</style> — আউটপুট: পেজের সব অনুচ্ছেদ নীল হবে (internal)।",
+     "en": "Code: <style>p{color:blue}</style> — Output: all paragraphs on the page turn blue (internal)."
     },
     {
-     "bn": "উদাহরণ ৩: Class ও ID selector (external ফাইলের ধারণাসহ)। CSS কোড: .note { color: green; } #main-title { background: yellow; text-align: center; } HTML কোড: <h1 id='main-title'>নোটিশ</h1><p class='note'>প্রথম নোটিশ।</p><p class='note'>দ্বিতীয় নোটিশ।</p> এবং external হলে head-এ <link rel='stylesheet' href='style.css'> যোগ করতে হয়। — আউটপুট: 'নোটিশ' শিরোনামের পটভূমি হলুদ ও লেখা মাঝখানে থাকবে, দুটি নোটিশের লেখাই সবুজ হবে কারণ একই class দুটোতেই ব্যবহার হয়েছে।",
-     "en": "Example 3: Class and ID selectors (with the external file idea). CSS code: .note { color: green; } #main-title { background: yellow; text-align: center; } HTML code: <h1 id='main-title'>Notice</h1><p class='note'>First notice.</p><p class='note'>Second notice.</p> For external CSS, add <link rel='stylesheet' href='style.css'> in the head. — Output: the 'Notice' heading has a yellow background and centred text, and both notices are green because the same class is used on both."
+     "bn": "কোড: h1{text-align:center} — আউটপুট: সব বড় শিরোনাম মাঝখানে সরে যাবে।",
+     "en": "Code: h1{text-align:center} — Output: all main headings move to the centre."
     }
    ],
    "id": "ch4-t12",
@@ -3916,15 +4070,15 @@
     "Rule format: selector { property: value; }."
    ],
    "lecture_bn": [
-    "CSS-এর পূর্ণরূপ Cascading Style Sheets। HTML দিয়ে পেজের কাঠামো ও লেখা তৈরি হয়, আর CSS দিয়ে তার রং, আকার, সাজসজ্জা ঠিক করা হয়। যেমন লেখার রং (color), অক্ষরের আকার (font-size), লেখা মাঝখানে রাখা (text-align) ও পটভূমির রং (background)।",
-    "CSS তিনভাবে লেখা যায়। ১) Inline CSS: ট্যাগের ভিতরে style অ্যাট্রিবিউটে, যেমন <p style='color:red'>। এটি শুধু ওই একটি উপাদানে কাজ করে। ২) Internal CSS: <head>-এর ভিতরে <style> ট্যাগে লেখা হয়; এটি ওই পেজের সব নির্দিষ্ট উপাদানে কাজ করে। ৩) External CSS: আলাদা .css ফাইলে লিখে <link rel='stylesheet' href='style.css'> দিয়ে পেজের সঙ্গে যুক্ত করা হয়; একটি ফাইল দিয়ে অনেক পেজ সাজানো যায়।",
-    "CSS-এ কোন উপাদানে স্টাইল হবে তা বেছে নেওয়াকে সিলেক্টর (selector) বলে। Element selector সরাসরি ট্যাগের নাম, যেমন p { color: blue; } দিলে সব p-এর লেখা নীল হবে। Class selector ডট (.) দিয়ে শুরু হয়, যেমন .note { color: green; } এবং HTML-এ class='note' দিতে হয়; একই class অনেক উপাদানে ব্যবহার করা যায়। ID selector হ্যাশ (#) দিয়ে শুরু হয়, যেমন #title { color: red; } এবং HTML-এ id='title' দিতে হয়; একটি id সাধারণত একটি উপাদানেই ব্যবহার হয়।",
-    "CSS-এর নিয়ম লেখার ধরন: selector { property: value; }। যেমন h1 { color: red; font-size: 30px; text-align: center; background: yellow; } — এখানে h1 হলো সিলেক্টর, color/font-size ইত্যাদি property এবং red/30px ইত্যাদি value। প্রতিটি নিয়মের শেষে সেমিকোলন (;) দেওয়া ভালো অভ্যাস।"
+    "HTML হলো বাড়ির কাঠামো, CSS হলো রং-সাজসজ্জা। একই কাঠামোতে CSS বদলালে পুরো বাড়ির চেহারা বদলে যায়—লেখার রং, আকার, ফাঁক, পেছনের রং সব CSS ঠিক করে।",
+    "CSS তিনভাবে দেওয়া যায়। Inline: ট্যাগের ভেতরে style অ্যাট্রিবিউটে—শুধু ওই ট্যাগে কাজ করে। Internal: head-এ <style> ট্যাগে—পুরো পেজে কাজ করে। External: আলাদা .css ফাইলে—অনেক পেজে একসাথে কাজ করে, সবচেয়ে ভালো পদ্ধতি।",
+    "সিলেক্টর বলে দেয় স্টাইল কার ওপর লাগবে: p মানে সব অনুচ্ছেদ, .class মানে ওই ক্লাসের সবাই, #id মানে নির্দিষ্ট একটা। তারপর { }-এর ভেতরে নিয়ম: color, font-size, text-align, background-color।",
+    "মনে রাখো: HTML = কী আছে, CSS = কেমন দেখাবে। দুটো আলাদা রাখলেই পেজ বদলানো সহজ হয়।"
    ],
    "lecture_en": [
-    "CSS stands for Cascading Style Sheets. HTML builds the structure and content of a page, while CSS controls its appearance: text colour (color), font size (font-size), alignment (text-align), and background colour (background).",
-    "CSS can be written in three ways. 1) Inline CSS uses the style attribute inside a tag, such as <p style='color:red'>, and affects only that element. 2) Internal CSS is written in a <style> tag inside the <head> and affects the whole page. 3) External CSS is kept in a separate .css file linked with <link rel='stylesheet' href='style.css'>, so one file can style many pages.",
-    "A selector chooses which elements to style. An element selector uses the tag name, for example p { color: blue; }. A class selector starts with a dot, such as .note { color: green; }, applied with class='note' and reusable on many elements. An ID selector starts with a hash, such as #title { color: red; }, applied with id='title' and normally used for one element. A CSS rule is written as selector { property: value; }."
+    "HTML is the house structure; CSS is the paint and decoration. Changing CSS changes the whole look—text colour, size, spacing and background.",
+    "CSS can be given three ways. Inline: in a tag's style attribute, affecting only that tag. Internal: in a <style> tag in the head, affecting the whole page. External: in a separate .css file, affecting many pages—the best method.",
+    "A selector says what the style applies to: p means all paragraphs, .class means everything with that class, #id means one specific element. Rules go inside { }: color, font-size, text-align, background-color. Remember: HTML = what is there, CSS = how it looks. Keeping them separate makes pages easy to change."
    ],
    "mcqs": [
     {
@@ -4129,7 +4283,21 @@
     }
    ],
    "title_bn": "CSS: প্রকারভেদ, style ও সিলেক্টর",
-   "title_en": "CSS: Types, Style and Selectors"
+   "title_en": "CSS: Types, Style and Selectors",
+   "visual_caption_bn": "ছবিতে একই বাড়ি তিন রঙে: কাঠামো এক, CSS বদলালেই চেহারা বদলায়।",
+   "visual_caption_en": "The picture shows the same house in three colours: one structure, CSS changes the look.",
+   "visual_steps_bn": [
+    "HTML কাঠামো",
+    "CSS রং-সাজ",
+    "সিলেক্টর বাছাই",
+    "নতুন চেহারা"
+   ],
+   "visual_steps_en": [
+    "HTML structure",
+    "CSS decoration",
+    "Selector picks",
+    "New look"
+   ]
   }
  ]
 }
