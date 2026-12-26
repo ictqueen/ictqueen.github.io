@@ -122,3 +122,30 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 }
 
 @media(max-width:640px){.hero{min-height:300px;padding:36px 24px;background-position:center}}
+
+/* --- Interactive labs + card lectures (V4) --- */
+.lecture-cards{display:grid;gap:14px;margin:16px 0}
+.lecture-card{display:flex;gap:14px;background:var(--surface);border:1px solid var(--border);border-left:6px solid var(--accent);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.lecture-card:nth-child(even){border-left-color:var(--gold)}
+.lecture-card .lc-num{flex:0 0 38px;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.lecture-card p{margin:4px 0}
+.lab{background:linear-gradient(160deg,var(--surface2),var(--surface));border:2px dashed var(--accent);border-radius:20px;padding:20px;margin:20px 0}
+.lab h3{margin-top:0;color:var(--accent)}
+.lab .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.lab input[type=number],.lab select,.lab textarea{font:inherit;padding:9px 12px;border-radius:12px;border:1.5px solid var(--border);background:var(--surface);color:var(--text)}
+.lab textarea{width:100%;min-height:130px;font-family:Consolas,monospace;font-size:15px}
+.lab iframe{width:100%;min-height:170px;border:1.5px solid var(--border);border-radius:14px;background:#fff}
+.lab-steps{display:grid;gap:8px;margin-top:12px}
+.lab-step{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;padding:10px 14px;font-size:1.05em;opacity:.25;transform:translateX(-8px);transition:all .45s ease}
+.lab-step.on{opacity:1;transform:none;border-color:var(--gold);box-shadow:0 6px 16px rgba(245,179,1,.3)}
+.lab-step .rem{display:inline-block;background:var(--gold);color:#3a2a00;font-weight:800;border-radius:8px;padding:1px 10px;margin-left:8px}
+.lab-result{font-size:1.35em;font-weight:800;color:var(--accent);margin-top:12px}
+.toggle-bit{width:64px;height:64px;border-radius:16px;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-size:28px;font-weight:800;cursor:pointer}
+.toggle-bit.on{background:var(--accent);color:#fff}
+.lab table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:12px;overflow:hidden}
+.lab th,.lab td{border:1px solid var(--border);padding:8px 10px;text-align:left}
+.lab th{background:var(--accent);color:#fff}
+.lab tr.hl td{background:rgba(245,179,1,.28);font-weight:700}
+.code-lines{background:#1e1b4b;color:#e0e7ff;border-radius:14px;padding:14px 18px;font-family:Consolas,monospace;white-space:pre-wrap}
+.code-lines .cl{padding:3px 8px;border-radius:8px;opacity:.45;transition:all .4s}
+.code-lines .cl.on{opacity:1;background:rgba(245,179,1,.35);color:#fff}
