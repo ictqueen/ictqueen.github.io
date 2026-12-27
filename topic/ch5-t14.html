@@ -1,0 +1,33 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | ICT Queen"><meta property="og:description" content="HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t14.html"></head><body><h1>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)</h1><p>HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৮২ ফাইল কেন লাগে</h2><p>খাতার কথা ভাবো। মুখে মুখে হিসাব করলে প্রোগ্রাম বন্ধ হওয়ার সঙ্গে সঙ্গে সব ভুলে যাও, কিন্তু খাতায় লিখে রাখলে কাল এসেও পড়তে পারো।
+
+কম্পিউটারে ফাইল (File) হলো সেই খাতা। ভ্যারিয়েবলের মান প্রোগ্রাম বন্ধ হলেই হারিয়ে যায়, কিন্তু ফাইলে লেখা তথ্য থেকে যায়। ছাত্রদের নম্বর, দোকানের হিসাব — এসব স্থায়ীভাবে রাখতে ফাইল লাগে। ফাইল নিয়ে কাজ করাকে বলে ফাইল হ্যান্ডলিং (File Handling)।</p><h2>৫.৮৩ ফাইলে লেখা</h2><p>ফাইল খুলতে open() ব্যবহার হয়। মোড (mode) বলে দেয় কী করতে চাও: &quot;w&quot; মানে লেখা (write), &quot;r&quot; মানে পড়া (read), &quot;a&quot; মানে শেষে যোগ করা (append)।
+
+python
+f = open(&quot;marks.txt&quot;, &quot;w&quot;)
+f.write(&quot;Rahim 85\n&quot;)
+f.write(&quot;Sadia 92\n&quot;)
+f.close()
+
+
+এই কোড marks.txt নামে ফাইল বানিয়ে দুই লাইন লিখবে। \n মানে নতুন লাইন। কাজ শেষে close() দিয়ে ফাইল বন্ধ করতে হয় — খাতা বন্ধ করার মতো। সাবধান: &quot;w&quot; মোডে খুললে আগের লেখা মুছে যায়।</p><h2>৫.৮৪ ফাইল থেকে পড়া</h2><p>লেখা ফাইল পরে পড়া যায় &quot;r&quot; মোডে:
+
+python
+f = open(&quot;marks.txt&quot;, &quot;r&quot;)
+content = f.read()
+print(content)
+f.close()
+
+
+আউটপুট:
+
+
+Rahim 85
+Sadia 92
+
+
+read() পুরো ফাইল একসঙ্গে পড়ে। লাইন ধরে ধরে পড়তে লুপও চালানো যায়: for line in f:। আধুনিক ও নিরাপদ উপায় হলো with ব্যবহার করা, এতে ফাইল নিজে থেকেই বন্ধ হয়:
+
+python
+with open(&quot;marks.txt&quot;, &quot;r&quot;) as f:
+    print(f.read())
+</p><p><a href="../#/topic/ch5-t14">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

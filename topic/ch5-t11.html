@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>স্ট্রিং | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="স্ট্রিং | ICT Queen"><meta property="og:description" content="HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t11.html"></head><body><h1>স্ট্রিং</h1><p>HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৬২ স্ট্রিং কী</h2><p>ক্যারেক্টারের মালার কথা ভাবো — একটার পর একটা পুঁতি গাঁথা। স্ট্রিং (String) হলো ক্যারেক্টারের এমন সারি। উদ্ধৃতি চিহ্নের ভেতরে লিখতে হয়।
+
+python
+city = &quot;Dhaka&quot;
+name = &#x27;Rahim&#x27;
+print(city)
+print(len(city))
+
+
+আউটপুট:
+
+
+Dhaka
+5
+
+
+একক &#x27; &#x27; বা দ্বৈত &quot; &quot; — দুই উদ্ধৃতিই চলে। len() ক্যারেক্টারের সংখ্যা দেয়; ফাঁকা জায়গাও (space) একটি ক্যারেক্টার হিসেবে গোনা হয়।</p><h2>৫.৬৩ স্ট্রিংয়ের ইনডেক্স ও স্লাইসিং</h2><p>লিস্টের মতো স্ট্রিংয়েও ইনডেক্স 0 থেকে শুরু।
+
+| ক্যারেক্টার | D | h | a | k | a |
+|---|---|---|---|---|---|
+| ইনডেক্স | 0 | 1 | 2 | 3 | 4 |
+
+python
+city = &quot;Dhaka&quot;
+print(city[0])
+print(city[-1])
+print(city[1:4])
+print(city[:3])
+
+
+আউটপুট:
+
+
+D
+a
+hak
+Dha
+
+
+স্লাইসিংয়ের নিয়ম লিস্টের মতোই: শেষ ইনডেক্সের ক্যারেক্টার ধরা হয় না। city[::-1] দিলে পুরো স্ট্রিং উল্টে যায় — &quot;akahD&quot;।</p><h2>৫.৬৪ স্ট্রিং জোড়া ও পুনরাবৃত্তি</h2><p>+ দিয়ে দুটি স্ট্রিং জোড়া লাগে,  দিয়ে বারবার ছাপা হয়।
+
+python
+first = &quot;Abdul&quot;
+last = &quot;Karim&quot;
+print(first + &quot; &quot; + last)
+print(&quot;Ha&quot;  3)
+print(&quot;-&quot;  10)
+
+
+আউটপুট:
+
+
+Abdul Karim
+HaHaHa
+----------
+
+
+মনে রাখো, স্ট্রিংয়ের সঙ্গে সংখ্যা + করা যায় না। &quot;Mark: &quot; + 85 ভুল হবে; str(85) করে নিতে হবে, অথবা কমা দিয়ে print করতে হবে।</p><p><a href="../#/topic/ch5-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>লুপ: for ও while | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="লুপ: for ও while | ICT Queen"><meta property="og:description" content="HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t7.html"></head><body><h1>লুপ: for ও while</h1><p>HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৩৮ লুপ কেন লাগে</h2><p>মাঠে পাঁচবার চক্কর দেওয়ার কথা ভাবো — একই কাজ বারবার। প্রোগ্রামেও একই কাজ বারবার লাগে। দশবার print লেখা বিরক্তিকর ও ভুলের জায়গা।
+
+লুপ (Loop) হলো একই কাজ বারবার করানোর ব্যবস্থা। লুপকে একবার বললেই হয়: এই কাজটা এতবার করো। Python-এ লুপ দুই ধরনের — for ও while।</p><h2>৫.৩৯ for লুপ ও range()</h2><p>কতবার ঘুরবে আগে থেকে জানা থাকলে for লুপ ব্যবহার হয়। range() সংখ্যার সারি বানিয়ে দেয়।
+
+python
+for i in range(5):
+    print(i)
+
+
+আউটপুট:
+
+
+0
+1
+2
+3
+4
+
+
+সাবধান: range(5) মানে 0 থেকে 4 পর্যন্ত, মোট 5টি সংখ্যা — 5 নিজে নেই। 1 থেকে 5 চাইলে range(1, 6) লিখতে হয়। range(1, 10, 2) দিলে 1, 3, 5, 7, 9 — তৃতীয় সংখ্যাটি হলো ধাপ (step)।</p><h2>৫.৪০ লুপ দিয়ে যোগফল</h2><p>1 থেকে 5 পর্যন্ত যোগফল বের করি। একটি বাক্সে (total) একে একে যোগ জমা রাখি।
+
+python
+total = 0
+for i in range(1, 6):
+    total = total + i
+print(total)
+
+
+আউটপুট:
+
+
+15
+
+
+ধাপে ধাপে: total প্রথমে 0, তারপর 0+1=1, 1+2=3, 3+3=6, 6+4=10, 10+5=15। total = total + i মানে পুরোনো মানের সঙ্গে i যোগ করে আবার total-এই রাখো। সংক্ষেপে total += i লেখা যায়।</p><p><a href="../#/topic/ch5-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

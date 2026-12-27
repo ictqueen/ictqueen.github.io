@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>নেস্টেড লুপ, প্যাটার্ন, break/continue | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="নেস্টেড লুপ, প্যাটার্ন, break/continue | ICT Queen"><meta property="og:description" content="HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t8.html"></head><body><h1>নেস্টেড লুপ, প্যাটার্ন, break/continue</h1><p>HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৪৪ নেস্টেড লুপ কী</h2><p>সিনেমা হলের আসন ভাবো। প্রথমে একটা সারি বেছে নাও, তারপর সেই সারির প্রতিটি আসন একে একে দেখো। সারি শেষ হলে পরের সারিতে যাও।
+
+এক লুপের ভেতরে আরেকটি লুপ থাকলে তাকে বলে নেস্টেড লুপ (Nested Loop)। বাইরের লুপ একবার ঘুরলে ভেতরের লুপ পুরোটা ঘুরে শেষ হয়।
+
+python
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i, j)
+
+
+আউটপুটে মোট 9 লাইন আসবে: (1,1), (1,2), (1,3), (2,1)... অর্থাৎ বাইরের 3 বার × ভেতরের 3 বার = 9 বার।</p><h2>৫.৪৫ তারার প্যাটার্ন</h2><p>নেস্টেড লুপের সবচেয়ে পরিচিত ব্যবহার হলো প্যাটার্ন ছাপা। ত্রিভুজ বানাই:
+
+python
+for i in range(1, 5):
+    for j in range(i):
+        print(&quot;&quot;, end=&quot;&quot;)
+    print()
+
+
+আউটপুট:
+
+
+
+
+
+
+
+
+বুঝে নাও: বাইরের i হলো সারির নম্বর। প্রথম সারিতে 1টি তারা, দ্বিতীয় সারিতে 2টি — তাই ভেতরের লুপ range(i) বার ঘোরে। end=&quot;&quot; দিলে তারা পাশাপাশি বসে, নতুন লাইনে যায় না। সারি শেষে খালি print() নতুন লাইন দেয়।</p><h2>৫.৪৬ নামতার ছক</h2><p>নেস্টেড লুপ দিয়ে গুণের নামতার ছকও বানানো যায়:
+
+python
+for i in range(1, 4):
+    for j in range(1, 4):
+        print(i  j, end=&quot; &quot;)
+    print()
+
+
+আউটপুট:
+
+
+1 2 3 
+2 4 6 
+3 6 9 
+
+
+সারি i আর কলাম j-এর গুণফল প্রতিটি ঘরে বসেছে। ছক, টেবিল, আসন-বিন্যাস — যেখানেই সারি-কলাম আছে, সেখানেই নেস্টেড লুপ।</p><p><a href="../#/topic/ch5-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

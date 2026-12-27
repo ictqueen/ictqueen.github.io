@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>লিস্ট | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT লিস্ট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="লিস্ট | ICT Queen"><meta property="og:description" content="HSC ICT লিস্ট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t9.html"></head><body><h1>লিস্ট</h1><p>HSC ICT লিস্ট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৫০ লিস্ট কী</h2><p>এক সারিতে সাজানো আসনের কথা ভাবো। প্রতিটি আসনে একজন করে মানুষ, আর প্রতিটি আসনের একটি নম্বর আছে। Python-এর লিস্ট (List) ঠিক এমনই — অনেক মান এক সারিতে সাজিয়ে রাখা যায়।
+
+python
+fruits = [&quot;mango&quot;, &quot;banana&quot;, &quot;apple&quot;]
+marks = [85, 92, 78, 64]
+print(fruits)
+print(marks)
+
+
+আউটপুট:
+
+
+[&#x27;mango&#x27;, &#x27;banana&#x27;, &#x27;apple&#x27;]
+[85, 92, 78, 64]
+
+
+লিস্ট লেখা হয় তৃতীয় বন্ধনী [ ] দিয়ে, মানগুলো কমা দিয়ে আলাদা। এক লিস্টে নানা টাইপের মানও রাখা যায়, যেমন [&quot;Rahim&quot;, 17, 85.5]।</p><h2>৫.৫১ ইনডেক্স: আসনের নম্বর</h2><p>লিস্টের প্রতিটি মানের অবস্থান নম্বরকে বলে ইনডেক্স (Index)। গুরুত্বপূর্ণ: গণনা শুরু হয় 0 থেকে, 1 থেকে নয়।
+
+| মান | mango | banana | apple |
+|---|---|---|---|
+| ইনডেক্স | 0 | 1 | 2 |
+| ঋণাত্মক ইনডেক্স | -3 | -2 | -1 |
+
+python
+fruits = [&quot;mango&quot;, &quot;banana&quot;, &quot;apple&quot;]
+print(fruits[0])
+print(fruits[2])
+print(fruits[-1])
+print(len(fruits))
+
+
+আউটপুট:
+
+
+mango
+apple
+apple
+3
+
+
+fruits[-1] মানে শেষের মান। len() দেয় মোট কয়টি মান আছে। ইনডেক্স সীমার বাইরে গেলে (যেমন fruits[5]) ভুল (IndexError) হবে।</p><h2>৫.৫২ লিস্ট বদলানো: যোগ, মোছা, পরিবর্তন</h2><p>লিস্টের সবচেয়ে বড় সুবিধা — এটি বদলানো যায়। একে বলে পরিবর্তনযোগ্য (Mutable)।
+
+python
+fruits = [&quot;mango&quot;, &quot;banana&quot;, &quot;apple&quot;]
+fruits.append(&quot;orange&quot;)    শেষে যোগ
+fruits[1] = &quot;grape&quot;        মান বদলানো
+fruits.remove(&quot;mango&quot;)     মান মুছে ফেলা
+print(fruits)
+
+
+আউটপুট:
+
+
+[&#x27;grape&#x27;, &#x27;apple&#x27;, &#x27;orange&#x27;]
+
+
+আরও কিছু কাজের মেথড: insert(0, &quot;x&quot;) নির্দিষ্ট জায়গায় বসায়, pop() শেষের মান তুলে নেয়, sort() ছোট থেকে বড় সাজায়, reverse() উল্টে দেয়।</p><p><a href="../#/topic/ch5-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

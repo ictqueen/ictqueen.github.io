@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাংশন | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফাংশন | ICT Queen"><meta property="og:description" content="HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t13.html"></head><body><h1>ফাংশন</h1><p>HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৭৫ ফাংশন কী ও কেন</h2><p>জুস বানানোর মেশিনের কথা ভাবো। মেশিনটা একবার বানিয়ে রাখলে, যখনই ফল দাও আর বাটন টেপো, জুস বেরিয়ে আসে। প্রতিবার নতুন করে মেশিন বানাতে হয় না।
+
+ফাংশন (Function) হলো একটি কাজের ধাপগুলোকে নাম দিয়ে গুছিয়ে রাখা, যাতে নাম ধরে ডাকলেই কাজটা হয়ে যায়। একই কাজ বারবার লাগলে ফাংশন বানালে কোড ছোট হয়, ভুল কম হয়, আর এক জায়গায় ঠিক করলেই সব জায়গায় ঠিক হয়ে যায়।</p><h2>৫.৭৬ ফাংশন বানানো ও ডাকা</h2><p>def দিয়ে ফাংশন বানানো হয়, নাম ধরে বন্ধনীসহ ডাকা হয়।
+
+python
+def greet():
+    print(&quot;Hello!&quot;)
+    print(&quot;Welcome to ICT class&quot;)
+
+greet()
+greet()
+
+
+আউটপুট:
+
+
+Hello!
+Welcome to ICT class
+Hello!
+Welcome to ICT class
+
+
+খেয়াল করো: def লাইনটি ফাংশন বানায় মাত্র, চালায় না। greet() ডাকলেই ভেতরের লাইনগুলো চলে। ডাক না দিলে কিছুই ছাপবে না — পরীক্ষার প্রিয় ফাঁদ।</p><h2>৫.৭৭ প্যারামিটার: ফাংশনে তথ্য পাঠানো</h2><p>মেশিনে ফল দেওয়ার মতো ফাংশনেও তথ্য পাঠানো যায়। ফাংশন বানানোর সময় বন্ধনীতে যে নাম থাকে তাকে বলে প্যারামিটার (Parameter), আর ডাকার সময় যে আসল মান পাঠানো হয় তাকে বলে আর্গুমেন্ট (Argument)।
+
+python
+def greet(name):
+    print(&quot;Hello&quot;, name)
+
+greet(&quot;Rahim&quot;)
+greet(&quot;Sadia&quot;)
+
+
+আউটপুট:
+
+
+Hello Rahim
+Hello Sadia
+
+
+একই ফাংশন, কিন্তু পাঠানো মান অনুযায়ী ফল বদলে যায়। একাধিক প্যারামিটারও দেওয়া যায়: def add(a, b):।</p><p><a href="../#/topic/ch5-t13">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

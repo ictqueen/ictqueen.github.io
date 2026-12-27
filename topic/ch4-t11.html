@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>বাংলা লেখা, Unicode, div ও span | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT বাংলা লেখা, Unicode, div ও span — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="বাংলা লেখা, Unicode, div ও span | ICT Queen"><meta property="og:description" content="HSC ICT বাংলা লেখা, Unicode, div ও span — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t11.html"></head><body><h1>বাংলা লেখা, Unicode, div ও span</h1><p>HSC ICT বাংলা লেখা, Unicode, div ও span — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৬১ Unicode কী</h2><p>কম্পিউটার আসলে ক্যারেক্টার চেনে না, চেনে সংখ্যা। প্রতিটি ক্যারেক্টারের জন্য একটি নির্দিষ্ট সংখ্যা ঠিক করে দেওয়ার আন্তর্জাতিক নিয়মের নাম Unicode (ইউনিকোড)।
+
+Unicode-এ বাংলা, ইংরেজি, আরবি, চীনা — পৃথিবীর প্রায় সব ভাষার প্রতিটি ক্যারেক্টারের আলাদা নম্বর আছে, যেমন প্রতিটি শিক্ষার্থীর আলাদা রোল নম্বর থাকে। তাই Unicode ব্যবহার করলে বাংলা লেখা যেকোনো ডিভাইসে ঠিকমতো দেখায়।</p><h2>৪.৬২ ওয়েবপেজে বাংলা লেখা</h2><p>পেজে বাংলা ঠিকমতো দেখাতে head অংশে charset জানিয়ে দিতে হয়:
+
+
+&lt;!DOCTYPE html
+&lt;html lang=&quot;bn&quot;
+&lt;head
+  &lt;meta charset=&quot;UTF-8&quot;
+  &lt;titleআমার বাংলা পেজ&lt;/title
+&lt;/head
+&lt;body
+  &lt;h1আমি বাংলায় লিখতে পারি&lt;/h1
+&lt;/body
+&lt;/html
+
+
+UTF-8 হলো Unicode-এর সবচেয়ে প্রচলিত রূপ। charset না দিলে বাংলা লেখা ভাঙা চিহ্ন (�) হয়ে যেতে পারে। lang=&quot;bn&quot; ব্রাউজার ও সার্চ ইঞ্জিনকে বলে পেজটি বাংলায়।</p><h2>৪.৬৩ div ট্যাগ</h2><p>সংজ্ঞা:
+&lt;div হলো পেজের একটি বড় অংশ বা বাক্স, যা দিয়ে কয়েকটি এলিমেন্টকে একসঙ্গে দল বাঁধা যায়। div নিজে থেকে নতুন লাইনে শুরু হয় (block element)।
+
+
+&lt;div style=&quot;background-color: lightyellow; padding: 10px;&quot;
+  &lt;h2নোটিশ&lt;/h2
+  &lt;pআগামীকাল ছুটি থাকবে।&lt;/p
+&lt;/div
+
+
+ঘরের উপমা: div হলো একটি ঘর, যার ভিতরে শিরোনাম ও অনুচ্ছেদ আসবাবের মতো সাজানো। পুরো ঘরটিকে একসঙ্গে রং করা বা সরানো যায়।</p><p><a href="../#/topic/ch4-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

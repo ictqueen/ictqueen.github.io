@@ -1,0 +1,35 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>শর্ত: if-elif-else | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="শর্ত: if-elif-else | ICT Queen"><meta property="og:description" content="HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t6.html"></head><body><h1>শর্ত: if-elif-else</h1><p>HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৩২ সিদ্ধান্ত কেন লাগে</h2><p>রাস্তার মোড়ের কথা ভাবো। সবুজ বাতি হলে যাও, লাল বাতি হলে থামো। সিদ্ধান্ত বাতির ওপর নির্ভর করে। প্রোগ্রামেও এমন সিদ্ধান্ত লাগে — নম্বর 33 বা তার বেশি হলে &quot;পাস&quot;, কম হলে &quot;ফেল&quot;।
+
+Python-এ সিদ্ধান্ত নেওয়া হয় if দিয়ে। শর্ত (Condition) হলো একটি প্রশ্ন, যার উত্তর হয় True (সত্য) অথবা False (মিথ্যা)। শর্ত সত্য হলেই ভেতরের কাজ হবে।</p><h2>৫.৩৩ if-এর গঠন ও ইনডেন্টেশন</h2><p>python
+mark = 45
+if mark = 33:
+    print(&quot;Pass&quot;)
+print(&quot;Done&quot;)
+
+
+আউটপুট:
+
+
+Pass
+Done
+
+
+নিয়মগুলো খেয়াল করো। শর্তের শেষে কোলন : দিতে হয়। ভেতরের লাইন ডান দিকে সরিয়ে (সাধারণত 4টি ফাঁকা জায়গা) লিখতে হয় — একে বলে ইনডেন্টেশন (Indentation)। Python-এ ইনডেন্টেশনই বলে দেয় কোন লাইন কার ভেতরে। print(&quot;Done&quot;) বাইরে আছে বলে সবসময় ছাপবে।
+
+mark = 20 হলে শর্ত মিথ্যা, তাই শুধু Done ছাপবে।</p><h2>৫.৩৪ if-else: দুই পথ</h2><p>শর্ত মিথ্যা হলে অন্য কাজ করতে else ব্যবহার হয়।
+
+python
+mark = 20
+if mark = 33:
+    print(&quot;Pass&quot;)
+else:
+    print(&quot;Fail&quot;)
+
+
+আউটপুট:
+
+
+Fail
+
+
+দুটি পথের যেকোনো একটি চলবেই — হয় Pass, নয় Fail। দুটো একসঙ্গে কখনো ছাপবে না। জোড়-বিজোড় যাচাইও এভাবে হয়: if n % 2 == 0: হলে জোড়, নইলে বিজোড়।</p><p><a href="../#/topic/ch5-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | ICT Queen"><meta property="og:description" content="HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t12.html"></head><body><h1>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা</h1><p>HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৬৭ Transaction কী? ব্যাংকে টাকা পাঠানোর গল্প</h2><p>তুমি বন্ধুকে ২০০ টাকা পাঠালে দুটি কাজ হয়: তোমার হিসাব থেকে ২০০ কমে, বন্ধুর হিসাবে ২০০ বাড়ে। মাঝপথে বিদ্যুৎ গেলে টাকা কমল কিন্তু পৌঁছাল না — এমন হলে চলবে না। Transaction হলো একসঙ্গে সম্পূর্ণ হওয়ার মতো কাজের একটি দল, যেখানে হয় সব কাজ হবে, নয়তো একটিও হবে না।
+
+ধাপে ধাপে:
+1. শুরু: তোমার হিসাবে ১০০০, বন্ধুর ৫০০।
+2. তোমার থেকে ২০০ কমল → ৮০০।
+3. বন্ধুর হিসাবে ২০০ বাড়ল → ৭০০।
+4. দুটোই সফল হলে স্থায়ী করা হয়।
+
+কেন দরকার? ডেটাবেসে অনেক কাজ পরস্পর জড়িত; অর্ধেক কাজ হয়ে থেমে গেলে ডেটা ভুল ও অসঙ্গত হয়ে যায়।</p><h2>৬.৬৮ ACID-এর A ও C: সব হবে নয়তো কিছুই নয়</h2><p>বিয়ের অনুষ্ঠানের সব আয়োজন একসঙ্গে ঠিক না হলে যেমন ঝামেলা, transaction-এরও নিয়ম আছে। ACID হলো নির্ভরযোগ্য transaction-এর চারটি বৈশিষ্ট্য: Atomicity, Consistency, Isolation, Durability।
+
+Atomicity (অবিভাজ্যতা): সব কাজ হবে অথবা একটিও নয়। টাকা কমল কিন্তু বন্ধুর হিসাবে বাড়ল না — তাহলে পুরো transaction বাতিল হয়ে আগের অবস্থায় ফিরবে।
+
+Consistency (সঙ্গতি): Transaction-এর আগে ও পরে ডেটাবেসের নিয়ম ঠিক থাকবে। যেমন হিসাবে ঋণাত্মক টাকা হতে পারবে না — এই নিয়ম ভাঙলে transaction গ্রহণ হবে না।
+
+| ক্যারেক্টার | মানে | টাকার উদাহরণ |
+|---|---|---|
+| A — Atomicity | সব অথবা কিছুই নয় | কমা ও বাড়া দুটোই,</p><h2>৬.৬৯ ACID-এর I ও D, আর COMMIT ও ROLLBACK</h2><p>দুজন একই সময়ে একই হিসাবে কাজ করলে গোলমাল হতে পারে। Isolation মানে একসঙ্গে চলা transaction গুলো একে অপরের অর্ধেক কাজ দেখবে না, যেন একটার পর একটা হয়েছে। Durability মানে সফল transaction স্থায়ীভাবে সংরক্ষিত থাকবে, বিদ্যুৎ গেলেও হারাবে না।
+
+SQLite-এ হাতে-কলমে:
+
+sql
+BEGIN TRANSACTION;
+UPDATE student SET marks = 86 WHERE roll = 1;
+UPDATE student SET marks = 73 WHERE roll = 2;
+COMMIT;
+
+
+COMMIT মানে সব বদল স্থায়ী করো। ROLLBACK মানে সব বদল বাতিল করে আগের অবস্থায় ফেরো। ভুল বুঝলে COMMIT-এর বদলে ROLLBACK; দিলে Rahim ও Karim-এর নম্বর আগের 85 ও 72-ই থাকবে।
+
+সাধারণ বিভ্রান্তি: COMMIT করার পর ROLLBACK দিয</p><p><a href="../#/topic/ch6-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

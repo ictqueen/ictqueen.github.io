@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফর্ম ও ইনপুট (Form and Input) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফর্ম ও ইনপুট (Form and Input) | ICT Queen"><meta property="og:description" content="HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t10.html"></head><body><h1>ফর্ম ও ইনপুট (Form and Input)</h1><p>HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৫৫ ফর্ম কী</h2><p>কলেজে ভর্তির কাগজের ফর্মের কথা ভাবো: নাম লেখার ঘর, টিক দেওয়ার বাক্স, শেষে জমা দেওয়ার বাটন। ওয়েবপেজে ঠিক তেমন তথ্য নেওয়ার অংশই হলো ফর্ম।
+
+HTML-এ &lt;form...&lt;/form ট্যাগের ভিতরে সব তথ্য নেওয়ার উপাদান রাখতে হয়। ফর্মের বাইরে রাখা ঘরের তথ্য জমা পড়বে না — এটা প্রথম নিয়ম। লগইন, সার্চ, ভর্তির আবেদন — সবই ফর্ম।</p><h2>৪.৫৬ input ট্যাগ ও type অ্যাট্রিবিউট</h2><p>তথ্য নেওয়ার সবচেয়ে বেশি ব্যবহৃত ট্যাগ &lt;input — এটি এম্পটি ট্যাগ। কেমন ঘর হবে তা ঠিক করে type অ্যাট্রিবিউট:
+
+| type | কেমন ঘর | উদাহরণ |
+|---|---|---|
+| text | সাধারণ লেখার ঘর | নাম |
+| password | লেখা তারকা হয়ে লুকায় | পাসওয়ার্ড |
+| email | ই-মেইলের ঘর | ই-মেইল অ্যাড্রেস |
+| number | শুধু সংখ্যা | বয়স |
+| date | তারিখ বাছাই | জন্মতারিখ |
+| checkbox | টিক দেওয়ার বাক্স | একাধিক পছন্দ |
+| radio | গোল বাটন | একটি মাত্র পছন্দ |
+| submit | জমা দেওয়ার বাটন | পাঠাও |
+| reset | সব মুছে ফেলার বাটন | আবার শুরু |</p><h2>৪.৫৭ একটি ছোট ফর্ম বানাই</h2><p>
+&lt;form
+  নাম: &lt;input type=&quot;text&quot; name=&quot;studentname&quot;&lt;br&lt;br
+  পাসওয়ার্ড: &lt;input type=&quot;password&quot; name=&quot;pass&quot;&lt;br&lt;br
+  &lt;input type=&quot;submit&quot; value=&quot;জমা দাও&quot;
+  &lt;input type=&quot;reset&quot; value=&quot;মুছে ফেলো&quot;
+&lt;/form
+
+
+ধাপে বুঝি:
+
+ধাপ ১: &lt;form দিয়ে ফর্ম শুরু।
+ধাপ ২: প্রতিটি ঘর &lt;input ট্যাগে, type দিয়ে ধরন।
+ধাপ ৩: name অ্যাট্রিবিউটে ঘরের নাম — সার্ভার এই নামেই তথ্য চেনে।
+ধাপ ৪: submit বাটনে তথ্য জমা যায়, reset-এ ঘর খালি হয়। বাটনের লেখা value দিয়ে।</p><p><a href="../#/topic/ch4-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

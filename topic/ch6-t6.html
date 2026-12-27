@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>DML: INSERT, UPDATE, DELETE | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="DML: INSERT, UPDATE, DELETE | ICT Queen"><meta property="og:description" content="HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t6.html"></head><body><h1>DML: INSERT, UPDATE, DELETE</h1><p>HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৩১ INSERT — টেবিলে নতুন ছাত্র যোগ করা</h2><p>আগের টপিকে খালি টেবিল বানানো শিখেছ। এবার ভিতরে তথ্য ঢোকাই।
+
+INSERT INTO দিয়ে টেবিলে নতুন রো (একজনের তথ্য) যোগ করা হয়। এটি DML-এর কাজ।
+
+মূল ৫ জনের টেবিলে নতুন ছাত্র Tanvir যোগ করি:
+
+sql
+INSERT INTO student VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);
+
+
+ধাপে ধাপে:
+
+1. INSERT INTO student — student টেবিলে ঢোকাও।
+2. VALUES (...) — মানগুলো কলামের ক্রমে: roll, name, district, marks।
+3. লেখা (text) মানের দুই পাশে একক উদ্ধৃতি &#x27;Tanvir&#x27;; সংখ্যার পাশে উদ্ধৃতি নয়।
+
+ফলাফল (এখন ৬ জন):
+
+| roll | name | district | marks |
+|---:|---|---|---:|
+| 1 | Rahim | Dhaka | 85 |
+| 2 | Karim | Khulna | 72 |
+| 3 | Sadia | D</p><h2>৬.৩২ INSERT-এর নিরাপদ রূপ ও একসঙ্গে অনেক রো</h2><p>কলামের নাম লিখে দিলে ক্রম ভুল হওয়ার ভয় থাকে না। এটাই ভালো অভ্যাস:
+
+sql
+INSERT INTO student (roll, name, district, marks)
+VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);
+
+
+এখানে কোন মান কোন কলামে যাবে, তা স্পষ্ট লেখা আছে। কোনো কলাম বাদ দিলে সেখানে NULL বসবে (যদি অনুমতি থাকে):
+
+sql
+INSERT INTO student (roll, name) VALUES (7, &#x27;Mitu&#x27;);
+
+
+ফলাফলে নতুন রো হবে 7, Mitu, NULL, NULL — district ও marks এখনো দেওয়া হয়নি।
+
+একসঙ্গে একাধিক রোও যোগ করা যায়, কমা দিয়ে আলাদা করে:
+
+sql
+INSERT INTO student (roll, name, district, marks) VALUES
+(6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88),
+(7, &#x27;Mitu&#x27;, &#x27;Sylhet&#x27;, 81);
+
+
+ফলাফল: মূল ৫ জ</p><h2>৬.৩৩ UPDATE — শর্ত দিয়ে মান বদলানো</h2><p>ধরো, Nusrat-এর নম্বর ভুল করে 64 লেখা হয়েছিল; আসল নম্বর 70। পুরো রো মুছে আবার লেখার দরকার নেই।
+
+UPDATE দিয়ে আগে থেকে থাকা রো-এর মান বদলানো হয়। WHERE দিয়ে বলা হয় কার মান বদলাবে।
+
+sql
+UPDATE student SET marks = 70 WHERE roll = 4;
+
+
+ধাপে ধাপে:
+
+1. UPDATE student — student টেবিল বদলাও।
+2. SET marks = 70 — marks-এর নতুন মান 70।
+3. WHERE roll = 4 — শুধু যার roll 4, অর্থাৎ Nusrat।
+
+ফলাফল:
+
+| roll | name | district | marks |
+|---:|---|---|---:|
+| 1 | Rahim | Dhaka | 85 |
+| 2 | Karim | Khulna | 72 |
+| 3 | Sadia | Dhaka | 92 |
+| 4 | Nusrat | Rajshahi | 70 |
+| 5 | Arif | Dhaka | 78 |
+
+শুধু Nusrat-এর </p><p><a href="../#/topic/ch6-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

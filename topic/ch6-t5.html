@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | ICT Queen"><meta property="og:description" content="HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t5.html"></head><body><h1>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</h1><p>HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.২৫ SQL কী? ডেটাবেসের সঙ্গে কথা বলার ভাষা</h2><p>ভাবো, ডেটাবেস হলো স্কুলের অফিসের বড় রেজিস্টার খাতা। খাতা নিজে নিজে কথা বোঝে না; তাকে নির্দিষ্ট ভাষায় বলতে হয় — “নতুন টেবিল বানাও”, “ঢাকার ছাত্রদের দেখাও”, “নম্বর বদলে দাও”।
+
+SQL (Structured Query Language) হলো ডেটাবেসে টেবিল তৈরি, ডেটা রাখা, বদলানো ও খুঁজে বের করার জন্য ব্যবহৃত ভাষা।
+
+SQL-এর নির্দেশকে বলে Query (কোয়েরি)। কাজ অনুযায়ী প্রধান ভাগ:
+
+| ভাগ | পুরো নাম | কাজ | উদাহরণ |
+|---|---|---|---|
+| DDL | Data Definition Language | টেবিলের কাঠামো তৈরি/বদল/মুছে ফেলা | CREATE, ALTER, DROP |
+| DML | Data Manipulation Language | টেবিলের ভিতরের ডেটা যোগ/বদল/মুছা | INSERT, UPDATE, DELETE |
+| DQL</p><h2>৬.২৬ আমাদের উদাহরণের student টেবিল ও ডেটা টাইপ</h2><p>এই অধ্যায়ের সব উদাহরণে একই টেবিল ব্যবহার করব, যাতে বারবার নতুন নাম মনে রাখতে না হয়।
+
+টেবিলের নাম: student
+
+| roll | name | district | marks |
+|---:|---|---|---:|
+| 1 | Rahim | Dhaka | 85 |
+| 2 | Karim | Khulna | 72 |
+| 3 | Sadia | Dhaka | 92 |
+| 4 | Nusrat | Rajshahi | 64 |
+| 5 | Arif | Dhaka | 78 |
+
+শব্দগুলো বুঝে নাও:
+
+- Table (টেবিল) = পুরো লিস্ট, যেমন উপরের ৫ জনের লিস্ট।
+- Column / Field (কলাম) = এক ধরনের তথ্য, যেমন marks কলামে সবার নম্বর।
+- Row / Record (রো) = একজনের পুরো তথ্য, যেমন 3, Sadia, Dhaka, 92।
+- Primary Key = যে কলাম দিয়ে প্রতিটি রো আলাদা করে চেনা যায়। এখানে roll, কারণ দুজনের</p><h2>৬.২৭ CREATE TABLE — নতুন টেবিল তৈরি ধাপে ধাপে</h2><p>CREATE TABLE দিয়ে নতুন টেবিলের কাঠামো তৈরি করা হয়।
+
+sql
+CREATE TABLE student (
+    roll INT PRIMARY KEY,
+    name VARCHAR(50),
+    district VARCHAR(50),
+    marks INT
+);
+
+
+ধাপে ধাপে বুঝি:
+
+1. CREATE TABLE student — “student নামে টেবিল বানাও”।
+2. বন্ধনীর ভিতরে প্রতিটি কলামের নাম ও টাইপ লেখা হয়েছে।
+3. roll INT PRIMARY KEY — roll হবে পূর্ণসংখ্যা এবং প্রতিটি ছাত্রের আলাদা পরিচয়।
+4. name VARCHAR(50) — নাম লেখা (text), সর্বোচ্চ ৫০ ক্যারেক্টার।
+5. শেষে ; (সেমিকোলন) মানে নির্দেশ শেষ।
+
+ফলাফল: খালি কাঠামো তৈরি হবে — কলাম আছে, কিন্তু এখনো কোনো ছাত্রের তথ্য নেই।
+
+| roll | name | district | marks |
+|--</p><p><a href="../#/topic/ch6-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

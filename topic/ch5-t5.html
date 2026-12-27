@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ইনপুট-আউটপুট ও অপারেটর | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ইনপুট-আউটপুট ও অপারেটর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ইনপুট-আউটপুট ও অপারেটর | ICT Queen"><meta property="og:description" content="HSC ICT ইনপুট-আউটপুট ও অপারেটর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t5.html"></head><body><h1>ইনপুট-আউটপুট ও অপারেটর</h1><p>HSC ICT ইনপুট-আউটপুট ও অপারেটর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.২৫ print(): স্ক্রিনে দেখানো</h2><p>দোকানের কথা ভাবো। তুমি দোকানদারকে কিছু বলো, দোকানদার উত্তর দেয়। প্রোগ্রামেও এমন হয়: input() দিয়ে তথ্য নেওয়া হয়, print() দিয়ে উত্তর দেখানো হয়।
+
+python
+name = &quot;Sadia&quot;
+mark = 85
+print(name)
+print(&quot;Mark:&quot;, mark)
+print(name, &quot;got&quot;, mark, &quot;marks&quot;)
+
+
+আউটপুট:
+
+
+Sadia
+Mark: 85
+Sadia got 85 marks
+
+
+কমা দিয়ে একাধিক জিনিস ছাপা যায়; মাঝে নিজে থেকেই একটি ফাঁকা জায়গা বসে। প্রতিটি print() নতুন লাইনে ছাপে।</p><h2>৫.২৬ input(): ইউজারের কাছ থেকে তথ্য নেওয়া</h2><p>input() চালালে প্রোগ্রাম থেমে অপেক্ষা করে; ইউজার লিখে Enter চাপলে সেই লেখা ভ্যারিয়েবলে জমা হয়।
+
+python
+name = input(&quot;Your name: &quot;)
+print(&quot;Hello&quot;, name)
+
+
+ইউজার Karim লিখলে আউটপুট:
+
+
+Your name: Karim
+Hello Karim
+
+
+সবচেয়ে গুরুত্বপূর্ণ কথা: input() সবসময় লেখা (str) দেয়, সংখ্যা লিখলেও। তাই হিসাব করতে হলে int() বা float() দিয়ে বদলে নিতে হয়।</p><h2>৫.২৭ সংখ্যা ইনপুট নিয়ে হিসাব</h2><p>দুটি সংখ্যা নিয়ে যোগফল বের করার পুরো প্রোগ্রাম:
+
+python
+a = int(input(&quot;First number: &quot;))
+b = int(input(&quot;Second number: &quot;))
+print(&quot;Sum =&quot;, a + b)
+
+
+ইউজার 5 ও 3 দিলে আউটপুট:
+
+
+First number: 5
+Second number: 3
+Sum = 8
+
+
+int() না দিলে a + b হতো &quot;5&quot; + &quot;3&quot; = &quot;53&quot; — যোগ নয়, লেখা জোড়া লাগত। পরীক্ষায় এই ভুল ধরার প্রশ্ন খুব আসে। দশমিক সংখ্যার জন্য float(input(...)) ব্যবহার করো।</p><p><a href="../#/topic/ch5-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

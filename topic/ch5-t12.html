@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ডিকশনারি ও সেট | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ডিকশনারি ও সেট | ICT Queen"><meta property="og:description" content="HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t12.html"></head><body><h1>ডিকশনারি ও সেট</h1><p>HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৬৮ ডিকশনারি কী</h2><p>মোবাইলের ফোনবুকের কথা ভাবো। নম্বর খুঁজতে তুমি ১ নম্বর, ২ নম্বর বলে খোঁজো না; নাম লিখে খোঁজো, নামের পাশের নম্বরটা পেয়ে যাও। Python-এর ডিকশনারি (Dictionary) ঠিক এমনই — প্রতিটি তথ্যের একটি নাম (key) থাকে, নাম ধরে মান (value) পাওয়া যায়।
+
+python
+student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;age&quot;: 17, &quot;mark&quot;: 85}
+print(student[&quot;name&quot;])
+print(student[&quot;mark&quot;])
+
+
+আউটপুট:
+
+
+Rahim
+85
+
+
+ডিকশনারি লেখা হয় দ্বিতীয় বন্ধনী { } দিয়ে, ভেতরে key: value জোড়া। এখানে ইনডেক্স নম্বর নেই; নামই অ্যাড্রেস।</p><h2>৫.৬৯ ডিকশনারিতে যোগ, বদল, মোছা</h2><p>ডিকশনারি বদলানো যায় (mutable)। নতুন key দিলে যোগ হয়, পুরোনো key দিলে মান বদলে যায়।
+
+python
+student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;mark&quot;: 85}
+student[&quot;age&quot;] = 17       নতুন যোগ
+student[&quot;mark&quot;] = 90      মান বদল
+print(student)
+print(student.get(&quot;phone&quot;, &quot;Not found&quot;))
+
+
+আউটপুট:
+
+
+{&#x27;name&#x27;: &#x27;Rahim&#x27;, &#x27;mark&#x27;: 90, &#x27;age&#x27;: 17}
+Not found
+
+
+get() নিরাপদ উপায় — key না থাকলে ভুল না দেখিয়ে দেওয়া মান ফেরত দেয়। সরাসরি student[&quot;phone&quot;] লিখলে KeyError হবে।</p><h2>৫.৭০ ডিকশনারিতে লুপ</h2><p>লুপ চালালে ডিকশনারির key গুলো একে একে আসে। key ধরে মান পাওয়া যায়।
+
+python
+marks = {&quot;Bangla&quot;: 80, &quot;English&quot;: 75, &quot;ICT&quot;: 95}
+for subject in marks:
+    print(subject, marks[subject])
+
+
+আউটপুট:
+
+
+Bangla 80
+English 75
+ICT 95
+
+
+marks.keys() সব key, marks.values() সব মান, marks.items() key-মান জোড়া দেয়। মনে রাখো, একই key দুবার থাকতে পারে না — দ্বিতীয়বার দিলে আগের মান বদলে যায়।</p><p><a href="../#/topic/ch5-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

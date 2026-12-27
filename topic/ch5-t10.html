@@ -1,0 +1,40 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>টাপল | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="টাপল | ICT Queen"><meta property="og:description" content="HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t10.html"></head><body><h1>টাপল</h1><p>HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৫৬ টাপল কী</h2><p>সিল করা প্যাকেটের কথা ভাবো। ভেতরের জিনিস দেখা যায়, কিন্তু প্যাকেট খুলে বদলানো যায় না। Python-এর টাপল (Tuple) ঠিক এমনই — লিস্টের মতো সারিতে সাজানো মান, কিন্তু একবার বানালে বদলানো যায় না।
+
+python
+point = (10, 20)
+days = (&quot;Sat&quot;, &quot;Sun&quot;, &quot;Mon&quot;)
+print(point)
+print(days[0])
+print(len(days))
+
+
+আউটপুট:
+
+
+(10, 20)
+Sat
+3
+
+
+টাপল লেখা হয় প্রথম বন্ধনী ( ) দিয়ে। ইনডেক্স লিস্টের মতোই 0 থেকে শুরু।</p><h2>৫.৫৭ টাপল বদলানো যায় না</h2><p>টাপলের মান বদলাতে গেলে Python ভুল দেখাবে:
+
+python
+point = (10, 20)
+point[0] = 99
+
+
+আউটপুট (ভুল):
+
+
+TypeError: &#x27;tuple&#x27; object does not support item assignment
+
+
+একে বলে অপরিবর্তনযোগ্য (Immutable)। append বা remove-ও টাপলে নেই। তবে পুরো টাপলটিকে নতুন মান দেওয়া যায়: point = (99, 20) — এটি নতুন প্যাকেট বানানো, পুরোনোটা বদলানো নয়।</p><h2>৫.৫৮ লিস্ট বনাম টাপল</h2><p>| বিষয় | লিস্ট | টাপল |
+|---|---|---|
+| বন্ধনী | [ ] | ( ) |
+| বদলানো | যায় (mutable) | যায় না (immutable) |
+| append/remove | আছে | নেই |
+| গতি | তুলনামূলক ধীর | তুলনামূলক দ্রুত |
+| ব্যবহার | বদলাতে পারে এমন তথ্য | স্থির তথ্য |
+
+কোনটি কখন? ছাত্রদের নম্বরের লিস্ট বদলাতে পারে — লিস্ট। সপ্তাহের দিন বা মানচিত্রের স্থানাঙ্ক বদলায় না — টাপল। তথ্য সুরক্ষিত রাখতে টাপল ভালো, কারণ ভুল করে বদলে ফেলার সুযোগ নেই।</p><p><a href="../#/topic/ch5-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

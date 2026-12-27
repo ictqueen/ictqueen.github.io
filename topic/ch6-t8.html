@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | ICT Queen"><meta property="og:description" content="HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t8.html"></head><body><h1>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</h1><p>HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৪৩ Aggregate Function — COUNT, SUM, AVG, MAX, MIN</h2><p>অনেক রো মিলিয়ে একটি হিসাব বের করাকে বলে Aggregate Function। যেমন মোট কতজন ছাত্র, গড় নম্বর কত।
+
+| ফাংশন | কাজ |
+|---|---|
+| COUNT() | মোট রো সংখ্যা গোনে |
+| SUM(marks) | সব নম্বরের যোগফল |
+| AVG(marks) | গড় নম্বর |
+| MAX(marks) | সর্বোচ্চ নম্বর |
+| MIN(marks) | সর্বনিম্ন নম্বর |
+
+সব একসঙ্গে দেখি। AS দিয়ে ফলাফলের কলামের সুন্দর নাম দেওয়া যায়:
+
+sql
+SELECT COUNT() AS total_students,
+       SUM(marks) AS total_marks,
+       AVG(marks) AS average_marks,
+       MAX(marks) AS highest,
+       MIN(marks) AS lowest
+FROM student;
+
+
+ফলাফল:
+
+| total_students | total_marks | average_marks | highest | lo</p><h2>৬.৪৪ GROUP BY — দল অনুযায়ী হিসাব</h2><p>প্রশ্ন: প্রতিটি জেলা থেকে কতজন ছাত্র, আর তাদের গড় নম্বর কত? জেলা অনুযায়ী দল বানিয়ে হিসাব করতে হয়।
+
+GROUP BY একই মানের রোগুলোকে এক দলে ফেলে, তারপর প্রতিটি দলের জন্য Aggregate হিসাব করে।
+
+sql
+SELECT district, COUNT() AS students, AVG(marks) AS avg_marks
+FROM student
+GROUP BY district
+ORDER BY district;
+
+
+ধাপে ধাপে: প্রথমে district অনুযায়ী দল হলো — Dhaka দলে ৩ জন (85, 92, 78), Khulna দলে ১ জন (72), Rajshahi দলে ১ জন (64)। তারপর প্রতি দলে গোনা ও গড় হলো।
+
+ফলাফল:
+
+| district | students | avg_marks |
+|---|---:|---:|
+| Dhaka | 3 | 85 |
+| Khulna | 1 | 72 |
+| Rajshahi | 1 | 64 |
+
+হিসাব যাচাই: ঢাকা</p><h2>৬.৪৫ HAVING — দলের উপর শর্ত, WHERE থেকে আলাদা</h2><p>এবার প্রশ্ন: যেসব জেলা থেকে একজনের বেশি ছাত্র এসেছে, শুধু সেগুলো দেখাও। এই শর্ত দলের উপর, একক রো-এর উপর নয়।
+
+HAVING দিয়ে GROUP BY-এর দলগুলোর উপর শর্ত দেওয়া হয়।
+
+sql
+SELECT district, COUNT() AS students
+FROM student
+GROUP BY district
+HAVING COUNT()  1;
+
+
+ফলাফল:
+
+| district | students |
+|---|---:|
+| Dhaka | 3 |
+
+Khulna ও Rajshahi-তে মাত্র ১ জন করে, তাই বাদ।
+
+আরেকটি উদাহরণ — যেসব জেলার গড় নম্বর 75-এর বেশি:
+
+sql
+SELECT district, AVG(marks) AS avg_marks
+FROM student
+GROUP BY district
+HAVING AVG(marks)  75;
+
+
+ফলাফল: শুধু Dhaka (গড় 85); Khulna 72 ও Rajshahi 64 শর্ত মানে না।
+
+WHERE বনাম HAVING —</p><p><a href="../#/topic/ch6-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SQLite দিয়ে হাতে-কলমে ডেটাবেজ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SQLite দিয়ে হাতে-কলমে ডেটাবেজ | ICT Queen"><meta property="og:description" content="HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t9.html"></head><body><h1>SQLite দিয়ে হাতে-কলমে ডেটাবেজ</h1><p>HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৪৯ SQLite কী? খাতা থেকে ডেটাবেসে হাতে-কলমে</h2><p>ভাবো, ক্লাসের হাজিরা খাতা একটা মাত্র ফাইলে আছে, আর তুমি খাতা খুলেই নাম লিখতে, খুঁজতে, বদলাতে পারো — আলাদা বড় অফিস লাগে না। SQLite হলো ছোট, হালকা একটি ডেটাবেস ব্যবস্থা, যেখানে পুরো ডেটাবেস সাধারণত একটি ফাইলের মধ্যে থাকে এবং SQL দিয়ে কাজ করা যায়।
+
+কেন শিখব? বড় সার্ভার বসানো ছাড়াই মোবাইল অ্যাপ, ছোট ওয়েবসাইট ও অনুশীলনে এটি ব্যবহার হয়। এখানে আমাদের টেবিলের নাম student।
+
+| roll | name | district | marks |
+|---|---|---|---|
+| 1 | Rahim | Dhaka | 85 |
+| 2 | Karim | Khulna | 72 |
+| 3 | Sadia | Dhaka | 92 |
+| 4 | Nusrat | Rajshahi | 64 |
+| 5 | Arif | Dhaka | 78 |
+
+সাধারণ বিভ্রান্তি: SQLite মানেই </p><h2>৬.৫০ ধাপে ধাপে টেবিল তৈরি: CREATE TABLE</h2><p>আলমারিতে জিনিস রাখার আগে তাক বানাতে হয়। তেমনি তথ্য রাখার আগে টেবিলের কাঠামো বানাতে হয়। CREATE TABLE দিয়ে টেবিলের নাম, কলামের নাম ও প্রতিটি কলামের ডেটার ধরন ঠিক করা হয়।
+
+sql
+CREATE TABLE student (
+  roll INTEGER PRIMARY KEY,
+  name TEXT,
+  district TEXT,
+  marks INTEGER
+);
+
+
+ধাপে ধাপে বোঝো:
+1. student হলো টেবিলের নাম।
+2. roll INTEGER মানে রোল হবে পূর্ণসংখ্যা।
+3. PRIMARY KEY মানে প্রতিটি শিক্ষার্থীর রোল আলাদা হবে; একই রোল দুইবার থাকবে না।
+4. name TEXT ও district TEXT মানে লেখা থাকবে।
+5. marks INTEGER মানে নম্বর পূর্ণসংখ্যা।
+
+কেন ধরন দরকার? ধরন ঠিক থাকলে নম্বরের জায়গায় ভুল করে লেখা ঢোকানো ক</p><h2>৬.৫১ তথ্য ঢোকানো ও দেখা: INSERT এবং SELECT</h2><p>তাক বানানোর পর বই রাখার মতো, এবার রো ঢোকাই। INSERT INTO দিয়ে টেবিলে নতুন রো যোগ করা হয়, আর SELECT দিয়ে তথ্য দেখা হয়।
+
+sql
+INSERT INTO student (roll, name, district, marks) VALUES
+(1, &#x27;Rahim&#x27;, &#x27;Dhaka&#x27;, 85),
+(2, &#x27;Karim&#x27;, &#x27;Khulna&#x27;, 72),
+(3, &#x27;Sadia&#x27;, &#x27;Dhaka&#x27;, 92),
+(4, &#x27;Nusrat&#x27;, &#x27;Rajshahi&#x27;, 64),
+(5, &#x27;Arif&#x27;, &#x27;Dhaka&#x27;, 78);
+
+
+লেখার চারপাশে একক উদ্ধৃতি &#x27;Dhaka&#x27; দিতে হয়, কিন্তু সংখ্যা 85-এর চারপাশে নয়। সব দেখতে:
+
+sql
+SELECT  FROM student;
+
+
+এখানে  মানে সব কলাম। শুধু নাম ও নম্বর চাইলে:
+
+sql
+SELECT name, marks FROM student;
+
+
+সাধারণ বিভ্রান্তি: SELECT তথ্য দেখায়, কিন্তু টেবিলের তথ্য বদলায় না।</p><p><a href="../#/topic/ch6-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

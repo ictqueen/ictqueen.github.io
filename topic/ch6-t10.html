@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সর্টিং ও ইনডেক্সিং | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="সর্টিং ও ইনডেক্সিং | ICT Queen"><meta property="og:description" content="HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t10.html"></head><body><h1>সর্টিং ও ইনডেক্সিং</h1><p>HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৫৫ Sorting মানে কী? এলোমেলো কার্ড সাজানো</h2><p>তাসের কার্ড এলোমেলো থাকলে ছোট থেকে বড় সাজানোই sorting। Sorting হলো তথ্যকে কোনো নিয়মে ক্রম অনুযায়ী সাজানো, যেমন নম্বর ছোট থেকে বড় বা নাম A থেকে Z।
+
+আমাদের student টেবিলে marks অনুযায়ী সাজালে মেধাক্রম সহজে বোঝা যায়। কেন দরকার? সর্বোচ্চ নম্বর, অ্যালফাবেটিক অর্ডারিক লিস্ট বা তারিখ অনুযায়ী রিপোর্ট বানাতে sorting লাগে।
+
+সাধারণ বিভ্রান্তি: Sorting মূল টেবিলের রো স্থায়ীভাবে নাড়িয়ে দেয় না; SELECT-এর ফলাফল যে ক্রমে দেখাবে, সেটাই ঠিক করে। পরেরবার ORDER BY না দিলে একই ক্রমের নিশ্চয়তা নেই।</p><h2>৬.৫৬ ORDER BY: ASC ও DESC ধাপে ধাপে</h2><p>সিঁড়ি বেয়ে ওপরে ওঠা মানে মান বাড়া, নিচে নামা মানে মান কমা। ORDER BY দিয়ে ফলাফল সাজানো হয়; ASC মানে ছোট থেকে বড় (আরোহী) এবং DESC মানে বড় থেকে ছোট (অবরোহী)।
+
+sql
+SELECT name, marks FROM student ORDER BY marks ASC;
+
+
+| name | marks |
+|---|---|
+| Nusrat | 64 |
+| Karim | 72 |
+| Arif | 78 |
+| Rahim | 85 |
+| Sadia | 92 |
+
+DESC দিলে ঠিক উল্টো: Sadia 92, Rahim 85, Arif 78, Karim 72, Nusrat 64। কিছু না লিখলে সাধারণত ASC ধরা হয়। কীভাবে মনে রাখবে? ASC = Ascending = ওঠা, DESC = Descending = নামা।</p><h2>৬.৫৭ একাধিক কলামে সাজানো ও NULL-এর জায়গা</h2><p>প্রথমে জেলা অনুযায়ী ভাগ, তারপর প্রতিটি জেলার ভেতরে নম্বর অনুযায়ী সাজানো — যেমন স্কুলে আগে শ্রেণি, তারপর রোল। একাধিক কলামে ORDER BY দিলে প্রথম কলাম প্রধান নিয়ম, পরের কলাম সমান মানের ক্ষেত্রে সিদ্ধান্ত দেয়।
+
+sql
+SELECT name, district, marks
+FROM student
+ORDER BY district ASC, marks DESC;
+
+
+| name | district | marks |
+|---|---|---|
+| Sadia | Dhaka | 92 |
+| Rahim | Dhaka | 85 |
+| Arif | Dhaka | 78 |
+| Karim | Khulna | 72 |
+| Nusrat | Rajshahi | 64 |
+
+জেলা অ্যালফাবেটিক অর্ডারে Dhaka, Khulna, Rajshahi; ঢাকার ভেতরে নম্বর বড় থেকে ছোট।
+
+NULL মানে মান নেই/অজানা, শূন্য নয়। SQLite-এ ASC সাজানোতে NUL</p><p><a href="../#/topic/ch6-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>

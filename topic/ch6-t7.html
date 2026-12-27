@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SELECT, WHERE ও ORDER BY | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SELECT, WHERE ও ORDER BY | ICT Queen"><meta property="og:description" content="HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t7.html"></head><body><h1>SELECT, WHERE ও ORDER BY</h1><p>HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৩৭ SELECT — টেবিল থেকে ডেটা দেখা</h2><p>এতক্ষণ টেবিল বানানো আর ডেটা রাখা শিখলে। এবার সবচেয়ে বেশি ব্যবহৃত কাজ: ডেটা খুঁজে দেখা।
+
+SELECT দিয়ে টেবিল থেকে ডেটা দেখা হয়। এটি ডেটা বদলায় না, শুধু দেখায়।
+
+সব কলাম, সব রো দেখতে:
+
+sql
+SELECT  FROM student;
+
+
+এখানে  মানে সব কলাম। ফলাফল আমাদের মূল টেবিলটাই:
+
+| roll | name | district | marks |
+|---:|---|---|---:|
+| 1 | Rahim | Dhaka | 85 |
+| 2 | Karim | Khulna | 72 |
+| 3 | Sadia | Dhaka | 92 |
+| 4 | Nusrat | Rajshahi | 64 |
+| 5 | Arif | Dhaka | 78 |
+
+শুধু দরকারি কলাম দেখতে চাইলে নাম লিখে দাও:
+
+sql
+SELECT name, marks FROM student;
+
+
+ফলাফল:
+
+| name | marks |
+|---|---:|
+| Rahim | 85 |
+| Karim |</p><h2>৬.৩৮ WHERE — শর্ত দিয়ে নির্দিষ্ট রো খোঁজা</h2><p>WHERE দিয়ে শর্ত দেওয়া হয়; শুধু যে রোগুলো শর্ত মানে, সেগুলোই ফলাফলে আসে।
+
+ঢাকার ছাত্রদের দেখতে:
+
+sql
+SELECT name, district, marks FROM student WHERE district = &#x27;Dhaka&#x27;;
+
+
+ফলাফল (৩ জন):
+
+| name | district | marks |
+|---|---|---:|
+| Rahim | Dhaka | 85 |
+| Sadia | Dhaka | 92 |
+| Arif | Dhaka | 78 |
+
+80-এর বেশি নম্বর পেয়েছে কারা?
+
+sql
+SELECT name, marks FROM student WHERE marks  80;
+
+
+ফলাফল: Rahim (85) ও Sadia (92) — মাত্র ২ জন।
+
+তুলনার চিহ্নগুলো মনে রাখো:
+
+| চিহ্ন | অর্থ | উদাহরণের ফল |
+|---|---|---|
+| = | সমান | district = &#x27;Dhaka&#x27; → ৩ জন |
+|  | বড় | marks  80 → Rahim, Sadia |
+| &lt; | ছোট | mar</p><h2>৬.৩৯ AND, OR, NOT, BETWEEN, IN ও LIKE — একাধিক শর্ত</h2><p>একাধিক শর্ত জোড়া দেওয়া যায়:
+
+- AND = দুটি শর্তই সত্য হতে হবে।
+- OR = যেকোনো একটি সত্য হলেই চলবে।
+- NOT = শর্তের উল্টো।
+
+ঢাকার এবং 80-এর বেশি নম্বর পাওয়া ছাত্র:
+
+sql
+SELECT name, marks FROM student
+WHERE district = &#x27;Dhaka&#x27; AND marks  80;
+
+
+ফলাফল: Rahim (85), Sadia (92)। Arif ঢাকার হলেও নম্বর 78, তাই বাদ।
+
+ঢাকা অথবা খুলনার ছাত্র (OR):
+
+sql
+SELECT name, district FROM student
+WHERE district = &#x27;Dhaka&#x27; OR district = &#x27;Khulna&#x27;;
+
+
+ফলাফল: Rahim, Karim, Sadia, Arif — ৪ জন (শুধু Nusrat বাদ)।
+
+আরও তিনটি সহজ রূপ:
+
+sql
+SELECT name, marks FROM student WHERE marks BETWEEN 70 AND 85;
+SELECT name, district F</p><p><a href="../#/topic/ch6-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
