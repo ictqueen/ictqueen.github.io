@@ -933,7 +933,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227y`;
+    s.src=`data/chapter${n}.js?v=20261227z`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -946,7 +946,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227y";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227z";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
