@@ -1,5 +1,5 @@
 "use strict";
-const DATA = window.ICT_DATA || { chapters: [] };
+const DATA = { chapters: window.ICT_META || [] };
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const nl = s => esc(s).split("\n").map(line=>{
@@ -54,13 +54,13 @@ const T = {
 const t = k => (T[lang] && T[lang][k]) || T.bn[k] || k;
 const L = (obj, base) => obj[base + "_" + lang] ?? obj[base + "_bn"] ?? obj[base + "_en"] ?? "";
 
-const chapters = DATA.chapters.slice().sort((a,b)=>a.chapter-b.chapter);
-const allTopics = [];
+let chapters = DATA.chapters.slice().sort((a,b)=>a.chapter-b.chapter);
+let allTopics = [];
 chapters.forEach(ch => (ch.topics||[]).forEach(tp => allTopics.push({...tp, chapter: ch.chapter, chapterTitle_bn: ch.title_bn, chapterTitle_en: ch.title_en})));
 const topicById = id => allTopics.find(x => x.id === id);
-const mcqPool = [];
+let mcqPool = [];
 allTopics.forEach(tp => (tp.mcqs||[]).forEach((q,i) => mcqPool.push({...q, qid: tp.id+"-q"+i, topicId: tp.id, chapter: tp.chapter})));
-const totalCQ = allTopics.reduce((s,tp)=>s+(tp.cqs||[]).length,0);
+let totalCQ = allTopics.reduce((s,tp)=>s+(tp.cqs?tp.cqs.length:tp.cqCount||0),0);
 
 function applyI18n(){
   document.documentElement.lang = lang;
@@ -118,7 +118,7 @@ function viewHome(){
       return `<article class="card">
         <span class="chapter-num">${t("chapter")} ${ch.chapter}</span>
         <h3>${esc(L(ch,"title"))}</h3>
-        <p class="muted">${tps.length} ${t("topics")} · ${tps.reduce((s,x)=>s+(x.mcqs||[]).length,0)} ${t("mcqs")} · ${tps.reduce((s,x)=>s+(x.cqs||[]).length,0)} ${t("cqs")}${d?` · ${d}/${tps.length} ${t("done")}`:""}</p>
+        <p class="muted">${tps.length} ${t("topics")} · ${tps.reduce((s,x)=>s+(x.mcqs?x.mcqs.length:x.mcqCount||0),0)} ${t("mcqs")} · ${tps.reduce((s,x)=>s+(x.cqs?x.cqs.length:x.cqCount||0),0)} ${t("cqs")}${d?` · ${d}/${tps.length} ${t("done")}`:""}</p>
         <a class="btn secondary" href="#/chapter/${ch.chapter}">${t("open")} →</a>
       </article>`;}).join("")}
   </div>`;
@@ -147,7 +147,7 @@ function topicRow(tp){
   const done = doneSet().has(tp.id);
   const isLast = (store.get("iq_last",{})||{}).id===tp.id;
   return `<a class="topic-row${isLast?" last-read":""}" href="#/topic/${tp.id}">
-    <span class="grow"><strong>${esc(L(tp,"title"))}</strong><br><small class="muted">${t("chapter")} ${tp.chapter} · ${(tp.mcqs||[]).length} ${t("mcqs")} · ${(tp.cqs||[]).length} ${t("cqs")}</small></span>
+    <span class="grow"><strong>${esc(L(tp,"title"))}</strong><br><small class="muted">${t("chapter")} ${tp.chapter} · ${(tp.mcqs?tp.mcqs.length:tp.mcqCount||0)} ${t("mcqs")} · ${(tp.cqs?tp.cqs.length:tp.cqCount||0)} ${t("cqs")}</small></span>
     ${isLast?`<span class="last-badge">▶ ${t("lastTopic")}</span>`:""}${done?`<span class="done-badge">${t("done")}</span>`:""}
     <span class="stars" title="${t("importance")}">${stars(tp.importance)}</span>
   </a>`;
@@ -781,11 +781,47 @@ function viewProgress(){
     ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k)); viewProgress();
   });
 }
-function route(){
+
+const loadedChapters=new Set();
+function rebuildData(){
+  allTopics=[]; chapters.forEach(ch=>(ch.topics||[]).forEach(tp=>allTopics.push({...tp,chapter:ch.chapter,chapterTitle_bn:ch.title_bn,chapterTitle_en:ch.title_en})));
+  mcqPool=[]; allTopics.forEach(tp=>(tp.mcqs||[]).forEach((q,i)=>mcqPool.push({...q,qid:tp.id+"-q"+i,topicId:tp.id,chapter:tp.chapter})));
+  totalCQ=allTopics.reduce((s,tp)=>s+(tp.cqs?tp.cqs.length:tp.cqCount||0),0);
+}
+function loadChapter(n){
+  if(loadedChapters.has(n)) return Promise.resolve();
+  return new Promise(res=>{
+    const s=document.createElement("script");
+    s.src=`data/chapter${n}.js?v=20261227k`;
+    s.onload=()=>{ loadedChapters.add(n);
+      const full=(window.ICT_CHAPTERS||{})[n];
+      if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
+      res(); };
+    s.onerror=()=>res();
+    document.head.appendChild(s);
+  });
+}
+const loadedScripts=new Set();
+function loadScript(src){
+  if(loadedScripts.has(src)) return Promise.resolve();
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227k";
+    s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();document.head.appendChild(s);});
+}
+async function ensureForRoute(parts){
+  if(parts[0]==="chapter") await loadChapter(Number(parts[1]));
+  else if(parts[0]==="topic"){ const m=String(parts[1]||"").match(/^ch(\d)-/);
+    await Promise.all([m?loadChapter(Number(m[1])):Promise.resolve(), loadScript("diagrams.js"), loadScript("sims.js"), loadScript("labs.js")]); }
+  else if(parts[0]==="assessment"||parts[0]==="progress"){
+    $("#app").innerHTML=`<p class="muted" style="padding:30px;text-align:center">${lang==="bn"?"লোড হচ্ছে…":"Loading…"}</p>`;
+    await Promise.all([1,2,3,4,5,6].map(loadChapter));
+  }
+}
+async function route(){
   clearInterval(timerId);
   const hash = location.hash || "#/";
   const [path, query] = hash.slice(2).split("?");
   const parts = path.split("/").filter(Boolean);
+  await ensureForRoute(parts);
   const params = new URLSearchParams(query || "");
   window.scrollTo(0,0);
   if(parts[0]==="chapter") return viewChapter(Number(parts[1]));
