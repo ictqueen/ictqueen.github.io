@@ -792,22 +792,24 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227l`;
+    s.src=`data/chapter${n}.js?v=20261227m`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
       res(); };
     s.onerror=()=>res();
+    setTimeout(res,4000);
     document.head.appendChild(s);
   });
 }
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227l";
-    s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();document.head.appendChild(s);});
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227m";
+    s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
+  if(parts[0]==="chapter"||parts[0]==="topic") $("#app").innerHTML=`<p class="muted" style="padding:30px;text-align:center">${lang==="bn"?"লোড হচ্ছে…":"Loading…"}</p>`;
   if(parts[0]==="chapter") await loadChapter(Number(parts[1]));
   else if(parts[0]==="topic"){ const m=String(parts[1]||"").match(/^ch(\d)-/);
     await Promise.all([m?loadChapter(Number(m[1])):Promise.resolve(), loadScript("diagrams.js"), loadScript("sims.js"), loadScript("labs.js")]); }
