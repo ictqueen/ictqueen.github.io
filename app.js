@@ -464,7 +464,7 @@ function wireLab(tp){
     const calc=()=>{ const x=Number($("#calc-x").value); $("#calc-v").textContent=x;
       let r; try{ r=Function("x","return ("+cfg.formula+")")(x); }catch(e){ r="?"; }
       const rs=typeof r==="number"?(Math.round(r*100)/100):r;
-      $("#calc-r").textContent=(bn?cfg.result_bn:cfg.result_en).replace("{x}",x).replace("{r}",rs); };
+      $("#calc-r").textContent=(bn?cfg.result_bn:cfg.result_en).replaceAll("{x}",x).replace("{r}",rs); };
     $("#calc-x").oninput=calc; calc();
   }
   if(cfg.kind==="html"){
@@ -931,7 +931,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227p`;
+    s.src=`data/chapter${n}.js?v=20261227q`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -944,7 +944,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227p";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227q";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
