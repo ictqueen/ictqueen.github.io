@@ -477,8 +477,8 @@ function sectionsHTML(tp){
   const diags=(window.ICT_DIAGRAMS||{})[tp.id];
   const list=Array.isArray(diags)?diags:(diags?[diags]:[]);
   return secs.map((s,i)=>{
-    const d=list.find(x=>(x.after??0)===i);
-    return `<section class="lesson-sec"><h2>${esc(s.h)}</h2>${mdLite(s.body)}</section>`+(d?diagramHTML(d):"");
+    const ds=list.filter(x=>(x.after??0)===i);
+    return `<section class="lesson-sec"><h2>${esc(s.h)}</h2>${mdLite(s.body)}</section>`+ds.map(diagramHTML).join("");
   }).join("")+list.filter(x=>(x.after??0)>=secs.length).map(diagramHTML).join("");
 }
 
