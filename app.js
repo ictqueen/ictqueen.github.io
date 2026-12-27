@@ -187,7 +187,7 @@ function viewHome(){
     ${chapters.map(ch => {
       const tps = ch.topics||[];
       const d = tps.filter(tp=>done.has(tp.id)).length;
-      return `<article class="card">
+      return `<article class="card chapter-card ch-${ch.chapter}">
         <span class="chapter-num">${t("chapter")} ${ch.chapter}</span>
         <h3>${esc(L(ch,"title"))}</h3>
         <p class="muted">${tps.length} ${t("topics")} · ${tps.reduce((s,x)=>s+(x.mcqs?x.mcqs.length:x.mcqCount||0),0)} ${t("mcqs")} · ${tps.reduce((s,x)=>s+(x.cqs?x.cqs.length:x.cqCount||0),0)} ${t("cqs")}${d?` · ${d}/${tps.length} ${t("done")}`:""}</p>
@@ -692,8 +692,9 @@ function mdLite(text){
     if(ol){ if(listType!=="ol"){flushList();listType="ol";} listItems.push(ol[1]); continue; }
     flushList();
     const trimmed=line.trim().replace(/^>\s*/,"");
-    if(/^(\*\*)?(মনে রাখো|পরীক্ষার টিপ|সতর্কতা|Remember|Exam tip|Warning)/.test(trimmed))
-      html+=`<div class="tip-box">${inline(trimmed)}</div>`;
+    if(/^(\*\*)?(মনে রাখো|পরীক্ষার টিপ|সতর্কতা|Remember|Exam tip|Warning)/.test(trimmed)){
+      const kind=/পরীক্ষার টিপ|Exam tip/.test(trimmed)?"tip-exam":/সতর্কতা|Warning/.test(trimmed)?"tip-warn":"tip-remember";
+      html+=`<div class="tip-box ${kind}">${inline(trimmed)}</div>`;}
     else if(/^(সংজ্ঞা|Definition)[:：]?$/.test(trimmed))
       html+=`<p class="def-label">${inline(trimmed)}</p>`;
     else html+=`<p>${inline(trimmed)}</p>`;
@@ -1053,7 +1054,7 @@ function loadWithRetry(src, check, onLoaded){
 }
 function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve(true);
-  return loadWithRetry(`data/chapter${n}.js?v=20261227ae`,
+  return loadWithRetry(`data/chapter${n}.js?v=20261227af`,
     () => !!(window.ICT_CHAPTERS||{})[n],
     () => { loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
@@ -1063,7 +1064,7 @@ const loadedScripts=new Set();
 const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve(true);
-  return loadWithRetry(src+"?v=20261227ae",
+  return loadWithRetry(src+"?v=20261227af",
     () => !!window[scriptGlobals[src]],
     () => loadedScripts.add(src));
 }
