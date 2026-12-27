@@ -417,8 +417,10 @@ function wireLab(tp){
 
 function mdLite(text){
   const lines=String(text||"").split("\n");
-  let html="", inTable=false, tableRows=[];
-  const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  let html="", inTable=false, tableRows=[], inCode=false, codeLines=[], listType=null, listItems=[];
+  const inline=s=>esc(s)
+    .replace(/`([^`]+)`/g,"<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
   const flushTable=()=>{
     if(!tableRows.length) return;
     const rows=tableRows.filter(r=>!/^\|[\s:|-]+\|$/.test(r.trim()));
@@ -429,23 +431,85 @@ function mdLite(text){
     }).join("")+"</table></div>";
     tableRows=[];
   };
-  for(const line of lines){
-    if(line.trim().startsWith("|")){ tableRows.push(line); continue; }
+  const flushList=()=>{
+    if(!listItems.length) return;
+    html+=`<${listType} class="lesson-list">`+listItems.map(i=>`<li>${inline(i)}</li>`).join("")+`</${listType}>`;
+    listItems=[]; listType=null;
+  };
+  const flushCode=()=>{
+    if(!codeLines.length && !inCode) return;
+    html+=`<pre class="lesson-code">${esc(codeLines.join("\n"))}</pre>`;
+    codeLines=[];
+  };
+  for(const raw of lines){
+    const line=raw.replace(/\s+$/,"");
+    if(line.trim().startsWith("```")){
+      if(inCode){ inCode=false; flushCode(); }
+      else { flushTable(); flushList(); inCode=true; codeLines=[]; }
+      continue;
+    }
+    if(inCode){ codeLines.push(raw); continue; }
+    if(line.trim().startsWith("|")){ flushList(); tableRows.push(line); continue; }
     flushTable();
-    if(!line.trim()) continue;
-    if(/^(মনে রাখো|পরীক্ষার টিপ|Remember|Exam tip)[:：]/.test(line.trim()))
-      html+=`<div class="tip-box">${inline(line.trim())}</div>`;
-    else if(/^(সংজ্ঞা|Definition)[:：]?$/.test(line.trim()))
-      html+=`<p class="def-label">${inline(line.trim())}</p>`;
-    else html+=`<p>${inline(line.trim())}</p>`;
+    if(!line.trim()){ flushList(); continue; }
+    const ul=line.match(/^\s*[-*]\s+(.*)$/);
+    const ol=line.match(/^\s*(?:\d+|[০-৯]+)[.)]\s+(.*)$/);
+    if(ul){ if(listType!=="ul"){flushList();listType="ul";} listItems.push(ul[1]); continue; }
+    if(ol){ if(listType!=="ol"){flushList();listType="ol";} listItems.push(ol[1]); continue; }
+    flushList();
+    const trimmed=line.trim().replace(/^>\s*/,"");
+    if(/^(\*\*)?(মনে রাখো|পরীক্ষার টিপ|সতর্কতা|Remember|Exam tip|Warning)/.test(trimmed))
+      html+=`<div class="tip-box">${inline(trimmed)}</div>`;
+    else if(/^(সংজ্ঞা|Definition)[:：]?$/.test(trimmed))
+      html+=`<p class="def-label">${inline(trimmed)}</p>`;
+    else html+=`<p>${inline(trimmed)}</p>`;
   }
-  flushTable();
+  if(inCode) flushCode();
+  flushTable(); flushList();
   return html;
 }
 function sectionsHTML(tp){
   const secs = lang==="bn" ? tp.sections_bn : tp.sections_en;
   if(!secs || !secs.length) return "";
   return secs.map(s=>`<section class="lesson-sec"><h2>${esc(s.h)}</h2>${mdLite(s.body)}</section>`).join("");
+}
+
+function simHTML(tp){
+  const cfg=(window.ICT_SIMS||{})[tp.id]; if(!cfg) return "";
+  const bn=lang==="bn";
+  return `<section class="lab sim"><h3>🎛️ ${esc(bn?cfg.title_bn:cfg.title_en)}</h3>
+  <p>${esc(bn?cfg.prompt_bn:cfg.prompt_en)}</p>
+  <div class="row" style="justify-content:space-between"><label>${esc(bn?cfg.label_bn:cfg.label_en)}</label>
+  <strong><span id="sim-v">${cfg.value}</span> ${esc(bn?cfg.unit_bn:cfg.unit_en)}</strong></div>
+  <input type="range" id="sim-x" min="${cfg.min}" max="${cfg.max}" value="${cfg.value}" step="1" style="width:100%">
+  <div id="sim-visual"></div>
+  <div class="tip-box" id="sim-result" style="text-align:center;font-size:1.1em"></div></section>`;
+}
+function wireSim(tp){
+  const cfg=(window.ICT_SIMS||{})[tp.id]; if(!cfg) return;
+  const bn=lang==="bn", slider=$("#sim-x"); if(!slider) return;
+  const draw=()=>{
+    const x=Number(slider.value); $("#sim-v").textContent=x;
+    let r; try{ r=Function("x","return ("+cfg.formula+")")(x); }catch(e){ r="?"; }
+    const rs=typeof r==="number"?(Math.round(r*100)/100).toLocaleString("en-US"):r;
+    $("#sim-result").textContent=(bn?cfg.result_bn:cfg.result_en).replaceAll("{x}",x).replaceAll("{r}",rs);
+    const box=$("#sim-visual"); const n=Math.min(Math.max(Math.round(x),0),16);
+    if(cfg.visual==="nodes"&&n>=2){
+      const cx=200,cy=110,rad=85,pts=[];
+      for(let i=0;i<n;i++){const t=-Math.PI/2+i*2*Math.PI/n;pts.push([cx+rad*Math.cos(t),cy+rad*Math.sin(t)]);}
+      let lines="";
+      for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)lines+=`<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="#c98" stroke-width="1"/>`;
+      box.innerHTML=`<svg viewBox="0 0 400 220" style="width:100%;max-height:240px">${lines}${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="8" fill="#fff" stroke="#345" stroke-width="2"/>`).join("")}</svg>`;
+    } else if(cfg.visual==="grid"){
+      const cells=Math.min(typeof r==="number"?Math.round(r):n,100);
+      box.innerHTML=`<div class="sim-grid">${"<span></span>".repeat(Math.max(cells,1))}</div>`;
+    } else {
+      const maxR=(()=>{try{return Function("x","return ("+cfg.formula+")")(cfg.max);}catch(e){return r;}})();
+      const pct=maxR?Math.min(100,Math.abs(r/maxR)*100):0;
+      box.innerHTML=`<div class="sim-bar-wrap"><div class="sim-bar" style="width:${pct}%"></div></div>`;
+    }
+  };
+  slider.oninput=draw; draw();
 }
 
 function viewTopic(id){
@@ -464,6 +528,7 @@ function viewTopic(id){
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
     ${visualHTML(tp)}
     ${tp.sections_bn ? sectionsHTML(tp) : `<div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>`}
+    ${simHTML(tp)}
     ${labHTML(tp)}
     <h2>${t("examples")}</h2>
     ${(tp.examples||[]).map(ex=>`<div class="example">${nl(lang==="bn"?ex.bn:ex.en)}</div>`).join("")}
@@ -492,7 +557,7 @@ function viewTopic(id){
     </nav>
   </article>
   </div>`;
-  wireSideNav(); wireLab(tp); wireVotes(tp);
+  wireSideNav(); wireLab(tp); wireSim(tp); wireVotes(tp);
   const btn = $("#mark-done");
   if(btn) btn.addEventListener("click", () => {
     const s = doneSet(); s.add(tp.id); store.set("iq_done", [...s]); viewTopic(id);

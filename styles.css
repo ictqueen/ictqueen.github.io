@@ -198,3 +198,14 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .match-l.sel{outline:3px solid var(--gold)}
 .matched{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
 .wrong{background:var(--danger)!important;color:#fff!important}
+
+.lesson-code{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:14px 16px;margin:14px 0;overflow-x:auto;font-family:Consolas,monospace;line-height:1.7;white-space:pre}
+.lesson-list{line-height:1.9;margin:12px 0 12px 22px;padding:0}
+.lesson-list li{margin:6px 0}
+.lesson-sec code{background:var(--surface2);border-radius:6px;padding:1px 6px;font-family:Consolas,monospace}
+
+.sim-grid{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}
+.sim-grid span{width:18px;height:18px;background:var(--accent2);border-radius:4px}
+.sim-bar-wrap{background:var(--surface2);border-radius:10px;height:26px;margin:14px 0;overflow:hidden}
+.sim-bar{background:linear-gradient(90deg,var(--accent),var(--gold));height:100%;transition:width .3s}
+input[type=range]{accent-color:var(--accent);height:32px}
