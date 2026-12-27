@@ -528,6 +528,7 @@ function viewTopic(id){
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
     ${visualHTML(tp)}
     ${tp.sections_bn ? sectionsHTML(tp) : `<div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>`}
+    ${(()=>{const d=(window.ICT_DIAGRAMS||{})[tp.id];return d?`<section class="lab"><h3>${esc(lang==="bn"?d.title_bn:d.title_en)}</h3>${d.svg}<p>${esc(lang==="bn"?d.note_bn:d.note_en)}</p></section>`:"";})()}
     ${simHTML(tp)}
     ${labHTML(tp)}
     <h2>${t("examples")}</h2>
