@@ -14,13 +14,13 @@ const store = {
 };
 let lang = store.get("iq_lang", "bn");
 const T = {
-  bn:{home:"হোম",assessment:"MCQ Assessment",progress:"আমার অগ্রগতি",login:"Gmail Login",
+  bn:{home:"হোম",assessment:"MCQ Assessment",progress:"আমার প্রোগ্রেস",login:"Gmail Login",
     "brand-sub":"HSC ICT সহজ পাঠ","footer-note":"NCTB Class XI–XII ICT · HSC 2028 · সহজ বাংলায়, ধাপে ধাপে।",
     "footer-source":"বোর্ড প্রশ্নে বোর্ড/সাল শুধু যাচাই করা হলে দেওয়া হয়; বাকি প্রশ্ন “তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)” হিসেবে চিহ্নিত।",
-    heroTitle:"HSC ICT, একদম সহজ করে",heroText:"বইয়ের ৬টি অধ্যায়ের প্রতিটি টপিক — সহজ ব্যাখ্যা, একাধিক উদাহরণ, তারপর MCQ ও CQ অনুশীলন। প্রতিবার assessment-এ নতুন প্রশ্ন, যাতে মুখস্থ না করে সত্যিই শেখা হয়।",
+    heroTitle:"HSC ICT, একদম সহজ করে",heroText:"বইয়ের ৬টি অধ্যায়ের প্রতিটি টপিক — সহজ ব্যাখ্যা, একাধিক উদাহরণ, তারপর MCQ ও CQ প্র্যাকটিস। প্রতিবার assessment-এ নতুন প্রশ্ন, যাতে মুখস্থ না করে সত্যিই শেখা হয়।",
     chapters:"অধ্যায়",topics:"টপিক",mcqs:"MCQ",cqs:"CQ",search:"টপিক খুঁজো… যেমন: লজিক গেট, HTML, loop",
     chapter:"অধ্যায়",open:"পড়া শুরু করো",done:"সম্পন্ন",markDone:"পড়া শেষ — সম্পন্ন হিসেবে রাখো",markedDone:"সম্পন্ন হিসেবে রাখা হয়েছে",
-    examples:"উদাহরণ",keyPoints:"মনে রাখো",practiceTopic:"এই টপিকের MCQ practice",cqPractice:"সৃজনশীল প্রশ্ন (CQ) অনুশীলন",
+    examples:"উদাহরণ",keyPoints:"মনে রাখো",practiceTopic:"এই টপিকের MCQ practice",cqPractice:"সৃজনশীল প্রশ্ন (CQ) প্র্যাকটিস",
     model:"মডেল উত্তর দেখো",importance:"গুরুত্ব",
     assessTitle:"MCQ Assessment",assessText:"Chapter-wise, topic-wise বা mixed — প্রতিবার নতুন প্রশ্ন। প্রতি MCQ-এর জন্য ১ মিনিট, কোনো negative marking নেই।",
     mode:"পরীক্ষার ধরন",modeChapter:"Chapter-wise",modeTopic:"Topic-wise",modeMixed:"Mixed (সব অধ্যায়)",
@@ -28,9 +28,9 @@ const T = {
     poolNote:"এই সিলেকশনে মোট প্রশ্ন আছে",question:"প্রশ্ন",of:"এর মধ্যে",next:"পরের প্রশ্ন",prev:"আগের প্রশ্ন",submit:"জমা দাও",
     result:"তোমার ফলাফল",correct:"সঠিক",wrong:"ভুল",unanswered:"উত্তর দাওনি",review:"প্রশ্নগুলো আবার দেখো",
     yourAnswer:"তোমার উত্তর",rightAnswer:"সঠিক উত্তর",retryWrong:"শুধু ভুলগুলো আবার practice করো",again:"আবার পরীক্ষা দাও",
-    progressTitle:"আমার অগ্রগতি",topicsDone:"সম্পন্ন টপিক",examsTaken:"দেওয়া পরীক্ষা",avgScore:"গড় স্কোর",wrongBank:"ভুল প্রশ্নের ব্যাংক",
-    noData:"এখনো কোনো তথ্য নেই। একটা টপিক পড়ে assessment দাও!",resetProgress:"অগ্রগতি মুছে ফেলো",
-    loginTitle:"Gmail দিয়ে Login",loginBody:"GitHub Pages-এ hosting করেও Gmail login সম্ভব — Firebase Authentication (free) ব্যবহার করে। Site owner-কে একবার Firebase project খুলে Google sign-in চালু করে config বসাতে হবে। ততদিন guest হিসেবে সব পড়া ও practice করা যাবে; অগ্রগতি এই device-এই save থাকবে।",
+    progressTitle:"আমার প্রোগ্রেস",topicsDone:"সম্পন্ন টপিক",examsTaken:"দেওয়া পরীক্ষা",avgScore:"গড় স্কোর",wrongBank:"ভুল প্রশ্নের ব্যাংক",
+    noData:"এখনো কোনো তথ্য নেই। একটা টপিক পড়ে assessment দাও!",resetProgress:"প্রোগ্রেস মুছে ফেলো",
+    loginTitle:"Gmail দিয়ে Login",loginBody:"GitHub Pages-এ hosting করেও Gmail login সম্ভব — Firebase Authentication (free) ব্যবহার করে। Site owner-কে একবার Firebase project খুলে Google sign-in চালু করে config বসাতে হবে। ততদিন guest হিসেবে সব পড়া ও practice করা যাবে; প্রোগ্রেস এই device-এই save থাকবে।",
     guest:"Guest হিসেবে চালিয়ে যাও",lastRead:"তুমি শেষ পড়ছিলে",continueQ:"আগের জায়গা থেকে শুরু করবে?",continueBtn:"হ্যাঁ, সেখান থেকেই শুরু করি",startFresh:"না, নতুন করে দেখি",lastTopic:"শেষ পড়া টপিক",timeUp:"সময় শেষ!",backHome:"হোমে ফিরো",allChapters:"সব অধ্যায়"},
   en:{home:"Home",assessment:"MCQ Assessment",progress:"My Progress",login:"Gmail Login",
     "brand-sub":"Easy HSC ICT","footer-note":"NCTB Class XI–XII ICT · HSC 2028 · Easy Bangla & English, step by step.",
@@ -109,7 +109,7 @@ function playerStats(){
 }
 function funCardHTML(){
   const s = playerStats(); const bn = lang==="bn";
-  return `<section class="fun-card" aria-label="${bn?"তোমার অগ্রগতি ও চ্যালেঞ্জ":"Your progress and challenges"}">
+  return `<section class="fun-card" aria-label="${bn?"তোমার প্রোগ্রেস ও চ্যালেঞ্জ":"Your progress and challenges"}">
     <div class="fun-stats">
       <div class="fun-stat"><span class="fun-ico">🔥</span><strong>${s.streak}</strong>
         <small>${bn?"দিনের streak":"day streak"}</small></div>
@@ -1020,7 +1020,7 @@ function viewProgress(){
     startExam(pool, Math.min(25, pool.length));
   });
   $("#reset-btn").addEventListener("click", ()=>{
-    if(!confirm(lang==="bn"?"সব অগ্রগতি মুছে যাবে। নিশ্চিত?":"All progress will be erased. Are you sure?")) return;
+    if(!confirm(lang==="bn"?"সব প্রোগ্রেস মুছে যাবে। নিশ্চিত?":"All progress will be erased. Are you sure?")) return;
     ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k));
     localStorage.setItem("iq_reset", JSON.stringify(Date.now())); // auth.js: clear remote instead of union-merging it back
     if(window.ictSyncProgress) window.ictSyncProgress();
@@ -1053,7 +1053,7 @@ function loadWithRetry(src, check, onLoaded){
 }
 function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve(true);
-  return loadWithRetry(`data/chapter${n}.js?v=20261227ab`,
+  return loadWithRetry(`data/chapter${n}.js?v=20261227ac`,
     () => !!(window.ICT_CHAPTERS||{})[n],
     () => { loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
@@ -1063,7 +1063,7 @@ const loadedScripts=new Set();
 const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve(true);
-  return loadWithRetry(src+"?v=20261227ab",
+  return loadWithRetry(src+"?v=20261227ac",
     () => !!window[scriptGlobals[src]],
     () => loadedScripts.add(src));
 }
@@ -1097,7 +1097,7 @@ function setRouteTitle(parts){
     if(tp) title=`${L(tp,"title")} — ICT Queen`; }
   else if(parts[0]==="assessment") title=(bn?"MCQ Assessment":"MCQ Assessment")+" — ICT Queen";
   else if(parts[0]==="progress") title=t("progressTitle")+" — ICT Queen";
-  else if(parts[0]==="feedback") title=(bn?"মতামত":"Feedback")+" — ICT Queen";
+  else if(parts[0]==="feedback") title=(bn?"ফিডব্যাক":"Feedback")+" — ICT Queen";
   else if(parts[0]==="about") title=(bn?"ICT Queen সম্পর্কে":"About ICT Queen")+" — ICT Queen";
   document.title=title;
 }
@@ -1139,12 +1139,12 @@ applyTheme(); applyI18n(); route();
 function viewFeedback(){
   const bn=lang==="bn";
   $("#app").innerHTML=`
-  <h1>💬 ${bn?"তোমার মতামত দাও":"Send your feedback"}</h1>
-  <p class="muted">${bn?"কোন topic কঠিন লাগছে? কোথায় ভুল আছে? কী থাকলে আরও ভালো হতো? লিখে পাঠাও — প্রতিটা মতামত পড়া হয়।":"Which topic feels hard? Found a mistake? What would make it better? Write to us — every message is read."}</p>
+  <h1>💬 ${bn?"তোমার ফিডব্যাক দাও":"Send your feedback"}</h1>
+  <p class="muted">${bn?"কোন topic কঠিন লাগছে? কোথায় ভুল আছে? কী থাকলে আরও ভালো হতো? লিখে পাঠাও — প্রতিটা ফিডব্যাক পড়া হয়।":"Which topic feels hard? Found a mistake? What would make it better? Write to us — every message is read."}</p>
   <div class="card" style="max-width:640px">
     <p><label>${bn?"নাম (না দিলেও চলবে)":"Name (optional)"}<br>
     <input id="fb-name" type="text" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></label></p>
-    <p><label>${bn?"তোমার মতামত / পরামর্শ":"Your feedback / suggestion"}<br>
+    <p><label>${bn?"তোমার ফিডব্যাক / পরামর্শ":"Your feedback / suggestion"}<br>
     <textarea id="fb-msg" rows="6" style="width:100%;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text);font-family:inherit"></textarea></label></p>
     <button class="btn gold" id="fb-send">${bn?"পাঠিয়ে দাও":"Send"}</button>
     <div class="lab-result" id="fb-status"></div>
@@ -1158,7 +1158,7 @@ function viewFeedback(){
       if(!window.ictSendFeedback) throw new Error("not-ready");
       await window.ictSendFeedback(name,msg);
       $("#fb-msg").value="";
-      st.textContent=bn?"✅ ধন্যবাদ! তোমার মতামত পৌঁছেছে।":"✅ Thank you! Your feedback was received.";
+      st.textContent=bn?"✅ ধন্যবাদ! তোমার ফিডব্যাক পৌঁছেছে।":"✅ Thank you! Your feedback was received.";
     }catch(e){
       st.textContent=bn?"দুঃখিত, এখন পাঠানো গেল না। একটু পরে আবার চেষ্টা করো।":"Sorry, could not send right now. Please try again later.";
     }
@@ -1202,5 +1202,5 @@ function viewAbout(){
   <div class="card"><p>${bn?"HSC 2028 ব্যাচের জন্য সহজ বাংলায় ICT শেখার ফ্রি ওয়েবসাইট। প্রতিটা টপিকে বিস্তারিত lecture, diagram, হাতে-কলমে simulation, interactive lab, MCQ ও CQ।":"A free ICT learning site in easy Bangla for HSC 2028."}</p>
   <p>${bn?"শেষ update: ২৭ ডিসেম্বর ২০২৬। Board প্রশ্নে board ও সাল দেওয়া আছে; বাকিগুলো তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)।":"Last updated: 27 December 2026."}</p>
   <h2>${bn?"Privacy":"Privacy"}</h2>
-  <p>${bn?"Gmail login করলে তোমার progress (কোন টপিক শেষ, exam-এর ফল) তোমার account-এ save হয়। Guest mode-এ সব তথ্য তোমার browser-এই থাকে। Visitor সংখ্যা বোঝার জন্য Google Analytics ব্যবহার হয়। মতামত পাঠালে সেটা আমাদের কাছে পৌঁছায়। তোমার তথ্য বিক্রি করা হয় না।":"Login saves your progress to your account. Guest data stays in your browser. Google Analytics counts visitors. We never sell your data."}</p></div>`;
+  <p>${bn?"Gmail login করলে তোমার progress (কোন টপিক শেষ, exam-এর ফল) তোমার account-এ save হয়। Guest mode-এ সব তথ্য তোমার browser-এই থাকে। Visitor সংখ্যা বোঝার জন্য Google Analytics ব্যবহার হয়। ফিডব্যাক পাঠালে সেটা আমাদের কাছে পৌঁছায়। তোমার তথ্য বিক্রি করা হয় না।":"Login saves your progress to your account. Guest data stays in your browser. Google Analytics counts visitors. We never sell your data."}</p></div>`;
 }
