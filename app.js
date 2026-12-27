@@ -228,7 +228,7 @@ function labHTML(tp){
     body += `<div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
       <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div><div class="lab-steps" id="gate-out"></div>`;
   } else if(cfg.kind==="converter"){
-    body += `<div class="row"><input type="number" id="lab-num" value="13" min="0" max="100000">
+    body += `<div class="row"><input type="number" id="lab-num" value="13.2" min="0" max="100000" step="any">
       <select id="lab-base"><option value="2">${bn?"বাইনারি (2)":"Binary (2)"}</option><option value="8">${bn?"অক্টাল (8)":"Octal (8)"}</option><option value="16">${bn?"হেক্সা (16)":"Hex (16)"}</option></select>
       <button class="btn gold" id="lab-play">▶ ${bn?"অ্যানিমেশন চালাও":"Play animation"}</button></div>
       <div class="lab-steps" id="lab-steps"></div><div class="lab-result" id="lab-result"></div>`;
@@ -324,16 +324,35 @@ function wireLab(tp){
   if(cfg.kind==="converter"){
     const btn=$("#lab-play"); if(!btn) return;
     btn.onclick=()=>{
-      let n=Math.max(0,parseInt($("#lab-num").value||"0",10));
+      const raw=parseFloat($("#lab-num").value||"0");
+      const n=Math.max(0,isNaN(raw)?0:raw);
       const base=Number($("#lab-base").value), digits="0123456789ABCDEF";
-      const steps=[]; let x=n;
+      const intPart=Math.floor(n); let frac=n-intPart;
+      const steps=[]; let x=intPart;
       if(x===0) steps.push({t:"0",r:"0"});
-      while(x>0){ const q=Math.floor(x/base), r=x%base; steps.push({t:`${x} ÷ ${base} = ${q}`,r:digits[r]}); x=q; }
+      while(x>0){ const q=Math.floor(x/base), r=x%base; steps.push({t:`${x} ÷ ${base} = ${q}`,r:digits[r],lab:bn?"ভাগশেষ":"remainder"}); x=q; }
+      const intAns=intPart.toString(base).toUpperCase();
+      let fracAns="";
+      if(frac>0){
+        steps.push({head:bn?"ভগ্নাংশের অংশ — বেস দিয়ে গুণ করে পূর্ণ অংশ নাও":"Fraction part — multiply by the base, take the whole part"});
+        let f=frac, guard=0;
+        while(f>0.0000001 && guard<8){
+          const prod=f*base, whole=Math.floor(prod+1e-9);
+          steps.push({t:`${Math.round(f*10000)/10000} × ${base} = ${Math.round(prod*10000)/10000}`,r:digits[whole],lab:bn?"পূর্ণ অংশ":"whole part"});
+          fracAns+=digits[whole]; f=prod-whole; guard++;
+        }
+        if(f>0.0000001) fracAns+="…";
+      }
+      const ans=fracAns?intAns+"."+fracAns:intAns;
       const box=$("#lab-steps");
-      box.innerHTML=steps.map(s=>`<div class="lab-step">${esc(s.t)} <span class="rem">${bn?"ভাগশেষ":"remainder"} ${esc(s.r)}</span></div>`).join("");
-      const ans=n.toString(base).toUpperCase(); $("#lab-result").textContent="";
+      box.innerHTML=steps.map(s=>s.head?`<div class="lab-step lab-head">${esc(s.head)}</div>`:`<div class="lab-step">${esc(s.t)} <span class="rem">${esc(s.lab)} ${esc(s.r)}</span></div>`).join("");
+      $("#lab-result").textContent="";
       steps.forEach((s,i)=>setTimeout(()=>{ box.children[i].classList.add("on");
-        if(i===steps.length-1) setTimeout(()=>{ $("#lab-result").textContent=bn?`উল্টো করে পড়ো → (${n})₁₀ = (${ans})`:`Read remainders upward → (${n})10 = (${ans})${base}`; },500);
+        if(i===steps.length-1) setTimeout(()=>{
+          $("#lab-result").textContent=bn
+            ?`পূর্ণ অংশ উল্টো করে, ভগ্নাংশ সোজা করে পড়ো → (${n})₁₀ = (${ans})${base}`
+            :`Integer part upward, fraction downward → (${n})10 = (${ans})${base}`;
+        },500);
       }, i*750));
     };
     btn.onclick();

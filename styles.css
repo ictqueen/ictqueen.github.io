@@ -190,3 +190,5 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .table-wrap th{background:var(--surface2)}
 .tip-box{background:var(--surface2);border-left:5px solid var(--gold);border-radius:10px;padding:12px 16px;margin:14px 0;line-height:1.8}
 .def-label{font-weight:700;color:var(--accent);margin-bottom:0}
+
+.lab-head{font-weight:700;background:var(--surface2)}
