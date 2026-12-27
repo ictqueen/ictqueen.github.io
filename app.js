@@ -262,6 +262,36 @@ function labHTML(tp){
     <div class="row">${[2,1].map(w=>`<button class="toggle-bit dec-bit" data-w="${w}">0</button>`).join("")}<span class="muted">Q1 Q0</span></div>
     <div class="enc-grid" id="dec-grid">${[0,1,2,3].map(i=>`<span class="dec-line" data-i="${i}">A${i}</span>`).join("")}</div>
     <div class="lab-result" id="dec-out"></div>`;
+  } else if(cfg.kind==="flipflop"){
+    body+=`<div class="row"><button class="toggle-bit" id="ff-s">0</button><strong>S</strong>
+    <button class="toggle-bit" id="ff-r">0</button><strong>R</strong>
+    <span class="dec-line" id="ff-q" style="padding:12px 20px">Q=0</span></div>
+    <div class="table-wrap"><table id="ff-table"><tr><th>S</th><th>R</th><th>Q</th><th>${bn?"অবস্থা":"State"}</th></tr>
+    <tr data-r="00"><td>0</td><td>0</td><td>${bn?"আগেরটা":"hold"}</td><td>Hold</td></tr>
+    <tr data-r="10"><td>1</td><td>0</td><td>1</td><td>Set</td></tr>
+    <tr data-r="01"><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
+    <tr data-r="11"><td>1</td><td>1</td><td>?</td><td>${bn?"নিষিদ্ধ":"Invalid"}</td></tr></table></div>
+    <div class="lab-result" id="ff-msg"></div>
+    <p><button class="btn gold" id="cnt-btn">▶ Counter (0–15)</button> <strong id="cnt-val" style="font-family:Consolas,monospace;font-size:1.3em">0000 = 0</strong></p>`;
+  } else if(cfg.kind==="truthtable"){
+    body+=`<div class="row">${cfg.expressions.map((e,i)=>`<button class="btn secondary tt-expr" data-i="${i}">Y=${esc(e)}</button>`).join("")}</div>
+    <div class="table-wrap"><table id="tt-table"><tr><th>A</th><th>B</th><th>C</th><th>Y</th></tr>
+    ${Array.from({length:8},(_,i)=>`<tr data-r="${i}"><td>${(i>>2)&1}</td><td>${(i>>1)&1}</td><td>${i&1}</td><td class="tt-y">?</td></tr>`).join("")}</table></div>
+    <div class="lab-result" id="tt-out"></div>`;
+  } else if(cfg.kind==="grouping"){
+    body+=`<div class="row"><input id="grp-in" value="110101101" style="font-family:Consolas,monospace;padding:10px">
+    <button class="btn secondary" id="grp-oct">${bn?"অক্টাল (3 bit)":"Octal (3-bit)"}</button>
+    <button class="btn secondary" id="grp-hex">${bn?"হেক্সা (4 bit)":"Hex (4-bit)"}</button></div>
+    <div class="lab-result" id="grp-out" style="font-family:Consolas,monospace"></div>`;
+  } else if(cfg.kind==="codelab"){
+    body+=`<div class="row"><input id="code-in" value="A" maxlength="2" style="padding:10px;width:80px;text-align:center;font-size:1.2em"></div>
+    <div class="lab-result" id="code-out" style="font-family:Consolas,monospace;line-height:2"></div>`;
+  } else if(cfg.kind==="nandbuild"){
+    body+=`<div class="row">${["NOT","AND","OR"].map(m=>`<button class="btn secondary nand-mode" data-m="${m}">${m}</button>`).join("")}
+    <button class="toggle-bit" id="nand-a">0</button><strong>A</strong>
+    <button class="toggle-bit" id="nand-b">1</button><strong>B</strong>
+    <span class="dec-line" id="nand-y" style="padding:12px 20px">Y=0</span></div>
+    <div class="lab-result" id="nand-out"></div>`;
   } else if(cfg.kind==="match"){
     const rights=cfg.pairs.map((p,i)=>({i,t:bn?p[2]:p[3]})).sort(()=>Math.random()-0.5);
     body += `<div class="match-grid"><div>${cfg.pairs.map((p,i)=>`<button class="btn secondary match-l" data-i="${i}">${esc(bn?p[0]:p[1])}</button>`).join("")}</div>
@@ -324,6 +354,68 @@ function wireLab(tp){
     };
     document.querySelectorAll(".dec-bit").forEach(b=>b.onclick=()=>{b.textContent=b.textContent==="1"?"0":"1";decDraw();});
     decDraw();
+  }
+  if(cfg.kind==="flipflop"){
+    let q=0,cnt=0;
+    const draw=()=>{
+      const s=$("#ff-s").textContent,r=$("#ff-r").textContent;
+      if(s==="1"&&r==="0")q=1; else if(s==="0"&&r==="1")q=0;
+      $("#ff-q").textContent="Q="+q; $("#ff-q").classList.toggle("on",q===1);
+      document.querySelectorAll("#ff-table tr[data-r]").forEach(row=>row.classList.toggle("row-on",row.dataset.r===s+r));
+      $("#ff-msg").textContent=(s==="1"&&r==="1")?(bn?"⚠️ S=R=1 নিষিদ্ধ অবস্থা!":"⚠️ S=R=1 is invalid!"):(bn?`Q এখন ${q}`:`Q is now ${q}`);
+    };
+    ["#ff-s","#ff-r"].forEach(id=>$(id).onclick=e=>{e.target.textContent=e.target.textContent==="1"?"0":"1";draw();});
+    draw();
+    $("#cnt-btn").onclick=()=>{cnt=(cnt+1)%16;$("#cnt-val").textContent=cnt.toString(2).padStart(4,"0")+" = "+cnt;};
+  }
+  if(cfg.kind==="truthtable"){
+    const fns=[(A,B,C)=>(A&B)|((A^1)&C),(A,B)=>A^B,(A,B)=>((A^1)&B)|(A&(B^1))];
+    const draw=i=>{
+      const min=[];
+      document.querySelectorAll("#tt-table tr[data-r]").forEach(row=>{
+        const n=Number(row.dataset.r),A=(n>>2)&1,B=(n>>1)&1,C=n&1,y=fns[i](A,B,C);
+        row.querySelector(".tt-y").textContent=y; row.classList.toggle("row-on",y===1);
+        if(y)min.push((A?"A":"Ā")+(B?"B":"B̄")+(i===0?(C?"C":"C̄"):""));
+      });
+      $("#tt-out").innerHTML=(bn?"Y=1 সারি থেকে SOP: ":"SOP from Y=1 rows: ")+"<strong>"+min.join(" + ")+"</strong>";
+    };
+    document.querySelectorAll(".tt-expr").forEach(b=>b.onclick=()=>draw(Number(b.dataset.i)));
+    draw(0);
+  }
+  if(cfg.kind==="grouping"){
+    const draw=size=>{
+      const raw=$("#grp-in").value.replace(/[^01]/g,"")||"0";
+      const pad=raw.padStart(Math.ceil(raw.length/size)*size,"0");
+      const chunks=pad.match(new RegExp(".{"+size+"}","g"));
+      const digits="0123456789ABCDEF";
+      $("#grp-out").innerHTML=chunks.map(c=>`<span class="dec-line on">${c}</span>`).join(" ")+
+        "<br>"+chunks.map(c=>digits[parseInt(c,2)]).join(" ")+" → <strong>"+chunks.map(c=>digits[parseInt(c,2)]).join("")+"</strong>";
+    };
+    $("#grp-oct").onclick=()=>draw(3); $("#grp-hex").onclick=()=>draw(4); draw(3);
+  }
+  if(cfg.kind==="codelab"){
+    const draw=()=>{
+      const ch=($("#code-in").value||"A")[0], cp=ch.codePointAt(0);
+      const bcd=/[0-9]/.test(ch)?Number(ch).toString(2).padStart(4,"0"):(bn?"শুধু অঙ্কের জন্য":"digits only");
+      $("#code-out").innerHTML=`${ch} → ASCII ${cp} = ${cp.toString(2).padStart(7,"0")} (7 bit)<br>Unicode U+${cp.toString(16).toUpperCase().padStart(4,"0")} = ${cp.toString(2).padStart(16,"0")} (16 bit)<br>BCD: ${bcd}`;
+    };
+    $("#code-in").oninput=draw; draw();
+  }
+  if(cfg.kind==="nandbuild"){
+    let mode="NOT";
+    const nand=(x,y)=>(x&y)^1;
+    const draw=()=>{
+      const A=Number($("#nand-a").textContent),B=Number($("#nand-b").textContent);
+      let y,how;
+      if(mode==="NOT"){y=nand(A,A);how=`Y=NAND(A,A)=NAND(${A},${A})=${y} (${bn?"1টা NAND":"1 NAND"})`;}
+      else if(mode==="AND"){y=nand(nand(A,B),nand(A,B));how=`Y=NOT(NAND(A,B))=${y} (${bn?"2টা NAND":"2 NANDs"})`;}
+      else{y=nand(nand(A,A),nand(B,B));how=`Y=NAND(Ā,B̄)=${y} (${bn?"3টা NAND, De Morgan":"3 NANDs, De Morgan"})`;}
+      $("#nand-y").textContent="Y="+y; $("#nand-y").classList.toggle("on",y===1);
+      $("#nand-out").textContent=how;
+    };
+    document.querySelectorAll(".nand-mode").forEach(b=>b.onclick=()=>{mode=b.dataset.m;draw();});
+    ["#nand-a","#nand-b"].forEach(id=>$(id).onclick=e=>{e.target.textContent=e.target.textContent==="1"?"0":"1";draw();});
+    draw();
   }
   if(cfg.kind==="match"){
     let sel=null, done=0;
@@ -839,7 +931,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227o`;
+    s.src=`data/chapter${n}.js?v=20261227p`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -852,7 +944,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227o";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227p";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
