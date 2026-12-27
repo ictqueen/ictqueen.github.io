@@ -227,6 +227,19 @@ function labHTML(tp){
   } else if(cfg.kind==="gates"){
     body += `<div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
       <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div><div class="lab-steps" id="gate-out"></div>`;
+  } else if(cfg.kind==="match"){
+    const rights=cfg.pairs.map((p,i)=>({i,t:bn?p[2]:p[3]})).sort(()=>Math.random()-0.5);
+    body += `<div class="match-grid"><div>${cfg.pairs.map((p,i)=>`<button class="btn secondary match-l" data-i="${i}">${esc(bn?p[0]:p[1])}</button>`).join("")}</div>
+      <div>${rights.map(r=>`<button class="btn secondary match-r" data-i="${r.i}">${esc(r.t)}</button>`).join("")}</div></div>
+      <div class="lab-result" id="match-msg"></div>`;
+  } else if(cfg.kind==="classify"){
+    body += cfg.items.map((it,i)=>`<div class="lab-q"><p><strong>${i+1}.</strong> ${esc(bn?it.t_bn:it.t_en)}</p>
+      <div class="row">${cfg.cats.map((c,j)=>`<button class="btn secondary cls-btn" data-q="${i}" data-c="${j}">${esc(bn?c[0]:c[1])}</button>`).join("")}</div>
+      <div class="lab-result" id="cls-msg-${i}"></div></div>`).join("")+`<div class="lab-result" id="cls-score"></div>`;
+  } else if(cfg.kind==="order"){
+    const shuffled=cfg.items.map((it,i)=>({i,t:bn?it.t_bn:it.t_en})).sort(()=>Math.random()-0.5);
+    body += `<div class="row">${shuffled.map(s=>`<button class="btn secondary ord-btn" data-i="${s.i}">${esc(s.t)}</button>`).join("")}</div>
+      <div class="lab-steps" id="ord-list"></div><div class="lab-result" id="ord-msg"></div>`;
   } else if(cfg.kind==="converter"){
     body += `<div class="row"><input type="number" id="lab-num" value="13.2" min="0" max="100000" step="any">
       <select id="lab-base"><option value="2">${bn?"বাইনারি (2)":"Binary (2)"}</option><option value="8">${bn?"অক্টাল (8)":"Octal (8)"}</option><option value="16">${bn?"হেক্সা (16)":"Hex (16)"}</option></select>
@@ -249,6 +262,49 @@ function wireLab(tp){
       const it=cfg.items[Number(btn.dataset.q)], ok=Number(btn.dataset.o)===it.answer;
       btn.style.background=ok?"var(--ok)":"var(--danger)"; btn.style.color="#fff";
       $("#lab-why-"+btn.dataset.q).textContent=(ok?"✅ ":"❌ ")+(bn?it.why_bn:it.why_en);
+    });
+  }
+  if(cfg.kind==="match"){
+    let sel=null, done=0;
+    document.querySelectorAll(".match-l").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(".match-l").forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel"); sel=Number(b.dataset.i);
+    });
+    document.querySelectorAll(".match-r").forEach(b=>b.onclick=()=>{
+      if(sel===null){ $("#match-msg").textContent=bn?"আগে বাম দিক থেকে একটা বেছে নাও":"Pick one from the left first"; return; }
+      if(Number(b.dataset.i)===sel){
+        b.disabled=true; b.classList.add("matched");
+        const l=document.querySelector(`.match-l[data-i="${sel}"]`); l.disabled=true; l.classList.add("matched");
+        done++; sel=null;
+        $("#match-msg").textContent=done===cfg.pairs.length?(bn?"🎉 সব মিলে গেছে! দারুণ!":"🎉 All matched! Great!"):(bn?`ঠিক! ${done}/${cfg.pairs.length} মিলেছে`:`Correct! ${done}/${cfg.pairs.length}`);
+      } else {
+        b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"),600);
+        $("#match-msg").textContent=bn?"হলো না, আবার চেষ্টা করো":"Not that one, try again";
+      }
+    });
+  }
+  if(cfg.kind==="classify"){
+    let score=0; const answered=new Set();
+    document.querySelectorAll(".cls-btn").forEach(b=>b.onclick=()=>{
+      const q=Number(b.dataset.q), ok=Number(b.dataset.c)===cfg.items[q].cat;
+      b.style.background=ok?"var(--ok)":"var(--danger)"; b.style.color="#fff";
+      $("#cls-msg-"+q).textContent=ok?(bn?"✅ ঠিক!":"✅ Correct!"):(bn?"❌ ভুল, আবার ভাবো":"❌ Wrong, think again");
+      if(ok&&!answered.has(q)){answered.add(q);score++;}
+      $("#cls-score").textContent=bn?`স্কোর: ${score}/${cfg.items.length}`:`Score: ${score}/${cfg.items.length}`;
+    });
+  }
+  if(cfg.kind==="order"){
+    let next=0;
+    document.querySelectorAll(".ord-btn").forEach(b=>b.onclick=()=>{
+      if(Number(b.dataset.i)===next){
+        b.disabled=true; b.classList.add("matched");
+        $("#ord-list").innerHTML+=`<div class="lab-step on"><strong>${next+1}.</strong> ${esc(b.textContent)}</div>`;
+        next++;
+        $("#ord-msg").textContent=next===cfg.items.length?(bn?"🎉 পুরো ক্রম ঠিক!":"🎉 Perfect order!"):(bn?"ঠিক! পরেরটা বেছে নাও":"Correct! Pick the next");
+      } else {
+        b.classList.add("wrong"); setTimeout(()=>b.classList.remove("wrong"),600);
+        $("#ord-msg").textContent=bn?"এটা এখন না — আগে কোনটা হবে ভাবো":"Not yet — think what comes first";
+      }
     });
   }
   if(cfg.kind==="calc"){

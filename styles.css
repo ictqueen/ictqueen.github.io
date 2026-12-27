@@ -192,3 +192,9 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .def-label{font-weight:700;color:var(--accent);margin-bottom:0}
 
 .lab-head{font-weight:700;background:var(--surface2)}
+
+.match-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.match-grid>div{display:flex;flex-direction:column;gap:10px}
+.match-l.sel{outline:3px solid var(--gold)}
+.matched{background:var(--ok)!important;color:#fff!important;border-color:var(--ok)!important}
+.wrong{background:var(--danger)!important;color:#fff!important}
