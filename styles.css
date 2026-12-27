@@ -209,3 +209,5 @@ code{background:var(--surface2);padding:1px 7px;border-radius:7px;font-family:ui
 .sim-bar-wrap{background:var(--surface2);border-radius:10px;height:26px;margin:14px 0;overflow:hidden}
 .sim-bar{background:linear-gradient(90deg,var(--accent),var(--gold));height:100%;transition:width .3s}
 input[type=range]{accent-color:var(--accent);height:32px}
+
+.diagram{background:var(--surface2);border-radius:14px;padding:16px;margin:18px 0}.diagram figcaption{margin-top:8px;line-height:1.8}
