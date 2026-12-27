@@ -340,6 +340,39 @@ function wireLab(tp){
   }
 }
 
+function mdLite(text){
+  const lines=String(text||"").split("\n");
+  let html="", inTable=false, tableRows=[];
+  const inline=s=>esc(s).replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>");
+  const flushTable=()=>{
+    if(!tableRows.length) return;
+    const rows=tableRows.filter(r=>!/^\|[\s:|-]+\|$/.test(r.trim()));
+    html+="<div class=\"table-wrap\"><table>"+rows.map((r,i)=>{
+      const cells=r.trim().replace(/^\||\|$/g,"").split("|").map(c=>c.trim());
+      const tag=i===0?"th":"td";
+      return "<tr>"+cells.map(c=>`<${tag}>${inline(c)}</${tag}>`).join("")+"</tr>";
+    }).join("")+"</table></div>";
+    tableRows=[];
+  };
+  for(const line of lines){
+    if(line.trim().startsWith("|")){ tableRows.push(line); continue; }
+    flushTable();
+    if(!line.trim()) continue;
+    if(/^(মনে রাখো|পরীক্ষার টিপ|Remember|Exam tip)[:：]/.test(line.trim()))
+      html+=`<div class="tip-box">${inline(line.trim())}</div>`;
+    else if(/^(সংজ্ঞা|Definition)[:：]?$/.test(line.trim()))
+      html+=`<p class="def-label">${inline(line.trim())}</p>`;
+    else html+=`<p>${inline(line.trim())}</p>`;
+  }
+  flushTable();
+  return html;
+}
+function sectionsHTML(tp){
+  const secs = lang==="bn" ? tp.sections_bn : tp.sections_en;
+  if(!secs || !secs.length) return "";
+  return secs.map(s=>`<section class="lesson-sec"><h2>${esc(s.h)}</h2>${mdLite(s.body)}</section>`).join("");
+}
+
 function viewTopic(id){
   const tp = topicById(id);
   if(!tp) return viewHome();
@@ -355,7 +388,7 @@ function viewTopic(id){
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
     ${visualHTML(tp)}
-    <div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>
+    ${tp.sections_bn ? sectionsHTML(tp) : `<div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>`}
     ${labHTML(tp)}
     <h2>${t("examples")}</h2>
     ${(tp.examples||[]).map(ex=>`<div class="example">${nl(lang==="bn"?ex.bn:ex.en)}</div>`).join("")}
