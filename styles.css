@@ -224,3 +224,7 @@ input[type=range]{accent-color:var(--accent);height:32px}
 .diagram{cursor:zoom-in;overflow-x:auto}
 .diagram.zoom svg{width:160%!important;max-width:none}
 @media(max-width:640px){header{padding:6px 10px}.brand-sub{display:none}.diagram svg{min-width:520px}}
+
+.enc-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0}
+.dec-line{text-align:center;padding:10px;border:2px solid var(--border);border-radius:9px;color:var(--muted)}
+.dec-line.on{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}

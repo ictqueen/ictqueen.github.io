@@ -241,6 +241,14 @@ function labHTML(tp){
   } else if(cfg.kind==="gates"){
     body += `<div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
       <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div><div class="lab-steps" id="gate-out"></div>`;
+  } else if(cfg.kind==="encdec"){
+    body += `<p><strong>${bn?"Encoder:":"Encoder:"}</strong> ${bn?"16টা ইনপুট লাইনের একটাতে click করো":"Click one of 16 input lines"}</p>
+    <div class="enc-grid">${Array.from({length:16},(_,i)=>`<button class="btn secondary enc-in" data-i="${i}">${i}</button>`).join("")}</div>
+    <div class="lab-result" id="enc-out"></div>
+    <p style="margin-top:18px"><strong>${bn?"Decoder:":"Decoder:"}</strong> ${bn?"4টা bit বদলাও, দেখো কোন লাইনটা 1 হয়":"Toggle 4 bits, see which line turns 1"}</p>
+    <div class="row">${[8,4,2,1].map(w=>`<button class="toggle-bit dec-bit" data-w="${w}">0</button>`).join("")}<span class="muted">8 4 2 1</span></div>
+    <div class="enc-grid" id="dec-grid">${Array.from({length:16},(_,i)=>`<span class="dec-line" data-i="${i}">${i}</span>`).join("")}</div>
+    <div class="lab-result" id="dec-out"></div>`;
   } else if(cfg.kind==="match"){
     const rights=cfg.pairs.map((p,i)=>({i,t:bn?p[2]:p[3]})).sort(()=>Math.random()-0.5);
     body += `<div class="match-grid"><div>${cfg.pairs.map((p,i)=>`<button class="btn secondary match-l" data-i="${i}">${esc(bn?p[0]:p[1])}</button>`).join("")}</div>
@@ -277,6 +285,25 @@ function wireLab(tp){
       btn.style.background=ok?"var(--ok)":"var(--danger)"; btn.style.color="#fff";
       $("#lab-why-"+btn.dataset.q).textContent=(ok?"✅ ":"❌ ")+(bn?it.why_bn:it.why_en);
     });
+  }
+  if(cfg.kind==="encdec"){
+    document.querySelectorAll(".enc-in").forEach(b=>b.onclick=()=>{
+      document.querySelectorAll(".enc-in").forEach(x=>x.classList.remove("matched"));
+      b.classList.add("matched");
+      const i=Number(b.dataset.i), code=i.toString(2).padStart(4,"0");
+      $("#enc-out").innerHTML=bn?`ইনপুট লাইন <strong>${i}</strong> = 1 → আউটপুট কোড <strong>${code}</strong> (কারণ ${i} = ${code.split("").map((bit,j)=>bit==="1"?[8,4,2,1][j]:0).filter(Boolean).join("+")||0})`
+        :`Input line <strong>${i}</strong> = 1 → output code <strong>${code}</strong>`;
+    });
+    const decDraw=()=>{
+      let v=0; document.querySelectorAll(".dec-bit").forEach(b=>{if(b.textContent==="1")v+=Number(b.dataset.w);});
+      document.querySelectorAll(".dec-line").forEach(el=>el.classList.toggle("on",Number(el.dataset.i)===v));
+      const code=v.toString(2).padStart(4,"0");
+      $("#dec-out").innerHTML=bn?`ইনপুট কোড <strong>${code}</strong> = ${v} → শুধু <strong>${v} নম্বর</strong> লাইনটা 1, বাকি 15টা 0`
+        :`Input code <strong>${code}</strong> = ${v} → only line <strong>${v}</strong> is 1`;
+    };
+    document.querySelectorAll(".dec-bit").forEach(b=>b.onclick=()=>{b.textContent=b.textContent==="1"?"0":"1";decDraw();});
+    decDraw();
+    const first=document.querySelector('.enc-in[data-i="13"]'); if(first) first.click();
   }
   if(cfg.kind==="match"){
     let sel=null, done=0;
@@ -792,7 +819,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227m`;
+    s.src=`data/chapter${n}.js?v=20261227n`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -805,7 +832,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227m";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227n";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
