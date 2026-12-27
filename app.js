@@ -486,9 +486,11 @@ function wireLab(tp){
   if(cfg.kind==="sqlq"){
     const data=[["Rahim","Dhaka",85],["Karim","Khulna",72],["Sadia","Dhaka",92],["Nusrat","Rajshahi",64],["Arif","Dhaka",78]];
     const draw=i=>{ const q=cfg.queries[i];
-      $("#sql-table").innerHTML=`<table><tr><th>name</th><th>city</th><th>marks</th></tr>${
-        data.map(r=>`<tr class="${q.rows.some(x=>x[0]===r[0])?"hl":""}"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")}</table>`;
-      $("#sql-note").textContent=bn?q.note_bn:q.note_en; };
+      const heads=q.cols||["name","city","marks"];
+      $("#sql-table").innerHTML=q.rows.length?`<div class="table-wrap"><table><tr>${heads.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${
+        q.rows.map(r=>`<tr class="hl">${r.map(c=>`<td>${esc(String(c))}</td>`).join("")}</tr>`).join("")}</table></div>`
+        :`<p>${bn?"(কোনো সারি নেই / টেবিল নেই)":"(no rows)"}</p>`;
+      $("#sql-note").textContent=(q.sql?q.sql+" — ":"")+(bn?q.note_bn:q.note_en); };
     document.querySelectorAll("[data-sq]").forEach(b=>b.onclick=()=>draw(Number(b.dataset.sq)));
     draw(0);
   }
@@ -931,7 +933,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227q`;
+    s.src=`data/chapter${n}.js?v=20261227s`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -944,7 +946,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227q";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227s";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
