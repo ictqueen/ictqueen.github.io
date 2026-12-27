@@ -223,10 +223,27 @@ input[type=range]{accent-color:var(--accent);height:32px}
 .to-top{position:fixed;right:16px;bottom:16px;z-index:99;border-radius:50%;width:48px;height:48px}
 .diagram{cursor:zoom-in;overflow-x:auto}.diagram svg{width:100%;height:auto;display:block}
 .diagram.zoom svg{width:160%!important;max-width:none}
-@media(max-width:640px){header{padding:6px 10px}.brand-sub{display:none}.diagram svg{min-width:520px}}
+@media(max-width:640px){header{padding:6px 10px}#brand-sub{display:none}.diagram svg{min-width:520px}}
 
 .enc-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0}
 .dec-line{text-align:center;padding:10px;border:2px solid var(--border);border-radius:9px;color:var(--muted)}
 .dec-line.on{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}
 
 .row-on{background:var(--gold);font-weight:700}
+
+/* Fun: streak/XP card, board simulator, result confetti */
+.fun-card{background:var(--surface);border:2px solid var(--gold);border-radius:16px;padding:18px 20px;margin:18px 0;box-shadow:var(--shadow)}
+.fun-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;text-align:center}
+.fun-stat strong{display:block;font-size:1.7rem;line-height:1.2}
+.fun-stat small{color:var(--muted)}
+.fun-ico{font-size:1.6rem}
+.xp-bar{background:var(--surface2);border-radius:999px;height:10px;margin-top:8px;overflow:hidden}
+.xp-bar>div{background:linear-gradient(90deg,var(--accent),var(--gold));height:100%;transition:width .4s}
+.fun-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.fun-note{text-align:center;margin:10px 0 0}
+.board-sim{margin-bottom:16px;border:2px solid var(--gold)}
+.celebrate{font-size:1.25rem;font-weight:800}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:120}
+.confetti span{position:absolute;top:-48px;animation:confetti-fall 3s ease-in forwards}
+@keyframes confetti-fall{to{transform:translateY(110vh) rotate(340deg);opacity:.15}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}}

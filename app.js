@@ -92,6 +92,77 @@ function continueBanner(){
 }
 function wireContinue(){ const b=$("#dismiss-continue"); if(b) b.onclick=()=>{ const el=$(".continue-banner"); if(el) el.remove(); }; }
 
+/* ---------- Fun: streak / XP / daily challenge / board simulator ---------- */
+function playerStats(){
+  const done = doneSet().size;
+  const results = store.get("iq_results", []);
+  const list = Array.isArray(results) ? results : [];
+  const correctTotal = list.reduce((s,r)=>s+(Number(r&&r.correct)||0),0);
+  const xp = done*10 + correctTotal;
+  const dayKey = d => { const x=new Date(d); return isNaN(x) ? null :
+    x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0"); };
+  const days = new Set(list.map(r=>dayKey(r&&r.date)).filter(Boolean));
+  let streak = 0; const cur = new Date();
+  if(!days.has(dayKey(cur))) cur.setDate(cur.getDate()-1); // streak survives until end of today
+  while(days.has(dayKey(cur))){ streak++; cur.setDate(cur.getDate()-1); }
+  return { done, xp, streak, level: Math.floor(xp/100)+1, levelPct: xp%100, exams: list.length };
+}
+function funCardHTML(){
+  const s = playerStats(); const bn = lang==="bn";
+  return `<section class="fun-card" aria-label="${bn?"তোমার অগ্রগতি ও চ্যালেঞ্জ":"Your progress and challenges"}">
+    <div class="fun-stats">
+      <div class="fun-stat"><span class="fun-ico">🔥</span><strong>${s.streak}</strong>
+        <small>${bn?"দিনের streak":"day streak"}</small></div>
+      <div class="fun-stat"><span class="fun-ico">⭐</span><strong>${s.xp} XP</strong>
+        <small>${bn?"Level":"Level"} ${s.level}</small>
+        <div class="xp-bar" role="progressbar" aria-valuenow="${s.levelPct}" aria-valuemin="0" aria-valuemax="100"><div style="width:${s.levelPct}%"></div></div></div>
+      <div class="fun-stat"><span class="fun-ico">✅</span><strong>${s.done}</strong>
+        <small>${bn?"টপিক শেষ":"topics done"}</small></div>
+    </div>
+    <div class="fun-actions">
+      <button class="btn gold" id="daily-btn">🎯 ${bn?"আজকের ৫ প্রশ্নের চ্যালেঞ্জ":"Today's 5-question challenge"}</button>
+      <button class="btn" id="board-btn">🏆 ${bn?"বোর্ড সিমুলেটর: ২৫ MCQ · ২৫ মিনিট":"Board simulator: 25 MCQ · 25 min"}</button>
+    </div>
+    <p class="muted fun-note">${bn?"প্রতিদিন চ্যালেঞ্জ দিলে streak বাড়বে। টপিক শেষে +১০ XP, প্রতিটা সঠিক উত্তরে +১ XP।":"Play the daily challenge to grow your streak. +10 XP per topic done, +1 XP per correct answer."}</p>
+  </section>`;
+}
+async function loadAllChapters(){
+  const rs = await Promise.all([1,2,3,4,5,6].map(loadChapter));
+  return rs.every(Boolean) && mcqPool.length>0;
+}
+function seededDailyPool(){
+  const now = new Date();
+  const seedStr = now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate();
+  let h = 2166136261;
+  for(const c of seedStr){ h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); }
+  const rng = () => { h = Math.imul(h ^ (h>>>15), 2246822519); h ^= h>>>13;
+    h = Math.imul(h, 3266489917); h ^= h>>>16; return (h>>>0)/4294967296; };
+  const pool = mcqPool.slice();
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(rng()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  const picked=[], usedCh=new Set();
+  for(const q of pool){ if(picked.length>=5) break;
+    if(!usedCh.has(q.chapter)){ picked.push(q); usedCh.add(q.chapter); } }
+  for(const q of pool){ if(picked.length>=5) break; if(!picked.includes(q)) picked.push(q); }
+  return picked;
+}
+function wireFunButtons(){
+  const bn = lang==="bn";
+  const launch = async (btn, make) => {
+    if(!btn) return;
+    btn.addEventListener("click", async () => {
+      const label = btn.textContent; btn.disabled = true;
+      btn.textContent = bn ? "লোড হচ্ছে…" : "Loading…";
+      const ok = await loadAllChapters();
+      if(!ok){ btn.disabled=false; btn.textContent=label;
+        alert(bn?"প্রশ্ন লোড হয়নি — ইন্টারনেট দেখে আবার চেষ্টা করো।":"Questions did not load — check your connection and try again.");
+        return; }
+      make();
+    });
+  };
+  launch($("#daily-btn"), () => startExam(seededDailyPool(), 5));
+  launch($("#board-btn"), () => startExam(mcqPool, 25));
+}
+
 function viewHome(){
   const done = doneSet();
   $("#app").innerHTML = `
@@ -100,6 +171,7 @@ function viewHome(){
     <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
   ${continueBanner()}
+  ${funCardHTML()}
   <div class="topic-picker">
     <select id="pick-chapter" aria-label="${t("selectChapter")}">
       <option value="">${lang==="bn"?"অধ্যায় বেছে নাও":"Choose chapter"}</option>
@@ -122,7 +194,7 @@ function viewHome(){
         <a class="btn secondary" href="#/chapter/${ch.chapter}">${t("open")} →</a>
       </article>`;}).join("")}
   </div>`;
-  wireContinue();
+  wireContinue(); wireFunButtons();
   const pickCh=$("#pick-chapter"), pickTp=$("#pick-topic");
   pickCh.addEventListener("change", () => {
     const ch = chapters.find(c=>c.chapter===Number(pickCh.value));
@@ -139,7 +211,14 @@ function viewHome(){
   if(search) search.addEventListener("input",()=>{
     const q=search.value.trim().toLowerCase(); const box=$("#search-results");
     if(q.length<2){box.innerHTML="";return;}
-    const hits=allTopics.filter(tp=>(tp.title_bn+" "+tp.title_en).toLowerCase().includes(q)).slice(0,10);
+    const SYN={lup:"loop",lope:"loop",luk:"look",paiton:"python",pyton:"python",pithon:"python",listt:"list",tupol:"tuple",tupple:"tuple",dikshonari:"dictionary",dict:"dictionary",stringg:"string",str:"string",fankshan:"function",fun:"function",logicgate:"logic gate",lozik:"logic",get:"gate",bainari:"binary",binari:"binary",oktal:"octal",heksa:"hexadecimal",hexa:"hexadecimal",sankhya:"number",shongkhya:"number",jog:"addition",biyog:"subtraction",puripurok:"complement",poripurok:"complement",satellitee:"satellite",setelaite:"satellite",netwark:"network",topoloz:"topology",databes:"database",detabes:"database",sqlq:"sql",koyeri:"query",web:"website",html5:"html",css3:"css",formm:"form",tebil:"table",chobi:"image",robotik:"robotics",krittim:"artificial intelligence",buddhimotta:"intelligence",nirapotta:"security",hek:"hacking",virus:"malware",cloud:"cloud computing",iot:"internet of things",bigdata:"big data",satelait:"satellite",fiber:"fibre optical",optical:"fibre",bandwith:"bandwidth",bandwidthh:"bandwidth",modem:"modulation",enkodar:"encoder",dikodar:"decoder",edar:"adder",flipflop:"flip-flop",rejistar:"register",kauntar:"counter",bolean:"boolean",buliyan:"boolean",karno:"karnaugh",kmap:"karnaugh",sotyo:"truth table","sotyo-saroni":"truth table"};
+    const expand=w=>SYN[w]||w;
+    const words=q.split(/\s+/).filter(Boolean).map(expand);
+    // multi-word AND: every word (or its synonym expansion) must appear in title/chapter/id
+    const hits=allTopics.filter(tp=>{
+      const hay=(tp.title_bn+" "+tp.title_en+" "+(tp.chapterTitle_bn||"")+" "+(tp.chapterTitle_en||"")+" "+tp.id).toLowerCase();
+      return words.every(w=>w.split(/\s+/).every(part=>hay.includes(part)));
+    }).slice(0,10);
     box.innerHTML=hits.length?hits.map(tp=>topicRow(tp)).join(""):`<p class="muted">${lang==="bn"?"কিছু পাওয়া গেল না":"No match"}</p>`;
   });
 }
@@ -225,7 +304,7 @@ function labHTML(tp){
       <input type="range" id="calc-x" min="${cfg.min}" max="${cfg.max}" value="${cfg.value}" style="flex:1"></div>
       <div class="lab-result" id="calc-r"></div>`;
   } else if(cfg.kind==="html"){
-    body += `<textarea id="html-code">${esc(cfg.code)}</textarea><iframe id="html-preview" title="preview"></iframe>`;
+    body += `<textarea id="html-code">${esc(cfg.code)}</textarea><iframe id="html-preview" title="preview" sandbox="allow-scripts"></iframe>`;
   } else if(cfg.kind==="py"){
     body += `<div class="code-lines" id="code-lines">${cfg.lines.map(l=>`<div class="cl">${esc(l)}</div>`).join("")}</div>
       <div class="row"><button class="btn gold" id="code-play">▶ ${bn?"Code চালাও":"Run code"}</button></div>
@@ -704,7 +783,7 @@ function viewTopic(id){
     <div class="keypoints"><h3 style="margin-top:0">${t("keyPoints")}</h3>
       <ul>${(L(tp,"key_points")||[]).map(k=>`<li>${nl(k)}</li>`).join("")}</ul></div>
     <p style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn secondary" id="mark-done" ${done?"disabled":""}>${done?t("markedDone"):t("markDone")}</button>
+      <button class="btn secondary" id="mark-done">${done?(lang==="bn"?"✓ সম্পন্ন — বাতিল করতে আবার চাপো":"✓ Done — tap again to undo"):t("markDone")}</button>
       <a class="btn" href="#/assessment?mode=topic&topic=${tp.id}">${t("practiceTopic")} →</a>
     </p>
     <div class="vote-row">
@@ -738,7 +817,12 @@ function viewTopic(id){
     bar.style.width=p+"%";}; wireVotes(tp);
   const btn = $("#mark-done");
   if(btn) btn.addEventListener("click", () => {
-    const s = doneSet(); s.add(tp.id); store.set("iq_done", [...s]); viewTopic(id);
+    const y = window.scrollY; // preserve scroll + lab/sim state: update in place, no re-render
+    const s = doneSet();
+    if(s.has(tp.id)){ s.delete(tp.id); btn.textContent = t("markDone"); }
+    else { s.add(tp.id); btn.textContent = lang==="bn"?"✓ সম্পন্ন — বাতিল করতে আবার চাপো":"✓ Done — tap again to undo"; }
+    store.set("iq_done", [...s]);
+    window.scrollTo(0, y);
   });
 }
 
@@ -768,6 +852,11 @@ function viewAssessment(params){
   const tp0 = params.get("topic") || (allTopics[0] && allTopics[0].id);
   $("#app").innerHTML = `
   <h1>${t("assessTitle")}</h1><p class="muted">${t("assessText")}</p>
+  <div class="card board-sim">
+    <h2 style="margin-top:0">🏆 ${lang==="bn"?"বোর্ড সিমুলেটর":"Board simulator"}</h2>
+    <p class="muted">${lang==="bn"?"আসল বোর্ড পরীক্ষার মতো: সব অধ্যায় মিশিয়ে ২৫টা MCQ, ২৫ মিনিট।":"Like the real board exam: 25 MCQs mixed from all chapters, 25 minutes."}</p>
+    <button class="btn gold" id="board-btn">${lang==="bn"?"বোর্ড সিমুলেটর শুরু করো":"Start board simulator"} →</button>
+  </div>
   <div class="card">
     <div class="form-row"><label>${t("mode")}</label>
       <div class="seg" id="mode-seg">
@@ -803,11 +892,17 @@ function viewAssessment(params){
   document.querySelectorAll("#count-seg button").forEach(b=>b.addEventListener("click",()=>{count=Number(b.dataset.count);refresh();}));
   selCh.addEventListener("change", refresh); selTp.addEventListener("change", refresh);
   $("#start-btn").addEventListener("click", () => startExam(pool(), count));
+  wireFunButtons();
   refresh();
 }
 function startExam(pool, count){
-  const qs = pickQuestions(pool, Math.min(count, pool.length));
-  exam = { qs, idx: 0, answers: new Array(qs.length).fill(-1), marked:new Set(), secondsLeft: qs.length * 60, submitted: false }; examActive=true;
+  if(!Array.isArray(pool) || !pool.length){
+    alert(lang==="bn"?"এই সিলেকশনে কোনো প্রশ্ন পাওয়া গেল না। অন্য chapter/topic বেছে আবার চেষ্টা করো।":"No questions found for this selection. Choose another chapter/topic and try again.");
+    return;
+  }
+  const qs = pickQuestions(pool, Math.min(count||pool.length, pool.length));
+  if(!qs.length){ alert(lang==="bn"?"প্রশ্ন লোড হয়নি, আবার চেষ্টা করো।":"Questions did not load, please try again."); return; }
+  exam = { qs, idx: 0, answers: new Array(qs.length).fill(-1), marked:new Set(), secondsLeft: qs.length * 60, totalSeconds: qs.length * 60, startedAt: Date.now(), submitted: false }; examActive=true;
   renderExam();
   clearInterval(timerId);
   timerId = setInterval(() => {
@@ -870,14 +965,21 @@ function submitExam(timeUp){
   results.push({date:new Date().toISOString(), total:exam.qs.length, correct});
   store.set("iq_results", results);
   const pct = Math.round(correct/exam.qs.length*100);
+  const elapsed = Math.min(exam.totalSeconds||exam.qs.length*60,
+    Math.max(0, Math.round(((Date.now()-(exam.startedAt||Date.now()))/1000)) || ((exam.totalSeconds||0)-exam.secondsLeft)));
+  const confetti = pct>=80 ? `<div class="confetti" aria-hidden="true">${Array.from({length:28},(_,i)=>
+    `<span style="left:${(i*37)%100}%;animation-delay:${(i%10)*0.18}s;font-size:${20+(i%4)*7}px">${["🎉","⭐","🏆","✨","🎊"][i%5]}</span>`).join("")}</div>` : "";
   $("#app").innerHTML = `
+  ${confetti}
   <div class="card" style="text-align:center">
+    ${pct>=80?`<p class="celebrate">${lang==="bn"?"🎉 দারুণ! বোর্ড পরীক্ষার জন্য তৈরি তুমি!":"🎉 Excellent! You are board-exam ready!"}</p>`:""}
     ${timeUp?`<p class="muted">${t("timeUp")}</p>`:""}
     <h1>${t("result")}</h1>
     <div class="score-big">${correct}/${exam.qs.length}</div>
     <p>${pct}% · ${t("correct")}: ${correct} · ${t("wrong")}: ${wrong} · ${t("unanswered")}: ${blank}</p>
+    <p class="muted">⏱ ${lang==="bn"?"সময় লেগেছে":"Time taken"}: ${fmtTime(elapsed)} · ⭐ +${correct} XP</p>
     <p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
-      ${wrong?`<button class="btn gold" id="retry-wrong">${t("retryWrong")}</button>`:""}
+      ${(wrong+blank)?`<button class="btn gold" id="retry-wrong">${t("retryWrong")}</button>`:""}
       <a class="btn" href="#/assessment">${t("again")}</a>
       <a class="btn secondary" href="#/">${t("backHome")}</a>
     </p>
@@ -892,7 +994,7 @@ function submitExam(timeUp){
     </div>`;}).join("")}`;
   const rw = $("#retry-wrong");
   if(rw) rw.addEventListener("click", ()=>{
-    const wrongQs = exam.qs.filter((q,i)=>exam.answers[i]!==q.answerShown && exam.answers[i]!==-1);
+    const wrongQs = exam.qs.filter((q,i)=>exam.answers[i]!==q.answerShown);
     startExam(wrongQs.map(q=>mcqPool.find(m=>m.qid===q.qid)).filter(Boolean), wrongQs.length);
   });
 }
@@ -919,7 +1021,10 @@ function viewProgress(){
   });
   $("#reset-btn").addEventListener("click", ()=>{
     if(!confirm(lang==="bn"?"সব অগ্রগতি মুছে যাবে। নিশ্চিত?":"All progress will be erased. Are you sure?")) return;
-    ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k)); viewProgress();
+    ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k));
+    localStorage.setItem("iq_reset", JSON.stringify(Date.now())); // auth.js: clear remote instead of union-merging it back
+    if(window.ictSyncProgress) window.ictSyncProgress();
+    viewProgress();
   });
 }
 
@@ -929,44 +1034,83 @@ function rebuildData(){
   mcqPool=[]; allTopics.forEach(tp=>(tp.mcqs||[]).forEach((q,i)=>mcqPool.push({...q,qid:tp.id+"-q"+i,topicId:tp.id,chapter:tp.chapter})));
   totalCQ=allTopics.reduce((s,tp)=>s+(tp.cqs?tp.cqs.length:tp.cqCount||0),0);
 }
-function loadChapter(n){
-  if(loadedChapters.has(n)) return Promise.resolve();
-  return new Promise(res=>{
+/* Load a script with one retry. Resolves true only when check() passes.
+   On timeout/error it retries once; a late-arriving script re-renders the
+   current route instead of leaving a silent half-rendered page. */
+function loadWithRetry(src, check, onLoaded){
+  if(check()){ onLoaded && onLoaded(); return Promise.resolve(true); }
+  const attempt = n => new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227aa`;
-    s.onload=()=>{ loadedChapters.add(n);
-      const full=(window.ICT_CHAPTERS||{})[n];
-      if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
-      res(); };
-    s.onerror=()=>res();
-    setTimeout(res,4000);
+    s.src = src + (n ? "&retry=1" : "");
+    let settled=false;
+    const finish = ok => { if(!settled){ settled=true; res(ok); } };
+    s.onload=()=>{ if(check()){ onLoaded && onLoaded(); if(settled) route(); finish(true); } else finish(false); };
+    s.onerror=()=>finish(false);
+    setTimeout(()=>finish(false), 6000);
     document.head.appendChild(s);
   });
+  return attempt(0).then(ok => ok || attempt(1));
+}
+function loadChapter(n){
+  if(loadedChapters.has(n)) return Promise.resolve(true);
+  return loadWithRetry(`data/chapter${n}.js?v=20261227ab`,
+    () => !!(window.ICT_CHAPTERS||{})[n],
+    () => { loadedChapters.add(n);
+      const full=(window.ICT_CHAPTERS||{})[n];
+      const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); });
 }
 const loadedScripts=new Set();
+const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
-  if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227aa";
-    s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
+  if(loadedScripts.has(src)) return Promise.resolve(true);
+  return loadWithRetry(src+"?v=20261227ab",
+    () => !!window[scriptGlobals[src]],
+    () => loadedScripts.add(src));
 }
 async function ensureForRoute(parts){
-  if(parts[0]==="chapter"||parts[0]==="topic") $("#app").innerHTML=`<p class="muted" style="padding:30px;text-align:center">${lang==="bn"?"লোড হচ্ছে…":"Loading…"}</p>`;
-  if(parts[0]==="chapter") await loadChapter(Number(parts[1]));
-  else if(parts[0]==="topic"){ const m=String(parts[1]||"").match(/^ch(\d)-/);
-    await Promise.all([m?loadChapter(Number(m[1])):Promise.resolve(), loadScript("diagrams.js"), loadScript("sims.js"), loadScript("labs.js")]); }
-  else if(parts[0]==="assessment"||parts[0]==="progress"){
-    $("#app").innerHTML=`<p class="muted" style="padding:30px;text-align:center">${lang==="bn"?"লোড হচ্ছে…":"Loading…"}</p>`;
-    await Promise.all([1,2,3,4,5,6].map(loadChapter));
+  const loading=()=>{ $("#app").innerHTML=`<p class="muted" style="padding:30px;text-align:center">${lang==="bn"?"লোড হচ্ছে…":"Loading…"}</p>`; };
+  if(parts[0]==="chapter"){ loading(); return loadChapter(Number(parts[1])); }
+  if(parts[0]==="topic"){ loading(); const m=String(parts[1]||"").match(/^ch(\d)-/);
+    const rs=await Promise.all([m?loadChapter(Number(m[1])):Promise.resolve(true), loadScript("diagrams.js"), loadScript("sims.js"), loadScript("labs.js")]);
+    return rs.every(Boolean); }
+  if(parts[0]==="assessment"||parts[0]==="progress"){
+    loading();
+    const rs=await Promise.all([1,2,3,4,5,6].map(loadChapter));
+    return rs.every(Boolean);
   }
+  return true;
+}
+function viewLoadError(){
+  document.title = (lang==="bn"?"লোড হয়নি":"Load failed") + " — ICT Queen";
+  $("#app").innerHTML=`<div class="card" style="max-width:560px;margin:40px auto;text-align:center">
+    <h1>${lang==="bn"?"😕 পেজটা লোড হয়নি":"😕 This page did not load"}</h1>
+    <p class="muted">${lang==="bn"?"ইন্টারনেট ধীর হতে পারে। আবার চেষ্টা করো — অর্ধেক পেজ দেখানোর চেয়ে এটা ভালো।":"Your connection may be slow. Try again — better than showing a half-loaded page."}</p>
+    <p><button class="btn gold" id="retry-load">${lang==="bn"?"আবার চেষ্টা করো":"Try again"}</button>
+    <a class="btn secondary" href="#/">${t("backHome")}</a></p></div>`;
+  const b=$("#retry-load"); if(b) b.onclick=()=>route();
+}
+function setRouteTitle(parts){
+  const bn=lang==="bn"; let title="ICT Queen — HSC ICT";
+  if(parts[0]==="chapter"){ const ch=chapters.find(c=>c.chapter===Number(parts[1]));
+    if(ch) title=`${t("chapter")} ${ch.chapter}: ${L(ch,"title")} — ICT Queen`; }
+  else if(parts[0]==="topic"){ const tp=topicById(parts[1]);
+    if(tp) title=`${L(tp,"title")} — ICT Queen`; }
+  else if(parts[0]==="assessment") title=(bn?"MCQ Assessment":"MCQ Assessment")+" — ICT Queen";
+  else if(parts[0]==="progress") title=t("progressTitle")+" — ICT Queen";
+  else if(parts[0]==="feedback") title=(bn?"মতামত":"Feedback")+" — ICT Queen";
+  else if(parts[0]==="about") title=(bn?"ICT Queen সম্পর্কে":"About ICT Queen")+" — ICT Queen";
+  document.title=title;
 }
 async function route(){
   clearInterval(timerId);
   const hash = location.hash || "#/";
   const [path, query] = hash.slice(2).split("?");
   const parts = path.split("/").filter(Boolean);
-  await ensureForRoute(parts);
+  const loadedOk = await ensureForRoute(parts);
+  if(!loadedOk) return viewLoadError();
   const params = new URLSearchParams(query || "");
   window.scrollTo(0,0);
+  setRouteTitle(parts);
   if(parts[0]==="chapter") return viewChapter(Number(parts[1]));
   if(parts[0]==="topic") return viewTopic(parts[1]);
   if(parts[0]==="assessment") return viewAssessment(params);

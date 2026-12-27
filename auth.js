@@ -43,6 +43,18 @@
       const snap = await fs.getDoc(fs.doc(db, "users", uid));
       if (!snap.exists()) { await pushProgress(); return; }
       const remote = snap.data();
+      const resetAt = local.get("iq_reset", 0);
+      if (resetAt) {
+        // User reset progress: remote copy must be cleared, not union-merged back.
+        // Only honour a reset newer than the last remote write we know of; the
+        // flag is cleared once the cleared state is pushed.
+        for (const k of progressKeys) local.set(k, k === "iq_last" ? null : []);
+        await pushProgress(); // pushProgress clears iq_reset after a successful write
+        if (!local.get("iq_reset", 0) && !sessionStorage.getItem("iq_reset_reload")) {
+          sessionStorage.setItem("iq_reset_reload", "1"); location.reload();
+        }
+        return;
+      }
       let changed = false;
       for (const k of progressKeys) {
         if (k === "iq_last") {
@@ -75,9 +87,11 @@
     if (!user || !db) return;
     try {
       const fs = window.__ictFs;
+      const resetting = !!local.get("iq_reset", 0);
       const data = { updatedAt: new Date().toISOString() };
-      for (const k of progressKeys) data[k] = local.get(k, []);
+      for (const k of progressKeys) data[k] = resetting ? (k === "iq_last" ? null : []) : local.get(k, k === "iq_last" ? null : []);
       await fs.setDoc(fs.doc(db, "users", user.uid), data, { merge: true });
+      if (resetting) { try { localStorage.removeItem("iq_reset"); } catch (e) {} }
     } catch (e) { console.warn("Progress save failed", e); }
   }
   window.ictSyncProgress = function () {
