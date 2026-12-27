@@ -602,7 +602,7 @@ function viewTopic(id){
 }
 
 /* ---------- Assessment ---------- */
-let exam = null, timerId = null;
+let exam = null, timerId = null, examActive = false;
 function shuffle(a){ const x=a.slice(); for(let i=x.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [x[i],x[j]]=[x[j],x[i]]; } return x; }
 function pickQuestions(pool, count){
   let seen = new Set(store.get("iq_seen", []));
@@ -792,7 +792,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227k`;
+    s.src=`data/chapter${n}.js?v=20261227l`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -804,7 +804,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227k";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227l";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){
