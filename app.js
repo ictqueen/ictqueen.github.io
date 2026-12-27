@@ -2,7 +2,12 @@
 const DATA = window.ICT_DATA || { chapters: [] };
 const $ = (s, el=document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const nl = s => esc(s).replace(/\n/g, "<br>");
+const nl = s => esc(s).split("\n").map(line=>{
+  const m=line.match(/^( +)(.*)$/);
+  const body=m?("&nbsp;".repeat(m[1].length*2)+m[2]):line;
+  return /^(\s*)(print|for |while |if |elif|else|def |return|import|class |SELECT|INSERT|UPDATE|DELETE|CREATE|<)/.test(line)||m
+    ? `<span class="code-line">${body}</span>` : body;
+}).join("<br>");
 const store = {
   get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
   set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} if(window.ictSyncProgress && k.startsWith("iq_")) window.ictSyncProgress(); }
@@ -91,7 +96,7 @@ function viewHome(){
   const done = doneSet();
   $("#app").innerHTML = `
   <section class="hero">
-    <h1>HSC ICT<br>Preparation</h1>
+    <h1>HSC ICT<br>Preparation</h1><p class="hero-batch">${lang==="bn"?"HSC 2028 ব্যাচের জন্য (নতুন বই: Chapter 5-এ Python)":"For HSC 2028 batch (new book: Python in Chapter 5)"}</p>
     <p style="margin-top:22px"><a class="btn gold" href="#/assessment">${t("assessment")} →</a></p>
   </section>
   ${continueBanner()}
@@ -104,6 +109,8 @@ function viewHome(){
       <option value="">${lang==="bn"?"আগে অধ্যায় বেছে নাও":"Choose a chapter first"}</option>
     </select>
   </div>
+  <div class="topic-picker"><input id="topic-search" type="search" placeholder="${lang==="bn"?"🔍 টপিক খুঁজো (যেমন: logic gate, python list)":"🔍 Search topics"}" style="flex:1;padding:12px;border:2px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text)"></div>
+  <div id="search-results"></div>
   <div class="grid">
     ${chapters.map(ch => {
       const tps = ch.topics||[];
@@ -127,6 +134,13 @@ function viewHome(){
   });
   pickTp.addEventListener("change", () => {
     if(pickTp.value) location.hash = "#/topic/" + pickTp.value;
+  });
+  const search=$("#topic-search");
+  if(search) search.addEventListener("input",()=>{
+    const q=search.value.trim().toLowerCase(); const box=$("#search-results");
+    if(q.length<2){box.innerHTML="";return;}
+    const hits=allTopics.filter(tp=>(tp.title_bn+" "+tp.title_en).toLowerCase().includes(q)).slice(0,10);
+    box.innerHTML=hits.length?hits.map(tp=>topicRow(tp)).join(""):`<p class="muted">${lang==="bn"?"কিছু পাওয়া গেল না":"No match"}</p>`;
   });
 }
 function topicRow(tp){
@@ -469,7 +483,7 @@ function mdLite(text){
   return html;
 }
 function diagramHTML(d){
-  return `<figure class="diagram"><h3>${esc(lang==="bn"?d.title_bn:d.title_en)}</h3>${d.svg}<figcaption>${esc(lang==="bn"?d.note_bn:d.note_en)}</figcaption></figure>`;
+  return `<figure class="diagram" onclick="this.classList.toggle(\'zoom\')"><h3>${esc(lang==="bn"?d.title_bn:d.title_en)}</h3>${d.svg}<figcaption>${esc(lang==="bn"?d.note_bn:d.note_en)}</figcaption></figure>`;
 }
 function sectionsHTML(tp){
   const secs = lang==="bn" ? tp.sections_bn : tp.sections_en;
@@ -534,6 +548,12 @@ function viewTopic(id){
     <p><a href="#/chapter/${tp.chapter}">← ${t("chapter")} ${tp.chapter}: ${esc(lang==="bn"?tp.chapterTitle_bn:tp.chapterTitle_en)}</a></p>
     <h1>${esc(L(tp,"title"))}</h1>
     <p><span class="stars">${stars(tp.importance)}</span> <span class="muted">${t("importance")}</span></p>
+    <div class="card toc"><strong>${lang==="bn"?"📑 সূচিপত্র":"📑 Contents"}</strong>
+      <ol>${(lang==="bn"?tp.sections_bn:tp.sections_en||[]).map((s,i)=>`<li><a href="#" data-sec="${i}">${esc(s.h)}</a></li>`).join("")}</ol>
+      <p class="muted">${lang==="bn"?"⏱️ ১ মিনিটের summary: ":"⏱️ 1-minute summary: "}${esc((L(tp,"key_points")||[]).slice(0,3).join(" · "))}</p>
+    </div>
+    <div class="read-progress"><div id="read-bar"></div></div>
+    <button class="btn gold to-top" id="to-top">↑</button>
     ${visualHTML(tp)}
     ${tp.sections_bn ? sectionsHTML(tp) : `<div class="lecture-cards">${(L(tp,"lecture")||[]).map((p,i)=>`<div class="lecture-card"><span class="lc-num">${i+1}</span><p>${nl(p)}</p></div>`).join("")}</div>`}
     ${simHTML(tp)}
@@ -556,8 +576,10 @@ function viewTopic(id){
     ${(tp.cqs||[]).map((cq,i)=>`<details class="cq">
       <summary>CQ ${i+1} <span class="source-tag">${esc(cq.source||"")}</span></summary>
       <p>${nl(L(cq,"stimulus"))}</p>
-      <ol type="a">${(L(cq,"parts")||[]).map(p=>`<li>${nl(p)}</li>`).join("")}</ol>
-      <details class="qa"><summary>${t("model")}</summary><p>${nl(L(cq,"model"))}</p></details>
+      <div>${(L(cq,"parts")||[]).map((p,pi)=>`<p>${nl(p)} <span class="muted">[${[1,2,3,4][pi]||""}]</span></p>`).join("")}</div>
+      <p><textarea rows="4" style="width:100%" placeholder="${lang==="bn"?"আগে নিজের উত্তর এখানে লেখো, তারপর মডেল উত্তর দেখো":"Write your own answer first, then check the model"}"></textarea></p>
+      <details class="qa"><summary>${t("model")}</summary>${String(L(cq,"model")||"").split("\n").map(p=>`<p>${nl(p)}</p>`).join("")}</details>
+      <p><a class="muted" href="#/feedback">🚩 ${lang==="bn"?"ভুল report করো":"Report a mistake"}</a></p>
     </details>`).join("")}
     <nav class="prev-next">
       ${prev?`<a class="btn secondary" href="#/topic/${prev.id}">← ${esc(L(prev,"title"))}</a>`:"<span></span>"}
@@ -565,7 +587,14 @@ function viewTopic(id){
     </nav>
   </article>
   </div>`;
-  wireSideNav(); wireLab(tp); wireSim(tp); wireVotes(tp);
+  wireSideNav(); wireLab(tp); wireSim(tp);
+  document.querySelectorAll("[data-sec]").forEach(l=>l.onclick=e=>{e.preventDefault();
+    const el=document.querySelectorAll(".lesson-sec")[Number(l.dataset.sec)];
+    if(el) el.scrollIntoView({behavior:"smooth"});});
+  const tt=$("#to-top"); if(tt) tt.onclick=()=>window.scrollTo({top:0,behavior:"smooth"});
+  window.onscroll=()=>{const bar=$("#read-bar"); if(!bar) return;
+    const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight||1)*100;
+    bar.style.width=p+"%";}; wireVotes(tp);
   const btn = $("#mark-done");
   if(btn) btn.addEventListener("click", () => {
     const s = doneSet(); s.add(tp.id); store.set("iq_done", [...s]); viewTopic(id);
@@ -637,7 +666,7 @@ function viewAssessment(params){
 }
 function startExam(pool, count){
   const qs = pickQuestions(pool, Math.min(count, pool.length));
-  exam = { qs, idx: 0, answers: new Array(qs.length).fill(-1), secondsLeft: qs.length * 60, submitted: false };
+  exam = { qs, idx: 0, answers: new Array(qs.length).fill(-1), marked:new Set(), secondsLeft: qs.length * 60, submitted: false }; examActive=true;
   renderExam();
   clearInterval(timerId);
   timerId = setInterval(() => {
@@ -664,7 +693,9 @@ function renderExam(){
     <div class="options">
       ${opts.map((o,i)=>`<button class="option ${exam.answers[exam.idx]===i?"selected":""}" data-opt="${i}">${"কখগঘ"[i] && lang==="bn" ? "কখগঘ"[i] : "ABCD"[i]}. ${nl(o)}</button>`).join("")}
     </div>
+    <div class="q-grid">${exam.qs.map((_,i)=>`<button class="q-num ${i===exam.idx?"cur":""} ${exam.answers[i]!==-1?"done":""} ${exam.marked.has(i)?"marked":""}" data-qn="${i}">${i+1}</button>`).join("")}</div>
     <p style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn secondary" id="mark-btn">🔖 ${lang==="bn"?"পরে দেখব":"Mark for later"}</button>
       <button class="btn secondary" id="prev-btn" ${exam.idx===0?"disabled":""}>← ${t("prev")}</button>
       ${exam.idx < exam.qs.length-1
         ? `<button class="btn" id="next-btn">${t("next")} →</button>`
@@ -674,14 +705,18 @@ function renderExam(){
   document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{
     exam.answers[exam.idx] = Number(b.dataset.opt); renderExam();
   }));
+  document.querySelectorAll(".q-num").forEach(b=>b.onclick=()=>{exam.idx=Number(b.dataset.qn);renderExam();});
+  const mb=$("#mark-btn"); if(mb) mb.onclick=()=>{exam.marked.has(exam.idx)?exam.marked.delete(exam.idx):exam.marked.add(exam.idx);renderExam();};
   const prev=$("#prev-btn"), next=$("#next-btn"), sub=$("#submit-btn");
   if(prev) prev.addEventListener("click",()=>{exam.idx--;renderExam();});
   if(next) next.addEventListener("click",()=>{exam.idx++;renderExam();});
-  if(sub) sub.addEventListener("click",()=>submitExam(false));
+  if(sub) sub.addEventListener("click",()=>{const left=exam.answers.filter(x=>x===-1).length;
+    if(left && !confirm(lang==="bn"?`${left}টা প্রশ্ন বাকি আছে। তবু জমা দেবে?`:`${left} questions unanswered. Submit anyway?`)) return;
+    submitExam(false);});
 }
 function submitExam(timeUp){
   if(!exam || exam.submitted) return;
-  exam.submitted = true; clearInterval(timerId);
+  exam.submitted = true; examActive=false; clearInterval(timerId);
   let correct=0, wrong=0, blank=0;
   const wrongIds = new Set(store.get("iq_wrong", []));
   exam.qs.forEach((q,i)=>{
@@ -711,7 +746,7 @@ function submitExam(timeUp){
     const opts = q.order.map(x=>(lang==="bn"?q.options_bn:q.options_en)[x]);
     return `<div class="card" style="margin-bottom:12px">
       <p><strong>${i+1}.</strong> ${nl(lang==="bn"?q.q_bn:q.q_en)} <span class="source-tag">${esc(q.source||"")}</span></p>
-      <div class="options">${opts.map((o,j)=>`<button class="option ${j===q.answerShown?"correct":(j===exam.answers[i]?"wrong":"")}" disabled>${"ABCD"[j]}. ${nl(o)}</button>`).join("")}</div>
+      <div class="options">${opts.map((o,j)=>`<button class="option ${j===q.answerShown?"correct":(j===exam.answers[i]?"wrong":"")}" disabled>${lang==="bn"?"কখগঘ"[j]:"ABCD"[j]}. ${nl(o)}</button>`).join("")}</div>
       <p class="muted">${nl(lang==="bn"?q.explanation_bn:q.explanation_en)}</p>
     </div>`;}).join("")}`;
   const rw = $("#retry-wrong");
@@ -742,6 +777,7 @@ function viewProgress(){
     startExam(pool, Math.min(25, pool.length));
   });
   $("#reset-btn").addEventListener("click", ()=>{
+    if(!confirm(lang==="bn"?"সব অগ্রগতি মুছে যাবে। নিশ্চিত?":"All progress will be erased. Are you sure?")) return;
     ["iq_done","iq_results","iq_wrong","iq_seen","iq_last"].forEach(k=>localStorage.removeItem(k)); viewProgress();
   });
 }
@@ -757,9 +793,18 @@ function route(){
   if(parts[0]==="assessment") return viewAssessment(params);
   if(parts[0]==="progress") return viewProgress();
   if(parts[0]==="feedback") return viewFeedback();
+  if(parts[0]==="about") return viewAbout();
   return viewHome();
 }
+let lastHash=location.hash;
 window.addEventListener("hashchange", () => {
+  if(examActive && exam && !exam.submitted){
+    if(!confirm(lang==="bn"?"পরীক্ষা চলছে — বের হলে পরীক্ষা হারিয়ে যাবে। বের হবে?":"Exam in progress — leaving will lose it. Leave?")){
+      history.replaceState(null,"",lastHash); return;
+    }
+    examActive=false; clearInterval(timerId);
+  }
+  lastHash=location.hash;
   route();
   if(window.gtag) gtag('event', 'page_view', { page_path: location.hash || '#/', page_title: document.title });
 });
@@ -826,4 +871,13 @@ function wireVotes(tp){
   const lb=$("#vote-like"), db=$("#vote-dislike");
   if(lb) lb.onclick=()=>cast("like");
   if(db) db.onclick=()=>cast("dislike");
+}
+
+function viewAbout(){
+  const bn=lang==="bn";
+  $("#app").innerHTML=`<h1>${bn?"ICT Queen সম্পর্কে":"About ICT Queen"}</h1>
+  <div class="card"><p>${bn?"HSC 2028 ব্যাচের জন্য সহজ বাংলায় ICT শেখার ফ্রি ওয়েবসাইট। প্রতিটা টপিকে বিস্তারিত lecture, diagram, হাতে-কলমে simulation, interactive lab, MCQ ও CQ।":"A free ICT learning site in easy Bangla for HSC 2028."}</p>
+  <p>${bn?"শেষ update: ২৭ ডিসেম্বর ২০২৬। Board প্রশ্নে board ও সাল দেওয়া আছে; বাকিগুলো তৈরি প্রশ্ন (বোর্ড প্যাটার্ন)।":"Last updated: 27 December 2026."}</p>
+  <h2>${bn?"Privacy":"Privacy"}</h2>
+  <p>${bn?"Gmail login করলে তোমার progress (কোন টপিক শেষ, exam-এর ফল) তোমার account-এ save হয়। Guest mode-এ সব তথ্য তোমার browser-এই থাকে। Visitor সংখ্যা বোঝার জন্য Google Analytics ব্যবহার হয়। মতামত পাঠালে সেটা আমাদের কাছে পৌঁছায়। তোমার তথ্য বিক্রি করা হয় না।":"Login saves your progress to your account. Guest data stays in your browser. Google Analytics counts visitors. We never sell your data."}</p></div>`;
 }
