@@ -242,12 +242,25 @@ function labHTML(tp){
     body += `<div class="row"><button class="toggle-bit" id="gate-a">0</button><strong>A</strong>
       <button class="toggle-bit" id="gate-b">1</button><strong>B</strong></div><div class="lab-steps" id="gate-out"></div>`;
   } else if(cfg.kind==="encdec"){
-    body += `<p><strong>${bn?"Encoder:":"Encoder:"}</strong> ${bn?"16টা ইনপুট লাইনের একটাতে click করো":"Click one of 16 input lines"}</p>
-    <div class="enc-grid">${Array.from({length:16},(_,i)=>`<button class="btn secondary enc-in" data-i="${i}">${i}</button>`).join("")}</div>
+    body += `<p><strong>${bn?"4-লাইন এনকোডার:":"4-line Encoder:"}</strong> Q₀=A₁+A₃, Q₁=A₂+A₃</p>
+    <div class="row">${[0,1,2,3].map(i=>`<button class="btn secondary enc-in" data-i="${i}">A${i}</button>`).join("")}</div>
+    <svg viewBox="0 0 640 240" style="width:100%">
+      <text x="20" y="45" font-size="16">A0</text><line x1="55" y1="40" x2="120" y2="40" stroke="#999" stroke-width="2"/>
+      <text x="20" y="95" font-size="16">A1</text><path id="wire-a1" d="M55,90 H180 V70 H300" fill="none" stroke="#999" stroke-width="2"/>
+      <text x="20" y="155" font-size="16">A2</text><path id="wire-a2" d="M55,150 H180 V170 H300" fill="none" stroke="#999" stroke-width="2"/>
+      <text x="20" y="215" font-size="16">A3</text><path id="wire-a3a" d="M55,210 H240 V95 H300" fill="none" stroke="#999" stroke-width="2"/>
+      <path id="wire-a3b" d="M150,210 V195 H300" fill="none" stroke="#999" stroke-width="2"/>
+      <path d="M300,45 q18,25 0,50 q35,-5 55,-25 q-20,-20 -55,-25" fill="#fff" stroke="#345" stroke-width="2"/><text x="312" y="75" font-size="12">OR</text>
+      <circle id="lamp-q0" cx="385" cy="70" r="16" fill="#ddd" stroke="#345" stroke-width="2"/><text id="val-q0" x="380" y="76" font-size="16" font-weight="bold">0</text><text x="410" y="76" font-size="16">Q0</text>
+      <path d="M300,155 q18,25 0,50 q35,-5 55,-25 q-20,-20 -55,-25" fill="#fff" stroke="#345" stroke-width="2"/><text x="312" y="185" font-size="12">OR</text>
+      <circle id="lamp-q1" cx="385" cy="180" r="16" fill="#ddd" stroke="#345" stroke-width="2"/><text id="val-q1" x="380" y="186" font-size="16" font-weight="bold">0</text><text x="410" y="186" font-size="16">Q1</text>
+    </svg>
+    <div class="table-wrap"><table id="enc-table"><tr><th>A0</th><th>A1</th><th>A2</th><th>A3</th><th>Q1</th><th>Q0</th></tr>
+    ${[0,1,2,3].map(i=>`<tr data-row="${i}">${[0,1,2,3].map(j=>`<td>${i===j?1:0}</td>`).join("")}<td>${(i>>1)&1}</td><td>${i&1}</td></tr>`).join("")}</table></div>
     <div class="lab-result" id="enc-out"></div>
-    <p style="margin-top:18px"><strong>${bn?"Decoder:":"Decoder:"}</strong> ${bn?"4টা bit বদলাও, দেখো কোন লাইনটা 1 হয়":"Toggle 4 bits, see which line turns 1"}</p>
-    <div class="row">${[8,4,2,1].map(w=>`<button class="toggle-bit dec-bit" data-w="${w}">0</button>`).join("")}<span class="muted">8 4 2 1</span></div>
-    <div class="enc-grid" id="dec-grid">${Array.from({length:16},(_,i)=>`<span class="dec-line" data-i="${i}">${i}</span>`).join("")}</div>
+    <p style="margin-top:18px"><strong>${bn?"ডিকোডার (উল্টো কাজ):":"Decoder (reverse):"}</strong> ${bn?"2টা bit বদলাও, দেখো কোন লাইনটা 1 হয়":"Toggle 2 bits"}</p>
+    <div class="row">${[2,1].map(w=>`<button class="toggle-bit dec-bit" data-w="${w}">0</button>`).join("")}<span class="muted">Q1 Q0</span></div>
+    <div class="enc-grid" id="dec-grid">${[0,1,2,3].map(i=>`<span class="dec-line" data-i="${i}">A${i}</span>`).join("")}</div>
     <div class="lab-result" id="dec-out"></div>`;
   } else if(cfg.kind==="match"){
     const rights=cfg.pairs.map((p,i)=>({i,t:bn?p[2]:p[3]})).sort(()=>Math.random()-0.5);
@@ -287,23 +300,30 @@ function wireLab(tp){
     });
   }
   if(cfg.kind==="encdec"){
-    document.querySelectorAll(".enc-in").forEach(b=>b.onclick=()=>{
-      document.querySelectorAll(".enc-in").forEach(x=>x.classList.remove("matched"));
-      b.classList.add("matched");
-      const i=Number(b.dataset.i), code=i.toString(2).padStart(4,"0");
-      $("#enc-out").innerHTML=bn?`ইনপুট লাইন <strong>${i}</strong> = 1 → আউটপুট কোড <strong>${code}</strong> (কারণ ${i} = ${code.split("").map((bit,j)=>bit==="1"?[8,4,2,1][j]:0).filter(Boolean).join("+")||0})`
-        :`Input line <strong>${i}</strong> = 1 → output code <strong>${code}</strong>`;
-    });
+    const paint=(i)=>{
+      document.querySelectorAll(".enc-in").forEach(x=>x.classList.toggle("matched",Number(x.dataset.i)===i));
+      const q0=i&1,q1=(i>>1)&1;
+      $("#lamp-q0").setAttribute("fill",q0?"#e33":"#ddd"); $("#val-q0").textContent=q0;
+      $("#lamp-q1").setAttribute("fill",q1?"#e33":"#ddd"); $("#val-q1").textContent=q1;
+      const hot="#c2185b", cold="#999";
+      $("#wire-a1").setAttribute("stroke",i===1?hot:cold);
+      $("#wire-a2").setAttribute("stroke",i===2?hot:cold);
+      $("#wire-a3a").setAttribute("stroke",i===3?hot:cold);
+      $("#wire-a3b").setAttribute("stroke",i===3?hot:cold);
+      document.querySelectorAll("#enc-table tr[data-row]").forEach(r=>r.classList.toggle("row-on",Number(r.dataset.row)===i));
+      $("#enc-out").innerHTML=bn?`A${i} লাইন সক্রিয় → আউটপুট Q₁Q₀ = <strong>${q1}${q0}</strong> (দশমিক ${i})`
+        :`Line A${i} active → output Q1Q0 = <strong>${q1}${q0}</strong> (decimal ${i})`;
+    };
+    document.querySelectorAll(".enc-in").forEach(b=>b.onclick=()=>paint(Number(b.dataset.i)));
+    paint(3);
     const decDraw=()=>{
       let v=0; document.querySelectorAll(".dec-bit").forEach(b=>{if(b.textContent==="1")v+=Number(b.dataset.w);});
       document.querySelectorAll(".dec-line").forEach(el=>el.classList.toggle("on",Number(el.dataset.i)===v));
-      const code=v.toString(2).padStart(4,"0");
-      $("#dec-out").innerHTML=bn?`ইনপুট কোড <strong>${code}</strong> = ${v} → শুধু <strong>${v} নম্বর</strong> লাইনটা 1, বাকি 15টা 0`
-        :`Input code <strong>${code}</strong> = ${v} → only line <strong>${v}</strong> is 1`;
+      $("#dec-out").innerHTML=bn?`ইনপুট কোড <strong>${v.toString(2).padStart(2,"0")}</strong> → শুধু <strong>A${v}</strong> লাইনটা 1`
+        :`Input code <strong>${v.toString(2).padStart(2,"0")}</strong> → only line <strong>A${v}</strong> is 1`;
     };
     document.querySelectorAll(".dec-bit").forEach(b=>b.onclick=()=>{b.textContent=b.textContent==="1"?"0":"1";decDraw();});
     decDraw();
-    const first=document.querySelector('.enc-in[data-i="13"]'); if(first) first.click();
   }
   if(cfg.kind==="match"){
     let sel=null, done=0;
@@ -819,7 +839,7 @@ function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve();
   return new Promise(res=>{
     const s=document.createElement("script");
-    s.src=`data/chapter${n}.js?v=20261227n`;
+    s.src=`data/chapter${n}.js?v=20261227o`;
     s.onload=()=>{ loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
       if(full){ const i=chapters.findIndex(c=>c.chapter===n); if(i>=0) chapters[i]=full; rebuildData(); }
@@ -832,7 +852,7 @@ function loadChapter(n){
 const loadedScripts=new Set();
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve();
-  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227n";
+  return new Promise(res=>{const s=document.createElement("script");s.src=src+"?v=20261227o";
     s.onload=()=>{loadedScripts.add(src);res();};s.onerror=()=>res();setTimeout(res,4000);document.head.appendChild(s);});
 }
 async function ensureForRoute(parts){

@@ -228,3 +228,5 @@ input[type=range]{accent-color:var(--accent);height:32px}
 .enc-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;margin:12px 0}
 .dec-line{text-align:center;padding:10px;border:2px solid var(--border);border-radius:9px;color:var(--muted)}
 .dec-line.on{background:var(--gold);color:#000;font-weight:700;border-color:var(--gold)}
+
+.row-on{background:var(--gold);font-weight:700}
