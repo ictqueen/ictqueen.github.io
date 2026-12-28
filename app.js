@@ -455,7 +455,7 @@ function wireLab(tp){
     draw();
     let cn=3,timer=null; const cols=["#7c3aed","#0d9488","#d97706","#db2777"];
     const wave=()=>{const W=640,H=30*(cn+1)+26,cw=W/(1<<cn);let g=`<svg viewBox="0 0 ${W} ${H}" style="min-width:560px;width:100%">`;
-      g+=`<rect x="${cnt*cw}" y="0" width="${cw}" height="${H-22}" fill="#fde68a" opacity=".55"/>`;
+      g+=`<rect x="${44+cnt*(W-48)/(1<<cn)}" width="${(W-48)/(1<<cn)}" y="0" height="${H-22}" fill="#fde68a" opacity=".55"/>`;
       const rows=[["CLK","#374151",i=>1]].concat(Array.from({length:cn},(_,k)=>["Q"+k,cols[k],i=>(i>>k)&1]));
       rows.forEach((r,ri)=>{const y=ri*30+8;g+=`<text x="2" y="${y+16}" font-size="12" font-weight="bold" fill="${r[1]}">${r[0]}</text>`;
         let d="";for(let i=0;i<(1<<cn);i++){const x=44+i*(W-48)/(1<<cn),w=(W-48)/(1<<cn),v=ri===0?1:r[2](i);
@@ -1083,7 +1083,7 @@ function loadWithRetry(src, check, onLoaded){
 }
 function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve(true);
-  return loadWithRetry(`data/chapter${n}.js?v=20261228d`,
+  return loadWithRetry(`data/chapter${n}.js?v=20261228e`,
     () => !!(window.ICT_CHAPTERS||{})[n],
     () => { loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
@@ -1093,7 +1093,7 @@ const loadedScripts=new Set();
 const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve(true);
-  return loadWithRetry(src+"?v=20261228d",
+  return loadWithRetry(src+"?v=20261228e",
     () => !!window[scriptGlobals[src]],
     () => loadedScripts.add(src));
 }
