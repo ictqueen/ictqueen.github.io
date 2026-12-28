@@ -351,7 +351,15 @@ function labHTML(tp){
     <tr data-r="01"><td>0</td><td>1</td><td>0</td><td>Reset</td></tr>
     <tr data-r="11"><td>1</td><td>1</td><td>?</td><td>${bn?"নিষিদ্ধ":"Invalid"}</td></tr></table></div>
     <div class="lab-result" id="ff-msg"></div>
-    <p><button class="btn gold" id="cnt-btn">▶ Counter (0–15)</button> <strong id="cnt-val" style="font-family:Consolas,monospace;font-size:1.3em">0000 = 0</strong></p>`;
+    <div class="clk-lab"><h4>⏰ ${bn?"ক্লক পালস অ্যানিমেশন — কাউন্টার":"Clock Pulse Animation — Counter"}</h4>
+    <div class="row"><span>${bn?"ফ্লিপ-ফ্লপ:":"Flip-flops:"}</span>${[2,3,4].map(n=>`<button class="btn clk-n" data-n="${n}">${n}</button>`).join("")}
+    <button class="btn gold" id="clk-pulse">⚡ ${bn?"একটা ক্লক পালস দাও":"Give one clock pulse"}</button>
+    <button class="btn" id="clk-auto">▶ ${bn?"নিজে নিজে চলুক":"Run automatically"}</button>
+    <button class="btn" id="clk-reset">↺ ${bn?"শূন্য করো":"Reset"}</button></div>
+    <div class="row" id="clk-bits" style="font-size:1.6em"></div>
+    <div class="lab-result" id="clk-read"></div>
+    <div id="clk-wave" style="overflow-x:auto"></div>
+    <p class="muted">${bn?"লক্ষ করো: Q0 প্রতি পালসে বদলায়, Q1 প্রতি 2 পালসে, Q2 প্রতি 4 পালসে — এভাবেই বাইনারি গোনা হয়।":"Notice: Q0 toggles every pulse, Q1 every 2, Q2 every 4 — that is binary counting."}</p></div>`;
   } else if(cfg.kind==="truthtable"){
     body+=`<div class="row">${cfg.expressions.map((e,i)=>`<button class="btn secondary tt-expr" data-i="${i}">Y=${esc(e)}</button>`).join("")}</div>
     <div class="table-wrap"><table id="tt-table"><tr><th>A</th><th>B</th><th>C</th><th>Y</th></tr>
@@ -445,7 +453,28 @@ function wireLab(tp){
     };
     ["#ff-s","#ff-r"].forEach(id=>$(id).onclick=e=>{e.target.textContent=e.target.textContent==="1"?"0":"1";draw();});
     draw();
-    $("#cnt-btn").onclick=()=>{cnt=(cnt+1)%16;$("#cnt-val").textContent=cnt.toString(2).padStart(4,"0")+" = "+cnt;};
+    let cn=3,timer=null; const cols=["#7c3aed","#0d9488","#d97706","#db2777"];
+    const wave=()=>{const W=640,H=30*(cn+1)+26,cw=W/(1<<cn);let g=`<svg viewBox="0 0 ${W} ${H}" style="min-width:560px;width:100%">`;
+      g+=`<rect x="${cnt*cw}" y="0" width="${cw}" height="${H-22}" fill="#fde68a" opacity=".55"/>`;
+      const rows=[["CLK","#374151",i=>1]].concat(Array.from({length:cn},(_,k)=>["Q"+k,cols[k],i=>(i>>k)&1]));
+      rows.forEach((r,ri)=>{const y=ri*30+8;g+=`<text x="2" y="${y+16}" font-size="12" font-weight="bold" fill="${r[1]}">${r[0]}</text>`;
+        let d="";for(let i=0;i<(1<<cn);i++){const x=44+i*(W-48)/(1<<cn),w=(W-48)/(1<<cn),v=ri===0?1:r[2](i);
+          if(ri===0){d+=`M${x} ${y+18} L${x} ${y+4} L${x+w/2} ${y+4} L${x+w/2} ${y+18} L${x+w} ${y+18} `;}
+          else{d+=`M${x} ${v?y+4:y+18} L${x+w} ${v?y+4:y+18} `;}}
+        g+=`<path d="${d}" fill="none" stroke="${r[1]}" stroke-width="2.5"/>`;});
+      for(let i=0;i<(1<<cn);i++){const x=44+i*(W-48)/(1<<cn)+(W-48)/(1<<cn)/2;g+=`<text x="${x}" y="${H-6}" font-size="11" text-anchor="middle" font-weight="${i===cnt?"bold":"normal"}">${i}</text>`;}
+      $("#clk-wave").innerHTML=g+"</svg>";};
+    const cdraw=()=>{const bits=cnt.toString(2).padStart(cn,"0");
+      $("#clk-bits").innerHTML=bits.split("").map((b,i)=>`<span class="dec-line ${b==="1"?"on":""}" style="padding:8px 16px">${b}<small style="display:block;font-size:.45em">Q${cn-1-i}</small></span>`).join(" ");
+      $("#clk-read").innerHTML=(bn?`বাইনারি <strong>${bits}</strong> = দশমিক <strong>${cnt}</strong> · ${cn}টা ফ্লিপ-ফ্লপ · মডুলাস 2<sup>${cn}</sup> = ${1<<cn} · গোনে 0–${(1<<cn)-1}, তারপর আবার 0`:`Binary <strong>${bits}</strong> = decimal <strong>${cnt}</strong> · ${cn} flip-flops · modulus 2<sup>${cn}</sup> = ${1<<cn} · counts 0–${(1<<cn)-1} then wraps`);
+      document.querySelectorAll(".clk-n").forEach(b=>b.classList.toggle("gold",+b.dataset.n===cn));wave();};
+    const pulse=()=>{cnt=(cnt+1)%(1<<cn);cdraw();};
+    $("#clk-pulse").onclick=pulse;
+    $("#clk-reset").onclick=()=>{cnt=0;cdraw();};
+    document.querySelectorAll(".clk-n").forEach(b=>b.onclick=()=>{cn=+b.dataset.n;cnt=0;cdraw();});
+    $("#clk-auto").onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent=bn?"▶ নিজে নিজে চলুক":"▶ Run automatically";}
+      else{timer=setInterval(pulse,900);e.target.textContent=bn?"⏸ থামাও":"⏸ Stop";}};
+    cdraw();
   }
   if(cfg.kind==="truthtable"){
     const fns=[(A,B,C)=>(A&B)|((A^1)&C),(A,B)=>A^B,(A,B)=>((A^1)&B)|(A&(B^1))];
@@ -1054,7 +1083,7 @@ function loadWithRetry(src, check, onLoaded){
 }
 function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve(true);
-  return loadWithRetry(`data/chapter${n}.js?v=20261228c`,
+  return loadWithRetry(`data/chapter${n}.js?v=20261228d`,
     () => !!(window.ICT_CHAPTERS||{})[n],
     () => { loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
@@ -1064,7 +1093,7 @@ const loadedScripts=new Set();
 const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve(true);
-  return loadWithRetry(src+"?v=20261228c",
+  return loadWithRetry(src+"?v=20261228d",
     () => !!window[scriptGlobals[src]],
     () => loadedScripts.add(src));
 }
