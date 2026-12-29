@@ -1083,7 +1083,7 @@ function loadWithRetry(src, check, onLoaded){
 }
 function loadChapter(n){
   if(loadedChapters.has(n)) return Promise.resolve(true);
-  return loadWithRetry(`data/chapter${n}.js?v=20261228e`,
+  return loadWithRetry(`data/chapter${n}.js?v=20261229a`,
     () => !!(window.ICT_CHAPTERS||{})[n],
     () => { loadedChapters.add(n);
       const full=(window.ICT_CHAPTERS||{})[n];
@@ -1093,7 +1093,7 @@ const loadedScripts=new Set();
 const scriptGlobals={"diagrams.js":"ICT_DIAGRAMS","sims.js":"ICT_SIMS","labs.js":"ICT_LABS"};
 function loadScript(src){
   if(loadedScripts.has(src)) return Promise.resolve(true);
-  return loadWithRetry(src+"?v=20261228e",
+  return loadWithRetry(src+"?v=20261229a",
     () => !!window[scriptGlobals[src]],
     () => loadedScripts.add(src));
 }
