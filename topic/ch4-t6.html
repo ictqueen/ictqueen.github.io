@@ -1,36 +1,94 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) | ICT Queen"><meta property="og:description" content="HSC ICT লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t6.html"></head><body><h1>লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট)</h1><p>HSC ICT লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৩১ লিস্ট কী ও কয় ধরনের</h2><p>সংজ্ঞা:
-লিস্ট হলো একটার পর একটা জিনিস সাজিয়ে লেখা লিস্ট। বাজারের লিস্ট বা পরীক্ষার রুটিনের কথা ভাবো।
-
-HTML-এ তিন ধরনের লিস্ট আছে:
-
-| ধরন | ট্যাগ | চিহ্ন |
-|---|---|---|
-| অর্ডারড (ক্রমসহ) | &lt;ol | 1, 2, 3... |
-| আনঅর্ডারড (ক্রম ছাড়া) | &lt;ul | • বুলেট |
-| ডেফিনিশন (শব্দ ও অর্থ) | &lt;dl | শব্দ ও তার ব্যাখ্যা |
-
-প্রতিটি জিনিসকে বলে আইটেম, তার ট্যাগ &lt;li।</p><h2>৪.৩২ অর্ডারড লিস্ট</h2><p>যেখানে ক্রম গুরুত্বপূর্ণ — যেমন রান্নার ধাপ বা মেধা লিস্ট — সেখানে অর্ডারড লিস্ট:
-
-
-&lt;ol
-  &lt;liপ্রথম ধাপ: পানি ফুটাও&lt;/li
-  &lt;liদ্বিতীয় ধাপ: চাল দাও&lt;/li
-  &lt;liতৃতীয় ধাপ: ঢেকে রাখো&lt;/li
-&lt;/ol
-
-
-ফলাফল: 1. প্রথম ধাপ... 2. দ্বিতীয় ধাপ... 3. তৃতীয় ধাপ...
-
-সংখ্যার ধরন বদলাতে type অ্যাট্রিবিউট: type=&quot;1&quot; (1,2,3), type=&quot;A&quot; (A,B,C), type=&quot;a&quot; (a,b,c), type=&quot;I&quot; (I,II,III), type=&quot;i&quot; (i,ii,iii)। কোন সংখ্যা থেকে শুরু হবে তা start দিয়ে: &lt;ol start=&quot;5&quot; দিলে 5 থেকে শুরু।</p><h2>৪.৩৩ আনঅর্ডারড লিস্ট</h2><p>যেখানে ক্রমের দরকার নেই — যেমন বাজারের জিনিস — সেখানে আনঅর্ডারড লিস্ট:
-
-
-&lt;ul
-  &lt;liচাল&lt;/li
-  &lt;liডাল&lt;/li
-  &lt;liতেল&lt;/li
-&lt;/ul
-
-
-ফলাফল: • চাল, • ডাল, • তেল।
-
-বুলেটের আকার বদলাতে type অ্যাট্রিবিউট: type=&quot;disc&quot; (ভরা গোল •), type=&quot;circle&quot; (ফাঁকা গোল ○), type=&quot;square&quot; (চারকোণা ■)।</p><p><a href="../#/topic/ch4-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 4: লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 4: লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch4-t6.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t6.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/4.html">অধ্যায় 4: ওয়েব ডিজাইন পরিচিতি এবং HTML</a></p>
+<h1>লিস্ট (অর্ডারড, আনঅর্ডারড ও ডেফিনিশন লিস্ট)</h1>
+<p class="meta">Lists (Ordered, Unordered and Definition Lists) · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৪.৩১ লিস্ট কী ও কয় ধরনের</h2>
+<p>সংজ্ঞা:<br><strong>লিস্ট</strong> হলো একটার পর একটা জিনিস সাজিয়ে লেখা লিস্ট। বাজারের লিস্ট বা পরীক্ষার রুটিনের কথা ভাবো।</p>
+<p>HTML-এ তিন ধরনের লিস্ট আছে:</p>
+<table><thead><tr><th>ধরন</th><th>ট্যাগ</th><th>চিহ্ন</th></tr></thead><tbody><tr><td>অর্ডারড (ক্রমসহ)</td><td>&lt;ol&gt;</td><td>1, 2, 3...</td></tr><tr><td>আনঅর্ডারড (ক্রম ছাড়া)</td><td>&lt;ul&gt;</td><td>• বুলেট</td></tr><tr><td>ডেফিনিশন (শব্দ ও অর্থ)</td><td>&lt;dl&gt;</td><td>শব্দ ও তার ব্যাখ্যা</td></tr></tbody></table>
+<p>প্রতিটি জিনিসকে বলে <strong>আইটেম</strong>, তার ট্যাগ &lt;li&gt;।</p>
+<h2>৪.৩২ অর্ডারড লিস্ট</h2>
+<p>যেখানে ক্রম গুরুত্বপূর্ণ — যেমন রান্নার ধাপ বা মেধা লিস্ট — সেখানে অর্ডারড লিস্ট:</p>
+<pre><code>&lt;ol&gt;
+  &lt;li&gt;প্রথম ধাপ: পানি ফুটাও&lt;/li&gt;
+  &lt;li&gt;দ্বিতীয় ধাপ: চাল দাও&lt;/li&gt;
+  &lt;li&gt;তৃতীয় ধাপ: ঢেকে রাখো&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p>ফলাফল: 1. প্রথম ধাপ... 2. দ্বিতীয় ধাপ... 3. তৃতীয় ধাপ...</p>
+<p>সংখ্যার ধরন বদলাতে <strong>type</strong> অ্যাট্রিবিউট: type=&quot;1&quot; (1,2,3), type=&quot;A&quot; (A,B,C), type=&quot;a&quot; (a,b,c), type=&quot;I&quot; (I,II,III), type=&quot;i&quot; (i,ii,iii)। কোন সংখ্যা থেকে শুরু হবে তা <strong>start</strong> দিয়ে: &lt;ol start=&quot;5&quot;&gt; দিলে 5 থেকে শুরু।</p>
+<h2>৪.৩৩ আনঅর্ডারড লিস্ট</h2>
+<p>যেখানে ক্রমের দরকার নেই — যেমন বাজারের জিনিস — সেখানে আনঅর্ডারড লিস্ট:</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;চাল&lt;/li&gt;
+  &lt;li&gt;ডাল&lt;/li&gt;
+  &lt;li&gt;তেল&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p>ফলাফল: • চাল, • ডাল, • তেল।</p>
+<p>বুলেটের আকার বদলাতে type অ্যাট্রিবিউট: type=&quot;disc&quot; (ভরা গোল •), type=&quot;circle&quot; (ফাঁকা গোল ○), type=&quot;square&quot; (চারকোণা ■)।</p>
+<h2>৪.৩৪ ডেফিনিশন লিস্ট</h2>
+<p>শব্দ ও তার অর্থ/ব্যাখ্যা জোড়ায় জোড়ায় লিখতে ডেফিনিশন লিস্ট:</p>
+<pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;ওয়েবপেজ বানানোর ভাষা&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;পেজ সাজানোর ভাষা&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+<table><thead><tr><th>ট্যাগ</th><th>মানে</th></tr></thead><tbody><tr><td>&lt;dl&gt;</td><td>পুরো ডেফিনিশন লিস্ট</td></tr><tr><td>&lt;dt&gt;</td><td>শব্দ (term)</td></tr><tr><td>&lt;dd&gt;</td><td>শব্দের ব্যাখ্যা (description)</td></tr></tbody></table>
+<p>অভিধানের মতো ভাবো: শব্দ এক লাইনে, অর্থ তার নিচে একটু ভিতরে।</p>
+<h2>৪.৩৫ নেস্টেড লিস্ট</h2>
+<p>একটি লিস্টের আইটেমের ভিতরে আরেকটি লিস্ট বসানোকে বলে <strong>নেস্টেড লিস্ট</strong>:</p>
+<pre><code>&lt;ul&gt;
+  &lt;li&gt;ফল
+    &lt;ul&gt;
+      &lt;li&gt;আম&lt;/li&gt;
+      &lt;li&gt;কাঁঠাল&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;সবজি&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+<p>খেয়াল করো: ভিতরের &lt;ul&gt; টি &quot;ফল&quot; আইটেমের &lt;li&gt;...&lt;/li&gt;-এর ভিতরে বসেছে। বন্ধ করার ক্রম ঠিক রাখতে হয় — আগে ভিতরের লিস্ট, তারপর বাইরের আইটেম।</p>
+<h2>৪.৩৬ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: ol = ordered (সংখ্যা), ul = unordered (বুলেট), li = list item, dl/dt/dd = শব্দ ও অর্থ।</p>
+<p>পরীক্ষার টিপ: type=&quot;A&quot; দিলে A, B, C আসবে; type=&quot;I&quot; দিলে রোমান সংখ্যা। &quot;কোন লিস্টে ক্রম থাকে না?&quot; — আনঅর্ডারড। কোডে প্রতিটি &lt;li&gt; বন্ধ করতে ভুলো না।</p>
+<p>মনে রাখো: ul-এর type attribute পুরোনো; ol-এর type/start/reversed বৈধ। &lt;/li&gt; বন্ধ করা পরিষ্কার অভ্যাস, ব্রাউজার বাদ দিলেও মেনে নেয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>Ordered list &lt;ol&gt;: ক্রম গুরুত্বপূর্ণ, নম্বর আসে; unordered list &lt;ul&gt;: bullet আসে।</li><li>প্রতিটি আইটেম &lt;li&gt;...&lt;/li&gt; দিয়ে লিখতে হয়।</li><li>&lt;ol&gt; type: 1, A, a, I, i; &lt;ul&gt; type: disc, circle, square।</li><li>start attribute দিয়ে ordered list শুরুর নম্বর ঠিক করা যায়।</li><li>Nested list: &lt;li&gt;-এর ভিতরে আরেকটি list; definition list: &lt;dl&gt;, &lt;dt&gt;, &lt;dd&gt;।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: পরীক্ষার প্রস্তুতির ৩টি ধাপ নম্বরসহ লেখো। ধাপ ১: ক্রম গুরুত্বপূর্ণ, তাই &lt;ol&gt; নাও। ধাপ ২: কোড: &lt;ol&gt;&lt;li&gt;বই পড়ো&lt;/li&gt;&lt;li&gt;অনুশীলন করো&lt;/li&gt;&lt;li&gt;পরীক্ষা দাও&lt;/li&gt;&lt;/ol&gt;। ধাপ ৩: প্রতিটি &lt;li&gt; ও শেষে &lt;/ol&gt; বন্ধ করেছ কিনা দেখো। ব্রাউজারে যা দেখা যাবে: 1. বই পড়ো 2. অনুশীলন করো 3. পরীক্ষা দাও — নম্বরসহ তিনটি লাইন।</p></div><div class="key"><p>প্রশ্ন: পছন্দের ৩টি ফলের বুলেট তালিকা বানাও। ধাপ ১: ক্রম গুরুত্বপূর্ণ নয়, তাই &lt;ul&gt; নাও। ধাপ ২: কোড: &lt;ul&gt;&lt;li&gt;আম&lt;/li&gt;&lt;li&gt;কলা&lt;/li&gt;&lt;li&gt;আপেল&lt;/li&gt;&lt;/ul&gt;। ধাপ ৩: &lt;/ul&gt; দিয়ে বন্ধ করো। ব্রাউজারে যা দেখা যাবে: প্রতিটি ফলের আগে ছোট গোল বুলেট চিহ্ন।</p></div>
+<a class="cta" href="../#/topic/ch4-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch4-t5.html">হেডিং, প্যারাগ্রাফ ও টেক্সট ফরম্যাটিং</a><br>পরের টপিক: <a href="ch4-t7.html">হাইপারলিংক</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

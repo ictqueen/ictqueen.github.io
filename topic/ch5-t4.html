@@ -1,55 +1,92 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ | ICT Queen"><meta property="og:description" content="HSC ICT Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t4.html"></head><body><h1>Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ</h1><p>HSC ICT Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.১৯ Python কী ও কেন শিখব</h2><p>Python হলো একটি উচ্চ-লেয়ারের প্রোগ্রামিং ভাষা, যার লেখা প্রায় ইংরেজি বাক্যের মতো সহজ। ১৯৯১ সালে গুইডো ভ্যান রসম (Guido van Rossum) এটি তৈরি করেন।
-
-Python জনপ্রিয় কারণ: লেখা সহজ ও ছোট, ভুল ধরা সহজ, আর ওয়েবসাইট, ডেটা বিশ্লেষণ, কৃত্রিম বুদ্ধিমত্তা (AI) — সব কাজে ব্যবহার হয়। প্রথম প্রোগ্রামটি দেখো:
-
-python
-print(&quot;Hello, Bangladesh!&quot;)
-
-
-আউটপুট:
-
-
-Hello, Bangladesh!
-
-
-print() মানে স্ক্রিনে দেখাও। উদ্ধৃতি চিহ্নের ভেতরের লেখা হুবহু ছাপা হয়।</p><h2>৫.২০ ভ্যারিয়েবল: নাম-লেখা বাক্স</h2><p>ভাবো, তোমার কাছে কয়েকটি বাক্স আছে, প্রতিটির গায়ে নাম লেখা — &quot;বয়স&quot;, &quot;নাম&quot;, &quot;দাম&quot;। বাক্সে জিনিস রাখা যায়, নাম ধরে ডাকলেই পাওয়া যায়। Python-এ এমন নাম-লেখা বাক্সকেই বলে ভ্যারিয়েবল (Variable) বা চলক।
-
-python
-age = 17
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t4.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t4.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>Python পরিচিতি, ভ্যারিয়েবল ও ডেটা টাইপ</h1>
+<p class="meta">Introduction to Python, Variables and Data Types · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.১৯ Python কী ও কেন শিখব</h2>
+<p><strong>Python</strong> হলো একটি উচ্চ-লেয়ারের প্রোগ্রামিং ভাষা, যার লেখা প্রায় ইংরেজি বাক্যের মতো সহজ। ১৯৯১ সালে গুইডো ভ্যান রসম (Guido van Rossum) এটি তৈরি করেন।</p>
+<p>Python জনপ্রিয় কারণ: লেখা সহজ ও ছোট, ভুল ধরা সহজ, আর ওয়েবসাইট, ডেটা বিশ্লেষণ, কৃত্রিম বুদ্ধিমত্তা (AI) — সব কাজে ব্যবহার হয়। প্রথম প্রোগ্রামটি দেখো:</p>
+<pre><code>print(&quot;Hello, Bangladesh!&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Hello, Bangladesh!</code></pre>
+<p><code>print()</code> মানে স্ক্রিনে দেখাও। উদ্ধৃতি চিহ্নের ভেতরের লেখা হুবহু ছাপা হয়।</p>
+<h2>৫.২০ ভ্যারিয়েবল: নাম-লেখা বাক্স</h2>
+<p>ভাবো, তোমার কাছে কয়েকটি বাক্স আছে, প্রতিটির গায়ে নাম লেখা — &quot;বয়স&quot;, &quot;নাম&quot;, &quot;দাম&quot;। বাক্সে জিনিস রাখা যায়, নাম ধরে ডাকলেই পাওয়া যায়। Python-এ এমন নাম-লেখা বাক্সকেই বলে <strong>ভ্যারিয়েবল (Variable)</strong> বা চলক।</p>
+<pre><code>age = 17
 name = &quot;Rahim&quot;
 price = 99.5
-print(name, age)
-
-
-আউটপুট:
-
-
-Rahim 17
-
-
-এখানে = মানে গণিতের &quot;সমান&quot; নয়; মানে হলো ডান পাশের মান বাম পাশের বাক্সে রাখো। বাক্সের মান পরে বদলানো যায় — তাই নাম &quot;চলক&quot;, যা চলতে পারে অর্থাৎ বদলাতে পারে।</p><h2>৫.২১ ডেটা টাইপ: মানের ধরন</h2><p>বাক্সে কী ধরনের জিনিস আছে, সেটাই ডেটা টাইপ (Data Type)। Python-এর প্রধান টাইপগুলো:
-
-| টাইপ | মানে | উদাহরণ |
-|---|---|---|
-| int | পূর্ণসংখ্যা | 17, -5, 0 |
-| float | দশমিক সংখ্যা | 99.5, 3.14 |
-| str | লেখা বা স্ট্রিং | &quot;Rahim&quot;, &#x27;Dhaka&#x27; |
-| bool | সত্য/মিথ্যা | True, False |
-
-কোনো মানের টাইপ জানতে type() ব্যবহার হয়:
-
-python
-x = 17
+print(name, age)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Rahim 17</code></pre>
+<p>এখানে <code>=</code> মানে গণিতের &quot;সমান&quot; নয়; মানে হলো ডান পাশের মান বাম পাশের বাক্সে রাখো। বাক্সের মান পরে বদলানো যায় — তাই নাম &quot;চলক&quot;, যা চলতে পারে অর্থাৎ বদলাতে পারে।</p>
+<h2>৫.২১ ডেটা টাইপ: মানের ধরন</h2>
+<p>বাক্সে কী ধরনের জিনিস আছে, সেটাই <strong>ডেটা টাইপ (Data Type)</strong>। Python-এর প্রধান টাইপগুলো:</p>
+<table><thead><tr><th>টাইপ</th><th>মানে</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>int</td><td>পূর্ণসংখ্যা</td><td>17, -5, 0</td></tr><tr><td>float</td><td>দশমিক সংখ্যা</td><td>99.5, 3.14</td></tr><tr><td>str</td><td>লেখা বা স্ট্রিং</td><td>&quot;Rahim&quot;, &#x27;Dhaka&#x27;</td></tr><tr><td>bool</td><td>সত্য/মিথ্যা</td><td>True, False</td></tr></tbody></table>
+<p>কোনো মানের টাইপ জানতে <code>type()</code> ব্যবহার হয়:</p>
+<pre><code>x = 17
 y = 99.5
 print(type(x))
-print(type(y))
-
-
-আউটপুট:
-
-
-&lt;class &#x27;int&#x27;
-&lt;class &#x27;float&#x27;
-
-
-লক্ষ করো, Python-এ টাইপ আলাদা করে বলে দিতে হয় না; মান দেখেই Python বুঝে নেয়।</p><p><a href="../#/topic/ch5-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+print(type(y))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>&lt;class &#x27;int&#x27;&gt;
+&lt;class &#x27;float&#x27;&gt;</code></pre>
+<p>লক্ষ করো, Python-এ টাইপ আলাদা করে বলে দিতে হয় না; মান দেখেই Python বুঝে নেয়।</p>
+<h2>৫.২২ ভ্যারিয়েবলের নাম দেওয়ার নিয়ম</h2>
+<p>বাক্সের নাম যেমন খুশি দেওয়া যায় না। নিয়মগুলো:</p>
+<table><thead><tr><th>নিয়ম</th><th>সঠিক</th><th>ভুল</th></tr></thead><tbody><tr><td>ক্যারেক্টার বা _ দিয়ে শুরু</td><td>age, _total</td><td>2age</td></tr><tr><td>মাঝে ক্যারেক্টার, সংখ্যা, _ চলবে</td><td>mark1, my_mark</td><td>my-mark</td></tr><tr><td>ফাঁকা জায়গা (space) চলবে না</td><td>my_mark</td><td>my mark</td></tr><tr><td>বড়-ছোট অক্ষর আলাদা</td><td>Age ও age আলাদা বাক্স</td><td>—</td></tr><tr><td>সংরক্ষিত শব্দ ব্যবহার নয়</td><td>total</td><td>if, for, while</td></tr></tbody></table>
+<p>ভালো নাম দিলে কোড পড়া সহজ হয়। <code>x</code> এর বদলে <code>total_marks</code> লিখলে যে কেউ বুঝবে বাক্সে কী আছে।</p>
+<h2>৫.২৩ টাইপ বদলানো (Type Conversion)</h2>
+<p>কখনো এক টাইপের মানকে অন্য টাইপে বদলাতে হয়। একে বলে <strong>টাইপ কনভার্সন (Type Conversion)</strong>।</p>
+<pre><code>a = &quot;25&quot;        # এটি লেখা (str)
+b = int(a)      # এখন সংখ্যা 25
+print(b + 5)
+print(float(7))
+print(str(100) + &quot; taka&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>30
+7.0
+100 taka</code></pre>
+<p>সাবধান: <code>&quot;25&quot; + 5</code> লিখলে ভুল হবে, কারণ লেখার সঙ্গে সংখ্যা যোগ করা যায় না। আগে <code>int()</code> দিয়ে সংখ্যা বানিয়ে নিতে হয়। ইনপুট নেওয়ার সময় এই বিষয়টা খুব কাজে লাগবে।</p>
+<h2>৫.২৪ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: ভ্যারিয়েবল হলো নাম-লেখা বাক্স, <code>=</code> মানে মান রাখা। প্রধান টাইপ: int, float, str, bool।</p>
+<p>পরীক্ষার টিপ: <code>type()</code> এর আউটপুট এবং কোন নাম বৈধ/অবৈধ — MCQ-তে প্রায়ই আসে। মনে রাখো, উদ্ধৃতি থাকলেই str, দশমিক থাকলেই float।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>Python ইন্টারপ্রেটেড ভাষা; কোড লাইন ধরে ধরে চালানো হয়।</li><li>কোডের ব্লক বোঝাতে ইন্ডেন্টেশন (সাধারণত 4টি স্পেস) জরুরি।</li><li>ভ্যারিয়েবলের নাম অক্ষর/_ দিয়ে শুরু; সংখ্যা দিয়ে শুরু, স্পেস, হাইফেন ও কিওয়ার্ড চলবে না।</li><li>int = পূর্ণসংখ্যা, float = দশমিক, str = উদ্ধৃতির মধ্যে লেখা, bool = True/False।</li><li>type() দিয়ে টাইপ জানা যায়; ভ্যারিয়েবলের টাইপ মান অনুযায়ী বদলাতে পারে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>লক্ষ্য: বয়স জমা রেখে তার টাইপ জানা।<br>কোড:<br>age = 17<br>print(age)<br>print(type(age))<br>ধাপ ১: age = 17 লাইনে age বাক্সে 17 জমা হয়। এখন age-এর মান 17।<br>ধাপ ২: print(age) লাইনে পর্দায় 17 আসে।<br>ধাপ ৩: type(age) দেখে 17 একটি পূর্ণসংখ্যা। তাই টাইপ int।<br>আউটপুট:<br>17<br>&lt;class &#x27;int&#x27;&gt;</p></div><div class="key"><p>লক্ষ্য: দশমিক দাম জমা রেখে তার টাইপ জানা।<br>কোড:<br>price = 99.5<br>print(price)<br>print(type(price))<br>ধাপ ১: price = 99.5 লাইনে price বাক্সে 99.5 জমা হয়। এখন price-এর মান 99.5।<br>ধাপ ২: print(price) লাইনে পর্দায় 99.5 আসে।<br>ধাপ ৩: type(price) দেখে এতে দশমিক বিন্দু আছে। তাই টাইপ float।<br>আউটপুট:<br>99.5<br>&lt;class &#x27;float&#x27;&gt;</p></div>
+<a class="cta" href="../#/topic/ch5-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t3.html">অ্যালগরিদম ও ফ্লোচার্ট</a><br>পরের টপিক: <a href="ch5-t5.html">ইনপুট-আউটপুট ও অপারেটর</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

@@ -1,35 +1,85 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>লুপ: for ও while | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="লুপ: for ও while | ICT Queen"><meta property="og:description" content="HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t7.html"></head><body><h1>লুপ: for ও while</h1><p>HSC ICT লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৩৮ লুপ কেন লাগে</h2><p>মাঠে পাঁচবার চক্কর দেওয়ার কথা ভাবো — একই কাজ বারবার। প্রোগ্রামেও একই কাজ বারবার লাগে। দশবার print লেখা বিরক্তিকর ও ভুলের জায়গা।
-
-লুপ (Loop) হলো একই কাজ বারবার করানোর ব্যবস্থা। লুপকে একবার বললেই হয়: এই কাজটা এতবার করো। Python-এ লুপ দুই ধরনের — for ও while।</p><h2>৫.৩৯ for লুপ ও range()</h2><p>কতবার ঘুরবে আগে থেকে জানা থাকলে for লুপ ব্যবহার হয়। range() সংখ্যার সারি বানিয়ে দেয়।
-
-python
-for i in range(5):
-    print(i)
-
-
-আউটপুট:
-
-
-0
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>লুপ: for ও while | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="লুপ: for ও while | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: লুপ: for ও while — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t7.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t7.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>লুপ: for ও while</h1>
+<p class="meta">Loops: for and while · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৩৮ লুপ কেন লাগে</h2>
+<p>মাঠে পাঁচবার চক্কর দেওয়ার কথা ভাবো — একই কাজ বারবার। প্রোগ্রামেও একই কাজ বারবার লাগে। দশবার <code>print</code> লেখা বিরক্তিকর ও ভুলের জায়গা।</p>
+<p><strong>লুপ (Loop)</strong> হলো একই কাজ বারবার করানোর ব্যবস্থা। লুপকে একবার বললেই হয়: এই কাজটা এতবার করো। Python-এ লুপ দুই ধরনের — <code>for</code> ও <code>while</code>।</p>
+<h2>৫.৩৯ for লুপ ও range()</h2>
+<p>কতবার ঘুরবে আগে থেকে জানা থাকলে <code>for</code> লুপ ব্যবহার হয়। <code>range()</code> সংখ্যার সারি বানিয়ে দেয়।</p>
+<pre><code>for i in range(5):
+    print(i)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>0
 1
 2
 3
-4
-
-
-সাবধান: range(5) মানে 0 থেকে 4 পর্যন্ত, মোট 5টি সংখ্যা — 5 নিজে নেই। 1 থেকে 5 চাইলে range(1, 6) লিখতে হয়। range(1, 10, 2) দিলে 1, 3, 5, 7, 9 — তৃতীয় সংখ্যাটি হলো ধাপ (step)।</p><h2>৫.৪০ লুপ দিয়ে যোগফল</h2><p>1 থেকে 5 পর্যন্ত যোগফল বের করি। একটি বাক্সে (total) একে একে যোগ জমা রাখি।
-
-python
-total = 0
+4</code></pre>
+<p>সাবধান: <code>range(5)</code> মানে 0 থেকে 4 পর্যন্ত, মোট 5টি সংখ্যা — 5 নিজে নেই। 1 থেকে 5 চাইলে <code>range(1, 6)</code> লিখতে হয়। <code>range(1, 10, 2)</code> দিলে 1, 3, 5, 7, 9 — তৃতীয় সংখ্যাটি হলো ধাপ (step)।</p>
+<h2>৫.৪০ লুপ দিয়ে যোগফল</h2>
+<p>1 থেকে 5 পর্যন্ত যোগফল বের করি। একটি বাক্সে (total) একে একে যোগ জমা রাখি।</p>
+<pre><code>total = 0
 for i in range(1, 6):
     total = total + i
-print(total)
-
-
-আউটপুট:
-
-
-15
-
-
-ধাপে ধাপে: total প্রথমে 0, তারপর 0+1=1, 1+2=3, 3+3=6, 6+4=10, 10+5=15। total = total + i মানে পুরোনো মানের সঙ্গে i যোগ করে আবার total-এই রাখো। সংক্ষেপে total += i লেখা যায়।</p><p><a href="../#/topic/ch5-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+print(total)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>15</code></pre>
+<p>ধাপে ধাপে: total প্রথমে 0, তারপর 0+1=1, 1+2=3, 3+3=6, 6+4=10, 10+5=15। <code>total = total + i</code> মানে পুরোনো মানের সঙ্গে i যোগ করে আবার total-এই রাখো। সংক্ষেপে <code>total += i</code> লেখা যায়।</p>
+<h2>৫.৪১ while লুপ</h2>
+<p>কতবার ঘুরবে জানা না থাকলে, কিন্তু থামার শর্ত জানা থাকলে <code>while</code> লুপ ব্যবহার হয়। শর্ত সত্য থাকা পর্যন্ত লুপ চলতে থাকে।</p>
+<pre><code>i = 1
+while i &lt;= 3:
+    print(i)
+    i = i + 1</code></pre>
+<p>আউটপুট:</p>
+<pre><code>1
+2
+3</code></pre>
+<p>তিনটি অংশ খেয়াল করো: শুরুতে i-এর মান দেওয়া, শর্ত যাচাই, আর ভেতরে i বাড়ানো। <code>i = i + 1</code> লাইনটি ভুলে গেলে শর্ত সবসময় সত্য থাকবে এবং লুপ কখনো থামবে না — একে বলে <strong>অসীম লুপ (Infinite Loop)</strong>।</p>
+<h2>৫.৪২ for বনাম while</h2>
+<table><thead><tr><th>বিষয়</th><th>for লুপ</th><th>while লুপ</th></tr></thead><tbody><tr><td>কখন ব্যবহার</td><td>বার সংখ্যা জানা থাকলে</td><td>শর্ত জানা থাকলে</td></tr><tr><td>উদাহরণ</td><td>10 বার ছাপা</td><td>সঠিক পাসওয়ার্ড না দেওয়া পর্যন্ত চাওয়া</td></tr><tr><td>ভুলের ঝুঁকি</td><td>কম</td><td>অসীম লুপের ঝুঁকি</td></tr></tbody></table>
+<p>দুটো দিয়েই একই কাজ করা যায়, কিন্তু যেটি স্বাভাবিক সেটি বেছে নিলে কোড পড়া সহজ হয়। লিস্টের প্রতিটি জিনিস নিয়ে কাজ করতে <code>for</code> সবচেয়ে সুবিধাজনক — যেমন <code>for fruit in fruits:</code>।</p>
+<h2>৫.৪৩ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: <code>range(5)</code> = 0,1,2,3,4। while লুপে ভেতরে মান বদলাতে ভুলো না।</p>
+<p>পরীক্ষার টিপ: লুপের আউটপুট বের করার প্রশ্নে টেবিল বানিয়ে প্রতিটি ঘূর্ণনে ভ্যারিয়েবলের মান লেখো। তাড়াহুড়ো করে মনে মনে হিসাব করলেই ভুল হয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>কতবার চলবে জানা থাকলে for, শর্তের ওপর নির্ভর করলে while লুপ ব্যবহার হয়।</li><li>range(start, stop, step)-এ stop-এর মান সিরিজে কখনো আসে না।</li><li>যোগের accumulator শুরু হয় 0 দিয়ে, গুণ/factorial-এর accumulator শুরু হয় 1 দিয়ে।</li><li>while লুপে শর্তের চলক না বদলালে infinite loop হয়।</li><li>শর্ত শুরুতে মিথ্যা হলে while লুপ একবারও চলে না।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: for লুপে range(5) — 0 থেকে শুরু।<br>for i in range(5):<br>    print(i)<br>ধাপ ১: range(5) সংখ্যার সারি বানায়: 0, 1, 2, 3, 4। মোট 5টি সংখ্যা। 5 আসে না।<br>ধাপ ২: লুপ একে একে সংখ্যা নেয়। প্রথমে i = 0, ছাপা হয় 0। তারপর i = 1, ছাপা হয় 1। তারপর i = 2, ছাপা হয় 2। তারপর i = 3, ছাপা হয় 3। শেষে i = 4, ছাপা হয় 4।<br>ধাপ ৩: সারির সংখ্যা শেষ। লুপ থামে। মোট 5 বার চলেছে।<br>আউটপুট:<br>0<br>1<br>2<br>3<br>4</p></div><div class="key"><p>উদাহরণ ২: step দিয়ে শুধু জোড় সংখ্যা — range(2, 11, 2)।<br>for i in range(2, 11, 2):<br>    print(i)<br>ধাপ ১: এখানে start = 2, stop = 11, step = 2। মানে 2 থেকে শুরু, প্রতিবার 2 করে বাড়বে, 11-এর আগেই থামবে।<br>ধাপ ২: i-এর মান হয় একে একে 2, 4, 6, 8, 10। প্রতিবার সেই মান ছাপা হয়। 10-এর পরের মান হতো 12। সেটি stop 11 ছাড়িয়ে যায়, তাই লুপ থামে।<br>ধাপ ৩: অন্য রূপও মনে রাখো। range(1, 6) দেয় 1, 2, 3, 4, 5। range(5, 0, -1) দেয় 5, 4, 3, 2, 1। সব ক্ষেত্রেই stop-এর সংখ্যা আসে না।<br>আউটপুট:<br>2<br>4<br>6<br>8<br>10</p></div>
+<a class="cta" href="../#/topic/ch5-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t6.html">শর্ত: if-elif-else</a><br>পরের টপিক: <a href="ch5-t8.html">নেস্টেড লুপ, প্যাটার্ন, break/continue</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

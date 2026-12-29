@@ -1,30 +1,92 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>টেবিল (Table) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT টেবিল (Table) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="টেবিল (Table) | ICT Queen"><meta property="og:description" content="HSC ICT টেবিল (Table) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t9.html"></head><body><h1>টেবিল (Table)</h1><p>HSC ICT টেবিল (Table) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৪৯ টেবিল কী</h2><p>স্কুলের রুটিন বা পরীক্ষার নম্বরের লিস্ট যেমন রো আর কলামে সাজানো থাকে, ওয়েবপেজে তেমন সাজানো লিস্টই হলো টেবিল।
-
-খাতার ছককাটা পাতার মতো ভাবো: আড়াআড়ি লাইনগুলো রো (row), খাড়া লাইনগুলো কলাম (column), আর সারি-কলাম মিলে তৈরি ছোট্ট বাক্সগুলোর প্রতিটিকে বলে ঘর বা সেল (cell)। একটি ঘরে একটি তথ্য থাকে।</p><h2>৪.৫০ টেবিলের ট্যাগগুলো</h2><p>| ট্যাগ | কাজ |
-|---|---|
-| &lt;table | পুরো টেবিল শুরু-শেষ |
-| &lt;tr | একটি রো (table row) |
-| &lt;th | শিরোনামের ঘর (table heading) — মোটা ও মাঝখানে |
-| &lt;td | সাধারণ তথ্যের ঘর (table data) |
-| &lt;caption | টেবিলের শিরোনাম |
-
-মনে রাখার কৌশল: tr = row (সারি), th = heading (শিরোনাম), td = data (তথ্য)।</p><h2>৪.৫১ প্রথম টেবিল বানাই</h2><p>দুই রো ও দুই কলামের টেবিল:
-
-
-&lt;table border=&quot;1&quot;
-  &lt;tr
-    &lt;thনাম&lt;/th
-    &lt;thনম্বর&lt;/th
-  &lt;/tr
-  &lt;tr
-    &lt;tdরাহিম&lt;/td
-    &lt;td৮৫&lt;/td
-  &lt;/tr
-  &lt;tr
-    &lt;tdসাদিয়া&lt;/td
-    &lt;td৯২&lt;/td
-  &lt;/tr
-&lt;/table
-
-
-ধাপে বুঝি: &lt;table দিয়ে শুরু, প্রতিটি &lt;tr একটি রো, রোর ভিতরে &lt;th বা &lt;td দিয়ে ঘর। border=&quot;1&quot; দিলে টেবিলের রেখা দেখা যায়; না দিলে রেখা অদৃশ্য থাকে।</p><p><a href="../#/topic/ch4-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টেবিল (Table) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 4: টেবিল (Table) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="টেবিল (Table) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 4: টেবিল (Table) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch4-t9.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t9.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/4.html">অধ্যায় 4: ওয়েব ডিজাইন পরিচিতি এবং HTML</a></p>
+<h1>টেবিল (Table)</h1>
+<p class="meta">Tables in HTML · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৪.৪৯ টেবিল কী</h2>
+<p>স্কুলের রুটিন বা পরীক্ষার নম্বরের লিস্ট যেমন রো আর কলামে সাজানো থাকে, ওয়েবপেজে তেমন সাজানো লিস্টই হলো <strong>টেবিল</strong>।</p>
+<p>খাতার ছককাটা পাতার মতো ভাবো: আড়াআড়ি লাইনগুলো <strong>রো (row)</strong>, খাড়া লাইনগুলো <strong>কলাম (column)</strong>, আর সারি-কলাম মিলে তৈরি ছোট্ট বাক্সগুলোর প্রতিটিকে বলে <strong>ঘর বা সেল (cell)</strong>। একটি ঘরে একটি তথ্য থাকে।</p>
+<h2>৪.৫০ টেবিলের ট্যাগগুলো</h2>
+<table><thead><tr><th>ট্যাগ</th><th>কাজ</th></tr></thead><tbody><tr><td>&lt;table&gt;</td><td>পুরো টেবিল শুরু-শেষ</td></tr><tr><td>&lt;tr&gt;</td><td>একটি রো (table row)</td></tr><tr><td>&lt;th&gt;</td><td>শিরোনামের ঘর (table heading) — মোটা ও মাঝখানে</td></tr><tr><td>&lt;td&gt;</td><td>সাধারণ তথ্যের ঘর (table data)</td></tr><tr><td>&lt;caption&gt;</td><td>টেবিলের শিরোনাম</td></tr></tbody></table>
+<p>মনে রাখার কৌশল: tr = row (সারি), th = heading (শিরোনাম), td = data (তথ্য)।</p>
+<h2>৪.৫১ প্রথম টেবিল বানাই</h2>
+<p>দুই রো ও দুই কলামের টেবিল:</p>
+<pre><code>&lt;table border=&quot;1&quot;&gt;
+  &lt;tr&gt;
+    &lt;th&gt;নাম&lt;/th&gt;
+    &lt;th&gt;নম্বর&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;রাহিম&lt;/td&gt;
+    &lt;td&gt;৮৫&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;সাদিয়া&lt;/td&gt;
+    &lt;td&gt;৯২&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p>ধাপে বুঝি: &lt;table&gt; দিয়ে শুরু, প্রতিটি &lt;tr&gt; একটি রো, রোর ভিতরে &lt;th&gt; বা &lt;td&gt; দিয়ে ঘর। <strong>border=&quot;1&quot;</strong> দিলে টেবিলের রেখা দেখা যায়; না দিলে রেখা অদৃশ্য থাকে।</p>
+<h2>৪.৫২ টেবিলের অ্যাট্রিবিউট</h2>
+<table><thead><tr><th>অ্যাট্রিবিউট</th><th>কাজ</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>border</td><td>রেখার পুরুত্ব</td><td>border=&quot;1&quot;</td></tr><tr><td>width</td><td>টেবিলের প্রস্থ</td><td>width=&quot;80%&quot;</td></tr><tr><td>align</td><td>পেজে অবস্থান</td><td>align=&quot;center&quot;</td></tr><tr><td>bgcolor</td><td>পেছনের রং</td><td>bgcolor=&quot;yellow&quot;</td></tr><tr><td>cellpadding</td><td>ঘরের ভিতরে ফাঁক</td><td>cellpadding=&quot;10&quot;</td></tr><tr><td>cellspacing</td><td>ঘরগুলোর মাঝে ফাঁক</td><td>cellspacing=&quot;5&quot;</td></tr></tbody></table>
+<pre><code>&lt;table border=&quot;1&quot; width=&quot;80%&quot; align=&quot;center&quot; cellpadding=&quot;10&quot;&gt;</code></pre>
+<p>আধুনিক ওয়েবে এসব সাজ CSS দিয়ে হয়, তবু পরীক্ষায় অ্যাট্রিবিউটগুলো আসে।</p>
+<h2>৪.৫৩ ঘর জোড়া দেওয়া: colspan ও rowspan</h2>
+<p>কখনো একটি ঘরকে কয়েক কলাম বা কয়েক রো জুড়ে বড় করতে হয়।</p>
+<p><strong>colspan</strong> ঘরকে আড়াআড়ি (কলাম জুড়ে) বড় করে:</p>
+<pre><code>&lt;tr&gt;
+  &lt;th colspan=&quot;2&quot;&gt;পরীক্ষার ফল&lt;/th&gt;
+&lt;/tr&gt;</code></pre>
+<p><strong>rowspan</strong> ঘরকে খাড়াভাবে (রো জুড়ে) বড় করে:</p>
+<pre><code>&lt;tr&gt;
+  &lt;td rowspan=&quot;2&quot;&gt;রাহিম&lt;/td&gt;
+  &lt;td&gt;বাংলা: ৮০&lt;/td&gt;
+&lt;/tr&gt;
+&lt;tr&gt;
+  &lt;td&gt;গণিত: ৯০&lt;/td&gt;
+&lt;/tr&gt;</code></pre>
+<p>খেয়াল করো: rowspan=&quot;2&quot; দিলে পরের রোতে সেই ঘরটি আবার লিখতে হয় না।</p>
+<h2>৪.৫৪ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: table → tr (সারি) → th/td (ঘর)। border না দিলে রেখা দেখা যায় না। colspan আড়াআড়ি, rowspan খাড়া।</p>
+<p>পরীক্ষার টিপ: &quot;৩ রো ৪ কলামের টেবিলে কয়টি td?&quot; জাতীয় প্রশ্নে সারি×কলাম হিসাব করো, শিরোনামের রোতে th থাকে। কোডে প্রতিটি tr ও td বন্ধ করা হয়েছে কিনা দেখো।</p>
+<p>মনে রাখো: align, border, cellpadding পরীক্ষায় আসে, কিন্তু আধুনিক HTML5-এ এগুলোর বদলে CSS ব্যবহার হয়।</p>
+<p>মনে রাখো: align, bgcolor, cellpadding জাতীয় attribute পুরোনো (obsolete) — বোর্ডে আসতে পারে, আধুনিক কাজে CSS ব্যবহার করো।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>&lt;table&gt; = টেবিল, &lt;tr&gt; = সারি, &lt;th&gt; = শিরোনাম ঘর (bold ও center), &lt;td&gt; = তথ্যের ঘর।</li><li>&lt;caption&gt; টেবিলের শিরোনাম দেয় এবং &lt;table&gt;-এর ঠিক পরে লিখতে হয়।</li><li>border=&#x27;1&#x27; দিলে রেখা দেখায়, border=&#x27;0&#x27; দিলে রেখা দেখায় না।</li><li>cellpadding = ঘরের ভিতরের ফাঁক, cellspacing = ঘরগুলোর মাঝের ফাঁক।</li><li>colspan দিয়ে কলাম জোড়া হয়, rowspan দিয়ে সারি জোড়া হয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: সাধারণ ২ কলামের টেবিল। ধাপ ১: কলাম গুনো — নাম ও নম্বর, মোট ২টি কলাম। ধাপ ২: সারি গুনো — শিরোনামের সারি ১টি, তথ্যের সারি ১টি, মোট ২টি &lt;tr&gt;। ধাপ ৩: প্রতি সারিতে ২টি করে ঘর লেখো — প্রথম সারিতে ২টি &lt;th&gt;, দ্বিতীয় সারিতে ২টি &lt;td&gt;, মোট ৪টি ঘর। কোড: &lt;table border=&quot;1&quot;&gt;&lt;tr&gt;&lt;th&gt;নাম&lt;/th&gt;&lt;th&gt;নম্বর&lt;/th&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;রিয়া&lt;/td&gt;&lt;td&gt;৯০&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;। ব্রাউজারে যা দেখা যাবে: রেখা-ঘেরা টেবিলে উপরের সারিতে মোটা অক্ষরে &#x27;নাম&#x27; ও &#x27;নম্বর&#x27;, নিচের সারিতে &#x27;রিয়া&#x27; ও &#x27;৯০&#x27;।</p></div><div class="key"><p>উদাহরণ ২: caption ও border। ধাপ ১: &lt;table border=&quot;1&quot;&gt; দিয়ে টেবিল শুরু করো, যাতে রেখা দেখা যায়। ধাপ ২: ঠিক তার পরেই &lt;caption&gt;নম্বরের তালিকা&lt;/caption&gt; লেখো — এটি টেবিলের নাম। ধাপ ৩: তারপর ১টি সারিতে ২টি ঘর লেখো। কোড: &lt;table border=&quot;1&quot;&gt;&lt;caption&gt;নম্বরের তালিকা&lt;/caption&gt;&lt;tr&gt;&lt;td&gt;বাংলা&lt;/td&gt;&lt;td&gt;৮৫&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;। ব্রাউজারে যা দেখা যাবে: টেবিলের ঠিক উপরে মাঝখানে &#x27;নম্বরের তালিকা&#x27; শিরোনাম, নিচে রেখা-ঘেরা এক সারির টেবিলে &#x27;বাংলা&#x27; ও &#x27;৮৫&#x27;।</p></div>
+<a class="cta" href="../#/topic/ch4-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch4-t8.html">ছবি (ইমেজ)</a><br>পরের টপিক: <a href="ch4-t10.html">ফর্ম ও ইনপুট (Form and Input)</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

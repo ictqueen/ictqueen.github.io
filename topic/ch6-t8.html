@@ -1,75 +1,126 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | ICT Queen"><meta property="og:description" content="HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t8.html"></head><body><h1>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</h1><p>HSC ICT অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৪৩ Aggregate Function — COUNT, SUM, AVG, MAX, MIN</h2><p>অনেক রো মিলিয়ে একটি হিসাব বের করাকে বলে Aggregate Function। যেমন মোট কতজন ছাত্র, গড় নম্বর কত।
-
-| ফাংশন | কাজ |
-|---|---|
-| COUNT() | মোট রো সংখ্যা গোনে |
-| SUM(marks) | সব নম্বরের যোগফল |
-| AVG(marks) | গড় নম্বর |
-| MAX(marks) | সর্বোচ্চ নম্বর |
-| MIN(marks) | সর্বনিম্ন নম্বর |
-
-সব একসঙ্গে দেখি। AS দিয়ে ফলাফলের কলামের সুন্দর নাম দেওয়া যায়:
-
-sql
-SELECT COUNT() AS total_students,
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t8.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t8.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</h1>
+<p class="meta">Aggregate Functions, GROUP BY and JOIN · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৪৩ Aggregate Function — COUNT, SUM, AVG, MAX, MIN</h2>
+<p>অনেক রো মিলিয়ে একটি হিসাব বের করাকে বলে <strong>Aggregate Function</strong>। যেমন মোট কতজন ছাত্র, গড় নম্বর কত।</p>
+<table><thead><tr><th>ফাংশন</th><th>কাজ</th></tr></thead><tbody><tr><td><code>COUNT(*)</code></td><td>মোট রো সংখ্যা গোনে</td></tr><tr><td><code>SUM(marks)</code></td><td>সব নম্বরের যোগফল</td></tr><tr><td><code>AVG(marks)</code></td><td>গড় নম্বর</td></tr><tr><td><code>MAX(marks)</code></td><td>সর্বোচ্চ নম্বর</td></tr><tr><td><code>MIN(marks)</code></td><td>সর্বনিম্ন নম্বর</td></tr></tbody></table>
+<p>সব একসঙ্গে দেখি। <code>AS</code> দিয়ে ফলাফলের কলামের সুন্দর নাম দেওয়া যায়:</p>
+<pre><code>SELECT COUNT(*) AS total_students,
        SUM(marks) AS total_marks,
        AVG(marks) AS average_marks,
        MAX(marks) AS highest,
        MIN(marks) AS lowest
-FROM student;
-
-
-ফলাফল:
-
-| total_students | total_marks | average_marks | highest | lo</p><h2>৬.৪৪ GROUP BY — দল অনুযায়ী হিসাব</h2><p>প্রশ্ন: প্রতিটি জেলা থেকে কতজন ছাত্র, আর তাদের গড় নম্বর কত? জেলা অনুযায়ী দল বানিয়ে হিসাব করতে হয়।
-
-GROUP BY একই মানের রোগুলোকে এক দলে ফেলে, তারপর প্রতিটি দলের জন্য Aggregate হিসাব করে।
-
-sql
-SELECT district, COUNT() AS students, AVG(marks) AS avg_marks
+FROM student;</code></pre>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>total_students</th><th>total_marks</th><th>average_marks</th><th>highest</th><th>lowest</th></tr></thead><tbody><tr><td>5</td><td>391</td><td>78.2</td><td>92</td><td>64</td></tr></tbody></table>
+<p><strong>হিসাব মিলিয়ে দেখো:</strong> 85 + 72 + 92 + 64 + 78 = 391; গড় = 391 ÷ 5 = 78.2; সর্বোচ্চ Sadia-র 92, সর্বনিম্ন Nusrat-এর 64।</p>
+<p>শর্ত দিয়েও হিসাব হয়। ঢাকার ছাত্র কতজন?</p>
+<pre><code>SELECT COUNT(*) AS dhaka_students FROM student WHERE district = &#x27;Dhaka&#x27;;</code></pre>
+<p><strong>ফলাফল:</strong> 3 (Rahim, Sadia, Arif)।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>COUNT</code> লিখে বন্ধনী ভুলে যাওয়া। ফাংশনের নামের পরে <code>(...)</code> অবশ্যই লাগবে।</p>
+<h2>৬.৪৪ GROUP BY — দল অনুযায়ী হিসাব</h2>
+<p>প্রশ্ন: প্রতিটি জেলা থেকে কতজন ছাত্র, আর তাদের গড় নম্বর কত? জেলা অনুযায়ী দল বানিয়ে হিসাব করতে হয়।</p>
+<p><strong><code>GROUP BY</code> একই মানের রোগুলোকে এক দলে ফেলে, তারপর প্রতিটি দলের জন্য Aggregate হিসাব করে।</strong></p>
+<pre><code>SELECT district, COUNT(*) AS students, AVG(marks) AS avg_marks
 FROM student
 GROUP BY district
-ORDER BY district;
-
-
-ধাপে ধাপে: প্রথমে district অনুযায়ী দল হলো — Dhaka দলে ৩ জন (85, 92, 78), Khulna দলে ১ জন (72), Rajshahi দলে ১ জন (64)। তারপর প্রতি দলে গোনা ও গড় হলো।
-
-ফলাফল:
-
-| district | students | avg_marks |
-|---|---:|---:|
-| Dhaka | 3 | 85 |
-| Khulna | 1 | 72 |
-| Rajshahi | 1 | 64 |
-
-হিসাব যাচাই: ঢাকা</p><h2>৬.৪৫ HAVING — দলের উপর শর্ত, WHERE থেকে আলাদা</h2><p>এবার প্রশ্ন: যেসব জেলা থেকে একজনের বেশি ছাত্র এসেছে, শুধু সেগুলো দেখাও। এই শর্ত দলের উপর, একক রো-এর উপর নয়।
-
-HAVING দিয়ে GROUP BY-এর দলগুলোর উপর শর্ত দেওয়া হয়।
-
-sql
-SELECT district, COUNT() AS students
+ORDER BY district;</code></pre>
+<p><strong>ধাপে ধাপে:</strong> প্রথমে district অনুযায়ী দল হলো — Dhaka দলে ৩ জন (85, 92, 78), Khulna দলে ১ জন (72), Rajshahi দলে ১ জন (64)। তারপর প্রতি দলে গোনা ও গড় হলো।</p>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>district</th><th>students</th><th>avg_marks</th></tr></thead><tbody><tr><td>Dhaka</td><td>3</td><td>85</td></tr><tr><td>Khulna</td><td>1</td><td>72</td></tr><tr><td>Rajshahi</td><td>1</td><td>64</td></tr></tbody></table>
+<p><strong>হিসাব যাচাই:</strong> ঢাকার গড় = (85 + 92 + 78) ÷ 3 = 255 ÷ 3 = 85। ঠিক আছে।</p>
+<p>উপমা: ক্লাসের ছাত্রদের জেলা অনুযায়ী আলাদা বেঞ্চে বসিয়ে প্রতিটি বেঞ্চের হিসাব করা — এটাই <code>GROUP BY</code>।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>SELECT</code>-এ এমন কলাম লেখা যা <code>GROUP BY</code>-তেও নেই, Aggregate-ও নয় (যেমন <code>SELECT name, district ... GROUP BY district</code>)। দল অনুযায়ী ফলে প্রতি দলে একটিই রো আসে, তাই ব্যক্তিগত নামের জায়গা থাকে না।</p>
+<h2>৬.৪৫ HAVING — দলের উপর শর্ত, WHERE থেকে আলাদা</h2>
+<p>এবার প্রশ্ন: যেসব জেলা থেকে <strong>একজনের বেশি</strong> ছাত্র এসেছে, শুধু সেগুলো দেখাও। এই শর্ত দলের উপর, একক রো-এর উপর নয়।</p>
+<p><strong><code>HAVING</code> দিয়ে <code>GROUP BY</code>-এর দলগুলোর উপর শর্ত দেওয়া হয়।</strong></p>
+<pre><code>SELECT district, COUNT(*) AS students
 FROM student
 GROUP BY district
-HAVING COUNT()  1;
-
-
-ফলাফল:
-
-| district | students |
-|---|---:|
-| Dhaka | 3 |
-
-Khulna ও Rajshahi-তে মাত্র ১ জন করে, তাই বাদ।
-
-আরেকটি উদাহরণ — যেসব জেলার গড় নম্বর 75-এর বেশি:
-
-sql
-SELECT district, AVG(marks) AS avg_marks
+HAVING COUNT(*) &gt; 1;</code></pre>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>district</th><th>students</th></tr></thead><tbody><tr><td>Dhaka</td><td>3</td></tr></tbody></table>
+<p>Khulna ও Rajshahi-তে মাত্র ১ জন করে, তাই বাদ।</p>
+<p>আরেকটি উদাহরণ — যেসব জেলার গড় নম্বর 75-এর বেশি:</p>
+<pre><code>SELECT district, AVG(marks) AS avg_marks
 FROM student
 GROUP BY district
-HAVING AVG(marks)  75;
-
-
-ফলাফল: শুধু Dhaka (গড় 85); Khulna 72 ও Rajshahi 64 শর্ত মানে না।
-
-WHERE বনাম HAVING —</p><p><a href="../#/topic/ch6-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+HAVING AVG(marks) &gt; 75;</code></pre>
+<p><strong>ফলাফল:</strong> শুধু Dhaka (গড় 85); Khulna 72 ও Rajshahi 64 শর্ত মানে না।</p>
+<p><strong>WHERE বনাম HAVING</strong> — পরীক্ষার প্রিয় প্রশ্ন:</p>
+<table><thead><tr><th></th><th><code>WHERE</code></th><th><code>HAVING</code></th></tr></thead><tbody><tr><td>কখন কাজ করে</td><td>দল বানানোর আগে, প্রতি রোতে</td><td>দল বানানোর পরে, প্রতি দলে</td></tr><tr><td>Aggregate ব্যবহার</td><td>করা যায় না</td><td>করা যায়</td></tr></tbody></table>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>WHERE COUNT(*) &gt; 1</code> লেখা। গোনার ফলের উপর শর্ত মানেই <code>HAVING</code>।</p>
+<h2>৬.৪৬ JOIN কেন লাগে? দুটি টেবিলের তথ্য একসঙ্গে</h2>
+<p>বাস্তবে তথ্য এক টেবিলে থাকে না। ধরো, ছাত্রদের ক্লাবের তথ্য আলাদা টেবিলে আছে:</p>
+<p><strong>টেবিল: <code>club</code></strong></p>
+<table><thead><tr><th>roll</th><th>club_name</th></tr></thead><tbody><tr><td>1</td><td>Cricket</td></tr><tr><td>3</td><td>Debate</td></tr><tr><td>5</td><td>Football</td></tr></tbody></table>
+<p>লক্ষ করো, দুই টেবিলেই <code>roll</code> আছে — এটাই দুই টেবিলের <strong>যোগসূত্র</strong>। Rahim-এর roll 1 দুই জায়গাতেই আছে, তাই বোঝা যায় Rahim Cricket ক্লাবে।</p>
+<p><strong><code>JOIN</code> দিয়ে মিল থাকা কলামের ভিত্তিতে দুই বা ততোধিক টেবিলের তথ্য এক ফলাফলে আনা হয়।</strong></p>
+<p>কেন আলাদা টেবিল রাখা হয়? ছাত্রের নাম-জেলা প্রতিটি টেবিলে বারবার লিখলে ভুল ও জায়গা নষ্ট হয়। এক জায়গায় মূল তথ্য রেখে <code>roll</code> দিয়ে জোড়া লাগানোই বুদ্ধিমানের কাজ — এটাই ডেটাবেসের মূল ধারণা।</p>
+<p>আরেকটি বিষয়: Karim (2) ও Nusrat (4) কোনো ক্লাবে নেই, তাই <code>club</code> টেবিলে তাদের রো নেই। JOIN-এর ধরন অনুযায়ী তারা ফলাফলে আসতেও পারে, নাও পারে — পরের অংশে দেখব।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> কোন কলাম দিয়ে জোড়া লাগবে তা না বলা। যোগসূত্রের কলাম (<code>roll</code>) উল্লেখ করতেই হবে।</p>
+<h2>৬.৪৭ INNER JOIN ও LEFT JOIN — উদাহরণসহ</h2>
+<p><strong><code>INNER JOIN</code> শুধু সেই রোগুলো আনে যাদের মিল দুই টেবিলেই আছে।</strong></p>
+<p>ছাত্রের নামের পাশে তার ক্লাব দেখতে:</p>
+<pre><code>SELECT student.name, club.club_name
+FROM student
+INNER JOIN club ON student.roll = club.roll;</code></pre>
+<p><strong>ধাপে ধাপে:</strong></p>
+<ol><li><code>FROM student</code> — মূল টেবিল student।</li><li><code>INNER JOIN club</code> — club টেবিল জোড়া লাগাও।</li><li><code>ON student.roll = club.roll</code> — যেখানে দুই টেবিলের roll মিলবে, সেই রো জোড়া হবে।</li><li><code>student.name</code>, <code>club.club_name</code> — কোন টেবিলের কলাম, তা নামের আগে লিখে স্পষ্ট করা হয়েছে।</li></ol>
+<p><strong>ফলাফল (৩ জন):</strong></p>
+<table><thead><tr><th>name</th><th>club_name</th></tr></thead><tbody><tr><td>Rahim</td><td>Cricket</td></tr><tr><td>Sadia</td><td>Debate</td></tr><tr><td>Arif</td><td>Football</td></tr></tbody></table>
+<p>Karim ও Nusrat ক্লাবে নেই বলে <code>INNER JOIN</code>-এ আসেনি।</p>
+<p>সব ছাত্রকে দেখাতে চাইলে <strong><code>LEFT JOIN</code></strong> — বাম টেবিলের (student) সবাই আসবে, মিল না থাকলে <code>NULL</code>:</p>
+<pre><code>SELECT student.name, club.club_name
+FROM student
+LEFT JOIN club ON student.roll = club.roll;</code></pre>
+<p><strong>ফলাফল (৫ জন):</strong></p>
+<table><thead><tr><th>name</th><th>club_name</th></tr></thead><tbody><tr><td>Rahim</td><td>Cricket</td></tr><tr><td>Karim</td><td>NULL</td></tr><tr><td>Sadia</td><td>Debate</td></tr><tr><td>Nusrat</td><td>NULL</td></tr><tr><td>Arif</td><td>Football</td></tr></tbody></table>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>ON</code> শর্ত ভুলে যাওয়া — তাহলে প্রতিটি ছাত্রের সঙ্গে প্রতিটি ক্লাব জোড়া লেগে ভুল ফলাফল আসবে।</p>
+<h2>৬.৪৮ মনে রাখো / পরীক্ষার টিপ — Aggregate, GROUP BY, JOIN</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>Aggregate: <code>COUNT</code> গোনে, <code>SUM</code> যোগ করে, <code>AVG</code> গড়, <code>MAX</code> সর্বোচ্চ, <code>MIN</code> সর্বনিম্ন। আমাদের টেবিলে: 5 জন, যোগফল 391, গড় 78.2, সর্বোচ্চ 92, সর্বনিম্ন 64।</li><li><code>GROUP BY</code> দল বানিয়ে প্রতি দলের হিসাব দেয়; ঢাকার ৩ জনের গড় 85।</li><li>দলের উপর শর্ত = <code>HAVING</code>; রো-এর উপর শর্ত = <code>WHERE</code>।</li><li><code>JOIN</code> মিল থাকা কলাম (<code>roll</code>) দিয়ে টেবিল জোড়ে; <code>INNER JOIN</code>-এ শুধু মিল থাকারা, <code>LEFT JOIN</code>-এ বাম টেবিলের সবাই (<code>NULL</code>সহ)।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> “প্রতিটি জেলায় কতজন” শুনলেই <code>GROUP BY district</code> + <code>COUNT(*)</code>। “গড় নম্বর” শুনলে <code>AVG(marks)</code>। “দুটি টেবিল থেকে একসঙ্গে” শুনলে <code>JOIN ... ON</code> — আর ON-এ দুই টেবিলের মিলের কলাম লিখতে ভুলবে না।</p>
+<p>⚠ <strong>সাধারণ ভুলের লিস্ট:</strong> ফাংশনে বন্ধনী ভুলে যাওয়া, <code>WHERE</code>-এ Aggregate শর্ত দেওয়া, <code>GROUP BY</code> ছাড়া দলভিত্তিক ফল চাওয়া, JOIN-এ <code>ON</code> ভুলে যাওয়া।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>COUNT, SUM, AVG, MAX, MIN—অনেক রো থেকে একটি মান।</li><li>GROUP BY দল বানায়; দলের শর্তে HAVING, রোর শর্তে WHERE।</li><li>INNER JOIN শুধু মিল থাকা রো, LEFT JOIN বামের সব রো দেখায়।</li><li>JOIN-এ ON দিয়ে মিলের শর্ত; একই নামের কলামে টেবিল.কলাম লিখতে হয়।</li><li>AS দিয়ে হিসাবের কলামের সুন্দর নাম দেওয়া যায়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: মোট কতজন ছাত্রের ফলাফল আছে (COUNT)<br>টেবিল Result:<br>StudentID | Class | Marks<br>1 | 10 | 80<br>2 | 10 | 70<br>3 | 9 | 90<br>4 | 10 | 90<br>ধাপ ১: জানতে চাই টেবিলে মোট কয়টি সারি আছে। গোনার কাজ COUNT-এর, আর * মানে সব সারি গোনো।<br>ধাপ ২: কোয়েরি চালাও: SELECT COUNT(*) FROM Result;<br>ধাপ ৩: সারি গুনে দেখো—StudentID ১, ২, ৩, ৪ মোট ৪টি সারি।<br>উত্তর: ঠিক এই ১টি সারি আসবে:<br>COUNT(*)<br>4</p></div><div class="key"><p>উদাহরণ ২: যোগফল, গড়, সবচেয়ে বেশি ও সবচেয়ে কম নম্বর (SUM, AVG, MAX, MIN)<br>টেবিল Result:<br>StudentID | Class | Marks<br>1 | 10 | 80<br>2 | 10 | 70<br>3 | 9 | 90<br>4 | 10 | 90<br>ধাপ ১: নম্বরগুলো ৮০, ৭০, ৯০, ৯০। যোগফল ৮০+৭০+৯০+৯০ = ৩৩০। গড় ৩৩০ ÷ ৪ = ৮২.৫। সবচেয়ে বড় ৯০, সবচেয়ে ছোট ৭০।<br>ধাপ ২: কোয়েরি চালাও: SELECT SUM(Marks), AVG(Marks), MAX(Marks), MIN(Marks) FROM Result;<br>ধাপ ৩: চারটি ফাংশন একসঙ্গে চালালে এক সারিতেই চারটি উত্তর আসবে।<br>উত্তর: ঠিক এই ১টি সারি আসবে:<br>SUM(Marks) | AVG(Marks) | MAX(Marks) | MIN(Marks)<br>330 | 82.5 | 90 | 70</p></div>
+<a class="cta" href="../#/topic/ch6-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t7.html">SELECT, WHERE ও ORDER BY</a><br>পরের টপিক: <a href="ch6-t9.html">SQLite দিয়ে হাতে-কলমে ডেটাবেজ</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

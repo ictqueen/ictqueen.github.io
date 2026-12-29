@@ -1,30 +1,81 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | ICT Queen"><meta property="og:description" content="HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t12.html"></head><body><h1>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা</h1><p>HSC ICT ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৬৭ Transaction কী? ব্যাংকে টাকা পাঠানোর গল্প</h2><p>তুমি বন্ধুকে ২০০ টাকা পাঠালে দুটি কাজ হয়: তোমার হিসাব থেকে ২০০ কমে, বন্ধুর হিসাবে ২০০ বাড়ে। মাঝপথে বিদ্যুৎ গেলে টাকা কমল কিন্তু পৌঁছাল না — এমন হলে চলবে না। Transaction হলো একসঙ্গে সম্পূর্ণ হওয়ার মতো কাজের একটি দল, যেখানে হয় সব কাজ হবে, নয়তো একটিও হবে না।
-
-ধাপে ধাপে:
-1. শুরু: তোমার হিসাবে ১০০০, বন্ধুর ৫০০।
-2. তোমার থেকে ২০০ কমল → ৮০০।
-3. বন্ধুর হিসাবে ২০০ বাড়ল → ৭০০।
-4. দুটোই সফল হলে স্থায়ী করা হয়।
-
-কেন দরকার? ডেটাবেসে অনেক কাজ পরস্পর জড়িত; অর্ধেক কাজ হয়ে থেমে গেলে ডেটা ভুল ও অসঙ্গত হয়ে যায়।</p><h2>৬.৬৮ ACID-এর A ও C: সব হবে নয়তো কিছুই নয়</h2><p>বিয়ের অনুষ্ঠানের সব আয়োজন একসঙ্গে ঠিক না হলে যেমন ঝামেলা, transaction-এরও নিয়ম আছে। ACID হলো নির্ভরযোগ্য transaction-এর চারটি বৈশিষ্ট্য: Atomicity, Consistency, Isolation, Durability।
-
-Atomicity (অবিভাজ্যতা): সব কাজ হবে অথবা একটিও নয়। টাকা কমল কিন্তু বন্ধুর হিসাবে বাড়ল না — তাহলে পুরো transaction বাতিল হয়ে আগের অবস্থায় ফিরবে।
-
-Consistency (সঙ্গতি): Transaction-এর আগে ও পরে ডেটাবেসের নিয়ম ঠিক থাকবে। যেমন হিসাবে ঋণাত্মক টাকা হতে পারবে না — এই নিয়ম ভাঙলে transaction গ্রহণ হবে না।
-
-| ক্যারেক্টার | মানে | টাকার উদাহরণ |
-|---|---|---|
-| A — Atomicity | সব অথবা কিছুই নয় | কমা ও বাড়া দুটোই,</p><h2>৬.৬৯ ACID-এর I ও D, আর COMMIT ও ROLLBACK</h2><p>দুজন একই সময়ে একই হিসাবে কাজ করলে গোলমাল হতে পারে। Isolation মানে একসঙ্গে চলা transaction গুলো একে অপরের অর্ধেক কাজ দেখবে না, যেন একটার পর একটা হয়েছে। Durability মানে সফল transaction স্থায়ীভাবে সংরক্ষিত থাকবে, বিদ্যুৎ গেলেও হারাবে না।
-
-SQLite-এ হাতে-কলমে:
-
-sql
-BEGIN TRANSACTION;
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t12.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t12.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা</h1>
+<p class="meta">Transactions, ACID, NoSQL and Big Data · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৬৭ Transaction কী? ব্যাংকে টাকা পাঠানোর গল্প</h2>
+<p>তুমি বন্ধুকে ২০০ টাকা পাঠালে দুটি কাজ হয়: তোমার হিসাব থেকে ২০০ কমে, বন্ধুর হিসাবে ২০০ বাড়ে। মাঝপথে বিদ্যুৎ গেলে টাকা কমল কিন্তু পৌঁছাল না — এমন হলে চলবে না। <strong>Transaction হলো একসঙ্গে সম্পূর্ণ হওয়ার মতো কাজের একটি দল, যেখানে হয় সব কাজ হবে, নয়তো একটিও হবে না।</strong></p>
+<p>ধাপে ধাপে:</p>
+<ol><li>শুরু: তোমার হিসাবে ১০০০, বন্ধুর ৫০০।</li><li>তোমার থেকে ২০০ কমল → ৮০০।</li><li>বন্ধুর হিসাবে ২০০ বাড়ল → ৭০০।</li><li>দুটোই সফল হলে স্থায়ী করা হয়।</li></ol>
+<p><strong>কেন দরকার?</strong> ডেটাবেসে অনেক কাজ পরস্পর জড়িত; অর্ধেক কাজ হয়ে থেমে গেলে ডেটা ভুল ও অসঙ্গত হয়ে যায়।</p>
+<h2>৬.৬৮ ACID-এর A ও C: সব হবে নয়তো কিছুই নয়</h2>
+<p>বিয়ের অনুষ্ঠানের সব আয়োজন একসঙ্গে ঠিক না হলে যেমন ঝামেলা, transaction-এরও নিয়ম আছে। <strong>ACID হলো নির্ভরযোগ্য transaction-এর চারটি বৈশিষ্ট্য: Atomicity, Consistency, Isolation, Durability।</strong></p>
+<p><strong>Atomicity (অবিভাজ্যতা):</strong> সব কাজ হবে অথবা একটিও নয়। টাকা কমল কিন্তু বন্ধুর হিসাবে বাড়ল না — তাহলে পুরো transaction বাতিল হয়ে আগের অবস্থায় ফিরবে।</p>
+<p><strong>Consistency (সঙ্গতি):</strong> Transaction-এর আগে ও পরে ডেটাবেসের নিয়ম ঠিক থাকবে। যেমন হিসাবে ঋণাত্মক টাকা হতে পারবে না — এই নিয়ম ভাঙলে transaction গ্রহণ হবে না।</p>
+<table><thead><tr><th>ক্যারেক্টার</th><th>মানে</th><th>টাকার উদাহরণ</th></tr></thead><tbody><tr><td>A — Atomicity</td><td>সব অথবা কিছুই নয়</td><td>কমা ও বাড়া দুটোই, নয়তো কোনোটিই নয়</td></tr><tr><td>C — Consistency</td><td>নিয়ম ঠিক থাকবে</td><td>হিসাব ঋণাত্মক হবে না</td></tr></tbody></table>
+<h2>৬.৬৯ ACID-এর I ও D, আর COMMIT ও ROLLBACK</h2>
+<p>দুজন একই সময়ে একই হিসাবে কাজ করলে গোলমাল হতে পারে। <strong>Isolation মানে একসঙ্গে চলা transaction গুলো একে অপরের অর্ধেক কাজ দেখবে না, যেন একটার পর একটা হয়েছে। Durability মানে সফল transaction স্থায়ীভাবে সংরক্ষিত থাকবে, বিদ্যুৎ গেলেও হারাবে না।</strong></p>
+<p>SQLite-এ হাতে-কলমে:</p>
+<pre><code>BEGIN TRANSACTION;
 UPDATE student SET marks = 86 WHERE roll = 1;
 UPDATE student SET marks = 73 WHERE roll = 2;
-COMMIT;
-
-
-COMMIT মানে সব বদল স্থায়ী করো। ROLLBACK মানে সব বদল বাতিল করে আগের অবস্থায় ফেরো। ভুল বুঝলে COMMIT-এর বদলে ROLLBACK; দিলে Rahim ও Karim-এর নম্বর আগের 85 ও 72-ই থাকবে।
-
-সাধারণ বিভ্রান্তি: COMMIT করার পর ROLLBACK দিয</p><p><a href="../#/topic/ch6-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+COMMIT;</code></pre>
+<p><strong>COMMIT মানে সব বদল স্থায়ী করো। ROLLBACK মানে সব বদল বাতিল করে আগের অবস্থায় ফেরো।</strong> ভুল বুঝলে COMMIT-এর বদলে <code>ROLLBACK;</code> দিলে Rahim ও Karim-এর নম্বর আগের 85 ও 72-ই থাকবে।</p>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> COMMIT করার পর ROLLBACK দিয়ে ফেরা যায় না; তাই স্থায়ী করার আগে যাচাই করো।</p>
+<h2>৬.৭০ NoSQL কী? সব তথ্য টেবিলে সাজে না</h2>
+<p>সব জিনিস একই মাপের বাক্সে রাখা যায় না; কারো ব্যাগে বই, কারো ব্যাগে খেলনা। <strong>NoSQL হলো এমন ডেটাবেস ব্যবস্থার দল, যেখানে তথ্য শুধু সারি-কলামের টেবিলে না রেখে অন্য আকারেও রাখা যায়।</strong></p>
+<table><thead><tr><th>ধরন</th><th>আকার</th><th>উদাহরণ ভাবনা</th></tr></thead><tbody><tr><td>Document</td><td>JSON-এর মতো ডকুমেন্ট</td><td>একজন শিক্ষার্থীর সব তথ্য এক ডকুমেন্টে</td></tr><tr><td>Key-Value</td><td>কি → মান</td><td><code>roll:1</code> → Rahim-এর তথ্য</td></tr><tr><td>Column-family</td><td>কলামভিত্তিক বড় টেবিল</td><td>বিশাল ডেটায় দ্রুত পড়া</td></tr><tr><td>Graph</td><td>বিন্দু ও সম্পর্কের রেখা</td><td>বন্ধুত্ব/সম্পর্কের জাল</td></tr></tbody></table>
+<p>Document উদাহরণ:</p>
+<pre><code>{&quot;roll&quot;: 1, &quot;name&quot;: &quot;Rahim&quot;, &quot;district&quot;: &quot;Dhaka&quot;, &quot;marks&quot;: 85}</code></pre>
+<p><strong>কেন NoSQL?</strong> তথ্যের আকার বারবার বদলালে বা বিশাল পরিমাণে অনেক ডিভাইসে ছড়িয়ে রাখতে হলে এটি সুবিধাজনক হতে পারে। তবে কঠোর নিয়ম ও জটিল সম্পর্কের কাজে SQL টেবিলই প্রায়ই ভালো।</p>
+<h2>৬.৭১ Big Data ও SQL বনাম NoSQL বেছে নেওয়া</h2>
+<p>এক বালতি পানি আর পুরো নদীর পানি সামলানো এক নয়। <strong>Big Data হলো এত বিশাল, দ্রুত ও নানা আকারের ডেটা যে সাধারণ একটি ডিভাইস বা সাধারণ পদ্ধতিতে তা সামলানো কঠিন।</strong></p>
+<p>মনে রাখো 5V:</p>
+<table><thead><tr><th>V</th><th>মানে</th></tr></thead><tbody><tr><td>Volume</td><td>পরিমাণ বিশাল</td></tr><tr><td>Velocity</td><td>ডেটা আসে খুব দ্রুত</td></tr><tr><td>Variety</td><td>আকার নানা রকম: লেখা, ছবি, ভিডিও</td></tr><tr><td>Veracity</td><td>ডেটা কতটা বিশ্বাসযোগ্য</td></tr><tr><td>Value</td><td>ডেটা থেকে কাজের জ্ঞান পাওয়া</td></tr></tbody></table>
+<table><thead><tr><th>বিষয়</th><th>SQL (যেমন SQLite)</th><th>NoSQL</th></tr></thead><tbody><tr><td>কাঠামো</td><td>নির্দিষ্ট টেবিল ও নিয়ম</td><td>নমনীয় আকার</td></tr><tr><td>সম্পর্ক ও ACID</td><td>শক্তিশালী</td><td>ধরনভেদে ভিন্ন</td></tr><tr><td>উপযোগী</td><td>ফলাফল, হিসাব, ব্যাংক</td><td>বিশাল/বদলাতে থাকা ডেটা</td></tr></tbody></table>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> NoSQL মানেই SQL-এর চেয়ে সবসময় ভালো নয়; কাজ অনুযায়ী বেছে নিতে হয়। আমাদের ৫ জন শিক্ষার্থীর টেবিলের জন্য SQLite-ই যথেষ্ট।</p>
+<h2>৬.৭২ মনে রাখো / পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>Transaction = সব কাজ একসঙ্গে, নয়তো একটিও নয়।</li><li>ACID: Atomicity সব/কিছুই নয়, Consistency নিয়ম ঠিক, Isolation একে অপরের অর্ধেক কাজ দেখে না, Durability স্থায়ী থাকে।</li><li><code>COMMIT</code> স্থায়ী করে, <code>ROLLBACK</code> বাতিল করে আগের অবস্থায় ফেরে।</li><li>NoSQL-এর ধরন: Document, Key-Value, Column-family, Graph।</li><li>Big Data-র 5V: Volume, Velocity, Variety, Veracity, Value।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> ACID লিখতে প্রতিটি ক্যারেক্টারের পাশে ব্যাংকের টাকা পাঠানোর এক লাইনের উদাহরণ দাও — শুধু নাম মুখস্থ লিখলে নম্বর কম পাবে। SQL বনাম NoSQL প্রশ্নে “কোনটি ভালো” না লিখে “কোন কাজে কোনটি” লেখো।</p>
+<p>মনে রাখো: Isolation-এর level আছে; serializable সবচেয়ে কড়া। Consistency শুধু ঘোষিত constraint পর্যন্ত।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ট্রানজ্যাকশন হলো একসঙ্গে সম্পন্ন হওয়ার কাজের দল; সফল হলে COMMIT, সমস্যা হলে ROLLBACK।</li><li>ACID: Atomicity সব নয়তো কিছুই নয়, Consistency নিয়ম ঠিক থাকে, Isolation একে অপরকে বিভ্রান্ত করে না, Durability COMMIT-এর পর স্থায়ী।</li><li>NoSQL-এর document ধরন নমনীয় ডকুমেন্টে ও key-value ধরন চাবি-মানে ডেটা রাখে।</li><li>RDBMS নির্দিষ্ট টেবিল গঠন ও ACID-এ শক্তিশালী; NoSQL নমনীয়তা ও বড় পরিসরে সুবিধাজনক।</li><li>বিগ ডেটার তিন V: Volume বিশাল পরিমাণ, Velocity দ্রুত গতি, Variety নানা রূপ।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: A-এর হিসাবে 1000 টাকা, B-এর হিসাবে 500 টাকা। A, B-কে 200 টাকা পাঠাল এবং ট্রানজ্যাকশন সফল হলো।<br>ধাপ ১: শুরুতে মোট টাকা গুনো — 1000 + 500 = 1500 টাকা।<br>ধাপ ২: A থেকে কাটো ও B-তে যোগ করো — A: 1000 − 200 = 800; B: 500 + 200 = 700।<br>ধাপ ৩: COMMIT দিয়ে স্থায়ী করো এবং মোট যাচাই করো — 800 + 700 = 1500 টাকা, আগের সমান।<br>টেবিল:<br>হিসাব | আগে | পরে<br>A | 1000 | 800<br>B | 500 | 700<br>মোট | 1500 | 1500<br>উত্তর: A-এর 800 টাকা, B-এর 700 টাকা; মোট টাকা একই আছে, এটাই Consistency।</p></div><div class="key"><p>উদাহরণ ২: একই অবস্থা (A 1000, B 500) থেকে 200 টাকা পাঠাতে গিয়ে A থেকে টাকা কাটার পরই নেটওয়ার্ক বন্ধ হয়ে গেল, B টাকা পেল না।<br>ধাপ ১: A থেকে কাটার পর অবস্থা — A 800, B 500; মোট 1300, অর্থাৎ 200 টাকা যেন হারিয়ে গেছে।<br>ধাপ ২: ট্রানজ্যাকশন অসম্পূর্ণ, তাই সিস্টেম ROLLBACK করবে।<br>ধাপ ৩: ROLLBACK-এর পর অবস্থা দেখো — A আবার 1000, B 500।<br>টেবিল:<br>হিসাব | শুরুতে | মাঝপথে | ROLLBACK-এর পর<br>A | 1000 | 800 | 1000<br>B | 500 | 500 | 500<br>উত্তর: টাকা হারায়নি; ROLLBACK সব আগের অবস্থায় ফিরিয়ে দিয়েছে। এটাই Atomicity: সব অথবা কিছুই নয়।</p></div>
+<a class="cta" href="../#/topic/ch6-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t11.html">ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ</a><br></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

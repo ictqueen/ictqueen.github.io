@@ -1,18 +1,70 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি | ICT Queen"><meta property="og:description" content="HSC ICT RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t2.html"></head><body><h1>RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি</h1><p>HSC ICT RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৭ RDBMS কী? টেবিলের জগৎ</h2><p>মনে করো, অনেকগুলো খাতা একটা আলমারিতে সাজানো, আর খাতাগুলোর মধ্যে সম্পর্ক আছে — এক খাতায় ছাত্রের তথ্য, আরেক খাতায় বিষয়ের তথ্য, আরেকটায় ফলাফল। এই ধারণা থেকেই এসেছে RDBMS (Relational Database Management System)। RDBMS হলো এমন DBMS, যেখানে ডেটা টেবিল (Table) আকারে রাখা হয় এবং টেবিলগুলো পরস্পরের সঙ্গে সম্পর্কযুক্ত থাকে। MySQL, Oracle, SQL Server হলো RDBMS-এর উদাহরণ।
-
-&#x27;Relational&#x27; শব্দটি এসেছে রিলেশন (Relation) থেকে, যা গণিতের ভাষায় টেবিলকেই বোঝায়। প্রতিটি টেবিলে রো ও কলাম থাকে — অনেকটা Excel শিটের মতো, তবে নিয়ম অনেক কড়া। যেমন student টেবিলে প্রতিটি রো একজন ছাত্র, প্রতিটি কলাম তার একটি তথ্য।</p><h2>৬.৮ টেবিল বা রিলেশন কী?</h2><p>খাতার পৃষ্ঠায় যেমন রো ও কলাম টেনে লিস্ট বানানো হয়, ডেটাবেসের টেবিল (Table) ঠিক তেমনই একটি দ্বিমাত্রিক কাঠামো। টেবিলের একটি নাম থাকে, যেমন student, এবং তাতে একই ধরনের ডেটা থাকে — student টেবিলে শুধু ছাত্রদের তথ্য, শিক্ষকদের নয়। রিলেশনাল মডেলে টেবিলকে রিলেশন (Relation)-ও বলা হয়।
-
-নিচের টেবিলটি ভালো করে দেখো:
-| roll | name | district | marks |
-|---|---|---|---|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | Dhaka | 92 |
-| 4 | Nusrat | Rajshahi | 64 |
-| 5 | Arif | Dhaka | 78 |
-
-টেবিলের কিছু নিয়ম আছে: প্রতিটি কলামের নাম আলাদা হবে, প্রতিটি রো আলাদা হবে (দুজন ছাত্রের সব তথ্</p><h2>৬.৯ ফিল্ড, কলাম ও অ্যাট্রিবিউট</h2><p>টেবিলের খাড়া দিকের প্রতিটি কলামকে বলে ফিল্ড (Field)। যেমন roll একটি ফিল্ড, name একটি ফিল্ড, district ও marks-ও ফিল্ড। রিলেশনাল মডেলের ভাষায় ফিল্ডকে অ্যাট্রিবিউট (Attribute) বলা হয়। প্রতিটি ফিল্ড একটি নির্দিষ্ট ধরনের তথ্য ধরে — roll-এ সংখ্যা, name-এ লেখা (text)।
-
-প্রতিটি ফিল্ডের একটি ডেটা টাইপ (Data Type) থাকে, অর্থাৎ সেখানে কী ধরনের মান যাবে। যেমন roll ও marks-এর জন্য Number/Int, name ও district-এর জন্য Varchar/Text। ফিল্ডে যেসব মান বসতে পারে তার সেটকে বলে ডোমেইন (Domain) — যেমন marks-এর ডোমেইন 0 থেকে 100, এর বাইরে মান গেলে তা ভুল।
-
-কেন টাইপ ঠিক করা জরুরি? কারণ marks-এর ঘরে কেউ &#x27;ভালো&#x27; লিখে </p><p><a href="../#/topic/ch6-t2">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t2.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t2.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি</h1>
+<p class="meta">RDBMS: Table, Field, Record and Entity · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৭ RDBMS কী? টেবিলের জগৎ</h2>
+<p>মনে করো, অনেকগুলো খাতা একটা আলমারিতে সাজানো, আর খাতাগুলোর মধ্যে সম্পর্ক আছে — এক খাতায় ছাত্রের তথ্য, আরেক খাতায় বিষয়ের তথ্য, আরেকটায় ফলাফল। এই ধারণা থেকেই এসেছে <strong>RDBMS (Relational Database Management System)</strong>। RDBMS হলো এমন DBMS, যেখানে ডেটা <strong>টেবিল (Table)</strong> আকারে রাখা হয় এবং টেবিলগুলো পরস্পরের সঙ্গে সম্পর্কযুক্ত থাকে। MySQL, Oracle, SQL Server হলো RDBMS-এর উদাহরণ।</p>
+<p>&#x27;Relational&#x27; শব্দটি এসেছে <strong>রিলেশন (Relation)</strong> থেকে, যা গণিতের ভাষায় টেবিলকেই বোঝায়। প্রতিটি টেবিলে রো ও কলাম থাকে — অনেকটা Excel শিটের মতো, তবে নিয়ম অনেক কড়া। যেমন student টেবিলে প্রতিটি রো একজন ছাত্র, প্রতিটি কলাম তার একটি তথ্য।</p>
+<p>কেন টেবিল পদ্ধতি এত জনপ্রিয়? কারণ মানুষ টেবিল দেখে সহজে বোঝে, আর SQL দিয়ে টেবিল থেকে প্রশ্ন করে উত্তর বের করা সহজ। HSC-তে আমরা মূলত এই RDBMS-ই পড়ব — টেবিল, ফিল্ড, রেকর্ড, কী ও রিলেশনশিপ।</p>
+<h2>৬.৮ টেবিল বা রিলেশন কী?</h2>
+<p>খাতার পৃষ্ঠায় যেমন রো ও কলাম টেনে লিস্ট বানানো হয়, ডেটাবেসের <strong>টেবিল (Table)</strong> ঠিক তেমনই একটি দ্বিমাত্রিক কাঠামো। টেবিলের একটি নাম থাকে, যেমন <code>student</code>, এবং তাতে একই ধরনের ডেটা থাকে — student টেবিলে শুধু ছাত্রদের তথ্য, শিক্ষকদের নয়। রিলেশনাল মডেলে টেবিলকে <strong>রিলেশন (Relation)</strong>-ও বলা হয়।</p>
+<p>নিচের টেবিলটি ভালো করে দেখো:</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>টেবিলের কিছু নিয়ম আছে: প্রতিটি কলামের নাম আলাদা হবে, প্রতিটি রো আলাদা হবে (দুজন ছাত্রের সব তথ্য হুবহু এক হবে না), আর প্রতিটি ঘরে একটি মাত্র মান থাকবে — যেমন name-এর ঘরে দুটি নাম একসঙ্গে লেখা যাবে না। এই নিয়মগুলো মানলেই টেবিল থেকে সঠিকভাবে খোঁজা ও হিসাব করা যায়।</p>
+<h2>৬.৯ ফিল্ড, কলাম ও অ্যাট্রিবিউট</h2>
+<p>টেবিলের খাড়া দিকের প্রতিটি কলামকে বলে <strong>ফিল্ড (Field)</strong>। যেমন roll একটি ফিল্ড, name একটি ফিল্ড, district ও marks-ও ফিল্ড। রিলেশনাল মডেলের ভাষায় ফিল্ডকে <strong>অ্যাট্রিবিউট (Attribute)</strong> বলা হয়। প্রতিটি ফিল্ড একটি নির্দিষ্ট ধরনের তথ্য ধরে — roll-এ সংখ্যা, name-এ লেখা (text)।</p>
+<p>প্রতিটি ফিল্ডের একটি <strong>ডেটা টাইপ (Data Type)</strong> থাকে, অর্থাৎ সেখানে কী ধরনের মান যাবে। যেমন roll ও marks-এর জন্য Number/Int, name ও district-এর জন্য Varchar/Text। ফিল্ডে যেসব মান বসতে পারে তার সেটকে বলে <strong>ডোমেইন (Domain)</strong> — যেমন marks-এর ডোমেইন 0 থেকে 100, এর বাইরে মান গেলে তা ভুল।</p>
+<p>কেন টাইপ ঠিক করা জরুরি? কারণ marks-এর ঘরে কেউ &#x27;ভালো&#x27; লিখে ফেললে গড় হিসাব করা যাবে না। টাইপ ও ডোমেইন ঠিক থাকলে DBMS নিজেই ভুল মান আটকে দেয়। SQL-এ টেবিল বানানোর সময় এভাবে ফিল্ড ঘোষণা করা হয়:<br><code>CREATE TABLE student (roll INT, name VARCHAR(50), district VARCHAR(30), marks INT);</code></p>
+<h2>৬.১০ রেকর্ড, রো ও টাপল</h2>
+<p>টেবিলের আড়াআড়ি প্রতিটি রোকে বলে <strong>রেকর্ড (Record)</strong>। যেমন <code>3 | Sadia | Dhaka | 92</code> — এই পুরো সারিটি একজন ছাত্রের সম্পূর্ণ তথ্য, অর্থাৎ একটি রেকর্ড। রিলেশনাল মডেলের ভাষায় রেকর্ডকে <strong>টাপল (Tuple)</strong> বলা হয়। উপরের student টেবিলে মোট ৫টি রেকর্ড আছে, কারণ ছাত্র ৫ জন।</p>
+<p>সহজ করে মনে রাখো: ফিল্ড হলো প্রশ্নের ধরন (নাম কী? জেলা কী? নম্বর কত?), আর রেকর্ড হলো একজনের সব উত্তর একসঙ্গে। নতুন ছাত্র ভর্তি হলে টেবিলে নতুন রেকর্ড যোগ হয়, কিন্তু ফিল্ড সাধারণত একই থাকে। SQL দিয়ে রেকর্ড যোগ করা হয় এভাবে:<br><code>INSERT INTO student VALUES (6, &#x27;Mina&#x27;, &#x27;Sylhet&#x27;, 88);</code></p>
+<p>আর নির্দিষ্ট রেকর্ড খুঁজতে শর্ত দেওয়া হয়:<br><code>SELECT * FROM student WHERE district = &#x27;Dhaka&#x27;;</code><br>এতে Rahim, Sadia ও Arif — এই ৩টি রেকর্ড আসবে। পরীক্ষায় &#x27;টেবিলে কয়টি রেকর্ড ও কয়টি ফিল্ড?&#x27; এমন প্রশ্নে রো গুনবে রেকর্ডের জন্য, কলাম গুনবে ফিল্ডের জন্য।</p>
+<h2>৬.১১ এনটিটি ও এনটিটি সেট</h2>
+<p>বাস্তব জগতের যেকোনো জিনিস বা ব্যক্তি, যার সম্পর্কে আমরা তথ্য রাখতে চাই, তাকে বলে <strong>এনটিটি (Entity)</strong>। যেমন একজন ছাত্র একটি এনটিটি, একজন শিক্ষক একটি এনটিটি, একটি বইও এনটিটি হতে পারে। একই ধরনের সব এনটিটির সমষ্টিকে বলে <strong>এনটিটি সেট (Entity Set)</strong> — যেমন সব ছাত্র মিলে Student এনটিটি সেট, যা ডেটাবেসে student টেবিল হিসেবে থাকে।</p>
+<p>এনটিটির বৈশিষ্ট্যগুলোকে বলে <strong>অ্যাট্রিবিউট</strong> — ছাত্রের roll, name, district, marks। কোনো অ্যাট্রিবিউট একটিমাত্র মান নেয় (roll), কোনোটা আবার অনেক মান নিতে পারে — যেমন ছাত্রের একাধিক ফোন নম্বর, যাকে বলে <strong>মাল্টিভ্যালুড অ্যাট্রিবিউট (Multivalued Attribute)</strong>। আবার বয়স জন্মতারিখ থেকে হিসাব করা যায় বলে তা <strong>ডিরাইভড অ্যাট্রিবিউট (Derived Attribute)</strong>।</p>
+<p>কেন এনটিটি চেনা জরুরি? কারণ ডেটাবেসের নকশা শুরু হয় এখান থেকে: আগে ঠিক করতে হয় কোন কোন এনটিটি থাকবে (ছাত্র, বিষয়, শিক্ষক), তারপর প্রতিটির জন্য আলাদা টেবিল বানাতে হয়। এনটিটি ঠিকমতো ভাগ করলেই পরে টেবিল ও সম্পর্ক বানানো সহজ হয়।</p>
+<h2>৬.১২ ভালো টেবিল বানানোর ধাপে ধাপে উদাহরণ</h2>
+<p>এবার ধাপে ধাপে একটি ভালো টেবিল বানাই। ধরো, স্কুলের ছাত্রদের তথ্য রাখতে হবে। <strong>ধাপ ১:</strong> এনটিটি ঠিক করো — এখানে এনটিটি হলো ছাত্র, তাই টেবিলের নাম <code>student</code>। <strong>ধাপ ২:</strong> কোন কোন তথ্য লাগবে তা লেখো — roll, name, district, marks। এগুলোই ফিল্ড। <strong>ধাপ ৩:</strong> প্রতিটি ফিল্ডের টাইপ ঠিক করো — roll ও marks সংখ্যা (INT), name ও district লেখা (VARCHAR)।</p>
+<p><strong>ধাপ ৪:</strong> SQL দিয়ে টেবিল তৈরি করো:<br><code>CREATE TABLE student (roll INT PRIMARY KEY, name VARCHAR(50), district VARCHAR(30), marks INT);</code><br><strong>ধাপ ৫:</strong> রেকর্ড ঢোকাও:<br><code>INSERT INTO student VALUES (1, &#x27;Rahim&#x27;, &#x27;Dhaka&#x27;, 85);</code><br><code>INSERT INTO student VALUES (3, &#x27;Sadia&#x27;, &#x27;Dhaka&#x27;, 92);</code><br><strong>ধাপ ৬:</strong> প্রশ্ন করে যাচাই করো:<br><code>SELECT name, marks FROM student WHERE marks &gt;= 80;</code> — Rahim ও Sadia আসার কথা।</p>
+<p>মনে রাখো: টেবিল = রিলেশন, ফিল্ড = কলাম = অ্যাট্রিবিউট, রেকর্ড = রো = টাপল, এনটিটি = যার সম্পর্কে তথ্য রাখি।<br>পরীক্ষার টিপ: টেবিল দেওয়া থাকলে আগে ফিল্ড ও রেকর্ড গুনে নাও, তারপর প্রশ্নের উত্তর দাও — এতে ভুল কম হয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>RDBMS-এ ডেটা টেবিল আকারে থাকে ও টেবিলের মধ্যে সম্পর্ক হয়।</li><li>কলাম = ফিল্ড/অ্যাট্রিবিউট, সারি = রেকর্ড/টাপল।</li><li>এনটিটি = যে বস্তু সম্পর্কে ডেটা রাখা হয় (Student, Book)।</li><li>প্রতিটি ফিল্ডের ডেটা টাইপ থাকে (Number, Text, Date)।</li><li>MySQL, Oracle, Access হলো RDBMS।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: নিচের Student টেবিলে ফিল্ড কয়টি আর রেকর্ড কয়টি?<br>roll | name | class | phone<br>1 | Rahim | 11 | 01710000001<br>2 | Karim | 11 | 01710000002<br>3 | Nusrat | 12 | 01710000003<br>4 | Arif | 12 | 01710000004<br>ধাপ ১: কলাম গুনি: roll, name, class, phone—মোট 4টি কলাম, তাই ফিল্ড 4টি।<br>ধাপ ২: শিরোনামের সারি বাদ দিয়ে তথ্যের সারি গুনি: Rahim, Karim, Nusrat, Arif—মোট 4টি সারি।<br>ধাপ ৩: প্রতিটি সারি একজন ছাত্রের রেকর্ড, তাই রেকর্ড 4টি।<br>উত্তর: ফিল্ড 4টি, রেকর্ড 4টি।</p></div><div class="key"><p>প্রশ্ন: একটি স্কুলে ছাত্র, বই ও শিক্ষকের তথ্য রাখতে হবে। এনটিটি কোনগুলো আর টেবিল কী কী হবে?<br>ধাপ ১: যাদের সম্পর্কে তথ্য রাখব তারা হলো ছাত্র, বই ও শিক্ষক—এই তিনটিই এনটিটি।<br>ধাপ ২: প্রতিটি এনটিটির জন্য আলাদা টেবিল বানাই: Student, Book, Teacher।<br>ধাপ ৩: প্রতিটি টেবিলে ওই এনটিটির নিজের ফিল্ড থাকে, যেমন Book টেবিলে book_id, title, author।<br>উত্তর: এনটিটি 3টি—ছাত্র, বই, শিক্ষক; টেবিল হবে Student, Book ও Teacher।</p></div>
+<a class="cta" href="../#/topic/ch6-t2">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t1.html">ডেটাবেজ ও DBMS-এর ধারণা</a><br>পরের টপিক: <a href="ch6-t3.html">কী: primary/foreign/candidate/composite</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

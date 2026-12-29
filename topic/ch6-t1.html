@@ -1,11 +1,70 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ডেটাবেজ ও DBMS-এর ধারণা | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ডেটাবেজ ও DBMS-এর ধারণা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ডেটাবেজ ও DBMS-এর ধারণা | ICT Queen"><meta property="og:description" content="HSC ICT ডেটাবেজ ও DBMS-এর ধারণা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t1.html"></head><body><h1>ডেটাবেজ ও DBMS-এর ধারণা</h1><p>HSC ICT ডেটাবেজ ও DBMS-এর ধারণা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.১ ডেটাবেস কী? খাতা থেকে কম্পিউটারে</h2><p>মনে করো, স্কুলের অফিসে একটা বড় খাতা আছে। সেখানে প্রতিটি ছাত্রের রোল, নাম, জেলা আর নম্বর সাজিয়ে লেখা। দরকার পড়লেই স্যার খাতা খুলে খুঁজে বের করেন। কম্পিউটারে ঠিক এই সাজানো খাতার কাজটাই করে ডেটাবেস (Database)। ডেটাবেস হলো পরস্পর সম্পর্কিত ডেটার একটি সংগঠিত সংগ্রহ, যা কম্পিউটারে এমনভাবে রাখা হয় যাতে সহজে খোঁজা, যোগ করা, বদলানো ও মুছে ফেলা যায়।
-
-শুধু ছড়িয়ে-ছিটিয়ে ফাইল রাখলেই ডেটাবেস হয় না। ডেটা থাকতে হবে নির্দিষ্ট কাঠামোতে, যাতে কম্পিউটার বুঝতে পারে কোনটা রোল, কোনটা নাম, কোনটা নম্বর। যেমন নিচের ছাত্র-লিস্টটি একটি ছোট ডেটাবেসের অংশ হতে পারে:
-| roll | name | district | marks |
-|---|---|---|-</p><h2>৬.২ ডেটা ও ইনফরমেশনের পার্থক্য</h2><p>রান্নার উপকরণ আর তৈরি খাবার যেমন এক নয়, তেমনি ডেটা (Data) আর ইনফরমেশন (Information) এক নয়। ডেটা হলো কাঁচা তথ্য বা মান, যেমন 85, 72, 92, Dhaka, Khulna — একা দেখলে এগুলো থেকে পুরো অর্থ বোঝা যায় না। এই ডেটাকে প্রসেস করে যখন অর্থপূর্ণ সিদ্ধান্ত পাওয়া যায়, তখন তা ইনফরমেশন।
-
-উদাহরণ দেখো। Rahim-এর নম্বর 85, Sadia-এর 92, Arif-এর 78 — এগুলো ডেটা। কিন্তু &#x27;ঢাকার ছাত্রদের গড় নম্বর 85&#x27; বা &#x27;সর্বোচ্চ নম্বর পেয়েছে Sadia&#x27; — এগুলো ইনফরমেশন, কারণ এখানে ডেটা থেকে নতুন অর্থ বের হয়েছে। SQL দিয়ে এমন ইনফরমেশন বের করা যায়:
-SELECT name, marks FROM student WHERE marks  80;
-এই নির্দেশে Rahim (85) ও Sadia (92) আ</p><h2>৬.৩ DBMS কী এবং কেন দরকার?</h2><p>খাতা থাকলেই তো হয় না, খাতা দেখাশোনা করার একজন দায়িত্বশীল মানুষও লাগে — কে লিখবে, কে দেখতে পারবে, ভুল হলে কে ঠিক করবে। কম্পিউটারে এই দায়িত্বশীল ব্যবস্থাপকের কাজ করে DBMS (Database Management System)। DBMS হলো এমন সফটওয়্যার, যার মাধ্যমে ডেটাবেস তৈরি, সেভ, খোঁজা, হালনাগাদ ও নিয়ন্ত্রণ করা হয়। MySQL, Oracle, Microsoft Access, SQL Server — এগুলো DBMS-এর উদাহরণ।
-
-আগে ডেটা রাখা হতো আলাদা আলাদা ফাইলে, যাকে বলে ফাইল সিস্টেম (File System)। তাতে একই ছাত্রের নাম অনেক ফাইলে বারবার লিখতে হতো, এক জায়গায় বদলালে অন্য জায়গায় পুরনো তথ্য থেকে যেত। এই বারবার একই ডেটা থাকাকে বলে ডেটা রিডানড্যান্সি (Data Re</p><p><a href="../#/topic/ch6-t1">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ডেটাবেজ ও DBMS-এর ধারণা | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: ডেটাবেজ ও DBMS-এর ধারণা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ডেটাবেজ ও DBMS-এর ধারণা | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: ডেটাবেজ ও DBMS-এর ধারণা — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t1.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t1.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>ডেটাবেজ ও DBMS-এর ধারণা</h1>
+<p class="meta">Database and DBMS Concepts · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.১ ডেটাবেস কী? খাতা থেকে কম্পিউটারে</h2>
+<p>মনে করো, স্কুলের অফিসে একটা বড় খাতা আছে। সেখানে প্রতিটি ছাত্রের রোল, নাম, জেলা আর নম্বর সাজিয়ে লেখা। দরকার পড়লেই স্যার খাতা খুলে খুঁজে বের করেন। কম্পিউটারে ঠিক এই সাজানো খাতার কাজটাই করে <strong>ডেটাবেস (Database)</strong>। ডেটাবেস হলো পরস্পর সম্পর্কিত ডেটার একটি সংগঠিত সংগ্রহ, যা কম্পিউটারে এমনভাবে রাখা হয় যাতে সহজে খোঁজা, যোগ করা, বদলানো ও মুছে ফেলা যায়।</p>
+<p>শুধু ছড়িয়ে-ছিটিয়ে ফাইল রাখলেই ডেটাবেস হয় না। ডেটা থাকতে হবে নির্দিষ্ট কাঠামোতে, যাতে কম্পিউটার বুঝতে পারে কোনটা রোল, কোনটা নাম, কোনটা নম্বর। যেমন নিচের ছাত্র-লিস্টটি একটি ছোট ডেটাবেসের অংশ হতে পারে:</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr></tbody></table>
+<p>কেন এভাবে সাজানো দরকার? কারণ হাজার হাজার ছাত্রের মধ্যে &#x27;ঢাকার যারা ৮০-এর বেশি পেয়েছে&#x27; খুঁজতে খাতায় ঘণ্টা লাগবে, কিন্তু সাজানো ডেটাবেসে কম্পিউটার সেকেন্ডে উত্তর দেবে। অর্থাৎ ডেটাবেসের মূল উদ্দেশ্য হলো ডেটা নিরাপদে রাখা এবং প্রয়োজনের সময় দ্রুত, সঠিকভাবে পাওয়া।</p>
+<h2>৬.২ ডেটা ও ইনফরমেশনের পার্থক্য</h2>
+<p>রান্নার উপকরণ আর তৈরি খাবার যেমন এক নয়, তেমনি <strong>ডেটা (Data)</strong> আর <strong>ইনফরমেশন (Information)</strong> এক নয়। ডেটা হলো কাঁচা তথ্য বা মান, যেমন 85, 72, 92, Dhaka, Khulna — একা দেখলে এগুলো থেকে পুরো অর্থ বোঝা যায় না। এই ডেটাকে প্রসেস করে যখন অর্থপূর্ণ সিদ্ধান্ত পাওয়া যায়, তখন তা ইনফরমেশন।</p>
+<p>উদাহরণ দেখো। Rahim-এর নম্বর 85, Sadia-এর 92, Arif-এর 78 — এগুলো ডেটা। কিন্তু &#x27;ঢাকার ছাত্রদের গড় নম্বর 85&#x27; বা &#x27;সর্বোচ্চ নম্বর পেয়েছে Sadia&#x27; — এগুলো ইনফরমেশন, কারণ এখানে ডেটা থেকে নতুন অর্থ বের হয়েছে। SQL দিয়ে এমন ইনফরমেশন বের করা যায়:<br><code>SELECT name, marks FROM student WHERE marks &gt; 80;</code><br>এই নির্দেশে Rahim (85) ও Sadia (92) আসবে।</p>
+<p>পরীক্ষায় এই পার্থক্য প্রায়ই আসে। মনে রাখার সহজ উপায়: ডেটা হলো কাঁচামাল, ইনফরমেশন হলো তৈরি পণ্য। ডেটাবেসে ডেটা জমা থাকে, আর প্রশ্ন (query) করে আমরা ইনফরমেশন বের করি। তাই ডেটাবেস যত গোছানো হবে, ইনফরমেশন তত নির্ভুল হবে।</p>
+<h2>৬.৩ DBMS কী এবং কেন দরকার?</h2>
+<p>খাতা থাকলেই তো হয় না, খাতা দেখাশোনা করার একজন দায়িত্বশীল মানুষও লাগে — কে লিখবে, কে দেখতে পারবে, ভুল হলে কে ঠিক করবে। কম্পিউটারে এই দায়িত্বশীল ব্যবস্থাপকের কাজ করে <strong>DBMS (Database Management System)</strong>। DBMS হলো এমন সফটওয়্যার, যার মাধ্যমে ডেটাবেস তৈরি, সেভ, খোঁজা, হালনাগাদ ও নিয়ন্ত্রণ করা হয়। MySQL, Oracle, Microsoft Access, SQL Server — এগুলো DBMS-এর উদাহরণ।</p>
+<p>আগে ডেটা রাখা হতো আলাদা আলাদা ফাইলে, যাকে বলে <strong>ফাইল সিস্টেম (File System)</strong>। তাতে একই ছাত্রের নাম অনেক ফাইলে বারবার লিখতে হতো, এক জায়গায় বদলালে অন্য জায়গায় পুরনো তথ্য থেকে যেত। এই বারবার একই ডেটা থাকাকে বলে <strong>ডেটা রিডানড্যান্সি (Data Redundancy)</strong>, আর জায়গায় জায়গায় ভিন্ন মান থাকাকে বলে <strong>ডেটা ইনকনসিসটেন্সি (Data Inconsistency)</strong>।</p>
+<p>DBMS এই সমস্যাগুলো কমায়, কারণ ডেটা থাকে এক জায়গায়, নিয়ম মেনে। সবাই একই ডেটা ব্যবহার করে, তাই ভুল ও দ্বন্দ্ব কমে। সহজ কথায়, ডেটাবেস হলো গুদাম, আর DBMS হলো সেই গুদামের ম্যানেজার — গুদামে মাল থাকে, ম্যানেজার তা গুছিয়ে রাখে ও প্রয়োজনে বের করে দেয়।</p>
+<h2>৬.৪ DBMS-এর প্রধান কাজ</h2>
+<p>একজন ভালো লাইব্রেরিয়ান যেমন বই রাখেন, খুঁজে দেন, নতুন বই যোগ করেন, পুরনো বই সরান — DBMS-ও তেমনি কয়েকটি মূল কাজ করে। প্রথম কাজ <strong>ডেটা সংজ্ঞায়িত করা (Data Definition)</strong>: কোন টেবিল থাকবে, তাতে কোন কোন ফিল্ড থাকবে, তা ঠিক করা। দ্বিতীয় কাজ <strong>ডেটা ম্যানিপুলেশন (Data Manipulation)</strong>: ডেটা যোগ (Insert), খোঁজা (Select), বদলানো (Update) ও মোছা (Delete) — সংক্ষেপে CRUD।</p>
+<p>উদাহরণ দেখো ছাত্র টেবিলে:<br><code>INSERT INTO student VALUES (6, &#x27;Mina&#x27;, &#x27;Sylhet&#x27;, 88);</code> — নতুন ছাত্র যোগ<br><code>UPDATE student SET marks = 90 WHERE roll = 1;</code> — Rahim-এর নম্বর বদল<br><code>DELETE FROM student WHERE roll = 4;</code> — একটি রেকর্ড মোছা<br><code>SELECT * FROM student WHERE district = &#x27;Dhaka&#x27;;</code> — ঢাকার ছাত্র খোঁজা</p>
+<p>এ ছাড়া DBMS ডেটার <strong>নিরাপত্তা (Security)</strong> দেয় — কে দেখতে পারবে, কে বদলাতে পারবে তা নিয়ন্ত্রণ করে; <strong>ব্যাকআপ ও রিকভারি (Backup and Recovery)</strong> রাখে যাতে দুর্ঘটনায় ডেটা হারিয়ে না যায়; এবং একই সময়ে অনেক ইউজার কাজ করলেও যাতে ডেটা নষ্ট না হয়, তা সামলায়। এই কাজগুলোই DBMS-কে সাধারণ ফাইলের চেয়ে শক্তিশালী করে।</p>
+<h2>৬.৫ ডেটাবেস সিস্টেমের উপাদান ও ইউজার</h2>
+<p>একটা স্কুল চালাতে শুধু খাতা হলেই হয় না — ঘর, শিক্ষক, ছাত্র, নিয়মকানুন সব লাগে। তেমনি একটি <strong>ডেটাবেস সিস্টেম (Database System)</strong> গঠিত হয় কয়েকটি উপাদানে: <strong>হার্ডওয়্যার</strong> (কম্পিউটার ও স্টোরেজ), <strong>সফটওয়্যার</strong> (DBMS নিজে), <strong>ডেটা</strong> (আসল তথ্য), <strong>ইউজার (User)</strong> এবং <strong>পদ্ধতি (Procedure)</strong> অর্থাৎ কাজের নিয়ম।</p>
+<p>ইউজারও এক ধরনের নয়। যিনি ডেটাবেসের নকশা ও দেখাশোনা করেন তিনি <strong>DBA (Database Administrator)</strong>। যারা প্রোগ্রাম বানান তারা <strong>অ্যাপ্লিকেশন প্রোগ্রামার</strong>, আর যারা প্রতিদিন তথ্য দেখেন বা ঢোকান — যেমন অফিসের কর্মী, শিক্ষক — তারা <strong>এন্ড ইউজার (End User)</strong>। প্রত্যেকের ক্ষমতা আলাদা, যাতে সবাই সবকিছু বদলে ফেলতে না পারে।</p>
+<p>কেন এই ভাগ দরকার? কারণ ডেটা মূল্যবান। ছাত্রের নম্বর শুধু অনুমতিপ্রাপ্ত শিক্ষক বদলাতে পারবেন, ছাত্র নিজে নয় — এই নিয়ন্ত্রণ DBA ঠিক করেন। তাই ডেটাবেস সিস্টেম মানে শুধু সফটওয়্যার নয়, মানুষ ও নিয়মসহ পুরো ব্যবস্থা।</p>
+<h2>৬.৬ ডেটাবেসের সুবিধা ও সীমাবদ্ধতা</h2>
+<p>গোছানো আলমারিতে জামা খুঁজে পাওয়া যেমন সহজ, ডেটাবেসেও তথ্য পাওয়া সহজ ও দ্রুত। এর প্রধান সুবিধা হলো: ডেটা বারবার লেখা কমে, ভুল ও অসঙ্গতি কমে, একই ডেটা অনেকেই একসঙ্গে ব্যবহার করতে পারে, নিরাপত্তা ও ব্যাকআপ থাকে, আর জটিল প্রশ্নের উত্তরও দ্রুত পাওয়া যায়। যেমন &#x27;কোন জেলার ছাত্ররা গড়ে সবচেয়ে ভালো করেছে&#x27; — এমন প্রশ্নের উত্তর ফাইল ঘেঁটে বের করা কঠিন, ডেটাবেসে সহজ।</p>
+<p>তবে সীমাবদ্ধতাও আছে। DBMS সফটওয়্যার ও দক্ষ লোকের খরচ লাগে, ছোট কাজের জন্য এটি ভারী হতে পারে, আর নকশা ভুল হলে পুরো সিস্টেমে সমস্যা হয়। তাই খুব ছোট লিস্টের জন্য সাধারণ ফাইলই যথেষ্ট হতে পারে, কিন্তু বড় ও গুরুত্বপূর্ণ ডেটার জন্য ডেটাবেসই সঠিক পছন্দ।</p>
+<p>মনে রাখো: ডেটাবেস = সংগঠিত ডেটার সংগ্রহ, DBMS = তা পরিচালনার সফটওয়্যার, ডেটা কাঁচামাল আর ইনফরমেশন তৈরি অর্থ।<br>পরীক্ষার টিপ: &#x27;DBMS কেন ফাইল সিস্টেমের চেয়ে ভালো?&#x27; — উত্তরে রিডানড্যান্সি, ইনকনসিসটেন্সি, নিরাপত্তা ও একসঙ্গে ব্যবহারের কথা উদাহরণসহ লিখবে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ডেটাবেজ = সংগঠিত ও সম্পর্কযুক্ত ডেটার সংগ্রহ।</li><li>DBMS = ডেটাবেজ তৈরি, পরিচালনা ও নিয়ন্ত্রণের সফটওয়্যার (MySQL, Oracle, Access)।</li><li>DBMS রিডানড্যান্সি ও অসঙ্গতি কমায়, সঙ্গতি ও অখণ্ডতা রক্ষা করে।</li><li>নিরাপত্তা, একসঙ্গে বহু ব্যবহারকারী, ব্যাকআপ-রিকভারি DBMS-এর সুবিধা।</li><li>ব্যাংক, হাসপাতাল, স্কুল, লাইব্রেরি, টিকিট বুকিংয়ে ডেটাবেজ ব্যবহৃত হয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: লাইব্রেরির রেজিস্টারে নিচের তথ্য আছে। ‘Bangla’ বইটি কোন তাকে আছে?<br>book | author | shelf<br>ICT | Rahman | 3<br>Bangla | Hasan | 5<br>Math | Karim | 2<br>ধাপ ১: প্রথমে book কলামে ‘Bangla’ লেখা সারিটি খুঁজি—সেটি দ্বিতীয় সারি।<br>ধাপ ২: ওই একই সারিতে shelf কলামের মান দেখি—মানটি 5।<br>ধাপ ৩: সাজানো রেজিস্টারে এক সারি ধরেই উত্তর পাওয়া গেল, পুরো লাইব্রেরি খুঁজতে হলো না।<br>উত্তর: ‘Bangla’ বইটি 5 নম্বর তাকে আছে।</p></div><div class="key"><p>প্রশ্ন: একজন ছাত্র দুটি পরীক্ষায় 80 ও 90 নম্বর পেয়েছে। এখানে ডেটা কোনটি আর তথ্য (Information) কোনটি?<br>ধাপ ১: 80 ও 90 হলো কাঁচা মান, এখনো কোনো সিদ্ধান্ত দেওয়া হয়নি—এগুলো ডেটা।<br>ধাপ ২: গড় বের করি: (80 + 90) ÷ 2 = 170 ÷ 2 = 85।<br>ধাপ ৩: ‘গড় নম্বর 85’ অর্থবহভাবে প্রক্রিয়া করা ফল, তাই এটি তথ্য (Information)।<br>উত্তর: 80 ও 90 হলো ডেটা; গড় 85 হলো তথ্য।</p></div>
+<a class="cta" href="../#/topic/ch6-t1">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t14.html">ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)</a><br>পরের টপিক: <a href="ch6-t2.html">RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

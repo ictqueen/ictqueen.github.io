@@ -1,1 +1,40 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>HSC ICT অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম | ICT Queen</title><meta name="description" content="HSC ICT অধ্যায় 6 ডেটাবেজ ম্যানেজমেন্ট সিস্টেম — সহজ বাংলা লেকচার, ডায়াগ্রাম, MCQ ও CQ প্র্যাকটিস।"><link rel="canonical" href="https://ictqueen.github.io/chapter/6.html"></head><body><h1>HSC ICT অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</h1><ul><li><a href="../topic/ch6-t1.html">ডেটাবেজ ও DBMS-এর ধারণা — MCQ ও CQ</a></li><li><a href="../topic/ch6-t2.html">RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি — MCQ ও CQ</a></li><li><a href="../topic/ch6-t3.html">কী: primary/foreign/candidate/composite — MCQ ও CQ</a></li><li><a href="../topic/ch6-t4.html">টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — MCQ ও CQ</a></li><li><a href="../topic/ch6-t5.html">SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — MCQ ও CQ</a></li><li><a href="../topic/ch6-t6.html">DML: INSERT, UPDATE, DELETE — MCQ ও CQ</a></li><li><a href="../topic/ch6-t7.html">SELECT, WHERE ও ORDER BY — MCQ ও CQ</a></li><li><a href="../topic/ch6-t8.html">অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN — MCQ ও CQ</a></li><li><a href="../topic/ch6-t9.html">SQLite দিয়ে হাতে-কলমে ডেটাবেজ — MCQ ও CQ</a></li><li><a href="../topic/ch6-t10.html">সর্টিং ও ইনডেক্সিং — MCQ ও CQ</a></li><li><a href="../topic/ch6-t11.html">ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — MCQ ও CQ</a></li><li><a href="../topic/ch6-t12.html">ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা — MCQ ও CQ</a></li></ul><p><a href="../#/chapter/6">ICT Queen অ্যাপে পড়ো</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HSC ICT অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6 ডেটাবেজ ম্যানেজমেন্ট সিস্টেম — সব টপিকের সহজ বাংলা লেকচার, ডায়াগ্রাম, MCQ ও CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="HSC ICT অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6 ডেটাবেজ ম্যানেজমেন্ট সিস্টেম — সব টপিকের সহজ বাংলা লেকচার, ডায়াগ্রাম, MCQ ও CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/chapter/6.html">
+<link rel="canonical" href="https://ictqueen.github.io/chapter/6.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><p class="crumb"><a href="../">হোম</a> › অধ্যায় 6</p>
+<h1>অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</h1>
+<p class="meta">Database Management System · 12টি টপিক</p>
+<ul class="topics"><li><a href="../topic/ch6-t1.html">ডেটাবেজ ও DBMS-এর ধারণা</a><span>Database and DBMS Concepts · 50 MCQ · 10 CQ</span></li><li><a href="../topic/ch6-t2.html">RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি</a><span>RDBMS: Table, Field, Record and Entity · 75 MCQ · 15 CQ</span></li><li><a href="../topic/ch6-t3.html">কী: primary/foreign/candidate/composite</a><span>Keys: Primary, Foreign, Candidate and Composite · 100 MCQ · 20 CQ</span></li><li><a href="../topic/ch6-t4.html">টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many)</a><span>Table Relationships (One-to-One, One-to-Many, Many-to-Many) · 75 MCQ · 15 CQ</span></li><li><a href="../topic/ch6-t5.html">SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</a><span>Introduction to SQL and DDL (CREATE/ALTER/DROP) · 75 MCQ · 15 CQ</span></li><li><a href="../topic/ch6-t6.html">DML: INSERT, UPDATE, DELETE</a><span>DML: INSERT, UPDATE and DELETE · 75 MCQ · 15 CQ</span></li><li><a href="../topic/ch6-t7.html">SELECT, WHERE ও ORDER BY</a><span>SELECT, WHERE and ORDER BY · 100 MCQ · 20 CQ</span></li><li><a href="../topic/ch6-t8.html">অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</a><span>Aggregate Functions, GROUP BY and JOIN · 100 MCQ · 20 CQ</span></li><li><a href="../topic/ch6-t9.html">SQLite দিয়ে হাতে-কলমে ডেটাবেজ</a><span>Hands-on Database with SQLite · 50 MCQ · 10 CQ</span></li><li><a href="../topic/ch6-t10.html">সর্টিং ও ইনডেক্সিং</a><span>Sorting and Indexing · 50 MCQ · 10 CQ</span></li><li><a href="../topic/ch6-t11.html">ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ</a><span>Data Security, Encryption and Backup · 50 MCQ · 10 CQ</span></li><li><a href="../topic/ch6-t12.html">ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা</a><span>Transactions, ACID, NoSQL and Big Data · 50 MCQ · 10 CQ</span></li></ul>
+<a class="cta" href="../#/assessment">MCQ Assessment দাও</a></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

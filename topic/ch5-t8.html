@@ -1,46 +1,100 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>নেস্টেড লুপ, প্যাটার্ন, break/continue | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="নেস্টেড লুপ, প্যাটার্ন, break/continue | ICT Queen"><meta property="og:description" content="HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t8.html"></head><body><h1>নেস্টেড লুপ, প্যাটার্ন, break/continue</h1><p>HSC ICT নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৪৪ নেস্টেড লুপ কী</h2><p>সিনেমা হলের আসন ভাবো। প্রথমে একটা সারি বেছে নাও, তারপর সেই সারির প্রতিটি আসন একে একে দেখো। সারি শেষ হলে পরের সারিতে যাও।
-
-এক লুপের ভেতরে আরেকটি লুপ থাকলে তাকে বলে নেস্টেড লুপ (Nested Loop)। বাইরের লুপ একবার ঘুরলে ভেতরের লুপ পুরোটা ঘুরে শেষ হয়।
-
-python
-for i in range(1, 4):
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>নেস্টেড লুপ, প্যাটার্ন, break/continue | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="নেস্টেড লুপ, প্যাটার্ন, break/continue | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: নেস্টেড লুপ, প্যাটার্ন, break/continue — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t8.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t8.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>নেস্টেড লুপ, প্যাটার্ন, break/continue</h1>
+<p class="meta">Nested Loops, Patterns, break/continue · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৪৪ নেস্টেড লুপ কী</h2>
+<p>সিনেমা হলের আসন ভাবো। প্রথমে একটা সারি বেছে নাও, তারপর সেই সারির প্রতিটি আসন একে একে দেখো। সারি শেষ হলে পরের সারিতে যাও।</p>
+<p>এক লুপের ভেতরে আরেকটি লুপ থাকলে তাকে বলে <strong>নেস্টেড লুপ (Nested Loop)</strong>। বাইরের লুপ একবার ঘুরলে ভেতরের লুপ পুরোটা ঘুরে শেষ হয়।</p>
+<pre><code>for i in range(1, 4):
     for j in range(1, 4):
-        print(i, j)
-
-
-আউটপুটে মোট 9 লাইন আসবে: (1,1), (1,2), (1,3), (2,1)... অর্থাৎ বাইরের 3 বার × ভেতরের 3 বার = 9 বার।</p><h2>৫.৪৫ তারার প্যাটার্ন</h2><p>নেস্টেড লুপের সবচেয়ে পরিচিত ব্যবহার হলো প্যাটার্ন ছাপা। ত্রিভুজ বানাই:
-
-python
-for i in range(1, 5):
+        print(i, j)</code></pre>
+<p>আউটপুটে মোট 9 লাইন আসবে: (1,1), (1,2), (1,3), (2,1)... অর্থাৎ বাইরের 3 বার × ভেতরের 3 বার = 9 বার।</p>
+<h2>৫.৪৫ তারার প্যাটার্ন</h2>
+<p>নেস্টেড লুপের সবচেয়ে পরিচিত ব্যবহার হলো প্যাটার্ন ছাপা। ত্রিভুজ বানাই:</p>
+<pre><code>for i in range(1, 5):
     for j in range(i):
-        print(&quot;&quot;, end=&quot;&quot;)
-    print()
-
-
-আউটপুট:
-
-
-
-
-
-
-
-
-বুঝে নাও: বাইরের i হলো সারির নম্বর। প্রথম সারিতে 1টি তারা, দ্বিতীয় সারিতে 2টি — তাই ভেতরের লুপ range(i) বার ঘোরে। end=&quot;&quot; দিলে তারা পাশাপাশি বসে, নতুন লাইনে যায় না। সারি শেষে খালি print() নতুন লাইন দেয়।</p><h2>৫.৪৬ নামতার ছক</h2><p>নেস্টেড লুপ দিয়ে গুণের নামতার ছকও বানানো যায়:
-
-python
-for i in range(1, 4):
+        print(&quot;*&quot;, end=&quot;&quot;)
+    print()</code></pre>
+<p>আউটপুট:</p>
+<pre><code>*
+**
+***
+****</code></pre>
+<p>বুঝে নাও: বাইরের i হলো সারির নম্বর। প্রথম সারিতে 1টি তারা, দ্বিতীয় সারিতে 2টি — তাই ভেতরের লুপ <code>range(i)</code> বার ঘোরে। <code>end=&quot;&quot;</code> দিলে তারা পাশাপাশি বসে, নতুন লাইনে যায় না। সারি শেষে খালি <code>print()</code> নতুন লাইন দেয়।</p>
+<h2>৫.৪৬ নামতার ছক</h2>
+<p>নেস্টেড লুপ দিয়ে গুণের নামতার ছকও বানানো যায়:</p>
+<pre><code>for i in range(1, 4):
     for j in range(1, 4):
-        print(i  j, end=&quot; &quot;)
-    print()
-
-
-আউটপুট:
-
-
-1 2 3 
+        print(i * j, end=&quot; &quot;)
+    print()</code></pre>
+<p>আউটপুট:</p>
+<pre><code>1 2 3 
 2 4 6 
-3 6 9 
-
-
-সারি i আর কলাম j-এর গুণফল প্রতিটি ঘরে বসেছে। ছক, টেবিল, আসন-বিন্যাস — যেখানেই সারি-কলাম আছে, সেখানেই নেস্টেড লুপ।</p><p><a href="../#/topic/ch5-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+3 6 9 </code></pre>
+<p>সারি i আর কলাম j-এর গুণফল প্রতিটি ঘরে বসেছে। ছক, টেবিল, আসন-বিন্যাস — যেখানেই সারি-কলাম আছে, সেখানেই নেস্টেড লুপ।</p>
+<h2>৫.৪৭ break: লুপ থেকে বেরিয়ে যাওয়া</h2>
+<p>কখনো মাঝপথে লুপ থামাতে হয়। <code>break</code> লুপকে সঙ্গে সঙ্গে শেষ করে বাইরে বেরিয়ে যায়।</p>
+<pre><code>for i in range(1, 11):
+    if i == 4:
+        break
+    print(i)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>1
+2
+3</code></pre>
+<p>i যখন 4 হলো, break চলল এবং লুপ শেষ। 4 ছাপা হয়নি, কারণ break ছাপার আগেই আছে। খুঁজতে গিয়ে জিনিস পেয়ে গেলে break দিয়ে থামা — এটি খুব কাজের কৌশল।</p>
+<h2>৫.৪৮ continue: এই ঘূর্ণন বাদ দেওয়া</h2>
+<p><code>continue</code> পুরো লুপ থামায় না; শুধু এই ঘূর্ণনের বাকি কাজ বাদ দিয়ে পরের ঘূর্ণনে যায়।</p>
+<pre><code>for i in range(1, 7):
+    if i % 2 == 0:
+        continue
+    print(i)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>1
+3
+5</code></pre>
+<p>জোড় সংখ্যা এলেই continue ছাপা বাদ দিয়েছে, কিন্তু লুপ চলেছে শেষ পর্যন্ত। মনে রাখো: break = পুরোপুরি বেরিয়ে যাওয়া, continue = শুধু এইবার বাদ।</p>
+<h2>৫.৪৯ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: বাইরের লুপ একবার ঘুরলে ভেতরের লুপ পুরোটা ঘোরে। মোট ঘূর্ণন = বাইরের বার × ভেতরের বার।</p>
+<p>পরীক্ষার টিপ: প্যাটার্নের প্রশ্নে আগে সারি অনুযায়ী তারার সংখ্যা লিখে নাও (1, 2, 3...), তারপর ভেতরের লুপের range ঠিক করো। break/continue-এর আউটপুটে কোন সংখ্যা ছাপা হবে না, সেটা চিহ্নিত করো।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>বাইরের লুপ একবার চললে ভেতরের লুপ পুরোটা শেষ হয়; মোট পুনরাবৃত্তি = বাইরের × ভেতরের।</li><li>প্যাটার্নে বাইরের লুপ সারি ও ভেতরের লুপ প্রতি সারির উপাদান নিয়ন্ত্রণ করে।</li><li>একই লাইনে ছাপাতে end=&#x27; &#x27; এবং নতুন লাইনের জন্য শুধু print() ব্যবহার হয়।</li><li>break লুপ পুরোপুরি থামায়, continue শুধু চলতি পুনরাবৃত্তির বাকি অংশ বাদ দেয়।</li><li>নেস্টেড লুপে break শুধু ভেতরের লুপ থামায়, বাইরের লুপ চলতে থাকে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: সারি আর আসন — সবচেয়ে সহজ নেস্টেড লুপ।<br>for row in range(1, 3):<br>    for col in range(1, 4):<br>        print(row, col)<br>ধাপ ১: row = 1 হলে ভেতরের লুপ শুরু হয়। col = 1 → ছাপে 1 1।<br>ধাপ ২: col = 2 → ছাপে 1 2। col = 3 → ছাপে 1 3। ভেতরের লুপ শেষ।<br>ধাপ ৩: এবার row = 2। col আবার 1, 2, 3 → ছাপে 2 1, তারপর 2 2, তারপর 2 3।<br>আউটপুট:<br>1 1<br>1 2<br>1 3<br>2 1<br>2 2<br>2 3</p></div><div class="key"><p>উদাহরণ ২: তারার ত্রিভুজ — সারি অনুযায়ী তারা বাড়ে।<br>for row in range(1, 4):<br>    for col in range(row):<br>        print(&#x27;*&#x27;, end=&#x27;&#x27;)<br>    print()<br>ধাপ ১: row = 1। range(1) মানে col শুধু 0, তাই তারা ছাপে 1 বার। print() নতুন লাইন দেয়। সারি: *<br>ধাপ ২: row = 2। col হয় 0, 1 — তারা ছাপে 2 বার, একই লাইনে। সারি: **<br>ধাপ ৩: row = 3। col হয় 0, 1, 2 — তারা ছাপে 3 বার। সারি: ***<br>আউটপুট:<br>*<br>**<br>***</p></div>
+<a class="cta" href="../#/topic/ch5-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t7.html">লুপ: for ও while</a><br>পরের টপিক: <a href="ch5-t9.html">লিস্ট</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

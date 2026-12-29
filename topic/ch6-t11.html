@@ -1,28 +1,74 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ | ICT Queen"><meta property="og:description" content="HSC ICT ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t11.html"></head><body><h1>ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ</h1><p>HSC ICT ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৬১ Data Security কেন? ঘরের তালা থেকে ডেটার তালা</h2><p>ঘরে দামি জিনিস থাকলে তালা দাও, যাতে অচেনা লোক ঢুকতে না পারে এবং জিনিস হারালেও ক্ষতি কম হয়। Data security হলো ডেটাকে অননুমোদিত দেখা, বদলানো, মোছা ও হারানো থেকে রক্ষা করার ব্যবস্থা।
-
-আমাদের student টেবিলের নম্বর যদি যে কেউ বদলে দিতে পারে, ফলাফল বিশ্বাসযোগ্য থাকবে না। তাই নিরাপত্তার তিনটি লক্ষ্য মনে রাখো:
-
-| লক্ষ্য | মানে |
-|---|---|
-| গোপনীয়তা (প্রাইভেসি) (Confidentiality) | শুধু অনুমতিপ্রাপ্ত লোক দেখবে |
-| অখণ্ডতা (Integrity) | ডেটা ভুলভাবে বদলাবে না |
-| প্রাপ্যতা (Availability) | দরকারের সময় ডেটা পাওয়া যাবে |
-
-কেন তিনটাই লাগে? শুধু তালা দিলে কিন্তু কি হারালে নিজেই ঢুকতে পারবে না — তাই সুরক</p><h2>৬.৬২ Password ও Access Control: কে কী করতে পারবে</h2><p>স্কুলে সবাই সব ঘরে ঢুকতে পারে না; শিক্ষক রেজাল্ট বদলাতে পারেন, শিক্ষার্থী শুধু দেখতে পারে। Access control হলো কে কোন ডেটা দেখতে, যোগ করতে, বদলাতে বা মুছতে পারবে তা ঠিক করে দেওয়া।
-
-ধাপে ধাপে ভালো অভ্যাস:
-1. প্রত্যেকের আলাদা অ্যাকাউন্ট ও শক্তিশালী, অনুমান-কঠিন password।
-2. যতটুকু দরকার ততটুকুই অনুমতি — একে বলে least privilege।
-3. সম্ভব হলে দুই ধাপের যাচাই (2FA): password + মোবাইলে কোড।
-4. কে কখন ঢুকল তার লগ রাখা, যাতে সমস্যা হলে খুঁজে পাওয়া যায়।
-
-সাধারণ বিভ্রান্তি: সবাইকে একই admin password দেওয়া সুবিধাজনক মনে হলেও বিপজ্জনক; একজন ফাঁস করলেই সব ডেটা ঝুঁকিতে পড়ে এবং কে কী করেছে বোঝা যায় না।</p><h2>৬.৬৩ Encryption: গোপন ভাষায় লেখা চিঠি</h2><p>বন্ধুকে চিঠি পাঠানোর আগে প্রতিটি ক্যারেক্টার ৩ ঘর সরিয়ে লিখলে মাঝপথে কেউ পড়লেও বুঝবে না। Encryption হলো পড়া যায় এমন ডেটাকে (plaintext) কি ব্যবহার করে অপাঠ্য রূপে (ciphertext) বদলে দেওয়া, যাতে সঠিক কি ছাড়া পড়া না যায়।
-
-উদাহরণ (শুধু বোঝার জন্য, আসল নিরাপত্তায় নয়): HELLO → প্রতিটি ক্যারেক্টার ৩ ঘর সরালে KHOOR।
-
-| ধরন | কি | উদাহরণ ভাবনা |
-|---|---|---|
-| Symmetric | একই চাবি দিয়ে তালা ও খোলা | একই কির দুটি কপি |
-| Asymmetric | public key দিয়ে তালা, private key দিয়ে খোলা | ডাকবাক্স: সবাই ফেলতে পারে, মালিকই খোলে |
-
-Hash বনাম Encryption: Password সাধারণত hash করে রাখা হয়। Hash একমুখী —</p><p><a href="../#/topic/ch6-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t11.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t11.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ</h1>
+<p class="meta">Data Security, Encryption and Backup · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৬১ Data Security কেন? ঘরের তালা থেকে ডেটার তালা</h2>
+<p>ঘরে দামি জিনিস থাকলে তালা দাও, যাতে অচেনা লোক ঢুকতে না পারে এবং জিনিস হারালেও ক্ষতি কম হয়। <strong>Data security হলো ডেটাকে অননুমোদিত দেখা, বদলানো, মোছা ও হারানো থেকে রক্ষা করার ব্যবস্থা।</strong></p>
+<p>আমাদের <code>student</code> টেবিলের নম্বর যদি যে কেউ বদলে দিতে পারে, ফলাফল বিশ্বাসযোগ্য থাকবে না। তাই নিরাপত্তার তিনটি লক্ষ্য মনে রাখো:</p>
+<table><thead><tr><th>লক্ষ্য</th><th>মানে</th></tr></thead><tbody><tr><td>গোপনীয়তা (প্রাইভেসি) (Confidentiality)</td><td>শুধু অনুমতিপ্রাপ্ত লোক দেখবে</td></tr><tr><td>অখণ্ডতা (Integrity)</td><td>ডেটা ভুলভাবে বদলাবে না</td></tr><tr><td>প্রাপ্যতা (Availability)</td><td>দরকারের সময় ডেটা পাওয়া যাবে</td></tr></tbody></table>
+<p><strong>কেন তিনটাই লাগে?</strong> শুধু তালা দিলে কিন্তু কি হারালে নিজেই ঢুকতে পারবে না — তাই সুরক্ষা ও ব্যবহারের ভারসাম্য দরকার।</p>
+<h2>৬.৬২ Password ও Access Control: কে কী করতে পারবে</h2>
+<p>স্কুলে সবাই সব ঘরে ঢুকতে পারে না; শিক্ষক রেজাল্ট বদলাতে পারেন, শিক্ষার্থী শুধু দেখতে পারে। <strong>Access control হলো কে কোন ডেটা দেখতে, যোগ করতে, বদলাতে বা মুছতে পারবে তা ঠিক করে দেওয়া।</strong></p>
+<p>ধাপে ধাপে ভালো অভ্যাস:</p>
+<ol><li>প্রত্যেকের আলাদা অ্যাকাউন্ট ও শক্তিশালী, অনুমান-কঠিন password।</li><li>যতটুকু দরকার ততটুকুই অনুমতি — একে বলে least privilege।</li><li>সম্ভব হলে দুই ধাপের যাচাই (2FA): password + মোবাইলে কোড।</li><li>কে কখন ঢুকল তার লগ রাখা, যাতে সমস্যা হলে খুঁজে পাওয়া যায়।</li></ol>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> সবাইকে একই admin password দেওয়া সুবিধাজনক মনে হলেও বিপজ্জনক; একজন ফাঁস করলেই সব ডেটা ঝুঁকিতে পড়ে এবং কে কী করেছে বোঝা যায় না।</p>
+<h2>৬.৬৩ Encryption: গোপন ভাষায় লেখা চিঠি</h2>
+<p>বন্ধুকে চিঠি পাঠানোর আগে প্রতিটি ক্যারেক্টার ৩ ঘর সরিয়ে লিখলে মাঝপথে কেউ পড়লেও বুঝবে না। <strong>Encryption হলো পড়া যায় এমন ডেটাকে (plaintext) কি ব্যবহার করে অপাঠ্য রূপে (ciphertext) বদলে দেওয়া, যাতে সঠিক কি ছাড়া পড়া না যায়।</strong></p>
+<p>উদাহরণ (শুধু বোঝার জন্য, আসল নিরাপত্তায় নয়): <code>HELLO</code> → প্রতিটি ক্যারেক্টার ৩ ঘর সরালে <code>KHOOR</code>।</p>
+<table><thead><tr><th>ধরন</th><th>কি</th><th>উদাহরণ ভাবনা</th></tr></thead><tbody><tr><td>Symmetric</td><td>একই চাবি দিয়ে তালা ও খোলা</td><td>একই কির দুটি কপি</td></tr><tr><td>Asymmetric</td><td>public key দিয়ে তালা, private key দিয়ে খোলা</td><td>ডাকবাক্স: সবাই ফেলতে পারে, মালিকই খোলে</td></tr></tbody></table>
+<p><strong>Hash বনাম Encryption:</strong> Password সাধারণত hash করে রাখা হয়। <strong>Hash একমুখী — hash থেকে আসল password ফিরে পাওয়া যায় না</strong>, কিন্তু encryption কি দিয়ে ফিরিয়ে আনা যায়। এই পার্থক্য পরীক্ষায় খুব আসে।</p>
+<h2>৬.৬৪ Backup-এর ধরন: বাড়তি খাতার কপি</h2>
+<p>মূল খাতা হারালে বাড়তি কপি থাকলে কাজ চলে। <strong>Backup হলো ডেটার আলাদা কপি রাখা, যাতে মূল ডেটা নষ্ট, মুছে বা আক্রান্ত হলে ফিরিয়ে আনা যায়।</strong></p>
+<table><thead><tr><th>ধরন</th><th>কী কপি হয়</th><th>সুবিধা/অসুবিধা</th></tr></thead><tbody><tr><td>Full backup</td><td>সব ডেটা</td><td>ফেরানো সহজ, কিন্তু সময় ও জায়গা বেশি</td></tr><tr><td>Incremental</td><td>শেষ backup-এর পর যা বদলেছে</td><td>দ্রুত ও ছোট, ফেরাতে ধারাবাহিক কপি লাগে</td></tr><tr><td>Differential</td><td>শেষ full-এর পর যা বদলেছে</td><td>মাঝামাঝি আকার, ফেরানো তুলনামূলক সহজ</td></tr></tbody></table>
+<p>ধাপে উদাহরণ: রবিবার full backup, সোমবার শুধু নতুন ২ জন শিক্ষার্থী বদলালে incremental-এ শুধু সেই বদলটুকু যাবে।</p>
+<p><strong>3-2-1 নিয়ম:</strong> ডেটার ৩টি কপি, ২ ধরনের মিডিয়ামে, ১টি অন্য জায়গায় (যেমন cloud)। কেন? এক জায়গায় আগুন/চুরি হলেও অন্য কপি বাঁচে।</p>
+<h2>৬.৬৫ Restore পরীক্ষা ও সাধারণ হুমকি</h2>
+<p>বাড়তি কি আছে ভাবলেই হবে না; তালায় লাগিয়ে দেখতে হয় কিটা কাজ করে কি না। <strong>Restore হলো backup থেকে ডেটা ফিরিয়ে আনা, আর backup সত্যিই কাজ করে কি না তা পরীক্ষা করাই restore test।</strong></p>
+<p>সাধারণ হুমকি ও প্রতিকার:</p>
+<table><thead><tr><th>হুমকি</th><th>কী হয়</th><th>প্রতিকার</th></tr></thead><tbody><tr><td>ভুল করে DELETE</td><td>রো মুছে যায়</td><td>নিয়মিত backup, WHERE যাচাই</td></tr><tr><td>Ransomware</td><td>ডেটা তালাবদ্ধ করে মুক্তিপণ চায়</td><td>আলাদা/অফলাইন backup, আপডেট</td></tr><tr><td>Password ফাঁস</td><td>অচেনা লোক ঢোকে</td><td>শক্তিশালী password, 2FA</td></tr><tr><td>ডিভাইস নষ্ট</td><td>ফাইল হারায়</td><td>অন্য জায়গায় কপি (3-2-1)</td></tr></tbody></table>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> Backup নিলেই নিরাপদ নয় — backup-ও যদি একই কম্পিউটারে থাকে এবং সেটাই নষ্ট হয়, দুটোই যাবে। আর কখনো restore পরীক্ষা না করলে বিপদের দিনে দেখবে কপিটাই নষ্ট।</p>
+<h2>৬.৬৬ মনে রাখো / পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>নিরাপত্তার তিন লক্ষ্য: গোপনীয়তা, অখণ্ডতা, প্রাপ্যতা।</li><li>Access control = কে কী করতে পারবে; least privilege = যতটুকু দরকার ততটুকু।</li><li>Encryption কি দিয়ে ফেরানো যায়; hash একমুখী, ফেরানো যায় না।</li><li>Backup: full সব, incremental শেষ backup-এর পরের বদল, differential শেষ full-এর পরের বদল।</li><li>3-2-1 নিয়ম ও restore test ভুলো না।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> “Password কীভাবে রাখা উচিত?” — উত্তর hash, encryption নয়। “Backup কেন?” লিখলে শুধু কপির কথা নয়, restore পরীক্ষা ও আলাদা জায়গায় রাখার কথাও যোগ করো।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>Authentication যাচাই করে ব্যবহারকারী কে; authorization ঠিক করে সে কী করতে পারবে।</li><li>এনক্রিপশন ডেটাকে চাবি ছাড়া অপঠনীয় করে; decryption চাবি দিয়ে আসল রূপ ফেরায়।</li><li>Full backup পুরো কপি, incremental শুধু শেষ ব্যাকআপের পরের বদল, differential শেষ full-এর পরের সব বদল।</li><li>Recovery হলো ব্যাকআপ থেকে ডেটা ফিরিয়ে আনা।</li><li>ব্যাকআপ নিয়মিত নিতে হয়, মূল জায়গার বাইরে রাখতে হয় এবং পরীক্ষা করতে হয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: স্কুলের ফলাফলের ডেটাবেজে শিক্ষক, ছাত্র ও অতিথি (guest) কে কী করতে পারবে, তা ঠিক করো।<br>ধাপ ১: প্রথমে প্রত্যেকে পাসওয়ার্ড দিয়ে পরিচয় প্রমাণ করবে — এটাই Authentication।<br>ধাপ ২: তারপর প্রত্যেকের অনুমতি ঠিক করো — এটাই Authorization।<br>ধাপ ৩: অনুমতির ছক বানাও।<br>টেবিল:<br>ব্যবহারকারী | ফলাফল দেখা | নম্বর বদলানো<br>শিক্ষক | হ্যাঁ | হ্যাঁ<br>ছাত্র | শুধু নিজেরটা | না<br>অতিথি | না | না<br>উত্তর: শিক্ষক দেখতে ও বদলাতে পারবেন, ছাত্র শুধু নিজের ফলাফল দেখতে পারবে, অতিথি কিছুই পারবে না।</p></div><div class="key"><p>উদাহরণ ২: সহজ সংকেতে HELLO শব্দটিকে এনক্রিপ্ট করো। নিয়ম: প্রতিটি অক্ষরকে বর্ণমালায় ৩ ঘর এগিয়ে নাও; এই ‘৩’ সংখ্যাটাই এখানে চাবি।<br>ধাপ ১: H-কে ৩ ঘর এগিয়ে নাও — H → I → J → K, আর E → F → G → H।<br>ধাপ ২: বাকিগুলোও এগিয়ে নাও — L → O, আবার L → O, O → R।<br>ধাপ ৩: জোড়া দাও — K H O O R; ডিক্রিপ্ট করতে ৩ ঘর পিছিয়ে গেলেই HELLO ফিরে আসে।<br>টেবিল:<br>আসল | H | E | L | L | O<br>সংকেত | K | H | O | O | R<br>উত্তর: এনক্রিপ্ট করা রূপ KHOOR। বাস্তব এনক্রিপশন এর চেয়ে অনেক শক্তিশালী, কিন্তু ধারণা একই: চাবি ছাড়া পড়া যায় না।</p></div>
+<a class="cta" href="../#/topic/ch6-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t10.html">সর্টিং ও ইনডেক্সিং</a><br>পরের টপিক: <a href="ch6-t12.html">ট্রানজ্যাকশন, ACID, NoSQL ও বিগ ডেটা</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

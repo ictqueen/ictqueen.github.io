@@ -1,58 +1,108 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>স্ট্রিং | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="স্ট্রিং | ICT Queen"><meta property="og:description" content="HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t11.html"></head><body><h1>স্ট্রিং</h1><p>HSC ICT স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৬২ স্ট্রিং কী</h2><p>ক্যারেক্টারের মালার কথা ভাবো — একটার পর একটা পুঁতি গাঁথা। স্ট্রিং (String) হলো ক্যারেক্টারের এমন সারি। উদ্ধৃতি চিহ্নের ভেতরে লিখতে হয়।
-
-python
-city = &quot;Dhaka&quot;
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>স্ট্রিং | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="স্ট্রিং | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: স্ট্রিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t11.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t11.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>স্ট্রিং</h1>
+<p class="meta">String · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৬২ স্ট্রিং কী</h2>
+<p>ক্যারেক্টারের মালার কথা ভাবো — একটার পর একটা পুঁতি গাঁথা। <strong>স্ট্রিং (String)</strong> হলো ক্যারেক্টারের এমন সারি। উদ্ধৃতি চিহ্নের ভেতরে লিখতে হয়।</p>
+<pre><code>city = &quot;Dhaka&quot;
 name = &#x27;Rahim&#x27;
 print(city)
-print(len(city))
-
-
-আউটপুট:
-
-
-Dhaka
-5
-
-
-একক &#x27; &#x27; বা দ্বৈত &quot; &quot; — দুই উদ্ধৃতিই চলে। len() ক্যারেক্টারের সংখ্যা দেয়; ফাঁকা জায়গাও (space) একটি ক্যারেক্টার হিসেবে গোনা হয়।</p><h2>৫.৬৩ স্ট্রিংয়ের ইনডেক্স ও স্লাইসিং</h2><p>লিস্টের মতো স্ট্রিংয়েও ইনডেক্স 0 থেকে শুরু।
-
-| ক্যারেক্টার | D | h | a | k | a |
-|---|---|---|---|---|---|
-| ইনডেক্স | 0 | 1 | 2 | 3 | 4 |
-
-python
-city = &quot;Dhaka&quot;
+print(len(city))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Dhaka
+5</code></pre>
+<p>একক <code>&#x27; &#x27;</code> বা দ্বৈত <code>&quot; &quot;</code> — দুই উদ্ধৃতিই চলে। <code>len()</code> ক্যারেক্টারের সংখ্যা দেয়; ফাঁকা জায়গাও (space) একটি ক্যারেক্টার হিসেবে গোনা হয়।</p>
+<h2>৫.৬৩ স্ট্রিংয়ের ইনডেক্স ও স্লাইসিং</h2>
+<p>লিস্টের মতো স্ট্রিংয়েও ইনডেক্স 0 থেকে শুরু।</p>
+<table><thead><tr><th>ক্যারেক্টার</th><th>D</th><th>h</th><th>a</th><th>k</th><th>a</th></tr></thead><tbody><tr><td>ইনডেক্স</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></tbody></table>
+<pre><code>city = &quot;Dhaka&quot;
 print(city[0])
 print(city[-1])
 print(city[1:4])
-print(city[:3])
-
-
-আউটপুট:
-
-
-D
+print(city[:3])</code></pre>
+<p>আউটপুট:</p>
+<pre><code>D
 a
 hak
-Dha
-
-
-স্লাইসিংয়ের নিয়ম লিস্টের মতোই: শেষ ইনডেক্সের ক্যারেক্টার ধরা হয় না। city[::-1] দিলে পুরো স্ট্রিং উল্টে যায় — &quot;akahD&quot;।</p><h2>৫.৬৪ স্ট্রিং জোড়া ও পুনরাবৃত্তি</h2><p>+ দিয়ে দুটি স্ট্রিং জোড়া লাগে,  দিয়ে বারবার ছাপা হয়।
-
-python
-first = &quot;Abdul&quot;
+Dha</code></pre>
+<p>স্লাইসিংয়ের নিয়ম লিস্টের মতোই: শেষ ইনডেক্সের ক্যারেক্টার ধরা হয় না। <code>city[::-1]</code> দিলে পুরো স্ট্রিং উল্টে যায় — <code>&quot;akahD&quot;</code>।</p>
+<h2>৫.৬৪ স্ট্রিং জোড়া ও পুনরাবৃত্তি</h2>
+<p><code>+</code> দিয়ে দুটি স্ট্রিং জোড়া লাগে, <code>*</code> দিয়ে বারবার ছাপা হয়।</p>
+<pre><code>first = &quot;Abdul&quot;
 last = &quot;Karim&quot;
 print(first + &quot; &quot; + last)
-print(&quot;Ha&quot;  3)
-print(&quot;-&quot;  10)
-
-
-আউটপুট:
-
-
-Abdul Karim
+print(&quot;Ha&quot; * 3)
+print(&quot;-&quot; * 10)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Abdul Karim
 HaHaHa
-----------
-
-
-মনে রাখো, স্ট্রিংয়ের সঙ্গে সংখ্যা + করা যায় না। &quot;Mark: &quot; + 85 ভুল হবে; str(85) করে নিতে হবে, অথবা কমা দিয়ে print করতে হবে।</p><p><a href="../#/topic/ch5-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+----------</code></pre>
+<p>মনে রাখো, স্ট্রিংয়ের সঙ্গে সংখ্যা <code>+</code> করা যায় না। <code>&quot;Mark: &quot; + 85</code> ভুল হবে; <code>str(85)</code> করে নিতে হবে, অথবা কমা দিয়ে print করতে হবে।</p>
+<h2>৫.৬৫ স্ট্রিংয়ের কাজের মেথড</h2>
+<p>Python স্ট্রিংয়ের জন্য তৈরি অনেক মেথড দিয়েছে।</p>
+<table><thead><tr><th>মেথড</th><th>কাজ</th><th>উদাহরণ</th><th>ফল</th></tr></thead><tbody><tr><td>upper()</td><td>সব বড় হাতের</td><td>&quot;dhaka&quot;.upper()</td><td>DHAKA</td></tr><tr><td>lower()</td><td>সব ছোট হাতের</td><td>&quot;DHAKA&quot;.lower()</td><td>dhaka</td></tr><tr><td>strip()</td><td>দুই পাশের ফাঁকা কাটা</td><td>&quot; hi &quot;.strip()</td><td>hi</td></tr><tr><td>replace(a,b)</td><td>a বদলে b</td><td>&quot;cat&quot;.replace(&quot;c&quot;,&quot;b&quot;)</td><td>bat</td></tr><tr><td>split()</td><td>শব্দে ভাগ করা</td><td>&quot;a b c&quot;.split()</td><td>[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;]</td></tr><tr><td>count(x)</td><td>x কতবার আছে</td><td>&quot;banana&quot;.count(&quot;a&quot;)</td><td>3</td></tr></tbody></table>
+<pre><code>s = &quot;Bangladesh&quot;
+print(s.upper())
+print(s.count(&quot;a&quot;))
+print(s.replace(&quot;desh&quot;, &quot;DESH&quot;))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>BANGLADESH
+2
+BanglaDESH</code></pre>
+<h2>৫.৬৬ স্ট্রিং বদলানো যায় না, কিন্তু লুপ চলে</h2>
+<p>টাপলের মতো স্ট্রিংও <strong>অপরিবর্তনযোগ্য (Immutable)</strong> — <code>city[0] = &quot;d&quot;</code> লিখলে ভুল হবে। বদলাতে হলে নতুন স্ট্রিং বানাতে হয়।</p>
+<p>তবে লুপ দিয়ে প্রতিটি ক্যারেক্টার নিয়ে কাজ করা যায়:</p>
+<pre><code>word = &quot;ICT&quot;
+for ch in word:
+    print(ch)
+print(&quot;C&quot; in word)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>I
+C
+T
+True</code></pre>
+<p><code>in</code> দিয়ে যাচাই করা যায় কোনো ক্যারেক্টার বা অংশ স্ট্রিংয়ে আছে কিনা।</p>
+<h2>৫.৬৭ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: স্ট্রিং ক্যারেক্টারের সারি, ইনডেক্স 0 থেকে, বদলানো যায় না। <code>+</code> জোড়ে, <code>*</code> বারবার করে।</p>
+<p>পরীক্ষার টিপ: <code>&quot;Dhaka&quot;[1:4]</code>-এর উত্তর hak — স্লাইসিংয়ে শেষ ইনডেক্স বাদ। <code>len(&quot;a b&quot;)</code> = 3, কারণ ফাঁকা জায়গাও ক্যারেক্টার।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>স্ট্রিং হলো উদ্ধৃতির ভেতরে লেখা অক্ষরের ক্রম; len() দিয়ে এর দৈর্ঘ্য জানা যায় এবং স্পেসও গণনায় ধরা হয়।</li><li>ইনডেক্স 0 থেকে শুরু হয়; ঋণাত্মক ইনডেক্স শেষ দিক থেকে গণনা করে, যেমন s[-1] শেষ অক্ষর।</li><li>স্লাইসিং s[start:stop]-এ stop ইনডেক্সের অক্ষর অন্তর্ভুক্ত হয় না।</li><li>স্ট্রিং অপরিবর্তনীয় (immutable); অক্ষর বদলাতে নতুন স্ট্রিং তৈরি করতে হয়।</li><li>+ দিয়ে কনক্যাটেনেশন, * দিয়ে পুনরাবৃত্তি হয়; upper(), lower(), strip(), replace(), split(), join() ও find() মূল স্ট্রিং না বদলে নতুন ফলাফল দেয়, আর find() না পেলে -1 দেয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: অক্ষর বের করা আর দৈর্ঘ্য গোনা।<br>word = &#x27;Python&#x27;<br>print(word[0])<br>print(word[1])<br>print(word[-1])<br>print(len(word))<br>ধাপ ১: word = &#x27;Python&#x27;-এর ইনডেক্স: 0→P, 1→y, 2→t, 3→h, 4→o, 5→n।<br>ধাপ ২: word[0] মানে প্রথম অক্ষর → ছাপে P। word[1] মানে দ্বিতীয় অক্ষর → ছাপে y।<br>ধাপ ৩: word[-1] মানে শেষ অক্ষর → ছাপে n। len(word) মানে মোট অক্ষর → ছাপে 6।<br>আউটপুট:<br>P<br>y<br>n<br>6</p></div><div class="key"><p>উদাহরণ ২: স্লাইসিং — মালা থেকে অংশ কেটে নেওয়া।<br>word = &#x27;Python&#x27;<br>print(word[0:3])<br>print(word[2:])<br>print(word[:4])<br>ধাপ ১: ইনডেক্স মনে রাখো: 0→P, 1→y, 2→t, 3→h, 4→o, 5→n।<br>ধাপ ২: word[0:3] মানে ইনডেক্স 0, 1, 2 (3 ধরা হয় না) → &#x27;Pyt&#x27; ছাপে।<br>ধাপ ৩: word[2:] মানে ইনডেক্স 2 থেকে শেষ পর্যন্ত → &#x27;thon&#x27; ছাপে। word[:4] মানে শুরু থেকে ইনডেক্স 3 পর্যন্ত → &#x27;Pyth&#x27; ছাপে।<br>আউটপুট:<br>Pyt<br>thon<br>Pyth</p></div>
+<a class="cta" href="../#/topic/ch5-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t10.html">টাপল</a><br>পরের টপিক: <a href="ch5-t12.html">ডিকশনারি ও সেট</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

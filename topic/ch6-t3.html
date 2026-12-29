@@ -1,10 +1,72 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কী: primary/foreign/candidate/composite | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT কী: primary/foreign/candidate/composite — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="কী: primary/foreign/candidate/composite | ICT Queen"><meta property="og:description" content="HSC ICT কী: primary/foreign/candidate/composite — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t3.html"></head><body><h1>কী: primary/foreign/candidate/composite</h1><p>HSC ICT কী: primary/foreign/candidate/composite — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.১৩ কী (Key) কেন দরকার? সুপার কী ও ক্যান্ডিডেট কী</h2><p>এক ক্লাসে দুজন Rahim থাকতে পারে, কিন্তু দুজনের রোল এক হতে পারে না — রোল দিয়েই স্যার প্রত্যেককে আলাদা করে চেনেন। ডেটাবেসেও প্রতিটি রেকর্ডকে অনন্যভাবে (uniquely) চেনার জন্য দরকার কী (Key)। কী হলো এমন একটি ফিল্ড বা ফিল্ডের সমষ্টি, যার মান দিয়ে একটি রেকর্ডকে অন্য সব রেকর্ড থেকে আলাদা করা যায়।
-
-যেকোনো ফিল্ড বা ফিল্ডের জোট, যা দিয়ে রেকর্ড অনন্যভাবে চেনা যায়, তাকে বলে সুপার কী (Super Key)। যেমন student টেবিলে {roll}, {roll, name}, {roll, district} — সবই সুপার কী, কারণ roll থাকলেই চেনা যায়। কিন্তু সুপার কীতে অপ্রয়োজনীয় ফিল্ড থাকতে পারে। সবচেয়ে ছোট সুপার কী, যেখান থেকে কোনো ফিল্ড বাদ দিলে আর অ</p><h2>৬.১৪ প্রাইমারি কী (Primary Key)</h2><p>ক্যান্ডিডেট কীগুলোর মধ্য থেকে যেটিকে টেবিলের প্রধান পরিচয় হিসেবে বেছে নেওয়া হয়, তাকে বলে প্রাইমারি কী (Primary Key)। student টেবিলে roll হলো প্রাইমারি কী — প্রতিটি ছাত্রের roll আলাদা এবং কারও roll ফাঁকা থাকতে পারে না।
-
-প্রাইমারি কী-এর দুটি কড়া নিয়ম আছে: (১) এর মান অনন্য (Unique) হতে হবে — দুটি রেকর্ডে একই মান থাকতে পারবে না; (২) এর মান Null অর্থাৎ ফাঁকা থাকতে পারবে না। এই দুই নিয়ম মিলিয়ে যাকে বলে এনটিটি ইন্টেগ্রিটি (Entity Integrity)। কেন এই নিয়ম? কারণ পরিচয়ই যদি ফাঁকা বা একই হয়, তাহলে কোন রেকর্ড কার তা বোঝা যাবে না।
-
-SQL-এ প্রাইমারি কী ঘোষণা করা হয় এভাবে:
-CREATE TABLE student (roll</p><h2>৬.১৫ অল্টারনেট কী ও কম্পোজিট কী</h2><p>প্রাইমারি কী বেছে নেওয়ার পর বাকি ক্যান্ডিডেট কীগুলোকে বলে অল্টারনেট কী (Alternate Key)। যেমন roll-কে প্রাইমারি কী করলে nid হবে অল্টারনেট কী। অল্টারনেট কীও অনন্য, শুধু প্রধান হিসেবে বেছে নেওয়া হয়নি। বাস্তবে অল্টারনেট কী-এর ওপর সাধারণত Unique শর্ত দেওয়া হয়, যাতে সেখানেও দুটি একই মান না ঢোকে।
-
-কখনো একটি ফিল্ড দিয়ে রেকর্ড চেনা যায় না, দুই বা ততোধিক ফিল্ড মিলিয়ে চিনতে হয় — তাকে বলে কম্পোজিট কী (Composite Key)। যেমন একটি result টেবিলে একই ছাত্র অনেক বিষয়ে পরীক্ষা দেয়, আবার একই বিষয়ে অনেক ছাত্র থাকে। তাই শুধু roll বা শুধু subject দিয়ে একটি রেকর্ড চেনা যায় না; {roll, subject} মিলিয়ে চিন</p><p><a href="../#/topic/ch6-t3">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কী: primary/foreign/candidate/composite | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: কী: primary/foreign/candidate/composite — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="কী: primary/foreign/candidate/composite | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: কী: primary/foreign/candidate/composite — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t3.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t3.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>কী: primary/foreign/candidate/composite</h1>
+<p class="meta">Keys: Primary, Foreign, Candidate and Composite · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.১৩ কী (Key) কেন দরকার? সুপার কী ও ক্যান্ডিডেট কী</h2>
+<p>এক ক্লাসে দুজন Rahim থাকতে পারে, কিন্তু দুজনের রোল এক হতে পারে না — রোল দিয়েই স্যার প্রত্যেককে আলাদা করে চেনেন। ডেটাবেসেও প্রতিটি রেকর্ডকে অনন্যভাবে (uniquely) চেনার জন্য দরকার <strong>কী (Key)</strong>। কী হলো এমন একটি ফিল্ড বা ফিল্ডের সমষ্টি, যার মান দিয়ে একটি রেকর্ডকে অন্য সব রেকর্ড থেকে আলাদা করা যায়।</p>
+<p>যেকোনো ফিল্ড বা ফিল্ডের জোট, যা দিয়ে রেকর্ড অনন্যভাবে চেনা যায়, তাকে বলে <strong>সুপার কী (Super Key)</strong>। যেমন student টেবিলে {roll}, {roll, name}, {roll, district} — সবই সুপার কী, কারণ roll থাকলেই চেনা যায়। কিন্তু সুপার কীতে অপ্রয়োজনীয় ফিল্ড থাকতে পারে। সবচেয়ে ছোট সুপার কী, যেখান থেকে কোনো ফিল্ড বাদ দিলে আর অনন্য থাকে না, তাকে বলে <strong>ক্যান্ডিডেট কী (Candidate Key)</strong>।</p>
+<p>উদাহরণ: ধরো ছাত্রদের roll-ও আলাদা, আবার জাতীয় পরিচয় নম্বর (nid)-ও আলাদা। তাহলে {roll} ও {nid} — দুটোই ক্যান্ডিডেট কী। অর্থাৎ ক্যান্ডিডেট কী হতে পারে একাধিক, কিন্তু প্রতিটিই ন্যূনতম (minimal)। এই ক্যান্ডিডেট কীগুলোর মধ্য থেকেই আমরা প্রধান কী বেছে নিই, যা পরের অংশে দেখব।</p>
+<h2>৬.১৪ প্রাইমারি কী (Primary Key)</h2>
+<p>ক্যান্ডিডেট কীগুলোর মধ্য থেকে যেটিকে টেবিলের প্রধান পরিচয় হিসেবে বেছে নেওয়া হয়, তাকে বলে <strong>প্রাইমারি কী (Primary Key)</strong>। student টেবিলে roll হলো প্রাইমারি কী — প্রতিটি ছাত্রের roll আলাদা এবং কারও roll ফাঁকা থাকতে পারে না।</p>
+<p>প্রাইমারি কী-এর দুটি কড়া নিয়ম আছে: (১) এর মান <strong>অনন্য (Unique)</strong> হতে হবে — দুটি রেকর্ডে একই মান থাকতে পারবে না; (২) এর মান <strong>Null</strong> অর্থাৎ ফাঁকা থাকতে পারবে না। এই দুই নিয়ম মিলিয়ে যাকে বলে <strong>এনটিটি ইন্টেগ্রিটি (Entity Integrity)</strong>। কেন এই নিয়ম? কারণ পরিচয়ই যদি ফাঁকা বা একই হয়, তাহলে কোন রেকর্ড কার তা বোঝা যাবে না।</p>
+<p>SQL-এ প্রাইমারি কী ঘোষণা করা হয় এভাবে:<br><code>CREATE TABLE student (roll INT PRIMARY KEY, name VARCHAR(50), district VARCHAR(30), marks INT);</code><br>এরপর কেউ আবার roll = 1 দিয়ে নতুন ছাত্র ঢোকাতে গেলে DBMS আটকে দেবে। একটি টেবিলে প্রাইমারি কী থাকে মাত্র একটি (যদিও তা একাধিক ফিল্ড মিলে হতে পারে)।</p>
+<h2>৬.১৫ অল্টারনেট কী ও কম্পোজিট কী</h2>
+<p>প্রাইমারি কী বেছে নেওয়ার পর বাকি ক্যান্ডিডেট কীগুলোকে বলে <strong>অল্টারনেট কী (Alternate Key)</strong>। যেমন roll-কে প্রাইমারি কী করলে nid হবে অল্টারনেট কী। অল্টারনেট কীও অনন্য, শুধু প্রধান হিসেবে বেছে নেওয়া হয়নি। বাস্তবে অল্টারনেট কী-এর ওপর সাধারণত Unique শর্ত দেওয়া হয়, যাতে সেখানেও দুটি একই মান না ঢোকে।</p>
+<p>কখনো একটি ফিল্ড দিয়ে রেকর্ড চেনা যায় না, দুই বা ততোধিক ফিল্ড মিলিয়ে চিনতে হয় — তাকে বলে <strong>কম্পোজিট কী (Composite Key)</strong>। যেমন একটি result টেবিলে একই ছাত্র অনেক বিষয়ে পরীক্ষা দেয়, আবার একই বিষয়ে অনেক ছাত্র থাকে। তাই শুধু roll বা শুধু subject দিয়ে একটি রেকর্ড চেনা যায় না; {roll, subject} মিলিয়ে চিনতে হয়।</p>
+<p>SQL-এ কম্পোজিট প্রাইমারি কী লেখা হয়:<br><code>CREATE TABLE result (roll INT, subject VARCHAR(30), marks INT, PRIMARY KEY (roll, subject));</code><br>মনে রাখো, কম্পোজিট কী মানে ফিল্ডগুলোর জোট অনন্য — আলাদা আলাদা ফিল্ডে একই মান থাকতেই পারে, যেমন roll = 1 অনেক রোতে থাকতে পারে, কিন্তু (1, &#x27;ICT&#x27;) জোড়া একবারই থাকবে।</p>
+<h2>৬.১৬ ফরেন কী (Foreign Key)</h2>
+<p>দুটি খাতার মধ্যে যোগসূত্র রাখতে যেমন এক খাতায় অন্য খাতার নম্বর লিখে রাখা হয়, তেমনি একটি টেবিলের ফিল্ড যখন অন্য টেবিলের প্রাইমারি কী-কে নির্দেশ করে, তাকে বলে <strong>ফরেন কী (Foreign Key)</strong>। ফরেন কী দিয়েই টেবিলগুলোর মধ্যে সম্পর্ক তৈরি হয়।</p>
+<p>উদাহরণ: ধরো <code>district_info</code> টেবিলে জেলার তথ্য আছে, যার প্রাইমারি কী district_id। আর student টেবিলে প্রতিটি ছাত্রের জেলা বোঝাতে district_id রাখা হলো। তাহলে student টেবিলের district_id হলো ফরেন কী, কারণ এটি district_info টেবিলের প্রাইমারি কী-কে নির্দেশ করছে।</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district_id</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>10</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>20</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>10</td><td>92</td></tr></tbody></table>
+<p>এখানে 10 মানে Dhaka, 20 মানে Khulna — এই অর্থ district_info টেবিলে আছে।</p>
+<p>ফরেন কী-এর নিয়ম হলো <strong>রেফারেনশিয়াল ইন্টেগ্রিটি (Referential Integrity)</strong>: ফরেন কী-এর মান হয় অন্য টেবিলের প্রাইমারি কী হিসেবে থাকতে হবে, নয়তো Null হতে হবে। অর্থাৎ যে জেলার অস্তিত্বই নেই, সেই জেলার ছাত্র ঢোকানো যাবে না। এতে ডেটা সবসময় সামঞ্জস্যপূর্ণ থাকে।</p>
+<h2>৬.১৭ Unique, Null এবং কী বাছাইয়ের নিয়ম</h2>
+<p><strong>Unique</strong> শর্ত মানে ওই ফিল্ডে দুটি রেকর্ডে একই মান থাকতে পারবে না, তবে প্রাইমারি কী-এর সঙ্গে এর পার্থক্য আছে: একটি টেবিলে Unique ফিল্ড থাকতে পারে একাধিক, এবং সাধারণত Unique ফিল্ডে Null (ফাঁকা) থাকতে পারে, কিন্তু প্রাইমারি কীতে Null থাকতে পারে না। যেমন ছাত্রের email Unique হতে পারে, কিন্তু প্রাইমারি কী হবে roll।</p>
+<p><strong>Null</strong> মানে মান অজানা বা অনুপস্থিত — এটি শূন্য (0) নয়, ফাঁকা লেখাও নয়। যেমন কোনো ছাত্রের জেলা জানা না থাকলে district-এ Null থাকতে পারে। কিন্তু প্রাইমারি কীতে Null চলবে না, কারণ পরিচয় ফাঁকা হলে রেকর্ড চেনা যায় না।</p>
+<p>ভালো প্রাইমারি কী বাছাইয়ের নিয়ম: মান ছোট ও সহজ হবে, সময়ের সঙ্গে বদলাবে না (নাম বা ফোন নম্বর বদলাতে পারে, তাই এগুলো ভালো প্রাইমারি কী নয়), এবং সবার জন্য অবশ্যই থাকবে। roll বা student_id এই কারণেই ভালো পছন্দ। SQL-এ Unique দেওয়া হয় এভাবে:<br><code>CREATE TABLE student (roll INT PRIMARY KEY, email VARCHAR(60) UNIQUE, name VARCHAR(50));</code></p>
+<h2>৬.১৮ কী বাছাইয়ের ধাপে ধাপে উদাহরণ</h2>
+<p>এবার ধাপে ধাপে কী বাছাই করি। ধরো টেবিলে আছে roll, nid, name, district, marks। <strong>ধাপ ১:</strong> কোন ফিল্ড দিয়ে প্রতিটি রেকর্ড আলাদা চেনা যায় খুঁজো — roll আলাদা, nid-ও আলাদা; কিন্তু name আলাদা নয় (দুজন Rahim থাকতে পারে), district ও marks-ও নয়। <strong>ধাপ ২:</strong> ক্যান্ডিডেট কী লেখো — {roll} ও {nid}। <strong>ধাপ ৩:</strong> প্রাইমারি কী বেছে নাও — roll ছোট ও সহজ, তাই roll প্রাইমারি কী, nid অল্টারনেট কী (Unique)।</p>
+<p><strong>ধাপ ৪:</strong> অন্য টেবিলের সঙ্গে সম্পর্ক থাকলে ফরেন কী ঠিক করো। যেমন result টেবিলে roll থাকবে ফরেন কী হিসেবে, যা student টেবিলের roll-কে নির্দেশ করবে:<br><code>CREATE TABLE result (roll INT, subject VARCHAR(30), marks INT, PRIMARY KEY (roll, subject), FOREIGN KEY (roll) REFERENCES student(roll));</code><br>এখানে {roll, subject} কম্পোজিট প্রাইমারি কী, আবার roll একই সঙ্গে ফরেন কী।</p>
+<p>মনে রাখো: ক্যান্ডিডেট কী থেকে বেছে নেওয়া প্রধানটি প্রাইমারি কী, বাকিগুলো অল্টারনেট; একাধিক ফিল্ড মিললে কম্পোজিট; অন্য টেবিলকে নির্দেশ করলে ফরেন কী।<br>পরীক্ষার টিপ: টেবিল দেখে কী বের করতে হলে আগে দেখো কোন কলামে কোনো মানের পুনরাবৃত্তি নেই এবং ফাঁকা নেই — সেটাই প্রাইমারি কী-এর প্রার্থী।</p>
+<p>মনে রাখো: Normalization (1NF, 2NF, 3NF) — একই তথ্য বারবার না রেখে টেবিল ভাগ করার নিয়ম; junction table তারই প্রয়োগ। Foreign key unique/candidate key-কে নির্দেশ করতে পারে এবং NULL হতে পারে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>প্রাইমারি কী: অনন্য ও not null, প্রতিটি রেকর্ডকে আলাদা করে চেনে।</li><li>ক্যান্ডিডেট কী: প্রাইমারি কী হওয়ার যোগ্য সব ফিল্ড; বাছাই করা একটি প্রাইমারি, বাকি অল্টারনেট।</li><li>কম্পোজিট কী: দুই বা ততোধিক ফিল্ড মিলে অনন্য।</li><li>ফরেন কী: অন্য টেবিলের প্রাইমারি কী, সম্পর্ক ও রেফারেনশিয়াল ইন্টিগ্রিটি রক্ষা করে।</li><li>এক টেবিলে প্রাইমারি কী একটিই থাকে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: নিচের Student টেবিলে name, class ও student_id-এর মধ্যে কোনটি প্রাইমারি কী হতে পারে?<br>student_id | name | class<br>101 | Rahim | 11<br>102 | Karim | 11<br>103 | Rahim | 11<br>ধাপ ১: name যাচাই করি—Rahim দুবার আছে, তাই name অনন্য নয়, প্রাইমারি কী হবে না।<br>ধাপ ২: class যাচাই করি—11 তিনবার আছে, তাই class-ও প্রাইমারি কী হবে না।<br>ধাপ ৩: student_id-এর মান 101, 102, 103—সব আলাদা ও খালি নয়, তাই এটিই প্রাইমারি কী।<br>উত্তর: student_id হবে প্রাইমারি কী।</p></div><div class="key"><p>প্রশ্ন: একটি Student টেবিলে student_id, email ও name ফিল্ড আছে। প্রতিটি ছাত্রের student_id ও email আলাদা, কিন্তু নাম মিলতে পারে। ক্যান্ডিডেট, প্রাইমারি ও অল্টারনেট কী বের করো, যদি student_id-কে প্রাইমারি কী বেছে নেওয়া হয়।<br>ধাপ ১: অনন্য ও খালি নয় এমন ফিল্ড খুঁজি: student_id ও email—এই দুটি ক্যান্ডিডেট কী; name মিলতে পারে বলে ক্যান্ডিডেট নয়।<br>ধাপ ২: বেছে নেওয়া ক্যান্ডিডেটটি প্রাইমারি কী: student_id।<br>ধাপ ৩: বাকি ক্যান্ডিডেটটি অল্টারনেট কী: email।<br>উত্তর: ক্যান্ডিডেট কী = student_id ও email; প্রাইমারি কী = student_id; অল্টারনেট কী = email।</p></div>
+<a class="cta" href="../#/topic/ch6-t3">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t2.html">RDBMS: টেবিল, ফিল্ড, রেকর্ড, এনটিটি</a><br>পরের টপিক: <a href="ch6-t4.html">টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many)</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

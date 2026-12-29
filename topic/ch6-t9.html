@@ -1,54 +1,98 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SQLite দিয়ে হাতে-কলমে ডেটাবেজ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SQLite দিয়ে হাতে-কলমে ডেটাবেজ | ICT Queen"><meta property="og:description" content="HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t9.html"></head><body><h1>SQLite দিয়ে হাতে-কলমে ডেটাবেজ</h1><p>HSC ICT SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৪৯ SQLite কী? খাতা থেকে ডেটাবেসে হাতে-কলমে</h2><p>ভাবো, ক্লাসের হাজিরা খাতা একটা মাত্র ফাইলে আছে, আর তুমি খাতা খুলেই নাম লিখতে, খুঁজতে, বদলাতে পারো — আলাদা বড় অফিস লাগে না। SQLite হলো ছোট, হালকা একটি ডেটাবেস ব্যবস্থা, যেখানে পুরো ডেটাবেস সাধারণত একটি ফাইলের মধ্যে থাকে এবং SQL দিয়ে কাজ করা যায়।
-
-কেন শিখব? বড় সার্ভার বসানো ছাড়াই মোবাইল অ্যাপ, ছোট ওয়েবসাইট ও অনুশীলনে এটি ব্যবহার হয়। এখানে আমাদের টেবিলের নাম student।
-
-| roll | name | district | marks |
-|---|---|---|---|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | Dhaka | 92 |
-| 4 | Nusrat | Rajshahi | 64 |
-| 5 | Arif | Dhaka | 78 |
-
-সাধারণ বিভ্রান্তি: SQLite মানেই </p><h2>৬.৫০ ধাপে ধাপে টেবিল তৈরি: CREATE TABLE</h2><p>আলমারিতে জিনিস রাখার আগে তাক বানাতে হয়। তেমনি তথ্য রাখার আগে টেবিলের কাঠামো বানাতে হয়। CREATE TABLE দিয়ে টেবিলের নাম, কলামের নাম ও প্রতিটি কলামের ডেটার ধরন ঠিক করা হয়।
-
-sql
-CREATE TABLE student (
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQLite দিয়ে হাতে-কলমে ডেটাবেজ | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="SQLite দিয়ে হাতে-কলমে ডেটাবেজ | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: SQLite দিয়ে হাতে-কলমে ডেটাবেজ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t9.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t9.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>SQLite দিয়ে হাতে-কলমে ডেটাবেজ</h1>
+<p class="meta">Hands-on Database with SQLite · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৪৯ SQLite কী? খাতা থেকে ডেটাবেসে হাতে-কলমে</h2>
+<p>ভাবো, ক্লাসের হাজিরা খাতা একটা মাত্র ফাইলে আছে, আর তুমি খাতা খুলেই নাম লিখতে, খুঁজতে, বদলাতে পারো — আলাদা বড় অফিস লাগে না। <strong>SQLite হলো ছোট, হালকা একটি ডেটাবেস ব্যবস্থা, যেখানে পুরো ডেটাবেস সাধারণত একটি ফাইলের মধ্যে থাকে এবং SQL দিয়ে কাজ করা যায়।</strong></p>
+<p>কেন শিখব? বড় সার্ভার বসানো ছাড়াই মোবাইল অ্যাপ, ছোট ওয়েবসাইট ও অনুশীলনে এটি ব্যবহার হয়। এখানে আমাদের টেবিলের নাম <code>student</code>।</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> SQLite মানেই ছোট বলে দুর্বল নয়; এটি ছোট কাজের জন্য সহজ। বহু ইউজার একসঙ্গে ভারী কাজ করলে বড় ডেটাবেস সার্ভার বেশি উপযোগী হতে পারে।</p>
+<h2>৬.৫০ ধাপে ধাপে টেবিল তৈরি: CREATE TABLE</h2>
+<p>আলমারিতে জিনিস রাখার আগে তাক বানাতে হয়। তেমনি তথ্য রাখার আগে টেবিলের কাঠামো বানাতে হয়। <strong>CREATE TABLE দিয়ে টেবিলের নাম, কলামের নাম ও প্রতিটি কলামের ডেটার ধরন ঠিক করা হয়।</strong></p>
+<pre><code>CREATE TABLE student (
   roll INTEGER PRIMARY KEY,
   name TEXT,
   district TEXT,
   marks INTEGER
-);
-
-
-ধাপে ধাপে বোঝো:
-1. student হলো টেবিলের নাম।
-2. roll INTEGER মানে রোল হবে পূর্ণসংখ্যা।
-3. PRIMARY KEY মানে প্রতিটি শিক্ষার্থীর রোল আলাদা হবে; একই রোল দুইবার থাকবে না।
-4. name TEXT ও district TEXT মানে লেখা থাকবে।
-5. marks INTEGER মানে নম্বর পূর্ণসংখ্যা।
-
-কেন ধরন দরকার? ধরন ঠিক থাকলে নম্বরের জায়গায় ভুল করে লেখা ঢোকানো ক</p><h2>৬.৫১ তথ্য ঢোকানো ও দেখা: INSERT এবং SELECT</h2><p>তাক বানানোর পর বই রাখার মতো, এবার রো ঢোকাই। INSERT INTO দিয়ে টেবিলে নতুন রো যোগ করা হয়, আর SELECT দিয়ে তথ্য দেখা হয়।
-
-sql
-INSERT INTO student (roll, name, district, marks) VALUES
+);</code></pre>
+<p>ধাপে ধাপে বোঝো:</p>
+<ol><li><code>student</code> হলো টেবিলের নাম।</li><li><code>roll INTEGER</code> মানে রোল হবে পূর্ণসংখ্যা।</li><li><code>PRIMARY KEY</code> মানে প্রতিটি শিক্ষার্থীর রোল আলাদা হবে; একই রোল দুইবার থাকবে না।</li><li><code>name TEXT</code> ও <code>district TEXT</code> মানে লেখা থাকবে।</li><li><code>marks INTEGER</code> মানে নম্বর পূর্ণসংখ্যা।</li></ol>
+<p><strong>কেন ধরন দরকার?</strong> ধরন ঠিক থাকলে নম্বরের জায়গায় ভুল করে লেখা ঢোকানো কমে এবং হিসাব করা সহজ হয়। শেষে সেমিকোলন <code>;</code> মানে নির্দেশ শেষ।</p>
+<h2>৬.৫১ তথ্য ঢোকানো ও দেখা: INSERT এবং SELECT</h2>
+<p>তাক বানানোর পর বই রাখার মতো, এবার রো ঢোকাই। <strong>INSERT INTO দিয়ে টেবিলে নতুন রো যোগ করা হয়, আর SELECT দিয়ে তথ্য দেখা হয়।</strong></p>
+<pre><code>INSERT INTO student (roll, name, district, marks) VALUES
 (1, &#x27;Rahim&#x27;, &#x27;Dhaka&#x27;, 85),
 (2, &#x27;Karim&#x27;, &#x27;Khulna&#x27;, 72),
 (3, &#x27;Sadia&#x27;, &#x27;Dhaka&#x27;, 92),
 (4, &#x27;Nusrat&#x27;, &#x27;Rajshahi&#x27;, 64),
-(5, &#x27;Arif&#x27;, &#x27;Dhaka&#x27;, 78);
-
-
-লেখার চারপাশে একক উদ্ধৃতি &#x27;Dhaka&#x27; দিতে হয়, কিন্তু সংখ্যা 85-এর চারপাশে নয়। সব দেখতে:
-
-sql
-SELECT  FROM student;
-
-
-এখানে  মানে সব কলাম। শুধু নাম ও নম্বর চাইলে:
-
-sql
-SELECT name, marks FROM student;
-
-
-সাধারণ বিভ্রান্তি: SELECT তথ্য দেখায়, কিন্তু টেবিলের তথ্য বদলায় না।</p><p><a href="../#/topic/ch6-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+(5, &#x27;Arif&#x27;, &#x27;Dhaka&#x27;, 78);</code></pre>
+<p>লেখার চারপাশে একক উদ্ধৃতি <code>&#x27;Dhaka&#x27;</code> দিতে হয়, কিন্তু সংখ্যা <code>85</code>-এর চারপাশে নয়। সব দেখতে:</p>
+<pre><code>SELECT * FROM student;</code></pre>
+<p>এখানে <code>*</code> মানে সব কলাম। শুধু নাম ও নম্বর চাইলে:</p>
+<pre><code>SELECT name, marks FROM student;</code></pre>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> <code>SELECT</code> তথ্য দেখায়, কিন্তু টেবিলের তথ্য বদলায় না।</p>
+<h2>৬.৫২ খোঁজা, ছাঁকা ও সাজানো: WHERE, ORDER BY, LIMIT</h2>
+<p>খাতায় শুধু ঢাকার শিক্ষার্থীদের খুঁজলে তুমি প্রতিটি রো দেখে শর্ত মেলাও। <strong>WHERE দিয়ে শর্ত অনুযায়ী রো ছাঁকা হয়।</strong></p>
+<pre><code>SELECT name, marks
+FROM student
+WHERE district = &#x27;Dhaka&#x27;
+ORDER BY marks DESC;</code></pre>
+<p>ধাপে ধাপে:</p>
+<ol><li><code>FROM student</code> — কোন টেবিল থেকে নেব।</li><li><code>WHERE district = &#x27;Dhaka&#x27;</code> — Rahim, Sadia, Arif থাকবে।</li><li><code>ORDER BY marks DESC</code> — বড় নম্বর আগে।</li></ol>
+<table><thead><tr><th>name</th><th>marks</th></tr></thead><tbody><tr><td>Sadia</td><td>92</td></tr><tr><td>Rahim</td><td>85</td></tr><tr><td>Arif</td><td>78</td></tr></tbody></table>
+<p>সবচেয়ে বেশি নম্বর পাওয়া একজনকে দেখতে শেষে <code>LIMIT 1;</code> যোগ করো। <strong>কেন আগে WHERE, পরে ORDER BY?</strong> আগে দরকারি রো বেছে নিলে সাজানোর কাজ কম ও পরিষ্কার হয়।</p>
+<h2>৬.৫৩ তথ্য বদলানো ও মোছা: UPDATE এবং DELETE</h2>
+<p>খাতায় ভুল নম্বর কলম দিয়ে কেটে ঠিক করার মতোই UPDATE, আর রো মুছে ফেলা DELETE। <strong>UPDATE দিয়ে বিদ্যমান রোর মান বদলানো হয় এবং DELETE দিয়ে রো মোছা হয়।</strong></p>
+<p>Arif-এর নম্বর 78 থেকে 80 করতে:</p>
+<pre><code>UPDATE student
+SET marks = 80
+WHERE roll = 5;</code></pre>
+<p>Nusrat-এর রো মুছতে হলে (শুধু উদাহরণ):</p>
+<pre><code>DELETE FROM student
+WHERE roll = 4;</code></pre>
+<p><strong>সবচেয়ে বড় সতর্কতা:</strong> <code>WHERE</code> না দিলে UPDATE সব শিক্ষার্থীর নম্বর বদলে দেবে, আর DELETE সব রো মুছে দেবে! তাই আগে একই শর্তে <code>SELECT</code> চালিয়ে দেখে নাও কোন রো আক্রান্ত হবে। তারপর UPDATE/DELETE করো।</p>
+<h2>৬.৫৪ মনে রাখো / পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li><code>CREATE TABLE</code> = কাঠামো বানানো।</li><li><code>INSERT INTO</code> = নতুন রো ঢোকানো।</li><li><code>SELECT</code> = দেখা, <code>WHERE</code> = শর্তে ছাঁকা।</li><li><code>UPDATE</code> = বদলানো, <code>DELETE</code> = মোছা।</li><li>লেখায় <code>&#x27;...&#x27;</code>, সংখ্যায় উদ্ধৃতি নয়।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রশ্নে “Dhaka-র শিক্ষার্থীদের নম্বরের বড় থেকে ছোট” দেখলেই তিনটি অংশ খোঁজো — কোন কলাম দেখাব (<code>SELECT</code>), শর্ত কী (<code>WHERE district=&#x27;Dhaka&#x27;</code>), সাজানো কী (<code>ORDER BY marks DESC</code>)। UPDATE/DELETE-এর উত্তরে <code>WHERE</code> আছে কি না অবশ্যই যাচাই করো; এটাই সবচেয়ে বেশি নম্বর কাটার জায়গা।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>SQLite serverless ও file-based; পুরো ডেটাবেজ একটি .db ফাইলে থাকে।</li><li>sqlite3 school.db দিয়ে ফাইল তৈরি/খোলা হয়; .quit দিয়ে বের হতে হয়।</li><li>.tables টেবিলের নাম ও .schema টেবিলের গঠন দেখায়; এগুলো SQL নয়।</li><li>CREATE TABLE টেবিল বানায়, INSERT INTO ডেটা ঢোকায়, SELECT ডেটা দেখায়; SQL-এর শেষে সেমিকোলন লাগে।</li><li>DB Browser for SQLite হলো গ্রাফিক্যাল টুল; টুল বদলালেও SQL একই থাকে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: Student টেবিল বানিয়ে দুজন ছাত্রের তথ্য ঢোকাও।<br>ধাপ ১: ছক বানাও — CREATE TABLE Student (roll INTEGER, name TEXT, marks INTEGER);<br>ধাপ ২: তথ্য ঢোকাও — INSERT INTO Student VALUES (1, &#x27;Arif&#x27;, 72); এবং INSERT INTO Student VALUES (2, &#x27;Rina&#x27;, 85);<br>ধাপ ৩: সব দেখো — SELECT * FROM Student; এখানে * মানে সব কলাম।<br>টেবিল:<br>roll | name | marks<br>1 | Arif | 72<br>2 | Rina | 85<br>উত্তর: টেবিলে ২টি সারি তৈরি হলো: (1, Arif, 72) ও (2, Rina, 85)।</p></div><div class="key"><p>উদাহরণ ২: Student টেবিলে আছে (2, Rina, 85), (1, Arif, 72), (3, Mina, 85), (4, Sakib, 60)। ৮০ বা তার বেশি নম্বর পাওয়া ছাত্রদের নাম ও নম্বর বের করো।<br>ধাপ ১: কোন কলাম দেখবে ঠিক করো — name আর marks।<br>ধাপ ২: শর্ত দাও — WHERE marks &gt;= 80, মানে নম্বর ৮০ বা বেশি।<br>ধাপ ৩: পুরো নির্দেশ চালাও — SELECT name, marks FROM Student WHERE marks &gt;= 80;<br>টেবিল:<br>name | marks<br>Rina | 85<br>Mina | 85<br>উত্তর: Rina (85) ও Mina (85); Arif ও Sakib শর্তে পড়ে না।</p></div>
+<a class="cta" href="../#/topic/ch6-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t8.html">অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</a><br>পরের টপিক: <a href="ch6-t10.html">সর্টিং ও ইনডেক্সিং</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

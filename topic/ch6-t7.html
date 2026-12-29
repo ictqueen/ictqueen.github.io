@@ -1,90 +1,119 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SELECT, WHERE ও ORDER BY | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SELECT, WHERE ও ORDER BY | ICT Queen"><meta property="og:description" content="HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t7.html"></head><body><h1>SELECT, WHERE ও ORDER BY</h1><p>HSC ICT SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৩৭ SELECT — টেবিল থেকে ডেটা দেখা</h2><p>এতক্ষণ টেবিল বানানো আর ডেটা রাখা শিখলে। এবার সবচেয়ে বেশি ব্যবহৃত কাজ: ডেটা খুঁজে দেখা।
-
-SELECT দিয়ে টেবিল থেকে ডেটা দেখা হয়। এটি ডেটা বদলায় না, শুধু দেখায়।
-
-সব কলাম, সব রো দেখতে:
-
-sql
-SELECT  FROM student;
-
-
-এখানে  মানে সব কলাম। ফলাফল আমাদের মূল টেবিলটাই:
-
-| roll | name | district | marks |
-|---:|---|---|---:|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | Dhaka | 92 |
-| 4 | Nusrat | Rajshahi | 64 |
-| 5 | Arif | Dhaka | 78 |
-
-শুধু দরকারি কলাম দেখতে চাইলে নাম লিখে দাও:
-
-sql
-SELECT name, marks FROM student;
-
-
-ফলাফল:
-
-| name | marks |
-|---|---:|
-| Rahim | 85 |
-| Karim |</p><h2>৬.৩৮ WHERE — শর্ত দিয়ে নির্দিষ্ট রো খোঁজা</h2><p>WHERE দিয়ে শর্ত দেওয়া হয়; শুধু যে রোগুলো শর্ত মানে, সেগুলোই ফলাফলে আসে।
-
-ঢাকার ছাত্রদের দেখতে:
-
-sql
-SELECT name, district, marks FROM student WHERE district = &#x27;Dhaka&#x27;;
-
-
-ফলাফল (৩ জন):
-
-| name | district | marks |
-|---|---|---:|
-| Rahim | Dhaka | 85 |
-| Sadia | Dhaka | 92 |
-| Arif | Dhaka | 78 |
-
-80-এর বেশি নম্বর পেয়েছে কারা?
-
-sql
-SELECT name, marks FROM student WHERE marks  80;
-
-
-ফলাফল: Rahim (85) ও Sadia (92) — মাত্র ২ জন।
-
-তুলনার চিহ্নগুলো মনে রাখো:
-
-| চিহ্ন | অর্থ | উদাহরণের ফল |
-|---|---|---|
-| = | সমান | district = &#x27;Dhaka&#x27; → ৩ জন |
-|  | বড় | marks  80 → Rahim, Sadia |
-| &lt; | ছোট | mar</p><h2>৬.৩৯ AND, OR, NOT, BETWEEN, IN ও LIKE — একাধিক শর্ত</h2><p>একাধিক শর্ত জোড়া দেওয়া যায়:
-
-- AND = দুটি শর্তই সত্য হতে হবে।
-- OR = যেকোনো একটি সত্য হলেই চলবে।
-- NOT = শর্তের উল্টো।
-
-ঢাকার এবং 80-এর বেশি নম্বর পাওয়া ছাত্র:
-
-sql
-SELECT name, marks FROM student
-WHERE district = &#x27;Dhaka&#x27; AND marks  80;
-
-
-ফলাফল: Rahim (85), Sadia (92)। Arif ঢাকার হলেও নম্বর 78, তাই বাদ।
-
-ঢাকা অথবা খুলনার ছাত্র (OR):
-
-sql
-SELECT name, district FROM student
-WHERE district = &#x27;Dhaka&#x27; OR district = &#x27;Khulna&#x27;;
-
-
-ফলাফল: Rahim, Karim, Sadia, Arif — ৪ জন (শুধু Nusrat বাদ)।
-
-আরও তিনটি সহজ রূপ:
-
-sql
-SELECT name, marks FROM student WHERE marks BETWEEN 70 AND 85;
-SELECT name, district F</p><p><a href="../#/topic/ch6-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SELECT, WHERE ও ORDER BY | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="SELECT, WHERE ও ORDER BY | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: SELECT, WHERE ও ORDER BY — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t7.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t7.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>SELECT, WHERE ও ORDER BY</h1>
+<p class="meta">SELECT, WHERE and ORDER BY · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৩৭ SELECT — টেবিল থেকে ডেটা দেখা</h2>
+<p>এতক্ষণ টেবিল বানানো আর ডেটা রাখা শিখলে। এবার সবচেয়ে বেশি ব্যবহৃত কাজ: ডেটা খুঁজে দেখা।</p>
+<p><strong><code>SELECT</code> দিয়ে টেবিল থেকে ডেটা দেখা হয়। এটি ডেটা বদলায় না, শুধু দেখায়।</strong></p>
+<p>সব কলাম, সব রো দেখতে:</p>
+<pre><code>SELECT * FROM student;</code></pre>
+<p>এখানে <code>*</code> মানে <strong>সব কলাম</strong>। <strong>ফলাফল</strong> আমাদের মূল টেবিলটাই:</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>শুধু দরকারি কলাম দেখতে চাইলে নাম লিখে দাও:</p>
+<pre><code>SELECT name, marks FROM student;</code></pre>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>name</th><th>marks</th></tr></thead><tbody><tr><td>Rahim</td><td>85</td></tr><tr><td>Karim</td><td>72</td></tr><tr><td>Sadia</td><td>92</td></tr><tr><td>Nusrat</td><td>64</td></tr><tr><td>Arif</td><td>78</td></tr></tbody></table>
+<p>কেন নির্দিষ্ট কলাম ভালো? অপ্রয়োজনীয় তথ্য আসে না, ফলাফল পরিষ্কার থাকে, আর প্রশ্নে যা চেয়েছে ঠিক তাই দেখানো হয়।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>SELECT FROM student;</code> — কী দেখাবে তা-ই লেখা হয়নি। <code>SELECT</code>-এর পরে <code>*</code> বা কলামের নাম অবশ্যই লাগবে।</p>
+<h2>৬.৩৮ WHERE — শর্ত দিয়ে নির্দিষ্ট রো খোঁজা</h2>
+<p><strong><code>WHERE</code> দিয়ে শর্ত দেওয়া হয়; শুধু যে রোগুলো শর্ত মানে, সেগুলোই ফলাফলে আসে।</strong></p>
+<p>ঢাকার ছাত্রদের দেখতে:</p>
+<pre><code>SELECT name, district, marks FROM student WHERE district = &#x27;Dhaka&#x27;;</code></pre>
+<p><strong>ফলাফল (৩ জন):</strong></p>
+<table><thead><tr><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>80-এর বেশি নম্বর পেয়েছে কারা?</p>
+<pre><code>SELECT name, marks FROM student WHERE marks &gt; 80;</code></pre>
+<p><strong>ফলাফল:</strong> Rahim (85) ও Sadia (92) — মাত্র ২ জন।</p>
+<p>তুলনার চিহ্নগুলো মনে রাখো:</p>
+<table><thead><tr><th>চিহ্ন</th><th>অর্থ</th><th>উদাহরণের ফল</th></tr></thead><tbody><tr><td><code>=</code></td><td>সমান</td><td><code>district = &#x27;Dhaka&#x27;</code> → ৩ জন</td></tr><tr><td><code>&gt;</code></td><td>বড়</td><td><code>marks &gt; 80</code> → Rahim, Sadia</td></tr><tr><td><code>&lt;</code></td><td>ছোট</td><td><code>marks &lt; 70</code> → Nusrat</td></tr><tr><td><code>&gt;=</code></td><td>বড় বা সমান</td><td><code>marks &gt;= 78</code> → Rahim, Sadia, Arif</td></tr><tr><td><code>&lt;=</code></td><td>ছোট বা সমান</td><td><code>marks &lt;= 72</code> → Karim, Nusrat</td></tr><tr><td><code>&lt;&gt;</code></td><td>সমান নয়</td><td><code>district &lt;&gt; &#x27;Dhaka&#x27;</code> → Karim, Nusrat</td></tr></tbody></table>
+<p>⚠ <strong>সাধারণ ভুল:</strong> লেখা মানে উদ্ধৃতি ভুলে <code>district = Dhaka</code> লেখা। লেখা হলে <code>&#x27;Dhaka&#x27;</code>, সংখ্যা হলে উদ্ধৃতি ছাড়া।</p>
+<h2>৬.৩৯ AND, OR, NOT, BETWEEN, IN ও LIKE — একাধিক শর্ত</h2>
+<p>একাধিক শর্ত জোড়া দেওয়া যায়:</p>
+<ul><li><strong><code>AND</code></strong> = দুটি শর্তই সত্য হতে হবে।</li><li><strong><code>OR</code></strong> = যেকোনো একটি সত্য হলেই চলবে।</li><li><strong><code>NOT</code></strong> = শর্তের উল্টো।</li></ul>
+<p>ঢাকার এবং 80-এর বেশি নম্বর পাওয়া ছাত্র:</p>
+<pre><code>SELECT name, marks FROM student
+WHERE district = &#x27;Dhaka&#x27; AND marks &gt; 80;</code></pre>
+<p><strong>ফলাফল:</strong> Rahim (85), Sadia (92)। Arif ঢাকার হলেও নম্বর 78, তাই বাদ।</p>
+<p>ঢাকা অথবা খুলনার ছাত্র (<code>OR</code>):</p>
+<pre><code>SELECT name, district FROM student
+WHERE district = &#x27;Dhaka&#x27; OR district = &#x27;Khulna&#x27;;</code></pre>
+<p><strong>ফলাফল:</strong> Rahim, Karim, Sadia, Arif — ৪ জন (শুধু Nusrat বাদ)।</p>
+<p>আরও তিনটি সহজ রূপ:</p>
+<pre><code>SELECT name, marks FROM student WHERE marks BETWEEN 70 AND 85;
+SELECT name, district FROM student WHERE district IN (&#x27;Dhaka&#x27;, &#x27;Khulna&#x27;);
+SELECT name FROM student WHERE name LIKE &#x27;S%&#x27;;</code></pre>
+<p><strong>ফলাফল:</strong> প্রথমটিতে Karim (72), Arif (78), Rahim (85) — <code>BETWEEN</code>-এ দুই প্রান্তই ধরা হয়। দ্বিতীয়টি <code>OR</code>-এর সংক্ষিপ্ত রূপ, ফল আগের ৪ জন। তৃতীয়টিতে শুধু Sadia, কারণ <code>LIKE &#x27;S%&#x27;</code> মানে নাম S দিয়ে শুরু (<code>%</code> = এরপর যেকোনো ক্যারেক্টার)।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>AND</code> আর <code>OR</code> গুলিয়ে ফেলা। “এবং” শুনলে <code>AND</code>, “অথবা” শুনলে <code>OR</code>।</p>
+<h2>৬.৪০ ORDER BY — ফলাফল সাজানো (ASC ও DESC)</h2>
+<p><strong><code>ORDER BY</code> দিয়ে ফলাফল ছোট থেকে বড় (<code>ASC</code>) বা বড় থেকে ছোট (<code>DESC</code>) সাজানো হয়।</strong></p>
+<p>নম্বর অনুযায়ী বড় থেকে ছোট (মেধা লিস্টের মতো):</p>
+<pre><code>SELECT name, marks FROM student ORDER BY marks DESC;</code></pre>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>name</th><th>marks</th></tr></thead><tbody><tr><td>Sadia</td><td>92</td></tr><tr><td>Rahim</td><td>85</td></tr><tr><td>Arif</td><td>78</td></tr><tr><td>Karim</td><td>72</td></tr><tr><td>Nusrat</td><td>64</td></tr></tbody></table>
+<p>ছোট থেকে বড় চাইলে <code>ASC</code> (না লিখলেও <code>ASC</code>-ই ধরা হয়):</p>
+<pre><code>SELECT name, marks FROM student ORDER BY marks ASC;</code></pre>
+<p><strong>ফলাফল:</strong> Nusrat (64), Karim (72), Arif (78), Rahim (85), Sadia (92) — ঠিক উল্টো ক্রম।</p>
+<p>নাম অনুযায়ী অ্যালফাবেটিক অর্ডারেও সাজানো যায়: <code>ORDER BY name;</code> দিলে Arif, Karim, Nusrat, Rahim, Sadia আসবে।</p>
+<p>মনে রাখো, <code>ORDER BY</code> শুধু <strong>দেখানোর ক্রম</strong> বদলায়; টেবিলের আসল ডেটা বদলায় না।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>DESC</code> বানান ভুল করা বা <code>ORDER BY</code>-এর বদলে <code>SORT BY</code> লেখা — SQL-এ <code>SORT BY</code> নেই।</p>
+<h2>৬.৪১ WHERE + ORDER BY + LIMIT একসঙ্গে ও DISTINCT</h2>
+<p>আসল প্রশ্নে শর্ত ও সাজানো একসঙ্গে থাকে। ক্রমটা মনে রাখো: <strong>আগে <code>WHERE</code> (বাছাই), পরে <code>ORDER BY</code> (সাজানো), শেষে <code>LIMIT</code> (কয়টি দেখাবে)।</strong></p>
+<p>ঢাকার ছাত্রদের নম্বর বড় থেকে ছোট:</p>
+<pre><code>SELECT name, marks FROM student
+WHERE district = &#x27;Dhaka&#x27;
+ORDER BY marks DESC;</code></pre>
+<p><strong>ফলাফল:</strong> Sadia (92), Rahim (85), Arif (78)।</p>
+<p>সবার মধ্যে সর্বোচ্চ নম্বর পাওয়া প্রথম ২ জন:</p>
+<pre><code>SELECT name, marks FROM student ORDER BY marks DESC LIMIT 2;</code></pre>
+<p><strong>ফলাফল:</strong> Sadia (92), Rahim (85)। <code>LIMIT 2</code> মানে সাজানোর পর প্রথম ২টি রো।</p>
+<p>আরেকটি দরকারি শব্দ <strong><code>DISTINCT</code></strong> — ডুপ্লিকেট বাদ দিয়ে অনন্য মান দেখায়:</p>
+<pre><code>SELECT DISTINCT district FROM student;</code></pre>
+<p><strong>ফলাফল:</strong> Dhaka, Khulna, Rajshahi — ঢাকা ৩ বার থাকলেও একবারই এসেছে। অর্থাৎ ছাত্ররা মোট ৩টি জেলা থেকে এসেছে।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>ORDER BY</code> আগে আর <code>WHERE</code> পরে লেখা। সঠিক ক্রম: <code>SELECT ... FROM ... WHERE ... ORDER BY ... LIMIT ...;</code></p>
+<h2>৬.৪২ মনে রাখো / পরীক্ষার টিপ — SELECT, WHERE, ORDER BY</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li><code>SELECT *</code> = সব কলাম; নির্দিষ্ট কলাম চাইলে নাম লেখো।</li><li><code>WHERE</code> শর্ত মিলিয়ে রো বাছাই করে; লেখা মানে <code>&#x27;...&#x27;</code> উদ্ধৃতি লাগে।</li><li><code>AND</code> = দুটোই, <code>OR</code> = যেকোনো একটি; <code>BETWEEN</code>, <code>IN</code>, <code>LIKE</code> শর্তের সহজ রূপ।</li><li><code>ORDER BY ... DESC</code> বড় থেকে ছোট, <code>ASC</code> ছোট থেকে বড়।</li><li>পুরো ক্রম: <code>SELECT → FROM → WHERE → ORDER BY → LIMIT</code>।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রশ্ন পড়ে তিনটি জিনিস আলাদা করো — (১) কী দেখাতে হবে (<code>SELECT</code>), (২) শর্ত কী (<code>WHERE</code>), (৩) সাজাতে হবে কি না (<code>ORDER BY</code>)। “সর্বোচ্চ নম্বর পাওয়া ছাত্র” ধরনের প্রশ্নে <code>ORDER BY marks DESC LIMIT 1</code> খুব কাজে লাগে।</p>
+<p>⚠ <strong>সাধারণ ভুলের লিস্ট:</strong> উদ্ধৃতি ভুলে যাওয়া, <code>AND</code>/<code>OR</code> গুলানো, <code>WHERE</code> ও <code>ORDER BY</code>-এর ক্রম উল্টানো, <code>=</code>-এর বদলে <code>==</code> লেখা (SQL-এ সমান বোঝাতে একটি <code>=</code>-ই যথেষ্ট)।</p>
+<p>মনে রাখো: ORDER BY ছাড়া row-এর order নিশ্চিত নয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>SELECT * = সব কলাম; SELECT ডেটা বদলায় না।</li><li>WHERE শর্তে =, &lt;&gt;, &lt;, &gt;, AND, OR ব্যবহার হয়।</li><li>BETWEEN = পরিসর, IN = তালিকা, LIKE &#x27;R%&#x27; = R দিয়ে শুরু।</li><li>ORDER BY ... DESC বড়→ছোট, ASC ছোট→বড় (default)।</li><li>ক্রম: SELECT → FROM → WHERE → ORDER BY → LIMIT।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: শুধু নামের কলাম দেখা (SELECT)<br>টেবিল Student:<br>ID | Name | Class | Marks<br>1 | Rahim | 10 | 80<br>2 | Karim | 10 | 70<br>3 | Fatema | 9 | 90<br>4 | Nasrin | 10 | 90<br>5 | Arif | 9 | 60<br>ধাপ ১: শুধু নাম চাই, অন্য কলাম নয়; কোনো শর্তও নেই, তাই সব সারি আসবে।<br>ধাপ ২: কোয়েরি চালাও: SELECT Name FROM Student;<br>ধাপ ৩: ORDER BY নেই বলে সারির ক্রমের নিশ্চয়তা নেই; এই টেবিলে ঠিক এই ৫টি নাম আসবে।<br>উত্তর:<br>Name<br>Rahim<br>Karim<br>Fatema<br>Nasrin<br>Arif</p></div><div class="key"><p>উদাহরণ ২: শর্ত দিয়ে শুধু দশম শ্রেণি বাছাই (SELECT * + WHERE)<br>টেবিল Student:<br>ID | Name | Class | Marks<br>1 | Rahim | 10 | 80<br>2 | Karim | 10 | 70<br>3 | Fatema | 9 | 90<br>4 | Nasrin | 10 | 90<br>5 | Arif | 9 | 60<br>ধাপ ১: সব কলাম চাই (*), কিন্তু শুধু যাদের Class = 10। ছাঁকনি পার হবে Rahim, Karim, Nasrin; Fatema আর Arif নবম শ্রেণির বলে বাদ।<br>ধাপ ২: কোয়েরি চালাও: SELECT * FROM Student WHERE Class = 10;<br>ধাপ ৩: শর্ত মেলা সারিগুলোই আসবে।<br>উত্তর: ঠিক এই ৩টি সারি আসবে:<br>ID | Name | Class | Marks<br>1 | Rahim | 10 | 80<br>2 | Karim | 10 | 70<br>4 | Nasrin | 10 | 90</p></div>
+<a class="cta" href="../#/topic/ch6-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t6.html">DML: INSERT, UPDATE, DELETE</a><br>পরের টপিক: <a href="ch6-t8.html">অ্যাগ্রিগেট ফাংশন, GROUP BY ও JOIN</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

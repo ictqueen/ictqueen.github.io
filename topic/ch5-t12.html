@@ -1,49 +1,103 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ডিকশনারি ও সেট | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ডিকশনারি ও সেট | ICT Queen"><meta property="og:description" content="HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t12.html"></head><body><h1>ডিকশনারি ও সেট</h1><p>HSC ICT ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৬৮ ডিকশনারি কী</h2><p>মোবাইলের ফোনবুকের কথা ভাবো। নম্বর খুঁজতে তুমি ১ নম্বর, ২ নম্বর বলে খোঁজো না; নাম লিখে খোঁজো, নামের পাশের নম্বরটা পেয়ে যাও। Python-এর ডিকশনারি (Dictionary) ঠিক এমনই — প্রতিটি তথ্যের একটি নাম (key) থাকে, নাম ধরে মান (value) পাওয়া যায়।
-
-python
-student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;age&quot;: 17, &quot;mark&quot;: 85}
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ডিকশনারি ও সেট | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ডিকশনারি ও সেট | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: ডিকশনারি ও সেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t12.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t12.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>ডিকশনারি ও সেট</h1>
+<p class="meta">Dictionary and Set · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৬৮ ডিকশনারি কী</h2>
+<p>মোবাইলের ফোনবুকের কথা ভাবো। নম্বর খুঁজতে তুমি ১ নম্বর, ২ নম্বর বলে খোঁজো না; নাম লিখে খোঁজো, নামের পাশের নম্বরটা পেয়ে যাও। Python-এর <strong>ডিকশনারি (Dictionary)</strong> ঠিক এমনই — প্রতিটি তথ্যের একটি নাম (key) থাকে, নাম ধরে মান (value) পাওয়া যায়।</p>
+<pre><code>student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;age&quot;: 17, &quot;mark&quot;: 85}
 print(student[&quot;name&quot;])
-print(student[&quot;mark&quot;])
-
-
-আউটপুট:
-
-
-Rahim
-85
-
-
-ডিকশনারি লেখা হয় দ্বিতীয় বন্ধনী { } দিয়ে, ভেতরে key: value জোড়া। এখানে ইনডেক্স নম্বর নেই; নামই অ্যাড্রেস।</p><h2>৫.৬৯ ডিকশনারিতে যোগ, বদল, মোছা</h2><p>ডিকশনারি বদলানো যায় (mutable)। নতুন key দিলে যোগ হয়, পুরোনো key দিলে মান বদলে যায়।
-
-python
-student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;mark&quot;: 85}
-student[&quot;age&quot;] = 17       নতুন যোগ
-student[&quot;mark&quot;] = 90      মান বদল
+print(student[&quot;mark&quot;])</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Rahim
+85</code></pre>
+<p>ডিকশনারি লেখা হয় দ্বিতীয় বন্ধনী <code>{ }</code> দিয়ে, ভেতরে <code>key: value</code> জোড়া। এখানে ইনডেক্স নম্বর নেই; নামই অ্যাড্রেস।</p>
+<h2>৫.৬৯ ডিকশনারিতে যোগ, বদল, মোছা</h2>
+<p>ডিকশনারি বদলানো যায় (mutable)। নতুন key দিলে যোগ হয়, পুরোনো key দিলে মান বদলে যায়।</p>
+<pre><code>student = {&quot;name&quot;: &quot;Rahim&quot;, &quot;mark&quot;: 85}
+student[&quot;age&quot;] = 17      # নতুন যোগ
+student[&quot;mark&quot;] = 90     # মান বদল
 print(student)
-print(student.get(&quot;phone&quot;, &quot;Not found&quot;))
-
-
-আউটপুট:
-
-
-{&#x27;name&#x27;: &#x27;Rahim&#x27;, &#x27;mark&#x27;: 90, &#x27;age&#x27;: 17}
-Not found
-
-
-get() নিরাপদ উপায় — key না থাকলে ভুল না দেখিয়ে দেওয়া মান ফেরত দেয়। সরাসরি student[&quot;phone&quot;] লিখলে KeyError হবে।</p><h2>৫.৭০ ডিকশনারিতে লুপ</h2><p>লুপ চালালে ডিকশনারির key গুলো একে একে আসে। key ধরে মান পাওয়া যায়।
-
-python
-marks = {&quot;Bangla&quot;: 80, &quot;English&quot;: 75, &quot;ICT&quot;: 95}
+print(student.get(&quot;phone&quot;, &quot;Not found&quot;))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>{&#x27;name&#x27;: &#x27;Rahim&#x27;, &#x27;mark&#x27;: 90, &#x27;age&#x27;: 17}
+Not found</code></pre>
+<p><code>get()</code> নিরাপদ উপায় — key না থাকলে ভুল না দেখিয়ে দেওয়া মান ফেরত দেয়। সরাসরি <code>student[&quot;phone&quot;]</code> লিখলে KeyError হবে।</p>
+<h2>৫.৭০ ডিকশনারিতে লুপ</h2>
+<p>লুপ চালালে ডিকশনারির key গুলো একে একে আসে। key ধরে মান পাওয়া যায়।</p>
+<pre><code>marks = {&quot;Bangla&quot;: 80, &quot;English&quot;: 75, &quot;ICT&quot;: 95}
 for subject in marks:
-    print(subject, marks[subject])
-
-
-আউটপুট:
-
-
-Bangla 80
+    print(subject, marks[subject])</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Bangla 80
 English 75
-ICT 95
-
-
-marks.keys() সব key, marks.values() সব মান, marks.items() key-মান জোড়া দেয়। মনে রাখো, একই key দুবার থাকতে পারে না — দ্বিতীয়বার দিলে আগের মান বদলে যায়।</p><p><a href="../#/topic/ch5-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+ICT 95</code></pre>
+<p><code>marks.keys()</code> সব key, <code>marks.values()</code> সব মান, <code>marks.items()</code> key-মান জোড়া দেয়। মনে রাখো, একই key দুবার থাকতে পারে না — দ্বিতীয়বার দিলে আগের মান বদলে যায়।</p>
+<h2>৫.৭১ সেট কী</h2>
+<p><strong>সেট (Set)</strong> হলো এমন সংগ্রহ যেখানে একই মান দুবার থাকে না, আর ক্রমের কোনো ঠিক নেই। গণিতের সেটের মতোই।</p>
+<pre><code>nums = {1, 2, 2, 3, 3, 3}
+print(nums)
+print(len(nums))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>{1, 2, 3}
+3</code></pre>
+<p>দেখো, বাড়তি 2 ও 3 নিজে থেকেই বাদ গেছে। সেটেও <code>{ }</code> ব্যবহার হয়, কিন্তু key:value জোড়া থাকে না, শুধু মান থাকে। ইনডেক্স দিয়ে সেটের মান পাওয়া যায় না, কারণ ক্রম ঠিক থাকে না।</p>
+<h2>৫.৭২ সেটের কাজ: মিল ও অমিল</h2>
+<p>দুটি সেটের মধ্যে মিল-অমিল বের করা সেটের প্রধান কাজ।</p>
+<pre><code>a = {1, 2, 3, 4}
+b = {3, 4, 5}
+print(a | b)   # সব মিলিয়ে (union)
+print(a &amp; b)   # দুটোতেই আছে (intersection)
+print(a - b)   # a-তে আছে, b-তে নেই</code></pre>
+<p>আউটপুট:</p>
+<pre><code>{1, 2, 3, 4, 5}
+{3, 4}
+{1, 2}</code></pre>
+<p>বাস্তব উদাহরণ: দুটি ক্লাসের ছাত্রদের মধ্যে কারা দুটোতেই আছে, তা intersection দিয়ে পাওয়া যায়। লিস্ট থেকে বাড়তি মান বাদ দিতেও সেট কাজে লাগে: <code>list(set(nums))</code>।</p>
+<h2>৫.৭৩ কোনটি কখন ব্যবহার করবে</h2>
+<table><thead><tr><th>সংগ্রহ</th><th>চিহ্ন</th><th>মূল বৈশিষ্ট্য</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>লিস্ট</td><td>[ ]</td><td>ক্রম আছে, বদলানো যায়</td><td>নম্বরের লিস্ট</td></tr><tr><td>টাপল</td><td>( )</td><td>ক্রম আছে, বদলানো যায় না</td><td>স্থানাঙ্ক</td></tr><tr><td>ডিকশনারি</td><td>{key: value}</td><td>নাম ধরে মান</td><td>ছাত্রের তথ্য</td></tr><tr><td>সেট</td><td>{ }</td><td>বাড়তি মান নেই, ক্রম নেই</td><td>অনন্য নম্বর</td></tr></tbody></table>
+<p>সিদ্ধান্ত সহজ: ক্রম দরকার হলে লিস্ট/টাপল, নাম ধরে খুঁজতে হলে ডিকশনারি, বাড়তি মান বাদ দিতে হলে সেট।</p>
+<h2>৫.৭৪ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: ডিকশনারিতে key ধরে মান, সেটে বাড়তি মান থাকে না। দুটোতেই <code>{ }</code>, কিন্তু ডিকশনারিতে কোলন <code>:</code> থাকে।</p>
+<p>পরীক্ষার টিপ: <code>{1, 2, 2, 3}</code>-এর len কত — উত্তর 3। আর ডিকশনারিতে না-থাকা key সরাসরি চাইলে KeyError, get() দিলে নিরাপদ।</p>
+<p>মনে রাখো: set-এর output order নিশ্চিত নয়; সাজিয়ে দেখাতে sorted() ব্যবহার করো।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ডিকশনারিতে তথ্য key-value জোড়ায় থাকে; মান পেতে ইনডেক্স নয়, key ব্যবহার হয় এবং প্রতিটি key অনন্য।</li><li>get() key না থাকলে এরর না দিয়ে None বা দেওয়া ডিফল্ট মান ফেরত দেয়, কিন্তু সরাসরি [key] লিখলে KeyError আসে।</li><li>keys() সব key, values() সব value এবং items() key-value জোড়া দেয়।</li><li>d[new_key] = value দিয়ে যোগ, d[old_key] = value দিয়ে আপডেট এবং del d[key] দিয়ে মোছা হয়; ডিকশনারি mutable।</li><li>সেটে উপাদান অনন্য ও ক্রমহীন, ইনডেক্স নেই; union-এর জন্য |, intersection-এর জন্য &amp; এবং difference-এর জন্য - ব্যবহৃত হয়, আর খালি সেট হলো set()।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: ফোনবুকের মতো নাম ধরে খোঁজা<br>student = {&#x27;name&#x27;: &#x27;Rahim&#x27;, &#x27;age&#x27;: 17}<br>print(student[&#x27;name&#x27;])<br>print(student[&#x27;age&#x27;])<br>ধাপ ১: student নামের ডিকশনারি তৈরি হলো; &#x27;name&#x27; key-এর value &#x27;Rahim&#x27;, &#x27;age&#x27; key-এর value 17।<br>ধাপ ২: student[&#x27;name&#x27;] লিখলে Python &#x27;name&#x27; key খুঁজে তার value &#x27;Rahim&#x27; বের করে ছাপে।<br>ধাপ ৩: student[&#x27;age&#x27;] লিখলে &#x27;age&#x27; key-এর value 17 ছাপা হয়।<br>আউটপুট:<br>Rahim<br>17</p></div><div class="key"><p>উদাহরণ ২: নতুন তথ্য যোগ, পুরোনো বদল, আর নিরাপদে get()<br>marks = {&#x27;ICT&#x27;: 80}<br>marks[&#x27;English&#x27;] = 75<br>marks[&#x27;ICT&#x27;] = 85<br>print(marks)<br>print(marks.get(&#x27;Math&#x27;, 0))<br>ধাপ ১: শুরুতে marks = {&#x27;ICT&#x27;: 80}। marks[&#x27;English&#x27;] = 75 লিখলে নতুন key &#x27;English&#x27; যোগ হয়, marks হয় {&#x27;ICT&#x27;: 80, &#x27;English&#x27;: 75}।<br>ধাপ ২: marks[&#x27;ICT&#x27;] = 85 লিখলে &#x27;ICT&#x27; key আগে থেকেই আছে, তাই নতুন key হয় না; value 80 বদলে 85 হয়।<br>ধাপ ৩: &#x27;Math&#x27; key নেই। marks[&#x27;Math&#x27;] লিখলে KeyError আসত, কিন্তু marks.get(&#x27;Math&#x27;, 0) এরর না দিয়ে 0 দেয়।<br>আউটপুট:<br>{&#x27;ICT&#x27;: 85, &#x27;English&#x27;: 75}<br>0</p></div>
+<a class="cta" href="../#/topic/ch5-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t11.html">স্ট্রিং</a><br>পরের টপিক: <a href="ch5-t13.html">ফাংশন</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

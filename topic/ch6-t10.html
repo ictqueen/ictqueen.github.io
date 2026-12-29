@@ -1,37 +1,78 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সর্টিং ও ইনডেক্সিং | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="সর্টিং ও ইনডেক্সিং | ICT Queen"><meta property="og:description" content="HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t10.html"></head><body><h1>সর্টিং ও ইনডেক্সিং</h1><p>HSC ICT সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৫৫ Sorting মানে কী? এলোমেলো কার্ড সাজানো</h2><p>তাসের কার্ড এলোমেলো থাকলে ছোট থেকে বড় সাজানোই sorting। Sorting হলো তথ্যকে কোনো নিয়মে ক্রম অনুযায়ী সাজানো, যেমন নম্বর ছোট থেকে বড় বা নাম A থেকে Z।
-
-আমাদের student টেবিলে marks অনুযায়ী সাজালে মেধাক্রম সহজে বোঝা যায়। কেন দরকার? সর্বোচ্চ নম্বর, অ্যালফাবেটিক অর্ডারিক লিস্ট বা তারিখ অনুযায়ী রিপোর্ট বানাতে sorting লাগে।
-
-সাধারণ বিভ্রান্তি: Sorting মূল টেবিলের রো স্থায়ীভাবে নাড়িয়ে দেয় না; SELECT-এর ফলাফল যে ক্রমে দেখাবে, সেটাই ঠিক করে। পরেরবার ORDER BY না দিলে একই ক্রমের নিশ্চয়তা নেই।</p><h2>৬.৫৬ ORDER BY: ASC ও DESC ধাপে ধাপে</h2><p>সিঁড়ি বেয়ে ওপরে ওঠা মানে মান বাড়া, নিচে নামা মানে মান কমা। ORDER BY দিয়ে ফলাফল সাজানো হয়; ASC মানে ছোট থেকে বড় (আরোহী) এবং DESC মানে বড় থেকে ছোট (অবরোহী)।
-
-sql
-SELECT name, marks FROM student ORDER BY marks ASC;
-
-
-| name | marks |
-|---|---|
-| Nusrat | 64 |
-| Karim | 72 |
-| Arif | 78 |
-| Rahim | 85 |
-| Sadia | 92 |
-
-DESC দিলে ঠিক উল্টো: Sadia 92, Rahim 85, Arif 78, Karim 72, Nusrat 64। কিছু না লিখলে সাধারণত ASC ধরা হয়। কীভাবে মনে রাখবে? ASC = Ascending = ওঠা, DESC = Descending = নামা।</p><h2>৬.৫৭ একাধিক কলামে সাজানো ও NULL-এর জায়গা</h2><p>প্রথমে জেলা অনুযায়ী ভাগ, তারপর প্রতিটি জেলার ভেতরে নম্বর অনুযায়ী সাজানো — যেমন স্কুলে আগে শ্রেণি, তারপর রোল। একাধিক কলামে ORDER BY দিলে প্রথম কলাম প্রধান নিয়ম, পরের কলাম সমান মানের ক্ষেত্রে সিদ্ধান্ত দেয়।
-
-sql
-SELECT name, district, marks
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সর্টিং ও ইনডেক্সিং | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="সর্টিং ও ইনডেক্সিং | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: সর্টিং ও ইনডেক্সিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t10.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t10.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>সর্টিং ও ইনডেক্সিং</h1>
+<p class="meta">Sorting and Indexing · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৫৫ Sorting মানে কী? এলোমেলো কার্ড সাজানো</h2>
+<p>তাসের কার্ড এলোমেলো থাকলে ছোট থেকে বড় সাজানোই sorting। <strong>Sorting হলো তথ্যকে কোনো নিয়মে ক্রম অনুযায়ী সাজানো, যেমন নম্বর ছোট থেকে বড় বা নাম A থেকে Z।</strong></p>
+<p>আমাদের <code>student</code> টেবিলে marks অনুযায়ী সাজালে মেধাক্রম সহজে বোঝা যায়। কেন দরকার? সর্বোচ্চ নম্বর, অ্যালফাবেটিক অর্ডারিক লিস্ট বা তারিখ অনুযায়ী রিপোর্ট বানাতে sorting লাগে।</p>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> Sorting মূল টেবিলের রো স্থায়ীভাবে নাড়িয়ে দেয় না; <code>SELECT</code>-এর ফলাফল যে ক্রমে দেখাবে, সেটাই ঠিক করে। পরেরবার ORDER BY না দিলে একই ক্রমের নিশ্চয়তা নেই।</p>
+<h2>৬.৫৬ ORDER BY: ASC ও DESC ধাপে ধাপে</h2>
+<p>সিঁড়ি বেয়ে ওপরে ওঠা মানে মান বাড়া, নিচে নামা মানে মান কমা। <strong>ORDER BY দিয়ে ফলাফল সাজানো হয়; ASC মানে ছোট থেকে বড় (আরোহী) এবং DESC মানে বড় থেকে ছোট (অবরোহী)।</strong></p>
+<pre><code>SELECT name, marks FROM student ORDER BY marks ASC;</code></pre>
+<table><thead><tr><th>name</th><th>marks</th></tr></thead><tbody><tr><td>Nusrat</td><td>64</td></tr><tr><td>Karim</td><td>72</td></tr><tr><td>Arif</td><td>78</td></tr><tr><td>Rahim</td><td>85</td></tr><tr><td>Sadia</td><td>92</td></tr></tbody></table>
+<p><code>DESC</code> দিলে ঠিক উল্টো: Sadia 92, Rahim 85, Arif 78, Karim 72, Nusrat 64। কিছু না লিখলে সাধারণত ASC ধরা হয়। <strong>কীভাবে মনে রাখবে?</strong> ASC = Ascending = ওঠা, DESC = Descending = নামা।</p>
+<h2>৬.৫৭ একাধিক কলামে সাজানো ও NULL-এর জায়গা</h2>
+<p>প্রথমে জেলা অনুযায়ী ভাগ, তারপর প্রতিটি জেলার ভেতরে নম্বর অনুযায়ী সাজানো — যেমন স্কুলে আগে শ্রেণি, তারপর রোল। <strong>একাধিক কলামে ORDER BY দিলে প্রথম কলাম প্রধান নিয়ম, পরের কলাম সমান মানের ক্ষেত্রে সিদ্ধান্ত দেয়।</strong></p>
+<pre><code>SELECT name, district, marks
 FROM student
-ORDER BY district ASC, marks DESC;
-
-
-| name | district | marks |
-|---|---|---|
-| Sadia | Dhaka | 92 |
-| Rahim | Dhaka | 85 |
-| Arif | Dhaka | 78 |
-| Karim | Khulna | 72 |
-| Nusrat | Rajshahi | 64 |
-
-জেলা অ্যালফাবেটিক অর্ডারে Dhaka, Khulna, Rajshahi; ঢাকার ভেতরে নম্বর বড় থেকে ছোট।
-
-NULL মানে মান নেই/অজানা, শূন্য নয়। SQLite-এ ASC সাজানোতে NUL</p><p><a href="../#/topic/ch6-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+ORDER BY district ASC, marks DESC;</code></pre>
+<table><thead><tr><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>Arif</td><td>Dhaka</td><td>78</td></tr><tr><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr></tbody></table>
+<p>জেলা অ্যালফাবেটিক অর্ডারে Dhaka, Khulna, Rajshahi; ঢাকার ভেতরে নম্বর বড় থেকে ছোট।</p>
+<p><strong>NULL মানে মান নেই/অজানা, শূন্য নয়।</strong> SQLite-এ ASC সাজানোতে NULL সাধারণত সবার আগে আসে। তাই ফাঁকা মান থাকলে ফলাফল দেখে অবাক হয়ো না।</p>
+<h2>৬.৫৮ Index কী? বইয়ের শেষের সূচিপত্র</h2>
+<p>মোটা বইয়ে একটি শব্দ খুঁজতে প্রতিটি পৃষ্ঠা পড়ো না; শেষের সূচিপত্র দেখে সরাসরি পৃষ্ঠায় যাও। <strong>Index হলো ডেটাবেসের তৈরি একটি আলাদা খোঁজার কাঠামো, যা নির্দিষ্ট কলামের মান দিয়ে রো দ্রুত খুঁজতে সাহায্য করে।</strong></p>
+<p>Index ছাড়া <code>WHERE district=&#x27;Dhaka&#x27;</code> খুঁজতে ডেটাবেসকে অনেক রো একে একে দেখতে হতে পারে — একে বলে full table scan। Index থাকলে সে সূচি ধরে Dhaka-র রোগুলোর কাছে দ্রুত পৌঁছাতে পারে।</p>
+<p><strong>কেন সবসময় টের পাওয়া যায় না?</strong> আমাদের মাত্র ৫টি রো, তাই গতির পার্থক্য বোঝা যাবে না। লক্ষ লক্ষ রোতে index-এর লাভ স্পষ্ট হয়।</p>
+<h2>৬.৫৯ Index তৈরি, লাভ ও খরচ</h2>
+<p>সূচিপত্র বানাতে সময় ও অতিরিক্ত পৃষ্ঠা লাগে, কিন্তু খোঁজা দ্রুত হয়। Index-এরও একই হিসাব।</p>
+<pre><code>CREATE INDEX idx_student_district
+ON student(district);</code></pre>
+<p>এবার <code>WHERE district=&#x27;Dhaka&#x27;</code> খোঁজা দ্রুত হতে পারে। নামের নিয়ম <code>idx_টেবিল_কলাম</code> রাখলে পরে বুঝতে সুবিধা হয়। Index মুছতে:</p>
+<pre><code>DROP INDEX idx_student_district;</code></pre>
+<table><thead><tr><th>দিক</th><th>Index থাকলে</th></tr></thead><tbody><tr><td>খোঁজা (SELECT/WHERE)</td><td>সাধারণত দ্রুত</td></tr><tr><td>INSERT/UPDATE/DELETE</td><td>সূচিও হালনাগাদ করতে হয়, তাই কিছুটা ধীর</td></tr><tr><td>জায়গা</td><td>অতিরিক্ত জায়গা লাগে</td></tr></tbody></table>
+<p><strong>সাধারণ বিভ্রান্তি:</strong> প্রতিটি কলামে index দিলেই ভালো নয়। যেসব কলামে প্রায়ই খোঁজা বা জোড়া (join) হয়, সেখানেই index বেশি কাজের। ছোট টেবিলে অপ্রয়োজনীয় index শুধু খরচ বাড়ায়।</p>
+<h2>৬.৬০ মনে রাখো / পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>Sorting = ক্রমে সাজানো; <code>ORDER BY</code> দিয়ে করা হয়।</li><li><code>ASC</code> ছোট→বড়, <code>DESC</code> বড়→ছোট; না লিখলে ASC।</li><li>একাধিক কলামে প্রথমটাই প্রধান নিয়ম।</li><li>Index = বইয়ের সূচিপত্র; খোঁজা দ্রুত, কিন্তু জায়গা ও লেখার খরচ বাড়ে।</li><li>NULL মানে অজানা, 0 নয়।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> “সর্বোচ্চ নম্বর আগে” দেখলেই <code>ORDER BY marks DESC</code> লেখো। Index-এর প্রশ্নে শুধু “দ্রুত হয়” লিখে থামো না — খরচের কথাও লেখো: অতিরিক্ত জায়গা এবং INSERT/UPDATE ধীর হওয়া। লাভ+খরচ দুটো লিখলেই উত্তর পূর্ণ হয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>সর্টিং করা হয় ORDER BY দিয়ে; ASC ছোট থেকে বড় (ডিফল্ট), DESC বড় থেকে ছোট।</li><li>একাধিক কলামে সাজানো যায়, যেমন ORDER BY marks DESC, name ASC।</li><li>সর্টিং শুধু দেখানোর ক্রম বদলায়, সংরক্ষিত ডেটা বদলায় না।</li><li>ইনডেক্স বইয়ের সূচির মতো; CREATE INDEX দিয়ে তৈরি হয় এবং খোঁজা দ্রুত করে।</li><li>Trade-off: ইনডেক্স জায়গা নেয় ও লেখা (INSERT/UPDATE/DELETE) ধীর করে; তাই শুধু বারবার খোঁজা কলামে দাও।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: Student টেবিলের সারিগুলো এই ক্রমে আছে: Rina 85, Arif 72, Mina 85, Sakib 60। নম্বরের ছোট থেকে বড় ক্রমে সাজাও।<br>ধাপ ১: আগের ক্রম লেখো — Rina 85, Arif 72, Mina 85, Sakib 60।<br>ধাপ ২: নির্দেশ দাও — SELECT name, marks FROM Student ORDER BY marks ASC;<br>ধাপ ৩: নম্বরগুলো ছোট থেকে বড় সাজাও — 60, 72, 85, 85।<br>টেবিল (আগে | পরে):<br>Rina 85 | Sakib 60<br>Arif 72 | Arif 72<br>Mina 85 | Rina 85<br>Sakib 60 | Mina 85<br>উত্তর: পরের ক্রম হলো Sakib 60, Arif 72, Rina 85, Mina 85।</p></div><div class="key"><p>উদাহরণ ২: একই টেবিলের নামগুলো (Rina, Arif, Mina, Sakib) উল্টো বর্ণক্রমে, অর্থাৎ Z থেকে A ক্রমে সাজাও।<br>ধাপ ১: আগের ক্রম লেখো — Rina, Arif, Mina, Sakib।<br>ধাপ ২: নির্দেশ দাও — SELECT name FROM Student ORDER BY name DESC;<br>ধাপ ৩: নামগুলো Z থেকে A সাজাও — S, R, M, A দিয়ে শুরু হওয়া নাম এই ক্রমে আসবে।<br>টেবিল (আগে | পরে):<br>Rina | Sakib<br>Arif | Rina<br>Mina | Mina<br>Sakib | Arif<br>উত্তর: পরের ক্রম হলো Sakib, Rina, Mina, Arif।</p></div>
+<a class="cta" href="../#/topic/ch6-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t9.html">SQLite দিয়ে হাতে-কলমে ডেটাবেজ</a><br>পরের টপিক: <a href="ch6-t11.html">ডেটা নিরাপত্তা, এনক্রিপশন ও ব্যাকআপ</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

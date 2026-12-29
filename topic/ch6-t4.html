@@ -1,13 +1,74 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) | ICT Queen"><meta property="og:description" content="HSC ICT টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t4.html"></head><body><h1>টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many)</h1><p>HSC ICT টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.১৯ রিলেশনশিপ কী? টেবিলে টেবিলে সম্পর্ক</h2><p>বাস্তব জীবনে মানুষ একা থাকে না — ছাত্র কোনো ক্লাসে পড়ে, বই কোনো লেখকের লেখা। ডেটাবেসেও টেবিলগুলো একা থাকে না; টেবিলের মধ্যে এই যোগাযোগকে বলে রিলেশনশিপ (Relationship)। যেমন student টেবিলের সঙ্গে class টেবিলের সম্পর্ক আছে — প্রতিটি ছাত্র একটি ক্লাসের অন্তর্গত।
-
-রিলেশনশিপ বোঝাতে আঁকা হয় ER ডায়াগ্রাম (Entity-Relationship Diagram)। এতে এনটিটি দেখানো হয় আয়তক্ষেত্রে, অ্যাট্রিবিউট ওভালে, আর সম্পর্ক ডায়মন্ড (Diamond) আকৃতিতে। যেমন Student —(পড়ে)— Class: মাঝখানের &#x27;পড়ে&#x27; হলো সম্পর্ক।
-
-কেন সম্পর্ক দরকার? কারণ সব তথ্য এক টেবিলে রাখলে একই তথ্য বারবার লিখতে হয়। যেমন প্রতিটি ছাত্রের রোতে ক্লাস শিক্ষকে</p><h2>৬.২০ One-to-One সম্পর্ক</h2><p>একজন মানুষের একটি মাত্র জাতীয় পরিচয়পত্র থাকে, আবার একটি পরিচয়পত্র একজন মানুষেরই হয় — এই ধরনের সম্পর্ককে বলে One-to-One (1:1) সম্পর্ক। অর্থাৎ প্রথম টেবিলের একটি রেকর্ডের সঙ্গে দ্বিতীয় টেবিলের সর্বোচ্চ একটি রেকর্ডই যুক্ত থাকে, এবং উল্টোটাও সত্য।
-
-উদাহরণ: student টেবিল ও student_id_card টেবিল। প্রতিটি ছাত্রের একটি আইডি কার্ড, প্রতিটি আইডি কার্ড একজন ছাত্রের। আবার একজন অধ্যক্ষ একটি কলেজের দায়িত্বে থাকেন, একটি কলেজের একজনই অধ্যক্ষ — এটিও 1:1। বাস্তবে 1:1 সম্পর্ক তুলনামূলক কম দেখা যায়, কারণ এমন হলে দুটি টেবিল একসঙ্গে মিলিয়ে একটিই বানানো যেত; তবু গোপন বা বড় তথ্য আলাদা রাখতে এটি ব্যবহার হয়।
-</p><h2>৬.২১ One-to-Many সম্পর্ক</h2><p>একজন শিক্ষক অনেক ছাত্রকে পড়ান, কিন্তু প্রতিটি ছাত্রের একজন নির্দিষ্ট শ্রেণিশিক্ষক থাকে — এই সম্পর্ককে বলে One-to-Many (1:N) সম্পর্ক। অর্থাৎ প্রথম টেবিলের একটি রেকর্ডের সঙ্গে দ্বিতীয় টেবিলের অনেক রেকর্ড যুক্ত থাকতে পারে, কিন্তু দ্বিতীয় টেবিলের প্রতিটি রেকর্ড প্রথম টেবিলের মাত্র একটি রেকর্ডের সঙ্গে যুক্ত। এটি ডেটাবেসে সবচেয়ে বেশি ব্যবহৃত সম্পর্ক।
-
-উদাহরণ: district ও student। একটি জেলায় অনেক ছাত্র থাকে — Dhaka জেলায় Rahim, Sadia, Arif; কিন্তু প্রতিটি ছাত্র একটি জেলারই। আবার একটি বিভাগে (department) অনেক শিক্ষক, একটি ক্লাসে অনেক ছাত্র — সবই 1:N।
-| district_id | district |
-|---|---|
-| 10 | Dh</p><p><a href="../#/topic/ch6-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t4.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t4.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many)</h1>
+<p class="meta">Table Relationships (One-to-One, One-to-Many, Many-to-Many) · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.১৯ রিলেশনশিপ কী? টেবিলে টেবিলে সম্পর্ক</h2>
+<p>বাস্তব জীবনে মানুষ একা থাকে না — ছাত্র কোনো ক্লাসে পড়ে, বই কোনো লেখকের লেখা। ডেটাবেসেও টেবিলগুলো একা থাকে না; টেবিলের মধ্যে এই যোগাযোগকে বলে <strong>রিলেশনশিপ (Relationship)</strong>। যেমন student টেবিলের সঙ্গে class টেবিলের সম্পর্ক আছে — প্রতিটি ছাত্র একটি ক্লাসের অন্তর্গত।</p>
+<p>রিলেশনশিপ বোঝাতে আঁকা হয় <strong>ER ডায়াগ্রাম (Entity-Relationship Diagram)</strong>। এতে এনটিটি দেখানো হয় আয়তক্ষেত্রে, অ্যাট্রিবিউট ওভালে, আর সম্পর্ক <strong>ডায়মন্ড (Diamond)</strong> আকৃতিতে। যেমন Student —(পড়ে)— Class: মাঝখানের &#x27;পড়ে&#x27; হলো সম্পর্ক।</p>
+<p>কেন সম্পর্ক দরকার? কারণ সব তথ্য এক টেবিলে রাখলে একই তথ্য বারবার লিখতে হয়। যেমন প্রতিটি ছাত্রের রোতে ক্লাস শিক্ষকের নাম বারবার লিখলে ভুলের সুযোগ বাড়ে। বরং class টেবিলে একবার লিখে সম্পর্ক দিয়ে যুক্ত করলেই হয়। সম্পর্ক মূলত তিন ধরনের: One-to-One, One-to-Many ও Many-to-Many — পরের অংশগুলোতে একে একে দেখব।</p>
+<h2>৬.২০ One-to-One সম্পর্ক</h2>
+<p>একজন মানুষের একটি মাত্র জাতীয় পরিচয়পত্র থাকে, আবার একটি পরিচয়পত্র একজন মানুষেরই হয় — এই ধরনের সম্পর্ককে বলে <strong>One-to-One (1:1) সম্পর্ক</strong>। অর্থাৎ প্রথম টেবিলের একটি রেকর্ডের সঙ্গে দ্বিতীয় টেবিলের সর্বোচ্চ একটি রেকর্ডই যুক্ত থাকে, এবং উল্টোটাও সত্য।</p>
+<p>উদাহরণ: student টেবিল ও student_id_card টেবিল। প্রতিটি ছাত্রের একটি আইডি কার্ড, প্রতিটি আইডি কার্ড একজন ছাত্রের। আবার একজন অধ্যক্ষ একটি কলেজের দায়িত্বে থাকেন, একটি কলেজের একজনই অধ্যক্ষ — এটিও 1:1। বাস্তবে 1:1 সম্পর্ক তুলনামূলক কম দেখা যায়, কারণ এমন হলে দুটি টেবিল একসঙ্গে মিলিয়ে একটিই বানানো যেত; তবু গোপন বা বড় তথ্য আলাদা রাখতে এটি ব্যবহার হয়।</p>
+<p>ডেটাবেসে 1:1 বানাতে এক টেবিলের প্রাইমারি কী অন্য টেবিলে ফরেন কী হিসেবে রাখা হয় এবং তাতে Unique শর্ত দেওয়া হয়, যাতে একই ছাত্রের দুটি কার্ড তৈরি না হয়:<br><code>CREATE TABLE id_card (card_no INT PRIMARY KEY, roll INT UNIQUE, FOREIGN KEY (roll) REFERENCES student(roll));</code></p>
+<h2>৬.২১ One-to-Many সম্পর্ক</h2>
+<p>একজন শিক্ষক অনেক ছাত্রকে পড়ান, কিন্তু প্রতিটি ছাত্রের একজন নির্দিষ্ট শ্রেণিশিক্ষক থাকে — এই সম্পর্ককে বলে <strong>One-to-Many (1:N) সম্পর্ক</strong>। অর্থাৎ প্রথম টেবিলের একটি রেকর্ডের সঙ্গে দ্বিতীয় টেবিলের অনেক রেকর্ড যুক্ত থাকতে পারে, কিন্তু দ্বিতীয় টেবিলের প্রতিটি রেকর্ড প্রথম টেবিলের মাত্র একটি রেকর্ডের সঙ্গে যুক্ত। এটি ডেটাবেসে সবচেয়ে বেশি ব্যবহৃত সম্পর্ক।</p>
+<p>উদাহরণ: district ও student। একটি জেলায় অনেক ছাত্র থাকে — Dhaka জেলায় Rahim, Sadia, Arif; কিন্তু প্রতিটি ছাত্র একটি জেলারই। আবার একটি বিভাগে (department) অনেক শিক্ষক, একটি ক্লাসে অনেক ছাত্র — সবই 1:N।</p>
+<table><thead><tr><th>district_id</th><th>district</th></tr></thead><tbody><tr><td>10</td><td>Dhaka</td></tr><tr><td>20</td><td>Khulna</td></tr><tr><td>30</td><td>Rajshahi</td></tr></tbody></table>
+<p>student টেবিলে district_id ফরেন কী হিসেবে থাকবে, যেখানে 10 মানটি অনেক রোতে আসতে পারে।</p>
+<p>নিয়মটি মনে রাখো: 1:N সম্পর্কে ফরেন কী থাকে <strong>Many পাশের টেবিলে</strong>। অর্থাৎ student (Many পাশ) টেবিলে district_id থাকবে, district টেবিলে ছাত্রের লিস্ট থাকবে না। এভাবে রাখলেই প্রতিটি ছাত্রের জেলা একবার লিখলেই হয়, আর জেলার নাম বদলালে এক জায়গায় বদলালেই চলে।</p>
+<h2>৬.২২ Many-to-Many সম্পর্ক ও জাংশন টেবিল</h2>
+<p>একজন ছাত্র অনেক বিষয় নেয়, আবার একটি বিষয় অনেক ছাত্র নেয় — দুই দিকেই &#x27;অনেক&#x27;। এই সম্পর্ককে বলে <strong>Many-to-Many (M:N) সম্পর্ক</strong>। যেমন Student ও Subject-এর সম্পর্ক M:N, আবার পাঠক ও বইয়ের সম্পর্কও তাই — একজন পাঠক অনেক বই পড়ে, একটি বই অনেক পাঠক পড়ে।</p>
+<p>সমস্যা হলো, M:N সম্পর্ক সরাসরি দুটি টেবিলে রাখা যায় না। student টেবিলে বিষয়ের লিস্ট এক ঘরে লিখলে নিয়ম ভাঙবে, আবার subject টেবিলে ছাত্রের লিস্ট লিখলেও একই সমস্যা। সমাধান হলো মাঝখানে একটি নতুন টেবিল বানানো, যাকে বলে <strong>জাংশন টেবিল (Junction Table)</strong> বা <strong>অ্যাসোসিয়েটিভ টেবিল</strong>। যেমন enrollment টেবিলে থাকবে roll ও subject_code — প্রতিটি রো বলবে কোন ছাত্র কোন বিষয় নিয়েছে।</p>
+<p>উদাহরণ দেখো:</p>
+<table><thead><tr><th>roll</th><th>subject</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>ICT</td><td>85</td></tr><tr><td>1</td><td>Bangla</td><td>78</td></tr><tr><td>3</td><td>ICT</td><td>92</td></tr></tbody></table>
+<p>এখানে {roll, subject} কম্পোজিট প্রাইমারি কী, আর roll ও subject দুটোই ফরেন কী। এভাবে একটি M:N সম্পর্ক ভেঙে দুটি 1:N সম্পর্কে পরিণত হয়: Student 1:N Enrollment এবং Subject 1:N Enrollment। পরীক্ষায় এই ভাঙার কৌশলটি খুব গুরুত্বপূর্ণ।</p>
+<h2>৬.২৩ কার্ডিনালিটি ও ফরেন কী দিয়ে সম্পর্ক তৈরি</h2>
+<p>একটি সম্পর্কের দুই পাশে কয়টি করে রেকর্ড যুক্ত হতে পারে, সেই সংখ্যার নিয়মকে বলে <strong>কার্ডিনালিটি (Cardinality)</strong>। 1:1, 1:N, M:N — এগুলোই কার্ডিনালিটির ধরন। ER ডায়াগ্রামে সম্পর্কের রেখার দুই প্রান্তে 1, N বা M লিখে এটি বোঝানো হয়।</p>
+<p>সম্পর্ক বাস্তবে বানানোর ধাপগুলো হলো: <strong>ধাপ ১:</strong> দুটি এনটিটির জন্য আলাদা টেবিল বানাও এবং প্রতিটির প্রাইমারি কী ঠিক করো। <strong>ধাপ ২:</strong> সম্পর্কের ধরন ঠিক করো — 1:1, 1:N নাকি M:N। <strong>ধাপ ৩:</strong> 1:N হলে Many পাশের টেবিলে One পাশের প্রাইমারি কী ফরেন কী হিসেবে বসাও। <strong>ধাপ ৪:</strong> M:N হলে জাংশন টেবিল বানিয়ে দুই পাশের কী বসাও।</p>
+<p>SQL দিয়ে সম্পর্ক ব্যবহার করে তথ্য বের করা হয় <strong>JOIN</strong> দিয়ে। যেমন ছাত্রের নামের পাশে জেলার নাম দেখতে:<br><code>SELECT student.name, district_info.district FROM student JOIN district_info ON student.district_id = district_info.district_id;</code><br>এখানে ফরেন কী-এর মান মিলিয়ে দুটি টেবিলের তথ্য একসঙ্গে দেখানো হচ্ছে। অর্থাৎ সম্পর্ক শুধু নকশায় নয়, প্রশ্নের উত্তর বের করতেও কাজে লাগে।</p>
+<h2>৬.২৪ তিন ধরনের সম্পর্কের তুলনা ও উদাহরণ</h2>
+<p>তিন ধরনের সম্পর্ক পাশাপাশি রাখলে পার্থক্য পরিষ্কার হয়:</p>
+<table><thead><tr><th>সম্পর্ক</th><th>অর্থ</th><th>উদাহরণ</th><th>ফরেন কী কোথায়</th></tr></thead><tbody><tr><td>One-to-One (1:1)</td><td>একের সঙ্গে এক</td><td>ছাত্র ও আইডি কার্ড</td><td>যেকোনো এক টেবিলে, Unique সহ</td></tr><tr><td>One-to-Many (1:N)</td><td>একের সঙ্গে অনেক</td><td>জেলা ও ছাত্র</td><td>Many পাশের টেবিলে</td></tr><tr><td>Many-to-Many (M:N)</td><td>অনেকের সঙ্গে অনেক</td><td>ছাত্র ও বিষয়</td><td>জাংশন টেবিলে দুটোই</td></tr></tbody></table>
+<p>একটি পূর্ণ উদাহরণ ভাবো: স্কুল ডেটাবেসে Class 1:N Student (এক ক্লাসে অনেক ছাত্র), Student M:N Subject (জাংশন টেবিল enrollment), আর Student 1:1 IdCard। নকশা করার সময় প্রতিটি জোড়া এনটিটির জন্য নিজেকে প্রশ্ন করো: &#x27;একটির সঙ্গে কয়টি যুক্ত হতে পারে? উল্টো দিক থেকে কয়টি?&#x27; এই দুটি উত্তরই সম্পর্কের ধরন বলে দেবে।</p>
+<p>মনে রাখো: 1:N-এ ফরেন কী Many পাশে, M:N সরাসরি রাখা যায় না — জাংশন টেবিল লাগে, আর সম্পর্কের সংখ্যার নিয়মই কার্ডিনালিটি।<br>পরীক্ষার টিপ: উদাহরণ দিয়ে সম্পর্ক চেনাতে বললে দুই দিক থেকেই যুক্তি দেবে — যেমন &#x27;এক জেলায় অনেক ছাত্র, কিন্তু এক ছাত্রের একটি জেলা, তাই 1:N&#x27;।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>সম্পর্ক তৈরি হয় প্রাইমারি কী ও ফরেন কী দিয়ে।</li><li>1:1 — এক রেকর্ডের সঙ্গে একটি রেকর্ড (ছাত্র–ID কার্ড)।</li><li>1:N — এক রেকর্ডের সঙ্গে অনেক রেকর্ড (গ্রাহক–অর্ডার); সবচেয়ে প্রচলিত।</li><li>M:N — দুই পক্ষেই অনেক (ছাত্র–বিষয়); জাংশন টেবিল লাগে।</li><li>ফরেন কী থাকে Many পক্ষের টেবিলে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: ছাত্র ও আইডি কার্ডের সম্পর্কের ধরন বের করো। ধরে নাও প্রতিটি ছাত্রের একটি করে কার্ড এবং প্রতিটি কার্ড একজন ছাত্রের।<br>student_id | card_no<br>101 | C-01<br>102 | C-02<br>103 | C-03<br>ধাপ ১: ছাত্রের দিক থেকে জিজ্ঞেস করি: একজন ছাত্রের কয়টি কার্ড? উত্তর: একটি।<br>ধাপ ২: কার্ডের দিক থেকে জিজ্ঞেস করি: একটি কার্ডের কয়জন ছাত্র? উত্তর: একজন।<br>ধাপ ৩: দুই দিকেই ‘এক’, তাই সম্পর্কটি One-to-One।<br>উত্তর: ছাত্র–আইডি কার্ড সম্পর্ক হলো 1:1 (One-to-One)।</p></div><div class="key"><p>প্রশ্ন: শ্রেণিশিক্ষক ও ছাত্রের সম্পর্কের ধরন বের করো এবং ফরেন কী কোন টেবিলে থাকবে বলো।<br>student_id | name | teacher_id<br>101 | Rahim | T1<br>102 | Karim | T1<br>103 | Nusrat | T1<br>ধাপ ১: শিক্ষকের দিক থেকে: একজন শিক্ষকের অধীনে অনেক ছাত্র (এখানে T1-এর 3 জন)।<br>ধাপ ২: ছাত্রের দিক থেকে: একজন ছাত্রের শ্রেণিশিক্ষক একজনই।<br>ধাপ ৩: একদিকে এক, অন্যদিকে অনেক—তাই 1:N; ফরেন কী teacher_id থাকবে Many পক্ষে, অর্থাৎ Student টেবিলে, যেমনটা উপরে দেখা যাচ্ছে।<br>উত্তর: সম্পর্ক 1:N (One-to-Many); ফরেন কী teacher_id থাকবে Student টেবিলে।</p></div>
+<a class="cta" href="../#/topic/ch6-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t3.html">কী: primary/foreign/candidate/composite</a><br>পরের টপিক: <a href="ch6-t5.html">SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

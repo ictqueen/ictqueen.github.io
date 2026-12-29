@@ -1,34 +1,96 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>CSS: প্রকারভেদ, style ও সিলেক্টর | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT CSS: প্রকারভেদ, style ও সিলেক্টর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="CSS: প্রকারভেদ, style ও সিলেক্টর | ICT Queen"><meta property="og:description" content="HSC ICT CSS: প্রকারভেদ, style ও সিলেক্টর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t12.html"></head><body><h1>CSS: প্রকারভেদ, style ও সিলেক্টর</h1><p>HSC ICT CSS: প্রকারভেদ, style ও সিলেক্টর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৬৭ CSS কেন লাগে</h2><p>HTML দিয়ে পেজের কাঠামো হয় — কোনটা শিরোনাম, কোনটা অনুচ্ছেদ, কোনটা ছবি। কিন্তু রং, ক্যারেক্টারের আকার, মাঝখানে সাজানো — এই সাজসজ্জার কাজ করে CSS।
-
-সংজ্ঞা:
-CSS (Cascading Style Sheets) হলো ওয়েবপেজের সাজসজ্জা ঠিক করার ভাষা।
-
-HTML হলো মানুষের হাড়ের কাঠামো, CSS হলো পোশাক ও সাজ। একই HTML-এ CSS বদলে দিলেই পেজের চেহারা পুরো বদলে যায়।</p><h2>৪.৬৮ CSS লেখার নিয়ম</h2><p>CSS-এর একটি নিয়মের তিন অংশ: সিলেক্টর (কাকে সাজাব), প্রপার্টি (কী বদলাব), মান (কেমন হবে)।
-
-
-p {
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS: প্রকারভেদ, style ও সিলেক্টর | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 4: CSS: প্রকারভেদ, style ও সিলেক্টর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="CSS: প্রকারভেদ, style ও সিলেক্টর | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 4: CSS: প্রকারভেদ, style ও সিলেক্টর — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch4-t12.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t12.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/4.html">অধ্যায় 4: ওয়েব ডিজাইন পরিচিতি এবং HTML</a></p>
+<h1>CSS: প্রকারভেদ, style ও সিলেক্টর</h1>
+<p class="meta">CSS: Types, Style and Selectors · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৪.৬৭ CSS কেন লাগে</h2>
+<p>HTML দিয়ে পেজের কাঠামো হয় — কোনটা শিরোনাম, কোনটা অনুচ্ছেদ, কোনটা ছবি। কিন্তু রং, ক্যারেক্টারের আকার, মাঝখানে সাজানো — এই সাজসজ্জার কাজ করে <strong>CSS</strong>।</p>
+<p>সংজ্ঞা:<br><strong>CSS (Cascading Style Sheets)</strong> হলো ওয়েবপেজের সাজসজ্জা ঠিক করার ভাষা।</p>
+<p>HTML হলো মানুষের হাড়ের কাঠামো, CSS হলো পোশাক ও সাজ। একই HTML-এ CSS বদলে দিলেই পেজের চেহারা পুরো বদলে যায়।</p>
+<h2>৪.৬৮ CSS লেখার নিয়ম</h2>
+<p>CSS-এর একটি নিয়মের তিন অংশ: <strong>সিলেক্টর</strong> (কাকে সাজাব), <strong>প্রপার্টি</strong> (কী বদলাব), <strong>মান</strong> (কেমন হবে)।</p>
+<pre><code>p {
   color: blue;
   font-size: 18px;
-}
-
-
-ধাপে বুঝি:
-
-ধাপ ১: p হলো সিলেক্টর — সব অনুচ্ছেদ সাজবে।
-ধাপ ২: color প্রপার্টির মান blue — লেখা নীল হবে।
-ধাপ ৩: প্রতিটি নির্দেশের শেষে সেমিকোলন (;) দিতে হয়।
-
-| প্রপার্টি | কাজ | মানের উদাহরণ |
-|---|---|---|
-| color | লেখার রং | red, blue |
-| background-color | পেছনের রং | yellow |
-| font-size | ক্যারেক্টারের আকার | 18px |
-| text-align | সাজানোর দিক | center, right |
-| font-family | ফন্ট | Arial |</p><h2>৪.৬৯ ইনলাইন CSS</h2><p>সংজ্ঞা:
-ট্যাগের ভিতরে style অ্যাট্রিবিউটে সরাসরি CSS লিখলে তাকে বলে ইনলাইন (Inline) CSS।
-
-
-&lt;h1 style=&quot;color: green; text-align: center;&quot;সবুজ শিরোনাম&lt;/h1
-
-
-শুধু এই একটি শিরোনামেই সাজ লাগবে। একটি-দুটি জায়গার জন্য ভালো, কিন্তু অনেক জায়গায় একই সাজ লাগলে প্রতিবার লিখতে হয় — ঝামেলা।</p><p><a href="../#/topic/ch4-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+}</code></pre>
+<p>ধাপে বুঝি:</p>
+<p>ধাপ ১: p হলো সিলেক্টর — সব অনুচ্ছেদ সাজবে।<br>ধাপ ২: color প্রপার্টির মান blue — লেখা নীল হবে।<br>ধাপ ৩: প্রতিটি নির্দেশের শেষে সেমিকোলন (;) দিতে হয়।</p>
+<table><thead><tr><th>প্রপার্টি</th><th>কাজ</th><th>মানের উদাহরণ</th></tr></thead><tbody><tr><td>color</td><td>লেখার রং</td><td>red, blue</td></tr><tr><td>background-color</td><td>পেছনের রং</td><td>yellow</td></tr><tr><td>font-size</td><td>ক্যারেক্টারের আকার</td><td>18px</td></tr><tr><td>text-align</td><td>সাজানোর দিক</td><td>center, right</td></tr><tr><td>font-family</td><td>ফন্ট</td><td>Arial</td></tr></tbody></table>
+<h2>৪.৬৯ ইনলাইন CSS</h2>
+<p>সংজ্ঞা:<br>ট্যাগের ভিতরে <strong>style</strong> অ্যাট্রিবিউটে সরাসরি CSS লিখলে তাকে বলে <strong>ইনলাইন (Inline) CSS</strong>।</p>
+<pre><code>&lt;h1 style=&quot;color: green; text-align: center;&quot;&gt;সবুজ শিরোনাম&lt;/h1&gt;</code></pre>
+<p>শুধু এই একটি শিরোনামেই সাজ লাগবে। একটি-দুটি জায়গার জন্য ভালো, কিন্তু অনেক জায়গায় একই সাজ লাগলে প্রতিবার লিখতে হয় — ঝামেলা।</p>
+<h2>৪.৭০ ইন্টারনাল CSS</h2>
+<p>সংজ্ঞা:<br>head অংশে <strong>&lt;style&gt;</strong> ট্যাগের ভিতরে CSS লিখলে তাকে বলে <strong>ইন্টারনাল (Internal) CSS</strong>। একটি পেজের সব এলিমেন্ট এক জায়গা থেকে সাজানো যায়।</p>
+<pre><code>&lt;head&gt;
+  &lt;style&gt;
+    h1 { color: green; text-align: center; }
+    p { color: blue; font-size: 18px; }
+  &lt;/style&gt;
+&lt;/head&gt;</code></pre>
+<p>এই পেজের সব h1 সবুজ ও মাঝখানে, সব p নীল হবে। এক পেজের সাইটের জন্য উপযুক্ত।</p>
+<h2>৪.৭১ এক্সটারনাল CSS</h2>
+<p>সংজ্ঞা:<br>CSS আলাদা .css ফাইলে রেখে &lt;link&gt; ট্যাগ দিয়ে যুক্ত করলে তাকে বলে <strong>এক্সটারনাল (External) CSS</strong>।</p>
+<pre><code>&lt;head&gt;
+  &lt;link rel=&quot;stylesheet&quot; href=&quot;style.css&quot;&gt;
+&lt;/head&gt;</code></pre>
+<p>style.css ফাইলে থাকে শুধু CSS নিয়ম। একটি ফাইল বদলালেই পুরো ওয়েবসাইটের সব পেজের সাজ বদলে যায় — বড় সাইটে এটাই সেরা পদ্ধতি।</p>
+<table><thead><tr><th>ধরন</th><th>কোথায় লেখা</th><th>কখন ভালো</th></tr></thead><tbody><tr><td>ইনলাইন</td><td>ট্যাগের style অ্যাট্রিবিউটে</td><td>একটি এলিমেন্টে</td></tr><tr><td>ইন্টারনাল</td><td>head-এর &lt;style&gt; ট্যাগে</td><td>একটি পেজে</td></tr><tr><td>এক্সটারনাল</td><td>আলাদা .css ফাইলে</td><td>পুরো ওয়েবসাইটে</td></tr></tbody></table>
+<h2>৪.৭২ সিলেক্টর: এলিমেন্ট, class ও id</h2>
+<p>কাকে সাজাব তা বাছাই করে <strong>সিলেক্টর</strong>। তিনটি প্রধান ধরন:</p>
+<p><strong>এলিমেন্ট সিলেক্টর</strong> — ট্যাগের নামে, সব ওই ট্যাগ সাজে: p { color: blue; }</p>
+<p><strong>class সিলেক্টর</strong> — নামের আগে ডট (.), একই class অনেক এলিমেন্টে দেওয়া যায়:</p>
+<pre><code>&lt;style&gt;
+  .notice { color: red; font-weight: bold; }
+&lt;/style&gt;
+&lt;p class=&quot;notice&quot;&gt;জরুরি নোটিশ&lt;/p&gt;
+&lt;h2 class=&quot;notice&quot;&gt;পরীক্ষা পিছিয়েছে&lt;/h2&gt;</code></pre>
+<p><strong>id সিলেক্টর</strong> — নামের আগে হ্যাশ (#), একটি পেজে একই id একবারই:</p>
+<pre><code>&lt;style&gt;
+  #title { color: green; text-align: center; }
+&lt;/style&gt;
+&lt;h1 id=&quot;title&quot;&gt;আমাদের স্কুল&lt;/h1&gt;</code></pre>
+<table><thead><tr><th>সিলেক্টর</th><th>চিহ্ন</th><th>ব্যবহার</th></tr></thead><tbody><tr><td>এলিমেন্ট</td><td>ট্যাগের নাম</td><td>ওই ট্যাগের সবগুলোতে</td></tr><tr><td>class</td><td>.নাম</td><td>অনেক এলিমেন্টে একই সাজ</td></tr><tr><td>id</td><td>#নাম</td><td>একটি নির্দিষ্ট এলিমেন্টে</td></tr></tbody></table>
+<h2>৪.৭৩ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: CSS-এর তিন ধরন — ইনলাইন, ইন্টারনাল, এক্সটারনাল। class-এর আগে ডট, id-এর আগে হ্যাশ। প্রতিটি নির্দেশের শেষে সেমিকোলন।</p>
+<p>পরীক্ষার টিপ: &quot;একটি ফাইল বদলে পুরো সাইটের সাজ বদলাতে কোন CSS?&quot; — এক্সটারনাল। একই এলিমেন্টে ইনলাইন ও ইন্টারনাল দুটোই থাকলে ইনলাইন জেতে, কারণ তা সবচেয়ে কাছে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>CSS = Cascading Style Sheets; HTML কাঠামো, CSS সাজসজ্জা (color, font-size, text-align, background)।</li><li>Inline: style অ্যাট্রিবিউটে; Internal: head-এ &lt;style&gt; ট্যাগে; External: আলাদা .css ফাইল &lt;link&gt; দিয়ে যুক্ত।</li><li>Element selector: ট্যাগের নাম (p { }); class selector: ডট দিয়ে (.note); ID selector: হ্যাশ দিয়ে (#title)।</li><li>একই class অনেক উপাদানে, একটি id সাধারণত একটি উপাদানে ব্যবহার হয়।</li><li>নিয়মের ধরন: selector { property: value; }।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: Inline CSS। ধাপ ১: যে অনুচ্ছেদটি সাজাবে, তার &lt;p&gt; ট্যাগটি নাও। ধাপ ২: ট্যাগের ভিতরে style অ্যাট্রিবিউট যোগ করো। ধাপ ৩: style-এর ভিতরে property: value; আকারে লেখো — color হলো property, red হলো value। কোড: &lt;p style=&quot;color:red;&quot;&gt;এই লেখাটি লাল।&lt;/p&gt;&lt;p&gt;এই লেখাটি সাধারণ।&lt;/p&gt;। ব্রাউজারে যা দেখা যাবে: প্রথম অনুচ্ছেদ লাল রঙে, দ্বিতীয় অনুচ্ছেদ সাধারণ কালো রঙে — কারণ inline সাজ শুধু ওই একটি উপাদানেই কাজ করে।</p></div><div class="key"><p>উদাহরণ ২: Internal CSS ও element selector। ধাপ ১: &lt;head&gt;-এর ভিতরে &lt;style&gt;...&lt;/style&gt; ট্যাগ খোলো। ধাপ ২: তার ভিতরে element selector দিয়ে নিয়ম লেখো: p { color: blue; font-size: 20px; } — এখানে p হলো selector, color ও font-size দুটি property। ধাপ ৩: body-তে দুটি অনুচ্ছেদ লেখো, আলাদা করে কিছু লিখতে হবে না। কোড: &lt;head&gt;&lt;style&gt;p { color: blue; font-size: 20px; }&lt;/style&gt;&lt;/head&gt;&lt;body&gt;&lt;p&gt;প্রথম অনুচ্ছেদ।&lt;/p&gt;&lt;p&gt;দ্বিতীয় অনুচ্ছেদ।&lt;/p&gt;&lt;/body&gt;। ব্রাউজারে যা দেখা যাবে: দুটি অনুচ্ছেদই নীল রঙে ও বড় অক্ষরে, কারণ নিয়মটি সব &lt;p&gt;-এর জন্য একবারেই লেখা হয়েছে।</p></div>
+<a class="cta" href="../#/topic/ch4-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch4-t11.html">বাংলা লেখা, Unicode, div ও span</a><br>পরের টপিক: <a href="ch5-t1.html">প্রোগ্রামিং ভাষার প্রজন্ম ও অনুবাদক</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

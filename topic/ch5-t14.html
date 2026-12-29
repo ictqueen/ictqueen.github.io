@@ -1,33 +1,95 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | ICT Queen"><meta property="og:description" content="HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t14.html"></head><body><h1>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)</h1><p>HSC ICT ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৮২ ফাইল কেন লাগে</h2><p>খাতার কথা ভাবো। মুখে মুখে হিসাব করলে প্রোগ্রাম বন্ধ হওয়ার সঙ্গে সঙ্গে সব ভুলে যাও, কিন্তু খাতায় লিখে রাখলে কাল এসেও পড়তে পারো।
-
-কম্পিউটারে ফাইল (File) হলো সেই খাতা। ভ্যারিয়েবলের মান প্রোগ্রাম বন্ধ হলেই হারিয়ে যায়, কিন্তু ফাইলে লেখা তথ্য থেকে যায়। ছাত্রদের নম্বর, দোকানের হিসাব — এসব স্থায়ীভাবে রাখতে ফাইল লাগে। ফাইল নিয়ে কাজ করাকে বলে ফাইল হ্যান্ডলিং (File Handling)।</p><h2>৫.৮৩ ফাইলে লেখা</h2><p>ফাইল খুলতে open() ব্যবহার হয়। মোড (mode) বলে দেয় কী করতে চাও: &quot;w&quot; মানে লেখা (write), &quot;r&quot; মানে পড়া (read), &quot;a&quot; মানে শেষে যোগ করা (append)।
-
-python
-f = open(&quot;marks.txt&quot;, &quot;w&quot;)
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t14.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t14.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)</h1>
+<p class="meta">File Handling and OOP Concepts (Class/Object) · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৮২ ফাইল কেন লাগে</h2>
+<p>খাতার কথা ভাবো। মুখে মুখে হিসাব করলে প্রোগ্রাম বন্ধ হওয়ার সঙ্গে সঙ্গে সব ভুলে যাও, কিন্তু খাতায় লিখে রাখলে কাল এসেও পড়তে পারো।</p>
+<p>কম্পিউটারে <strong>ফাইল (File)</strong> হলো সেই খাতা। ভ্যারিয়েবলের মান প্রোগ্রাম বন্ধ হলেই হারিয়ে যায়, কিন্তু ফাইলে লেখা তথ্য থেকে যায়। ছাত্রদের নম্বর, দোকানের হিসাব — এসব স্থায়ীভাবে রাখতে ফাইল লাগে। ফাইল নিয়ে কাজ করাকে বলে <strong>ফাইল হ্যান্ডলিং (File Handling)</strong>।</p>
+<h2>৫.৮৩ ফাইলে লেখা</h2>
+<p>ফাইল খুলতে <code>open()</code> ব্যবহার হয়। মোড (mode) বলে দেয় কী করতে চাও: <code>&quot;w&quot;</code> মানে লেখা (write), <code>&quot;r&quot;</code> মানে পড়া (read), <code>&quot;a&quot;</code> মানে শেষে যোগ করা (append)।</p>
+<pre><code>f = open(&quot;marks.txt&quot;, &quot;w&quot;)
 f.write(&quot;Rahim 85\n&quot;)
 f.write(&quot;Sadia 92\n&quot;)
-f.close()
-
-
-এই কোড marks.txt নামে ফাইল বানিয়ে দুই লাইন লিখবে। \n মানে নতুন লাইন। কাজ শেষে close() দিয়ে ফাইল বন্ধ করতে হয় — খাতা বন্ধ করার মতো। সাবধান: &quot;w&quot; মোডে খুললে আগের লেখা মুছে যায়।</p><h2>৫.৮৪ ফাইল থেকে পড়া</h2><p>লেখা ফাইল পরে পড়া যায় &quot;r&quot; মোডে:
-
-python
-f = open(&quot;marks.txt&quot;, &quot;r&quot;)
+f.close()</code></pre>
+<p>এই কোড <code>marks.txt</code> নামে ফাইল বানিয়ে দুই লাইন লিখবে। <code>\n</code> মানে নতুন লাইন। কাজ শেষে <code>close()</code> দিয়ে ফাইল বন্ধ করতে হয় — খাতা বন্ধ করার মতো। সাবধান: <code>&quot;w&quot;</code> মোডে খুললে আগের লেখা মুছে যায়।</p>
+<h2>৫.৮৪ ফাইল থেকে পড়া</h2>
+<p>লেখা ফাইল পরে পড়া যায় <code>&quot;r&quot;</code> মোডে:</p>
+<pre><code>f = open(&quot;marks.txt&quot;, &quot;r&quot;)
 content = f.read()
 print(content)
-f.close()
+f.close()</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Rahim 85
+Sadia 92</code></pre>
+<p><code>read()</code> পুরো ফাইল একসঙ্গে পড়ে। লাইন ধরে ধরে পড়তে লুপও চালানো যায়: <code>for line in f:</code>। আধুনিক ও নিরাপদ উপায় হলো <code>with</code> ব্যবহার করা, এতে ফাইল নিজে থেকেই বন্ধ হয়:</p>
+<pre><code>with open(&quot;marks.txt&quot;, &quot;r&quot;) as f:
+    print(f.read())</code></pre>
+<h2>৫.৮৫ OOP কী: ক্লাস ও অবজেক্ট</h2>
+<p>এবার একটি বড় ধারণা। <strong>OOP (Object-Oriented Programming)</strong> মানে বাস্তব জগতের জিনিসের মতো করে প্রোগ্রাম সাজানো।</p>
+<p>ছাঁচের কথা ভাবো। একটি ছাঁচ দিয়ে অনেকগুলো একই আকৃতির পিঠা বানানো যায়। <strong>ক্লাস (Class)</strong> হলো সেই ছাঁচ — কোনো জিনিসের নকশা। আর ছাঁচ দিয়ে বানানো প্রতিটি আসল জিনিস হলো <strong>অবজেক্ট (Object)</strong>।</p>
+<p>যেমন &quot;ছাত্র&quot; একটি ক্লাস: প্রতিটি ছাত্রের নাম, বয়স, নম্বর থাকে। রহিম একজন অবজেক্ট, সাদিয়া আরেকজন — দুজনেই একই ছাঁচের, কিন্তু মান আলাদা।</p>
+<h2>৫.৮৬ ক্লাস বানানো ও অবজেক্ট তৈরি</h2>
+<pre><code>class Student:
+    def __init__(self, name, mark):
+        self.name = name
+        self.mark = mark
 
+    def show(self):
+        print(self.name, self.mark)
 
-আউটপুট:
-
-
-Rahim 85
-Sadia 92
-
-
-read() পুরো ফাইল একসঙ্গে পড়ে। লাইন ধরে ধরে পড়তে লুপও চালানো যায়: for line in f:। আধুনিক ও নিরাপদ উপায় হলো with ব্যবহার করা, এতে ফাইল নিজে থেকেই বন্ধ হয়:
-
-python
-with open(&quot;marks.txt&quot;, &quot;r&quot;) as f:
-    print(f.read())
-</p><p><a href="../#/topic/ch5-t14">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+s1 = Student(&quot;Rahim&quot;, 85)
+s2 = Student(&quot;Sadia&quot;, 92)
+s1.show()
+s2.show()</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Rahim 85
+Sadia 92</code></pre>
+<p>বুঝে নাও: <code>class Student:</code> ছাঁচ বানাল। <code>__init__</code> হলো বিশেষ ফাংশন, অবজেক্ট বানানোর সময় নিজে থেকেই চলে এবং মানগুলো বসিয়ে দেয়। <code>self</code> মানে &quot;এই অবজেক্টটি নিজে&quot;। ক্লাসের ভেতরের ফাংশনকে বলে <strong>মেথড (Method)</strong>, আর অবজেক্টের তথ্যকে বলে <strong>অ্যাট্রিবিউট (Attribute)</strong>।</p>
+<h2>৫.৮৭ OOP-এর সুবিধা</h2>
+<p>OOP কেন ব্যবহার হয়? তিনটি বড় সুবিধা:</p>
+<table><thead><tr><th>সুবিধা</th><th>মানে</th></tr></thead><tbody><tr><td>গোছানো কোড</td><td>তথ্য ও কাজ এক জায়গায় থাকে</td></tr><tr><td>পুনঃব্যবহার</td><td>এক ক্লাস দিয়ে অনেক অবজেক্ট</td></tr><tr><td>সহজ রক্ষণাবেক্ষণ</td><td>এক জায়গায় বদলালে সব ঠিক</td></tr></tbody></table>
+<p>বড় প্রোগ্রামে — যেমন স্কুলের সফটওয়্যারে ছাত্র, শিক্ষক, বই — প্রতিটিকে ক্লাস বানালে পুরো ব্যবস্থাটা বাস্তব জগতের মতোই গোছানো থাকে। ইনহেরিট্যান্স (এক ক্লাস থেকে আরেক ক্লাসের গুণ পাওয়া) OOP-এর আরেকটি ধারণা, যা পরে শিখবে।</p>
+<h2>৫.৮৮ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: <code>&quot;w&quot;</code> লেখে (আগেরটা মোছে), <code>&quot;r&quot;</code> পড়ে, <code>&quot;a&quot;</code> শেষে যোগ করে। ক্লাস হলো ছাঁচ, অবজেক্ট হলো ছাঁচে বানানো জিনিস।</p>
+<p>পরীক্ষার টিপ: ফাইলের মোডগুলো MCQ-তে আসে। ক্লাস-অবজেক্টের উদাহরণ দিতে হলে ছাত্র/বইয়ের মতো বাস্তব উদাহরণ দাও — CQ-তে এতে ভালো নম্বর মেলে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ফাইল খুলতে open(নাম, মোড) ব্যবহার হয়; &quot;r&quot; পড়া, &quot;w&quot; লেখা (আগের লেখা মুছে যায়), &quot;a&quot; শেষে যোগ করা।</li><li>read() পুরো ফাইল পড়ে, write() স্ট্রিং লেখে; নতুন লাইনের জন্য নিজে \n দিতে হয়।</li><li>with open(...) as f: ব্যবহার করলে ব্লক শেষে ফাইল নিজে থেকেই বন্ধ হয়ে যায়।</li><li>ক্লাস হলো ছাঁচ বা নকশা, অবজেক্ট হলো সেই ছাঁচে বানানো আসল জিনিস।</li><li>অবজেক্টের তথ্য অ্যাট্রিবিউট, কাজ মেথড; __init__ অবজেক্ট বানানোর সময় চলে এবং self বর্তমান অবজেক্টকে বোঝায়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: খাতায় লিখে আবার পড়া<br>with open(&#x27;note.txt&#x27;, &#x27;w&#x27;) as f:<br>    f.write(&#x27;Hello ICT&#x27;)<br>with open(&#x27;note.txt&#x27;, &#x27;r&#x27;) as f:<br>    print(f.read())<br>ধাপ ১: open(&#x27;note.txt&#x27;, &#x27;w&#x27;) ফাইলটি লেখার মোডে খোলে। f.write(&#x27;Hello ICT&#x27;) লিখলে ফাইলের ভেতরে থাকে: Hello ICT। with ব্লক শেষ হতেই ফাইল নিজে থেকে বন্ধ হয়।<br>ধাপ ২: এবার open(&#x27;note.txt&#x27;, &#x27;r&#x27;) একই ফাইল পড়ার মোডে খোলে।<br>ধাপ ৩: f.read() ফাইলের লেখা &#x27;Hello ICT&#x27; ফেরত দেয়, print তা ছাপে। প্রোগ্রাম বন্ধ হলেও লেখাটা ফাইলে থেকে যায়।<br>আউটপুট:<br>Hello ICT</p></div><div class="key"><p>উদাহরণ ২: দুই লাইনে লেখা (\n মানে নতুন লাইন)<br>with open(&#x27;marks.txt&#x27;, &#x27;w&#x27;) as f:<br>    f.write(&#x27;ICT 80\n&#x27;)<br>    f.write(&#x27;Math 90&#x27;)<br>with open(&#x27;marks.txt&#x27;, &#x27;r&#x27;) as f:<br>    print(f.read())<br>ধাপ ১: প্রথম f.write(&#x27;ICT 80\n&#x27;) ফাইলে &#x27;ICT 80&#x27; লেখে, শেষের \n কার্সরকে পরের লাইনে নামিয়ে দেয়। write() নিজে থেকে নতুন লাইন দেয় না, \n নিজে লিখতে হয়।<br>ধাপ ২: দ্বিতীয় f.write(&#x27;Math 90&#x27;) পরের লাইনে লেখে। এখন ফাইলের ভেতরে দুই লাইন: প্রথম লাইনে ICT 80, দ্বিতীয় লাইনে Math 90।<br>ধাপ ৩: &#x27;r&#x27; মোডে খুলে f.read() পুরো লেখাটা পড়ে; print দুই লাইনই ছাপে।<br>আউটপুট:<br>ICT 80<br>Math 90</p></div>
+<a class="cta" href="../#/topic/ch5-t14">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t13.html">ফাংশন</a><br>পরের টপিক: <a href="ch6-t1.html">ডেটাবেজ ও DBMS-এর ধারণা</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

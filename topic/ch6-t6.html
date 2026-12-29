@@ -1,70 +1,106 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>DML: INSERT, UPDATE, DELETE | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="DML: INSERT, UPDATE, DELETE | ICT Queen"><meta property="og:description" content="HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t6.html"></head><body><h1>DML: INSERT, UPDATE, DELETE</h1><p>HSC ICT DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.৩১ INSERT — টেবিলে নতুন ছাত্র যোগ করা</h2><p>আগের টপিকে খালি টেবিল বানানো শিখেছ। এবার ভিতরে তথ্য ঢোকাই।
-
-INSERT INTO দিয়ে টেবিলে নতুন রো (একজনের তথ্য) যোগ করা হয়। এটি DML-এর কাজ।
-
-মূল ৫ জনের টেবিলে নতুন ছাত্র Tanvir যোগ করি:
-
-sql
-INSERT INTO student VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);
-
-
-ধাপে ধাপে:
-
-1. INSERT INTO student — student টেবিলে ঢোকাও।
-2. VALUES (...) — মানগুলো কলামের ক্রমে: roll, name, district, marks।
-3. লেখা (text) মানের দুই পাশে একক উদ্ধৃতি &#x27;Tanvir&#x27;; সংখ্যার পাশে উদ্ধৃতি নয়।
-
-ফলাফল (এখন ৬ জন):
-
-| roll | name | district | marks |
-|---:|---|---|---:|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | D</p><h2>৬.৩২ INSERT-এর নিরাপদ রূপ ও একসঙ্গে অনেক রো</h2><p>কলামের নাম লিখে দিলে ক্রম ভুল হওয়ার ভয় থাকে না। এটাই ভালো অভ্যাস:
-
-sql
-INSERT INTO student (roll, name, district, marks)
-VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);
-
-
-এখানে কোন মান কোন কলামে যাবে, তা স্পষ্ট লেখা আছে। কোনো কলাম বাদ দিলে সেখানে NULL বসবে (যদি অনুমতি থাকে):
-
-sql
-INSERT INTO student (roll, name) VALUES (7, &#x27;Mitu&#x27;);
-
-
-ফলাফলে নতুন রো হবে 7, Mitu, NULL, NULL — district ও marks এখনো দেওয়া হয়নি।
-
-একসঙ্গে একাধিক রোও যোগ করা যায়, কমা দিয়ে আলাদা করে:
-
-sql
-INSERT INTO student (roll, name, district, marks) VALUES
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DML: INSERT, UPDATE, DELETE | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="DML: INSERT, UPDATE, DELETE | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: DML: INSERT, UPDATE, DELETE — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t6.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t6.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>DML: INSERT, UPDATE, DELETE</h1>
+<p class="meta">DML: INSERT, UPDATE and DELETE · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.৩১ INSERT — টেবিলে নতুন ছাত্র যোগ করা</h2>
+<p>আগের টপিকে খালি টেবিল বানানো শিখেছ। এবার ভিতরে তথ্য ঢোকাই।</p>
+<p><strong><code>INSERT INTO</code> দিয়ে টেবিলে নতুন রো (একজনের তথ্য) যোগ করা হয়। এটি DML-এর কাজ।</strong></p>
+<p>মূল ৫ জনের টেবিলে নতুন ছাত্র Tanvir যোগ করি:</p>
+<pre><code>INSERT INTO student VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);</code></pre>
+<p><strong>ধাপে ধাপে:</strong></p>
+<ol><li><code>INSERT INTO student</code> — student টেবিলে ঢোকাও।</li><li><code>VALUES (...)</code> — মানগুলো কলামের ক্রমে: roll, name, district, marks।</li><li>লেখা (text) মানের দুই পাশে একক উদ্ধৃতি <code>&#x27;Tanvir&#x27;</code>; সংখ্যার পাশে উদ্ধৃতি নয়।</li></ol>
+<p><strong>ফলাফল (এখন ৬ জন):</strong></p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr><tr><td>6</td><td>Tanvir</td><td>Chattogram</td><td>88</td></tr></tbody></table>
+<p>নোট: বোঝার সুবিধার জন্য পরের উদাহরণগুলোতে আবার মূল ৫ জন ধরা হবে, যাতে হিসাব মিলিয়ে দেখতে পারো।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> নামের পাশে উদ্ধৃতি ভুলে যাওয়া, আর মানের ক্রম উল্টে ফেলা — যেমন marks-এর জায়গায় district লিখে ফেলা।</p>
+<h2>৬.৩২ INSERT-এর নিরাপদ রূপ ও একসঙ্গে অনেক রো</h2>
+<p>কলামের নাম লিখে দিলে ক্রম ভুল হওয়ার ভয় থাকে না। এটাই ভালো অভ্যাস:</p>
+<pre><code>INSERT INTO student (roll, name, district, marks)
+VALUES (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88);</code></pre>
+<p>এখানে কোন মান কোন কলামে যাবে, তা স্পষ্ট লেখা আছে। কোনো কলাম বাদ দিলে সেখানে <code>NULL</code> বসবে (যদি অনুমতি থাকে):</p>
+<pre><code>INSERT INTO student (roll, name) VALUES (7, &#x27;Mitu&#x27;);</code></pre>
+<p><strong>ফলাফলে</strong> নতুন রো হবে <code>7, Mitu, NULL, NULL</code> — district ও marks এখনো দেওয়া হয়নি।</p>
+<p>একসঙ্গে একাধিক রোও যোগ করা যায়, কমা দিয়ে আলাদা করে:</p>
+<pre><code>INSERT INTO student (roll, name, district, marks) VALUES
 (6, &#x27;Tanvir&#x27;, &#x27;Chattogram&#x27;, 88),
-(7, &#x27;Mitu&#x27;, &#x27;Sylhet&#x27;, 81);
-
-
-ফলাফল: মূল ৫ জ</p><h2>৬.৩৩ UPDATE — শর্ত দিয়ে মান বদলানো</h2><p>ধরো, Nusrat-এর নম্বর ভুল করে 64 লেখা হয়েছিল; আসল নম্বর 70। পুরো রো মুছে আবার লেখার দরকার নেই।
-
-UPDATE দিয়ে আগে থেকে থাকা রো-এর মান বদলানো হয়। WHERE দিয়ে বলা হয় কার মান বদলাবে।
-
-sql
-UPDATE student SET marks = 70 WHERE roll = 4;
-
-
-ধাপে ধাপে:
-
-1. UPDATE student — student টেবিল বদলাও।
-2. SET marks = 70 — marks-এর নতুন মান 70।
-3. WHERE roll = 4 — শুধু যার roll 4, অর্থাৎ Nusrat।
-
-ফলাফল:
-
-| roll | name | district | marks |
-|---:|---|---|---:|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | Dhaka | 92 |
-| 4 | Nusrat | Rajshahi | 70 |
-| 5 | Arif | Dhaka | 78 |
-
-শুধু Nusrat-এর </p><p><a href="../#/topic/ch6-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+(7, &#x27;Mitu&#x27;, &#x27;Sylhet&#x27;, 81);</code></pre>
+<p><strong>ফলাফল:</strong> মূল ৫ জনের সঙ্গে Tanvir ও Mitu যোগ হয়ে মোট ৭ জন।</p>
+<p>কেন কলামের নাম লেখা ভালো? পরে টেবিলে নতুন কলাম যোগ হলেও (যেমন <code>phone</code>) পুরনো INSERT ভাঙবে না, কারণ তুমি বলেই দিয়েছ কোন কোন কলামে মান যাবে।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> একই <code>roll</code> দুবার ঢোকানো। <code>roll</code> Primary Key, তাই ডুপ্লিকেট হলে error আসবে — এটাই Primary Key-এর কাজ।</p>
+<h2>৬.৩৩ UPDATE — শর্ত দিয়ে মান বদলানো</h2>
+<p>ধরো, Nusrat-এর নম্বর ভুল করে 64 লেখা হয়েছিল; আসল নম্বর 70। পুরো রো মুছে আবার লেখার দরকার নেই।</p>
+<p><strong><code>UPDATE</code> দিয়ে আগে থেকে থাকা রো-এর মান বদলানো হয়। <code>WHERE</code> দিয়ে বলা হয় কার মান বদলাবে।</strong></p>
+<pre><code>UPDATE student SET marks = 70 WHERE roll = 4;</code></pre>
+<p><strong>ধাপে ধাপে:</strong></p>
+<ol><li><code>UPDATE student</code> — student টেবিল বদলাও।</li><li><code>SET marks = 70</code> — marks-এর নতুন মান 70।</li><li><code>WHERE roll = 4</code> — শুধু যার roll 4, অর্থাৎ Nusrat।</li></ol>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td><strong>70</strong></td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>শুধু Nusrat-এর নম্বর বদলেছে, বাকি সব আগের মতো। <code>WHERE</code>-এ নামের বদলে <code>roll</code> ব্যবহার করা নিরাপদ, কারণ একই নামের দুজন থাকতে পারে, কিন্তু roll অনন্য।</p>
+<h2>৬.৩৪ UPDATE-এ WHERE ভুলে গেলে বিপদ ও একসঙ্গে একাধিক কলাম</h2>
+<p>এটি SQL-এর সবচেয়ে পরিচিত বিপদ। দেখো:</p>
+<pre><code>UPDATE student SET marks = 70;</code></pre>
+<p><code>WHERE</code> নেই! <strong>ফলাফল: ৫ জনের সবার marks হয়ে যাবে 70</strong> — Rahim, Sadia সবার আসল নম্বর হারিয়ে যাবে।</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>70</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>70</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>70</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>70</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>70</td></tr></tbody></table>
+<p>তাই নিয়ম: <strong><code>UPDATE</code> লিখলেই আগে ভাবো — <code>WHERE</code> দিয়েছি তো?</strong></p>
+<p>একসঙ্গে একাধিক কলামও বদলানো যায়, কমা দিয়ে:</p>
+<pre><code>UPDATE student SET district = &#x27;Dhaka&#x27;, marks = 75 WHERE roll = 2;</code></pre>
+<p><strong>ফলাফল:</strong> Karim-এর district হবে Dhaka এবং marks হবে 75; বাকিরা অপরিবর্তিত।</p>
+<p>হিসাব করেও মান বসানো যায়। সবার নম্বরে 5 যোগ (ইচ্ছে করেই WHERE ছাড়া, কারণ সবার জন্যই):</p>
+<pre><code>UPDATE student SET marks = marks + 5;</code></pre>
+<p><strong>ফলাফল:</strong> 90, 77, 97, 69, 83 — প্রত্যেকের আগের নম্বরের সঙ্গে 5 যোগ হয়েছে।</p>
+<h2>৬.৩৫ DELETE — শর্ত দিয়ে রো মুছে ফেলা</h2>
+<p><strong><code>DELETE FROM</code> দিয়ে টেবিল থেকে রো মুছে ফেলা হয়; <code>WHERE</code> দিয়ে বলা হয় কোন রো মুছবে। টেবিলের কাঠামো থাকে।</strong></p>
+<p>Karim (roll 2) স্কুল ছেড়ে গেছে ধরে নিই:</p>
+<pre><code>DELETE FROM student WHERE roll = 2;</code></pre>
+<p><strong>ফলাফল (বাকি ৪ জন):</strong></p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>শর্ত অন্যরকমও হতে পারে। যাদের নম্বর 70-এর কম, তাদের মুছলে:</p>
+<pre><code>DELETE FROM student WHERE marks &lt; 70;</code></pre>
+<p><strong>ফলাফল:</strong> শুধু Nusrat (64) মুছবে; বাকি ৪ জন থাকবে।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> <code>WHERE</code> ছাড়া <code>DELETE FROM student;</code> চালানো — এতে <strong>সব রো মুছে যাবে</strong>, শুধু খালি টেবিল থাকবে। আর মনে রাখো, <code>DELETE</code> রো মুছে, <code>DROP</code> পুরো টেবিল মুছে — পরীক্ষায় এই পার্থক্য প্রায়ই আসে।</p>
+<h2>৬.৩৬ মনে রাখো / পরীক্ষার টিপ — DML</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li><strong>DML = ভিতরের ডেটার কাজ:</strong> <code>INSERT</code> (যোগ), <code>UPDATE</code> (বদল), <code>DELETE</code> (রো মুছা)।</li><li>লেখা মানে <code>&#x27;...&#x27;</code> উদ্ধৃতি, সংখ্যায় উদ্ধৃতি নয়।</li><li><code>UPDATE</code> ও <code>DELETE</code>-এ <strong><code>WHERE</code> না দিলে সব রোতে কাজ হবে</strong> — এটাই সবচেয়ে বড় সতর্কতা।</li><li><code>WHERE</code>-এ অনন্য কলাম (<code>roll</code>) ব্যবহার করা সবচেয়ে নিরাপদ।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রশ্নের ভাষা খেয়াল করো — “নতুন তথ্য যোগ করো” = <code>INSERT</code>, “নম্বর পরিবর্তন করো” = <code>UPDATE ... SET ... WHERE ...</code>, “তথ্য মুছে ফেলো” = <code>DELETE ... WHERE ...</code>। তিনটির গঠন মুখস্থ রাখলে এই টপিকের প্রশ্ন সহজ।</p>
+<p>⚠ <strong>সাধারণ ভুলের লিস্ট:</strong> উদ্ধৃতি ভুলে যাওয়া, মানের ক্রম উল্টানো, ডুপ্লিকেট Primary Key, <code>WHERE</code> ভুলে যাওয়া, <code>DELETE</code>-এর বদলে <code>DROP</code> লেখা।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>DML: INSERT, UPDATE, DELETE—ডেটা বদলায়, কাঠামো নয়।</li><li>INSERT-এ লেখা মান একক উদ্ধৃতিতে (&#x27;Rafi&#x27;), সংখ্যায় নয়।</li><li>কলামের নাম দিলে বাকি কলাম NULL/default হয়।</li><li>UPDATE/DELETE-এ WHERE না দিলে সব রো বদলে/মুছে যাবে।</li><li>DELETE কাঠামো রাখে, DROP TABLE কাঠামোসহ মোছে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: নতুন ছাত্র যোগ করা (INSERT)<br>শুরুর টেবিল Student (ফোন নম্বরগুলো উদাহরণের জন্য ছোট করে লেখা):<br>ID | Name | Class | Phone<br>1 | Rahim | 10 | 01711<br>2 | Karim | 10 | 01722<br>3 | Fatema | 9 | 01733<br>ধাপ ১: Nasrin নতুন ভর্তি হয়েছে—তার ID ৪, শ্রেণি ১০, ফোন 01744। কলামের ক্রম: ID, Name, Class, Phone।<br>ধাপ ২: কোয়েরি চালাও: INSERT INTO Student VALUES (4, &#x27;Nasrin&#x27;, 10, &#x27;01744&#x27;);<br>ধাপ ৩: দেখতে চালাও: SELECT * FROM Student ORDER BY ID; (ORDER BY মানে সাজিয়ে দেখাও, পরের পাঠে শিখবে।)<br>উত্তর: ঠিক এই ৪টি সারি আসবে, শেষে Nasrin-এর নতুন সারি:<br>ID | Name | Class | Phone<br>1 | Rahim | 10 | 01711<br>2 | Karim | 10 | 01722<br>3 | Fatema | 9 | 01733<br>4 | Nasrin | 10 | 01744</p></div><div class="key"><p>উদাহরণ ২: একসঙ্গে দুজন ছাত্র যোগ করা (INSERT, একাধিক সারি)<br>শুরুর টেবিল Student:<br>ID | Name | Class | Phone<br>1 | Rahim | 10 | 01711<br>2 | Karim | 10 | 01722<br>3 | Fatema | 9 | 01733<br>ধাপ ১: দুজন নতুন ছাত্র—Nasrin (ID ৪, শ্রেণি ১০, ফোন 01744) আর Arif (ID ৫, শ্রেণি ৯, ফোন 01755)।<br>ধাপ ২: কোয়েরি চালাও: INSERT INTO Student VALUES (4, &#x27;Nasrin&#x27;, 10, &#x27;01744&#x27;), (5, &#x27;Arif&#x27;, 9, &#x27;01755&#x27;); খেয়াল করো, প্রতিটি সারি আলাদা বন্ধনীতে, মাঝে কমা।<br>ধাপ ৩: দেখতে চালাও: SELECT * FROM Student ORDER BY ID;<br>উত্তর: ঠিক এই ৫টি সারি আসবে:<br>ID | Name | Class | Phone<br>1 | Rahim | 10 | 01711<br>2 | Karim | 10 | 01722<br>3 | Fatema | 9 | 01733<br>4 | Nasrin | 10 | 01744<br>5 | Arif | 9 | 01755</p></div>
+<a class="cta" href="../#/topic/ch6-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t5.html">SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</a><br>পরের টপিক: <a href="ch6-t7.html">SELECT, WHERE ও ORDER BY</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

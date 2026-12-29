@@ -1,40 +1,97 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>টাপল | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="টাপল | ICT Queen"><meta property="og:description" content="HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t10.html"></head><body><h1>টাপল</h1><p>HSC ICT টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৫৬ টাপল কী</h2><p>সিল করা প্যাকেটের কথা ভাবো। ভেতরের জিনিস দেখা যায়, কিন্তু প্যাকেট খুলে বদলানো যায় না। Python-এর টাপল (Tuple) ঠিক এমনই — লিস্টের মতো সারিতে সাজানো মান, কিন্তু একবার বানালে বদলানো যায় না।
-
-python
-point = (10, 20)
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টাপল | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="টাপল | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: টাপল — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t10.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t10.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>টাপল</h1>
+<p class="meta">Tuple · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৫৬ টাপল কী</h2>
+<p>সিল করা প্যাকেটের কথা ভাবো। ভেতরের জিনিস দেখা যায়, কিন্তু প্যাকেট খুলে বদলানো যায় না। Python-এর <strong>টাপল (Tuple)</strong> ঠিক এমনই — লিস্টের মতো সারিতে সাজানো মান, কিন্তু একবার বানালে বদলানো যায় না।</p>
+<pre><code>point = (10, 20)
 days = (&quot;Sat&quot;, &quot;Sun&quot;, &quot;Mon&quot;)
 print(point)
 print(days[0])
-print(len(days))
-
-
-আউটপুট:
-
-
-(10, 20)
+print(len(days))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>(10, 20)
 Sat
-3
-
-
-টাপল লেখা হয় প্রথম বন্ধনী ( ) দিয়ে। ইনডেক্স লিস্টের মতোই 0 থেকে শুরু।</p><h2>৫.৫৭ টাপল বদলানো যায় না</h2><p>টাপলের মান বদলাতে গেলে Python ভুল দেখাবে:
-
-python
-point = (10, 20)
-point[0] = 99
-
-
-আউটপুট (ভুল):
-
-
-TypeError: &#x27;tuple&#x27; object does not support item assignment
-
-
-একে বলে অপরিবর্তনযোগ্য (Immutable)। append বা remove-ও টাপলে নেই। তবে পুরো টাপলটিকে নতুন মান দেওয়া যায়: point = (99, 20) — এটি নতুন প্যাকেট বানানো, পুরোনোটা বদলানো নয়।</p><h2>৫.৫৮ লিস্ট বনাম টাপল</h2><p>| বিষয় | লিস্ট | টাপল |
-|---|---|---|
-| বন্ধনী | [ ] | ( ) |
-| বদলানো | যায় (mutable) | যায় না (immutable) |
-| append/remove | আছে | নেই |
-| গতি | তুলনামূলক ধীর | তুলনামূলক দ্রুত |
-| ব্যবহার | বদলাতে পারে এমন তথ্য | স্থির তথ্য |
-
-কোনটি কখন? ছাত্রদের নম্বরের লিস্ট বদলাতে পারে — লিস্ট। সপ্তাহের দিন বা মানচিত্রের স্থানাঙ্ক বদলায় না — টাপল। তথ্য সুরক্ষিত রাখতে টাপল ভালো, কারণ ভুল করে বদলে ফেলার সুযোগ নেই।</p><p><a href="../#/topic/ch5-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+3</code></pre>
+<p>টাপল লেখা হয় প্রথম বন্ধনী <code>( )</code> দিয়ে। ইনডেক্স লিস্টের মতোই 0 থেকে শুরু।</p>
+<h2>৫.৫৭ টাপল বদলানো যায় না</h2>
+<p>টাপলের মান বদলাতে গেলে Python ভুল দেখাবে:</p>
+<pre><code>point = (10, 20)
+point[0] = 99</code></pre>
+<p>আউটপুট (ভুল):</p>
+<pre><code>TypeError: &#x27;tuple&#x27; object does not support item assignment</code></pre>
+<p>একে বলে <strong>অপরিবর্তনযোগ্য (Immutable)</strong>। append বা remove-ও টাপলে নেই। তবে পুরো টাপলটিকে নতুন মান দেওয়া যায়: <code>point = (99, 20)</code> — এটি নতুন প্যাকেট বানানো, পুরোনোটা বদলানো নয়।</p>
+<h2>৫.৫৮ লিস্ট বনাম টাপল</h2>
+<table><thead><tr><th>বিষয়</th><th>লিস্ট</th><th>টাপল</th></tr></thead><tbody><tr><td>বন্ধনী</td><td>[ ]</td><td>( )</td></tr><tr><td>বদলানো</td><td>যায় (mutable)</td><td>যায় না (immutable)</td></tr><tr><td>append/remove</td><td>আছে</td><td>নেই</td></tr><tr><td>গতি</td><td>তুলনামূলক ধীর</td><td>তুলনামূলক দ্রুত</td></tr><tr><td>ব্যবহার</td><td>বদলাতে পারে এমন তথ্য</td><td>স্থির তথ্য</td></tr></tbody></table>
+<p>কোনটি কখন? ছাত্রদের নম্বরের লিস্ট বদলাতে পারে — লিস্ট। সপ্তাহের দিন বা মানচিত্রের স্থানাঙ্ক বদলায় না — টাপল। তথ্য সুরক্ষিত রাখতে টাপল ভালো, কারণ ভুল করে বদলে ফেলার সুযোগ নেই।</p>
+<h2>৫.৫৯ টাপল নিয়ে কাজ</h2>
+<p>বদলানো না গেলেও টাপল দিয়ে অনেক কাজ হয় — লুপ, স্লাইসিং, গোনা।</p>
+<pre><code>marks = (85, 92, 78, 92)
+print(marks.count(92))
+print(marks.index(78))
+print(marks[1:3])
+for m in marks:
+    print(m)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>2
+2
+(92, 78)
+85
+92
+78
+92</code></pre>
+<p><code>count()</code> বলে মানটি কতবার আছে, <code>index()</code> বলে প্রথম কোথায় আছে। একটিমাত্র মানের টাপল লিখতে কমা লাগে: <code>(5,)</code> — কমা না দিলে সেটি শুধু সংখ্যা 5 হয়ে যায়।</p>
+<h2>৫.৬০ আনপ্যাকিং</h2>
+<p>টাপলের মানগুলো একসঙ্গে আলাদা আলাদা ভ্যারিয়েবলে ভাগ করে নেওয়াকে বলে <strong>আনপ্যাকিং (Unpacking)</strong>।</p>
+<pre><code>point = (10, 20)
+x, y = point
+print(x)
+print(y)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>10
+20</code></pre>
+<p>বাম পাশে যতটি ভ্যারিয়েবল, টাপলে ততটি মান থাকতে হবে। দুটি ভ্যারিয়েবলের মান অদল-বদলও এভাবে সহজ: <code>a, b = b, a</code>।</p>
+<h2>৫.৬১ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: টাপল <code>( )</code> দিয়ে, বদলানো যায় না (immutable)। লিস্ট বদলানো যায়, টাপল যায় না — এটাই মূল পার্থক্য।</p>
+<p>পরীক্ষার টিপ: &quot;কোনটিতে append করা যায় না&quot; বা টাপল বদলানোর কোডের আউটপুট (TypeError) — MCQ-তে আসে। <code>(5,)</code> আর <code>(5)</code> এর পার্থক্যও মনে রাখো।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>টাপল লেখা হয় ( ) দিয়ে এবং এটি immutable — মান বদলানো, যোগ বা মোছা যায় না।</li><li>Index, negative index, slicing, len() ও for loop লিস্টের মতোই কাজ করে; slice দিলে নতুন টাপল পাওয়া যায়।</li><li>count() মানটি কতবার আছে এবং index() মানটির প্রথম অবস্থান বলে।</li><li>Unpacking: x, y = (10, 20); এভাবে a, b = b, a দিয়ে মান অদলবদল করা যায়।</li><li>একটি মানের টাপলে কমা লাগে: (5,) টাপল, (5) শুধু সংখ্যা। স্থির তথ্যে টাপল, বদলানো তথ্যে লিস্ট।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: টাপল থেকে মান পড়া।<br>point = (10, 20, 30)<br>print(point[0])<br>print(point[-1])<br>print(len(point))<br>ধাপ ১: point টাপলে 3টা মান আছে: ইনডেক্স 0→10, 1→20, 2→30।<br>ধাপ ২: point[0] মানে প্রথম মান → ছাপে 10। point[-1] মানে শেষ মান → ছাপে 30।<br>ধাপ ৩: len(point) মানে মোট মান → ছাপে 3।<br>আউটপুট:<br>10<br>30<br>3</p></div><div class="key"><p>উদাহরণ ২: স্লাইসিং, count আর index।<br>days = (&#x27;Sat&#x27;, &#x27;Sun&#x27;, &#x27;Mon&#x27;, &#x27;Sun&#x27;)<br>print(days[1:3])<br>print(days.count(&#x27;Sun&#x27;))<br>print(days.index(&#x27;Mon&#x27;))<br>ধাপ ১: days-এর ইনডেক্স: 0→&#x27;Sat&#x27;, 1→&#x27;Sun&#x27;, 2→&#x27;Mon&#x27;, 3→&#x27;Sun&#x27;।<br>ধাপ ২: days[1:3] মানে ইনডেক্স 1 ও 2 (3 ধরা হয় না) → নতুন টাপল (&#x27;Sun&#x27;, &#x27;Mon&#x27;) ছাপে।<br>ধাপ ৩: days.count(&#x27;Sun&#x27;) গোনে &#x27;Sun&#x27; কতবার আছে → 2 ছাপে। days.index(&#x27;Mon&#x27;) বলে &#x27;Mon&#x27; প্রথম আছে ইনডেক্স 2-তে → 2 ছাপে।<br>আউটপুট:<br>(&#x27;Sun&#x27;, &#x27;Mon&#x27;)<br>2<br>2</p></div>
+<a class="cta" href="../#/topic/ch5-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t9.html">লিস্ট</a><br>পরের টপিক: <a href="ch5-t11.html">স্ট্রিং</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

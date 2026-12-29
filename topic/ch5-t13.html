@@ -1,40 +1,118 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফাংশন | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফাংশন | ICT Queen"><meta property="og:description" content="HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t13.html"></head><body><h1>ফাংশন</h1><p>HSC ICT ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৭৫ ফাংশন কী ও কেন</h2><p>জুস বানানোর মেশিনের কথা ভাবো। মেশিনটা একবার বানিয়ে রাখলে, যখনই ফল দাও আর বাটন টেপো, জুস বেরিয়ে আসে। প্রতিবার নতুন করে মেশিন বানাতে হয় না।
-
-ফাংশন (Function) হলো একটি কাজের ধাপগুলোকে নাম দিয়ে গুছিয়ে রাখা, যাতে নাম ধরে ডাকলেই কাজটা হয়ে যায়। একই কাজ বারবার লাগলে ফাংশন বানালে কোড ছোট হয়, ভুল কম হয়, আর এক জায়গায় ঠিক করলেই সব জায়গায় ঠিক হয়ে যায়।</p><h2>৫.৭৬ ফাংশন বানানো ও ডাকা</h2><p>def দিয়ে ফাংশন বানানো হয়, নাম ধরে বন্ধনীসহ ডাকা হয়।
-
-python
-def greet():
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফাংশন | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ফাংশন | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: ফাংশন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t13.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t13.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>ফাংশন</h1>
+<p class="meta">Function · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৭৫ ফাংশন কী ও কেন</h2>
+<p>জুস বানানোর মেশিনের কথা ভাবো। মেশিনটা একবার বানিয়ে রাখলে, যখনই ফল দাও আর বাটন টেপো, জুস বেরিয়ে আসে। প্রতিবার নতুন করে মেশিন বানাতে হয় না।</p>
+<p><strong>ফাংশন (Function)</strong> হলো একটি কাজের ধাপগুলোকে নাম দিয়ে গুছিয়ে রাখা, যাতে নাম ধরে ডাকলেই কাজটা হয়ে যায়। একই কাজ বারবার লাগলে ফাংশন বানালে কোড ছোট হয়, ভুল কম হয়, আর এক জায়গায় ঠিক করলেই সব জায়গায় ঠিক হয়ে যায়।</p>
+<h2>৫.৭৬ ফাংশন বানানো ও ডাকা</h2>
+<p><code>def</code> দিয়ে ফাংশন বানানো হয়, নাম ধরে বন্ধনীসহ ডাকা হয়।</p>
+<pre><code>def greet():
     print(&quot;Hello!&quot;)
     print(&quot;Welcome to ICT class&quot;)
 
 greet()
-greet()
-
-
-আউটপুট:
-
-
-Hello!
+greet()</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Hello!
 Welcome to ICT class
 Hello!
-Welcome to ICT class
-
-
-খেয়াল করো: def লাইনটি ফাংশন বানায় মাত্র, চালায় না। greet() ডাকলেই ভেতরের লাইনগুলো চলে। ডাক না দিলে কিছুই ছাপবে না — পরীক্ষার প্রিয় ফাঁদ।</p><h2>৫.৭৭ প্যারামিটার: ফাংশনে তথ্য পাঠানো</h2><p>মেশিনে ফল দেওয়ার মতো ফাংশনেও তথ্য পাঠানো যায়। ফাংশন বানানোর সময় বন্ধনীতে যে নাম থাকে তাকে বলে প্যারামিটার (Parameter), আর ডাকার সময় যে আসল মান পাঠানো হয় তাকে বলে আর্গুমেন্ট (Argument)।
-
-python
-def greet(name):
+Welcome to ICT class</code></pre>
+<p>খেয়াল করো: <code>def</code> লাইনটি ফাংশন বানায় মাত্র, চালায় না। <code>greet()</code> ডাকলেই ভেতরের লাইনগুলো চলে। ডাক না দিলে কিছুই ছাপবে না — পরীক্ষার প্রিয় ফাঁদ।</p>
+<h2>৫.৭৭ প্যারামিটার: ফাংশনে তথ্য পাঠানো</h2>
+<p>মেশিনে ফল দেওয়ার মতো ফাংশনেও তথ্য পাঠানো যায়। ফাংশন বানানোর সময় বন্ধনীতে যে নাম থাকে তাকে বলে <strong>প্যারামিটার (Parameter)</strong>, আর ডাকার সময় যে আসল মান পাঠানো হয় তাকে বলে <strong>আর্গুমেন্ট (Argument)</strong>।</p>
+<pre><code>def greet(name):
     print(&quot;Hello&quot;, name)
 
 greet(&quot;Rahim&quot;)
-greet(&quot;Sadia&quot;)
+greet(&quot;Sadia&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Hello Rahim
+Hello Sadia</code></pre>
+<p>একই ফাংশন, কিন্তু পাঠানো মান অনুযায়ী ফল বদলে যায়। একাধিক প্যারামিটারও দেওয়া যায়: <code>def add(a, b):</code>।</p>
+<h2>৫.৭৮ return: ফল ফেরত দেওয়া</h2>
+<p><code>print</code> শুধু দেখায়, কিন্তু <code>return</code> ফলটিকে ডাকার জায়গায় ফেরত পাঠায়, যাতে তা দিয়ে আরও হিসাব করা যায়।</p>
+<pre><code>def add(a, b):
+    return a + b
 
+result = add(5, 3)
+print(result)
+print(add(10, 20) * 2)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>8
+60</code></pre>
+<p><code>return</code> চললেই ফাংশন সেখানেই শেষ হয়ে যায়; এর পরের লাইন আর চলে না। return না থাকলে ফাংশন <code>None</code> ফেরত দেয়।</p>
+<h2>৫.৭৯ একটি পূর্ণ উদাহরণ: গ্রেড ফাংশন</h2>
+<p>নম্বর দিলে গ্রেড ফেরত দেওয়ার ফাংশন বানাই, তারপর অনেক ছাত্রের জন্য ব্যবহার করি:</p>
+<pre><code>def grade(mark):
+    if mark &gt;= 80:
+        return &quot;A+&quot;
+    elif mark &gt;= 70:
+        return &quot;A&quot;
+    elif mark &gt;= 33:
+        return &quot;Pass&quot;
+    else:
+        return &quot;Fail&quot;
 
-আউটপুট:
-
-
-Hello Rahim
-Hello Sadia
-
-
-একই ফাংশন, কিন্তু পাঠানো মান অনুযায়ী ফল বদলে যায়। একাধিক প্যারামিটারও দেওয়া যায়: def add(a, b):।</p><p><a href="../#/topic/ch5-t13">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+for m in [85, 72, 45, 20]:
+    print(m, grade(m))</code></pre>
+<p>আউটপুট:</p>
+<pre><code>85 A+
+72 A
+45 Pass
+20 Fail</code></pre>
+<p>দেখো, গ্রেডের নিয়ম এক জায়গায় লেখা, কিন্তু চারবার ব্যবহার হলো। নিয়ম বদলালে শুধু ফাংশনটি বদলালেই চলবে।</p>
+<h2>৫.৮০ তৈরি ফাংশন ও লাইব্রেরি</h2>
+<p>Python-এ অনেক ফাংশন তৈরিই থাকে: <code>print()</code>, <code>input()</code>, <code>len()</code>, <code>int()</code>, <code>max()</code>। এগুলোকে বলে <strong>বিল্ট-ইন ফাংশন (Built-in Function)</strong>।</p>
+<p>আরও কাজের জন্য <strong>লাইব্রেরি (Library)</strong> আমদানি করা যায় <code>import</code> দিয়ে:</p>
+<pre><code>import math
+print(math.sqrt(25))
+print(math.pi)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>5.0
+3.141592653589793</code></pre>
+<p><code>math</code> লাইব্রেরিতে বর্গমূল, পাই-এর মানসহ অনেক গাণিতিক ফাংশন আছে। নিজে না বানিয়ে তৈরি ফাংশন ব্যবহার করাই বুদ্ধিমানের কাজ।</p>
+<h2>৫.৮১ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: <code>def</code> বানায়, নাম ধরে ডাকলে চলে। প্যারামিটার হলো বানানোর সময়ের নাম, আর্গুমেন্ট হলো ডাকার সময়ের মান। <code>return</code> ফল ফেরত দেয় ও ফাংশন শেষ করে।</p>
+<p>পরীক্ষার টিপ: ফাংশন বানিয়ে ডাক না দিলে আউটপুট শূন্য — এই ফাঁদে পড়ো না। print আর return-এর পার্থক্য CQ-তে প্রায়ই জিজ্ঞেস করা হয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ফাংশন বানাতে def, নাম, বন্ধনী ও কোলন লাগে; ভেতরের কোড ইনডেন্ট দিয়ে লিখতে হয় এবং নাম ধরে ডাকলেই ফাংশন চলে।</li><li>প্যারামিটার হলো সংজ্ঞার সময়ের নাম, আর্গুমেন্ট হলো ডাকার সময় পাঠানো আসল মান।</li><li>ডিফল্ট প্যারামিটারে আগে থেকে মান দেওয়া থাকে; মান না পাঠালে ডিফল্ট মানই ব্যবহার হয়।</li><li>return মান ফেরত পাঠায় যা পরে হিসাবে ব্যবহার করা যায়, কিন্তু print শুধু পর্দায় দেখায়।</li><li>লোকাল ভ্যারিয়েবল শুধু ফাংশনের ভেতরে, গ্লোবাল ভ্যারিয়েবল বাইরে থেকে পাওয়া যায়; বিল্ট-ইন ফাংশনের উদাহরণ len(), max(), sum()।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: জুস মেশিনে নাম পাঠানো (parameter)<br>def greet(name):<br>    print(&#x27;Hello&#x27;, name)<br>greet(&#x27;Rahim&#x27;)<br>greet(&#x27;Karim&#x27;)<br>ধাপ ১: def greet(name): দিয়ে মেশিনটা বানানো হলো। এখানে name হলো parameter — মেশিনের ভেতরের খালি জায়গার নাম। এখনো কিছু ছাপা হয়নি।<br>ধাপ ২: greet(&#x27;Rahim&#x27;) ডাকলে &#x27;Rahim&#x27; গিয়ে name-এর জায়গায় বসে; name = &#x27;Rahim&#x27; হয় এবং ছাপা হয় Hello Rahim।<br>ধাপ ৩: greet(&#x27;Karim&#x27;) ডাকলে এবার name = &#x27;Karim&#x27; হয়; একই মেশিন আবার চলে, ছাপা হয় Hello Karim।<br>আউটপুট:<br>Hello Rahim<br>Hello Karim</p></div><div class="key"><p>উদাহরণ ২: return দিয়ে ফল হাতে ফেরত নেওয়া<br>def square(n):<br>    return n * n<br>result = square(5)<br>print(result)<br>print(result + 1)<br>ধাপ ১: square(5) ডাকলে n = 5 হয়। ভেতরে n * n = 5 * 5 = 25 হিসাব হয়।<br>ধাপ ২: return 25 মানে ফলটা বাইরে ফেরত পাঠানো হলো; result = square(5) লাইনে result-এর মান হয় 25।<br>ধাপ ৩: print(result) ছাপে 25। ফলটা হাতে আছে বলে result + 1 = 26 হিসাবও করা যায়। শুধু print করলে এই হিসাব করা যেত না।<br>আউটপুট:<br>25<br>26</p></div>
+<a class="cta" href="../#/topic/ch5-t13">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t12.html">ডিকশনারি ও সেট</a><br>পরের টপিক: <a href="ch5-t14.html">ফাইল হ্যান্ডলিং ও OOP-এর ধারণা (class/object)</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

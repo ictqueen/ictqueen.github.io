@@ -1,35 +1,102 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>শর্ত: if-elif-else | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="শর্ত: if-elif-else | ICT Queen"><meta property="og:description" content="HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t6.html"></head><body><h1>শর্ত: if-elif-else</h1><p>HSC ICT শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৫.৩২ সিদ্ধান্ত কেন লাগে</h2><p>রাস্তার মোড়ের কথা ভাবো। সবুজ বাতি হলে যাও, লাল বাতি হলে থামো। সিদ্ধান্ত বাতির ওপর নির্ভর করে। প্রোগ্রামেও এমন সিদ্ধান্ত লাগে — নম্বর 33 বা তার বেশি হলে &quot;পাস&quot;, কম হলে &quot;ফেল&quot;।
-
-Python-এ সিদ্ধান্ত নেওয়া হয় if দিয়ে। শর্ত (Condition) হলো একটি প্রশ্ন, যার উত্তর হয় True (সত্য) অথবা False (মিথ্যা)। শর্ত সত্য হলেই ভেতরের কাজ হবে।</p><h2>৫.৩৩ if-এর গঠন ও ইনডেন্টেশন</h2><p>python
-mark = 45
-if mark = 33:
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>শর্ত: if-elif-else | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 5: শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="শর্ত: if-elif-else | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 5: শর্ত: if-elif-else — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch5-t6.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch5-t6.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/5.html">অধ্যায় 5: প্রোগ্রামিং ভাষা (Python)</a></p>
+<h1>শর্ত: if-elif-else</h1>
+<p class="meta">Conditions: if-elif-else · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৫.৩২ সিদ্ধান্ত কেন লাগে</h2>
+<p>রাস্তার মোড়ের কথা ভাবো। সবুজ বাতি হলে যাও, লাল বাতি হলে থামো। সিদ্ধান্ত বাতির ওপর নির্ভর করে। প্রোগ্রামেও এমন সিদ্ধান্ত লাগে — নম্বর 33 বা তার বেশি হলে &quot;পাস&quot;, কম হলে &quot;ফেল&quot;।</p>
+<p>Python-এ সিদ্ধান্ত নেওয়া হয় <code>if</code> দিয়ে। <strong>শর্ত (Condition)</strong> হলো একটি প্রশ্ন, যার উত্তর হয় True (সত্য) অথবা False (মিথ্যা)। শর্ত সত্য হলেই ভেতরের কাজ হবে।</p>
+<h2>৫.৩৩ if-এর গঠন ও ইনডেন্টেশন</h2>
+<pre><code>mark = 45
+if mark &gt;= 33:
     print(&quot;Pass&quot;)
-print(&quot;Done&quot;)
-
-
-আউটপুট:
-
-
-Pass
-Done
-
-
-নিয়মগুলো খেয়াল করো। শর্তের শেষে কোলন : দিতে হয়। ভেতরের লাইন ডান দিকে সরিয়ে (সাধারণত 4টি ফাঁকা জায়গা) লিখতে হয় — একে বলে ইনডেন্টেশন (Indentation)। Python-এ ইনডেন্টেশনই বলে দেয় কোন লাইন কার ভেতরে। print(&quot;Done&quot;) বাইরে আছে বলে সবসময় ছাপবে।
-
-mark = 20 হলে শর্ত মিথ্যা, তাই শুধু Done ছাপবে।</p><h2>৫.৩৪ if-else: দুই পথ</h2><p>শর্ত মিথ্যা হলে অন্য কাজ করতে else ব্যবহার হয়।
-
-python
-mark = 20
-if mark = 33:
+print(&quot;Done&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Pass
+Done</code></pre>
+<p>নিয়মগুলো খেয়াল করো। শর্তের শেষে কোলন <code>:</code> দিতে হয়। ভেতরের লাইন ডান দিকে সরিয়ে (সাধারণত 4টি ফাঁকা জায়গা) লিখতে হয় — একে বলে <strong>ইনডেন্টেশন (Indentation)</strong>। Python-এ ইনডেন্টেশনই বলে দেয় কোন লাইন কার ভেতরে। <code>print(&quot;Done&quot;)</code> বাইরে আছে বলে সবসময় ছাপবে।</p>
+<p>mark = 20 হলে শর্ত মিথ্যা, তাই শুধু <code>Done</code> ছাপবে।</p>
+<h2>৫.৩৪ if-else: দুই পথ</h2>
+<p>শর্ত মিথ্যা হলে অন্য কাজ করতে <code>else</code> ব্যবহার হয়।</p>
+<pre><code>mark = 20
+if mark &gt;= 33:
     print(&quot;Pass&quot;)
 else:
-    print(&quot;Fail&quot;)
-
-
-আউটপুট:
-
-
-Fail
-
-
-দুটি পথের যেকোনো একটি চলবেই — হয় Pass, নয় Fail। দুটো একসঙ্গে কখনো ছাপবে না। জোড়-বিজোড় যাচাইও এভাবে হয়: if n % 2 == 0: হলে জোড়, নইলে বিজোড়।</p><p><a href="../#/topic/ch5-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+    print(&quot;Fail&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Fail</code></pre>
+<p>দুটি পথের যেকোনো একটি চলবেই — হয় Pass, নয় Fail। দুটো একসঙ্গে কখনো ছাপবে না। জোড়-বিজোড় যাচাইও এভাবে হয়: <code>if n % 2 == 0:</code> হলে জোড়, নইলে বিজোড়।</p>
+<h2>৫.৩৫ if-elif-else: অনেক পথ</h2>
+<p>পথ দুটির বেশি হলে মাঝখানে <code>elif</code> (else if-এর সংক্ষেপ) বসে। গ্রেড বের করার প্রোগ্রাম দেখো:</p>
+<pre><code>mark = 75
+if mark &gt;= 80:
+    print(&quot;A+&quot;)
+elif mark &gt;= 70:
+    print(&quot;A&quot;)
+elif mark &gt;= 60:
+    print(&quot;A-&quot;)
+elif mark &gt;= 33:
+    print(&quot;Pass&quot;)
+else:
+    print(&quot;Fail&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>A</code></pre>
+<p>Python ওপর থেকে একে একে শর্ত যাচাই করে। প্রথম যে শর্ত সত্য হয়, সেটির কাজ করে থেমে যায়; বাকিগুলো আর দেখে না। তাই বড় সীমা আগে লিখতে হয় — 33 আগে লিখলে 75 নম্বরেও &quot;Pass&quot; ছেপে যেত।</p>
+<h2>৫.৩৬ নেস্টেড if ও যুক্তির অপারেটর</h2>
+<p>একটি if-এর ভেতরে আরেকটি if থাকলে তাকে বলে <strong>নেস্টেড if (Nested if)</strong>।</p>
+<pre><code>age = 20
+has_id = True
+if age &gt;= 18:
+    if has_id:
+        print(&quot;Can vote&quot;)
+    else:
+        print(&quot;Need ID card&quot;)
+else:
+    print(&quot;Too young&quot;)</code></pre>
+<p>আউটপুট:</p>
+<pre><code>Can vote</code></pre>
+<p>একই কাজ <code>and</code> দিয়েও হয়: <code>if age &gt;= 18 and has_id:</code>। শর্ত কম হলে <code>and</code>/<code>or</code> সহজ; ধাপে ধাপে আলাদা মেসেজ দিতে হলে নেস্টেড if ভালো।</p>
+<h2>৫.৩৭ মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>মনে রাখো: শর্তের পরে কোলন, ভেতরের লাইনে ইনডেন্টেশন। elif-এর শৃঙ্খলে প্রথম সত্য শর্তটিই চলে।</p>
+<p>পরীক্ষার টিপ: CQ-তে গ্রেড/পাস-ফেলের প্রোগ্রাম লিখতে হলে সীমাগুলো বড় থেকে ছোট ক্রমে সাজাও। আর শর্তে <code>=</code> নয়, <code>==</code> ব্যবহার করো — এই ভুলে নম্বর কাটা যায়।</p>
+<p>মনে রাখো: HSC grading — A+ 80+, A 70+, A- 60+, B 50+, C 40+, D 33+, F 33-এর নিচে (pass 33)। কোনো উদাহরণে অন্য সীমা থাকলে সেটি ওই উদাহরণের ধরে নেওয়া নিয়ম।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>if-এর শর্তের শেষে কোলন (:) দিতে হয়; শর্ত সত্য হলে ভিতরের ব্লক চলে।</li><li>ব্লক বোঝা যায় indentation দিয়ে; সাধারণত 4টি space, সব লাইনে সমান হতে হবে।</li><li>elif দিয়ে একাধিক শর্ত যাচাই হয়; প্রথম সত্য শর্তের ব্লকই শুধু চলে।</li><li>কোনো শর্তই সত্য না হলে else ব্লক চলে; else-এর পরে শর্ত লেখা হয় না।</li><li>if-এর ভিতরে if হলো nested if; সমান যাচাইয়ে == ব্যবহার হয়, = নয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: পাস না ফেল — ঠিক সীমানার মান 40।<br>marks = 40<br>if marks &gt;= 40:<br>    print(&#x27;Pass&#x27;)<br>else:<br>    print(&#x27;Fail&#x27;)<br>ধাপ ১: marks বাক্সে 40 রাখা হয়।<br>ধাপ ২: শর্ত যাচাই হয়: marks &gt;= 40 কি সত্য? অর্থাৎ 40 &gt;= 40 কি সত্য? &gt;= মানে বড় অথবা সমান। 40 সমান, তাই উত্তর True।<br>ধাপ ৩: শর্ত সত্য, তাই if-এর ব্লক চলে। Pass ছাপা হয়। else-এর ব্লক চলে না। খেয়াল করো: শর্ত marks &gt; 40 হলে 40-এ উত্তর False হতো। তখন Fail আসত।<br>আউটপুট:<br>Pass</p></div><div class="key"><p>উদাহরণ ২: জোড় না বিজোড় — ইনপুট আর ==।<br>n = int(input())<br>if n % 2 == 0:<br>    print(&#x27;Even&#x27;)<br>else:<br>    print(&#x27;Odd&#x27;)<br>টাইপ করা ইনপুট: 13<br>ধাপ ১: input() দেয় &#x27;13&#x27; লেখা। int() সেটিকে 13 বানায়। n = 13 হয়। int() না দিলে % দিয়ে হিসাব করা যেত না।<br>ধাপ ২: n % 2 মানে 13-কে 2 দিয়ে ভাগের ভাগশেষ। 13 = 2 × 6 + 1। তাই ভাগশেষ 1। শর্ত হয় 1 == 0 কি সত্য? না, False। এখানে == মানে সমান কি না। একা = লিখলে ভুল হতো।<br>ধাপ ৩: শর্ত মিথ্যা, তাই else-এর ব্লক চলে। Odd ছাপা হয়। Even মানে জোড়, Odd মানে বিজোড়।<br>আউটপুট:<br>Odd</p></div>
+<a class="cta" href="../#/topic/ch5-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch5-t5.html">ইনপুট-আউটপুট ও অপারেটর</a><br>পরের টপিক: <a href="ch5-t7.html">লুপ: for ও while</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

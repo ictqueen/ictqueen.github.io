@@ -1,50 +1,105 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | ICT Queen"><meta property="og:description" content="HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t5.html"></head><body><h1>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</h1><p>HSC ICT SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৬.২৫ SQL কী? ডেটাবেসের সঙ্গে কথা বলার ভাষা</h2><p>ভাবো, ডেটাবেস হলো স্কুলের অফিসের বড় রেজিস্টার খাতা। খাতা নিজে নিজে কথা বোঝে না; তাকে নির্দিষ্ট ভাষায় বলতে হয় — “নতুন টেবিল বানাও”, “ঢাকার ছাত্রদের দেখাও”, “নম্বর বদলে দাও”।
-
-SQL (Structured Query Language) হলো ডেটাবেসে টেবিল তৈরি, ডেটা রাখা, বদলানো ও খুঁজে বের করার জন্য ব্যবহৃত ভাষা।
-
-SQL-এর নির্দেশকে বলে Query (কোয়েরি)। কাজ অনুযায়ী প্রধান ভাগ:
-
-| ভাগ | পুরো নাম | কাজ | উদাহরণ |
-|---|---|---|---|
-| DDL | Data Definition Language | টেবিলের কাঠামো তৈরি/বদল/মুছে ফেলা | CREATE, ALTER, DROP |
-| DML | Data Manipulation Language | টেবিলের ভিতরের ডেটা যোগ/বদল/মুছা | INSERT, UPDATE, DELETE |
-| DQL</p><h2>৬.২৬ আমাদের উদাহরণের student টেবিল ও ডেটা টাইপ</h2><p>এই অধ্যায়ের সব উদাহরণে একই টেবিল ব্যবহার করব, যাতে বারবার নতুন নাম মনে রাখতে না হয়।
-
-টেবিলের নাম: student
-
-| roll | name | district | marks |
-|---:|---|---|---:|
-| 1 | Rahim | Dhaka | 85 |
-| 2 | Karim | Khulna | 72 |
-| 3 | Sadia | Dhaka | 92 |
-| 4 | Nusrat | Rajshahi | 64 |
-| 5 | Arif | Dhaka | 78 |
-
-শব্দগুলো বুঝে নাও:
-
-- Table (টেবিল) = পুরো লিস্ট, যেমন উপরের ৫ জনের লিস্ট।
-- Column / Field (কলাম) = এক ধরনের তথ্য, যেমন marks কলামে সবার নম্বর।
-- Row / Record (রো) = একজনের পুরো তথ্য, যেমন 3, Sadia, Dhaka, 92।
-- Primary Key = যে কলাম দিয়ে প্রতিটি রো আলাদা করে চেনা যায়। এখানে roll, কারণ দুজনের</p><h2>৬.২৭ CREATE TABLE — নতুন টেবিল তৈরি ধাপে ধাপে</h2><p>CREATE TABLE দিয়ে নতুন টেবিলের কাঠামো তৈরি করা হয়।
-
-sql
-CREATE TABLE student (
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 6: SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 6: SQL পরিচিতি ও DDL (CREATE/ALTER/DROP) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch6-t5.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch6-t5.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/6.html">অধ্যায় 6: ডেটাবেজ ম্যানেজমেন্ট সিস্টেম</a></p>
+<h1>SQL পরিচিতি ও DDL (CREATE/ALTER/DROP)</h1>
+<p class="meta">Introduction to SQL and DDL (CREATE/ALTER/DROP) · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৬.২৫ SQL কী? ডেটাবেসের সঙ্গে কথা বলার ভাষা</h2>
+<p>ভাবো, ডেটাবেস হলো স্কুলের অফিসের বড় রেজিস্টার খাতা। খাতা নিজে নিজে কথা বোঝে না; তাকে নির্দিষ্ট ভাষায় বলতে হয় — “নতুন টেবিল বানাও”, “ঢাকার ছাত্রদের দেখাও”, “নম্বর বদলে দাও”।</p>
+<p><strong>SQL (Structured Query Language) হলো ডেটাবেসে টেবিল তৈরি, ডেটা রাখা, বদলানো ও খুঁজে বের করার জন্য ব্যবহৃত ভাষা।</strong></p>
+<p>SQL-এর নির্দেশকে বলে <strong>Query (কোয়েরি)</strong>। কাজ অনুযায়ী প্রধান ভাগ:</p>
+<table><thead><tr><th>ভাগ</th><th>পুরো নাম</th><th>কাজ</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>DDL</td><td>Data Definition Language</td><td>টেবিলের কাঠামো তৈরি/বদল/মুছে ফেলা</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code></td></tr><tr><td>DML</td><td>Data Manipulation Language</td><td>টেবিলের ভিতরের ডেটা যোগ/বদল/মুছা</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td></tr><tr><td>DQL</td><td>Data Query Language</td><td>ডেটা খুঁজে দেখা</td><td><code>SELECT</code></td></tr></tbody></table>
+<p>কেন আলাদা ভাগ মনে রাখবে? পরীক্ষায় প্রায়ই জিজ্ঞেস করে কোনটি DDL আর কোনটি DML। সহজ কৌশল: <strong>কাঠামো বদলালে DDL, ভিতরের তথ্য বদলালে DML, শুধু দেখলে SELECT।</strong></p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> SQL-কে প্রোগ্রামিং ভাষা ভেবে <code>print</code> খোঁজা। SQL-এ ফল দেখার নির্দেশ হলো <code>SELECT</code>।</p>
+<h2>৬.২৬ আমাদের উদাহরণের student টেবিল ও ডেটা টাইপ</h2>
+<p>এই অধ্যায়ের সব উদাহরণে একই টেবিল ব্যবহার করব, যাতে বারবার নতুন নাম মনে রাখতে না হয়।</p>
+<p><strong>টেবিলের নাম: <code>student</code></strong></p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td></tr></tbody></table>
+<p>শব্দগুলো বুঝে নাও:</p>
+<ul><li><strong>Table (টেবিল)</strong> = পুরো লিস্ট, যেমন উপরের ৫ জনের লিস্ট।</li><li><strong>Column / Field (কলাম)</strong> = এক ধরনের তথ্য, যেমন <code>marks</code> কলামে সবার নম্বর।</li><li><strong>Row / Record (রো)</strong> = একজনের পুরো তথ্য, যেমন <code>3, Sadia, Dhaka, 92</code>।</li><li><strong>Primary Key</strong> = যে কলাম দিয়ে প্রতিটি রো আলাদা করে চেনা যায়। এখানে <code>roll</code>, কারণ দুজনের roll এক হতে পারে না।</li></ul>
+<p><strong>ডেটা টাইপ</strong> মানে কলামে কী ধরনের মান থাকবে:</p>
+<table><thead><tr><th>টাইপ</th><th>অর্থ</th><th>এই টেবিলে</th></tr></thead><tbody><tr><td><code>INT</code></td><td>পূর্ণসংখ্যা</td><td><code>roll</code>, <code>marks</code></td></tr><tr><td><code>VARCHAR(50)</code></td><td>সর্বোচ্চ ৫০ ক্যারেক্টারের লেখা</td><td><code>name</code>, <code>district</code></td></tr><tr><td><code>DECIMAL(5,2)</code></td><td>দশমিক সংখ্যা</td><td>টাকা/গড়ের মতো মানে</td></tr></tbody></table>
+<p>কেন টাইপ দরকার? নম্বরের কলামে ভুল করে নাম ঢুকলে হিসাব নষ্ট হবে। টাইপ হলো দরজার পাহারাদার — ঠিক ধরনের মানই ঢুকতে দেয়।</p>
+<h2>৬.২৭ CREATE TABLE — নতুন টেবিল তৈরি ধাপে ধাপে</h2>
+<p><strong><code>CREATE TABLE</code> দিয়ে নতুন টেবিলের কাঠামো তৈরি করা হয়।</strong></p>
+<pre><code>CREATE TABLE student (
     roll INT PRIMARY KEY,
     name VARCHAR(50),
     district VARCHAR(50),
     marks INT
-);
-
-
-ধাপে ধাপে বুঝি:
-
-1. CREATE TABLE student — “student নামে টেবিল বানাও”।
-2. বন্ধনীর ভিতরে প্রতিটি কলামের নাম ও টাইপ লেখা হয়েছে।
-3. roll INT PRIMARY KEY — roll হবে পূর্ণসংখ্যা এবং প্রতিটি ছাত্রের আলাদা পরিচয়।
-4. name VARCHAR(50) — নাম লেখা (text), সর্বোচ্চ ৫০ ক্যারেক্টার।
-5. শেষে ; (সেমিকোলন) মানে নির্দেশ শেষ।
-
-ফলাফল: খালি কাঠামো তৈরি হবে — কলাম আছে, কিন্তু এখনো কোনো ছাত্রের তথ্য নেই।
-
-| roll | name | district | marks |
-|--</p><p><a href="../#/topic/ch6-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+);</code></pre>
+<p><strong>ধাপে ধাপে বুঝি:</strong></p>
+<ol><li><code>CREATE TABLE student</code> — “student নামে টেবিল বানাও”।</li><li>বন্ধনীর ভিতরে প্রতিটি কলামের নাম ও টাইপ লেখা হয়েছে।</li><li><code>roll INT PRIMARY KEY</code> — roll হবে পূর্ণসংখ্যা এবং প্রতিটি ছাত্রের আলাদা পরিচয়।</li><li><code>name VARCHAR(50)</code> — নাম লেখা (text), সর্বোচ্চ ৫০ ক্যারেক্টার।</li><li>শেষে <code>;</code> (সেমিকোলন) মানে নির্দেশ শেষ।</li></ol>
+<p><strong>ফলাফল:</strong> খালি কাঠামো তৈরি হবে — কলাম আছে, কিন্তু এখনো কোনো ছাত্রের তথ্য নেই।</p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th></tr></thead><tbody><tr><td>—</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+<p>অর্থাৎ <code>CREATE</code> শুধু খাতার ঘরগুলো বানায়; নাম লেখার কাজ <code>INSERT</code>-এর (পরের টপিকে)।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> শেষ কলামের পরে অপ্রয়োজনীয় কমা <code>,</code> দেওয়া, আর লেখার টাইপে দৈর্ঘ্য না লেখা — <code>VARCHAR</code> নয়, <code>VARCHAR(50)</code> লিখতে হয়।</p>
+<h2>৬.২৮ ALTER TABLE — তৈরি টেবিলের কাঠামো বদলানো</h2>
+<p>ধরো, টেবিল বানানোর পর মনে পড়ল ছাত্রদের ফোন নম্বরও লাগবে। টেবিল ভেঙে আবার বানানোর দরকার নেই।</p>
+<p><strong><code>ALTER TABLE</code> দিয়ে আগে থেকে তৈরি টেবিলের কাঠামো বদলানো হয় — নতুন কলাম যোগ, কলাম বাদ বা টাইপ বদল করা যায়।</strong></p>
+<p>নতুন কলাম যোগ করা:</p>
+<pre><code>ALTER TABLE student ADD phone VARCHAR(15);</code></pre>
+<p><strong>ফলাফল:</strong></p>
+<table><thead><tr><th>roll</th><th>name</th><th>district</th><th>marks</th><th>phone</th></tr></thead><tbody><tr><td>1</td><td>Rahim</td><td>Dhaka</td><td>85</td><td>NULL</td></tr><tr><td>2</td><td>Karim</td><td>Khulna</td><td>72</td><td>NULL</td></tr><tr><td>3</td><td>Sadia</td><td>Dhaka</td><td>92</td><td>NULL</td></tr><tr><td>4</td><td>Nusrat</td><td>Rajshahi</td><td>64</td><td>NULL</td></tr><tr><td>5</td><td>Arif</td><td>Dhaka</td><td>78</td><td>NULL</td></tr></tbody></table>
+<p><code>NULL</code> মানে <strong>এখনো কোনো মান দেওয়া হয়নি</strong> — শূন্য (0) নয়, ফাঁকা লেখাও নয়।</p>
+<p>আরও দুটি রূপ:</p>
+<pre><code>ALTER TABLE student DROP COLUMN phone;
+ALTER TABLE student MODIFY name VARCHAR(100);</code></pre>
+<p>প্রথমটি <code>phone</code> কলাম বাদ দেয়, দ্বিতীয়টি <code>name</code>-এর দৈর্ঘ্য ৫০ থেকে ১০০ করে (MySQL-এ <code>MODIFY</code> ব্যবহৃত হয়)।</p>
+<p>⚠ <strong>সাধারণ ভুল:</strong> ডেটা বদলাতে <code>ALTER</code> ব্যবহার করা। মনে রাখো — <strong>কাঠামো বদল = ALTER, মান বদল = UPDATE।</strong></p>
+<h2>৬.২৯ DROP TABLE — পুরো টেবিল মুছে ফেলা ও সতর্কতা</h2>
+<p><strong><code>DROP TABLE</code> দিয়ে টেবিলের কাঠামোসহ সব ডেটা স্থায়ীভাবে মুছে ফেলা হয়।</strong></p>
+<pre><code>DROP TABLE student;</code></pre>
+<p><strong>ফলাফল:</strong> <code>student</code> টেবিলটাই আর থাকবে না — কলামও নেই, ৫ জনের তথ্যও নেই। এরপর <code>SELECT * FROM student;</code> চালালে error আসবে, কারণ টেবিলই নেই।</p>
+<p>তিনটি “মুছা” গুলিয়ে ফেলো না:</p>
+<table><thead><tr><th>নির্দেশ</th><th>কী মুছে?</th><th>টেবিল থাকে?</th></tr></thead><tbody><tr><td><code>DELETE FROM student WHERE roll = 2;</code></td><td>শর্ত মিলেছে এমন রো</td><td>হ্যাঁ</td></tr><tr><td><code>TRUNCATE TABLE student;</code></td><td>সব রো, কাঠামো থাকে</td><td>হ্যাঁ, খালি</td></tr><tr><td><code>DROP TABLE student;</code></td><td>কাঠামোসহ সবকিছু</td><td>না</td></tr></tbody></table>
+<p>উপমা: <code>DELETE</code> = খাতার এক লাইন কাটা, <code>TRUNCATE</code> = সব পৃষ্ঠা ছিঁড়ে খাতার মলাট রাখা, <code>DROP</code> = পুরো খাতাটাই ফেলে দেওয়া।</p>
+<p>নিরাপদ রূপ (টেবিল না থাকলেও error দেবে না):</p>
+<pre><code>DROP TABLE IF EXISTS student;</code></pre>
+<p>⚠ <strong>সাধারণ ভুল:</strong> শুধু একজন ছাত্র মুছতে <code>DROP</code> লেখা। একজনের জন্য <code>DELETE ... WHERE</code>, পুরো টেবিলের জন্য <code>DROP</code>।</p>
+<h2>৬.৩০ মনে রাখো / পরীক্ষার টিপ — DDL</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li><strong>DDL = কাঠামোর কাজ:</strong> <code>CREATE</code> (তৈরি), <code>ALTER</code> (বদল), <code>DROP</code> (পুরো মুছা)।</li><li><code>CREATE TABLE</code>-এ প্রতিটি কলামের নাম + টাইপ লিখতে হয়; <code>roll</code>-এর মতো অনন্য কলামে <code>PRIMARY KEY</code>।</li><li><code>ALTER TABLE ... ADD</code> নতুন কলাম যোগ করে; পুরনো রোতে নতুন কলামে <code>NULL</code> থাকে।</li><li><code>DROP</code> চালালে কাঠামো ও ডেটা দুটোই যায় — ফেরত আনা যায় না।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রশ্নে “টেবিল তৈরি করো” দেখলে <code>CREATE TABLE</code>, “নতুন কলাম যোগ করো” দেখলে <code>ALTER TABLE ... ADD</code>, “টেবিল মুছে ফেলো” দেখলে <code>DROP TABLE</code>। উত্তরে টেবিলের নাম ও কলামের টাইপ ঠিকঠাক লিখলেই নম্বর পাওয়া সহজ।</p>
+<p>⚠ <strong>সাধারণ ভুলের লিস্ট:</strong> <code>VARCHAR</code>-এ দৈর্ঘ্য না দেওয়া, সেমিকোলন ভুলে যাওয়া, <code>DROP</code> আর <code>DELETE</code> গুলিয়ে ফেলা, ডেটা বদলাতে <code>ALTER</code> লেখা।</p>
+<p>মনে রাখো: TRUNCATE অনেক SQL-এ থাকলেও SQLite-এ এই command নেই — SQLite-এ DELETE FROM table; ব্যবহার হয়।</p>
+<p>মনে রাখো: SQLite-এ type affinity নমনীয় — VARCHAR দৈর্ঘ্য ছাড়াও চলে, INT column-এ text ঢুকতে পারে; কড়া যাচাইয়ে CHECK/STRICT লাগে। MySQL strict mode কড়া।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>SQL = Structured Query Language; ডেটাবেজের কোয়েরি ভাষা।</li><li>DDL: CREATE, ALTER, DROP, TRUNCATE—কাঠামো নিয়ে কাজ।</li><li>CREATE TABLE-এ প্রতিটি কলামের নাম + ডেটা টাইপ (INT, VARCHAR, DATE) লাগে।</li><li>PRIMARY KEY = অনন্য + NULL হতে পারবে না; NOT NULL = মান বাধ্যতামূলক।</li><li>DROP TABLE কাঠামোসহ মোছে, TRUNCATE শুধু সব ডেটা মোছে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: ছাত্রদের জন্য নতুন টেবিল বানানো (CREATE)<br>শুরুর অবস্থা: Student নামে কোনো টেবিল নেই।<br>ধাপ ১: ঠিক করো কোন কলাম থাকবে—ID (সংখ্যা), Name (লেখা), Class (সংখ্যা)। ID হবে PRIMARY KEY, যাতে দুজনের ID এক না হয়।<br>ধাপ ২: কোয়েরি চালাও: CREATE TABLE Student (ID INTEGER PRIMARY KEY, Name TEXT, Class INTEGER);<br>ধাপ ৩: টেবিল তৈরি হয়েছে কি না দেখতে চালাও: SELECT * FROM Student; (* মানে সব কলাম; SELECT পরের পাঠে শিখবে, এখানে শুধু দেখার জন্য।)<br>উত্তর: টেবিল তৈরি, কিন্তু এখনো কোনো সারি নেই, তাই ফলাফল খালি:<br>ID | Name | Class<br>(কোনো সারি নেই—মোট ০টি সারি)</p></div><div class="key"><p>উদাহরণ ২: বইয়ের টেবিল, যেখানে বইয়ের নাম খালি রাখা যাবে না (CREATE + NOT NULL)<br>শুরুর অবস্থা: Book নামে কোনো টেবিল নেই।<br>ধাপ ১: কলাম ঠিক করো—BookID (সংখ্যা, PRIMARY KEY), Title (সর্বোচ্চ ৫০ অক্ষরের লেখা, খালি রাখা যাবে না), Price (সংখ্যা)।<br>ধাপ ২: কোয়েরি চালাও: CREATE TABLE Book (BookID INTEGER PRIMARY KEY, Title VARCHAR(50) NOT NULL, Price INTEGER);<br>ধাপ ৩: দেখতে চালাও: SELECT * FROM Book;<br>উত্তর: Book টেবিল তৈরি হয়েছে, এখনো বই যোগ হয়নি বলে ০টি সারি আসবে:<br>BookID | Title | Price<br>(কোনো সারি নেই—মোট ০টি সারি)<br>খেয়াল করো: NOT NULL থাকায় পরে বই যোগ করার সময় Title খালি রাখা যাবে না।</p></div>
+<a class="cta" href="../#/topic/ch6-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch6-t4.html">টেবিলের সম্পর্ক (one-to-one/one-to-many/many-to-many)</a><br>পরের টপিক: <a href="ch6-t6.html">DML: INSERT, UPDATE, DELETE</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>
