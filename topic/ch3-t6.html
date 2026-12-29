@@ -1,41 +1,78 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>কোড: BCD, ASCII, EBCDIC, Unicode | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT কোড: BCD, ASCII, EBCDIC, Unicode — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="কোড: BCD, ASCII, EBCDIC, Unicode | ICT Queen"><meta property="og:description" content="HSC ICT কোড: BCD, ASCII, EBCDIC, Unicode — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t6.html"></head><body><h1>কোড: BCD, ASCII, EBCDIC, Unicode</h1><p>HSC ICT কোড: BCD, ASCII, EBCDIC, Unicode — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>১. কোড কী এবং কেন দরকার</h2><p>কম্পিউটারের ভেতরে সব তথ্য শেষ পর্যন্ত 0 ও 1 দিয়ে রাখা হয়। কিন্তু মানুষ কীবোর্ডে ক্যারেক্টার, অঙ্ক ও চিহ্ন ব্যবহার করে। কোন ক্যারেক্টারকে কোন বাইনারি সংখ্যা দিয়ে প্রকাশ করা হবে, সেই নির্দিষ্ট নিয়মকেই কোড (Code) বলে।
-
-ধরো, ক্লাসে প্রতিটি শিক্ষার্থীর একটি রোল নম্বর আছে। রোল দেখলেই যেমন নির্দিষ্ট শিক্ষার্থীকে চেনা যায়, তেমনি কোড দেখে কম্পিউটার বুঝতে পারে এটি কোন ক্যারেক্টার বা অঙ্ক। একই ক্যারেক্টারের জন্য সব জায়গায় একই কোড ব্যবহার না হলে এক কম্পিউটারের লেখা অন্য কম্পিউটারে ভুল দেখাত।
-
-কোড আর সংখ্যা পদ্ধতি এক নয়। বাইনারি সংখ্যা পদ্ধতিতে সংখ্যার মান প্রকাশ করা হয়; আর কোডে ক্যারেক্টার, অঙ্ক </p><h2>২. BCD কোড</h2><p>BCD-এর পূর্ণরূপ Binary Coded Decimal। এখানে পুরো দশমিক সংখ্যাকে একবারে বাইনারিতে বদলানো হয় না; প্রতিটি দশমিক অঙ্ককে আলাদাভাবে 4 বিটে লেখা হয়। 0 থেকে 9 পর্যন্ত 10টি অঙ্ক রাখতে 4 বিট দরকার, কারণ 3 বিটে মাত্র 8টি এবং 4 বিটে 16টি প্যাটার্ন পাওয়া যায়।
-
-| দশমিক অঙ্ক | BCD |
-|---:|:---|
-| 0 | 0000 |
-| 1 | 0001 |
-| 2 | 0010 |
-| 3 | 0011 |
-| 4 | 0100 |
-| 5 | 0101 |
-| 6 | 0110 |
-| 7 | 0111 |
-| 8 | 1000 |
-| 9 | 1001 |
-
-উদাহরণ: (259)_{10} কে BCD-তে লিখতে হবে।
-
-- ধাপ ১: 2 → 0010
-- ধাপ ২: 5 → 0101
-- ধাপ ৩: 9 → 1001
-- উত্তর: 0010 0101 1001
-
-1010 থেকে 1111 পর্যন্ত ছয়টি 4-বিট প্যাটার্ন কোনো একক দশমিক অঙ্ক</p><h2>৩. ASCII কোড</h2><p>ASCII-এর পূর্ণরূপ American Standard Code for Information Interchange। ইংরেজি বড় ও ছোট অক্ষর, 0–9 অঙ্ক, বিরামচিহ্ন এবং কিছু নিয়ন্ত্রণ সংকেত প্রকাশে এটি ব্যবহৃত হয়।
-
-মূল ASCII 7 বিটের, তাই মোট ক্যারেক্টার বা সংকেত রাখা যায় 2^7=128টি। অনেক ক্ষেত্রে 8 বিটে লিখে বামে একটি 0 বসানো হয়। যেমন A-এর 7-বিট কোড 1000001, আর 8-বিট রূপ 01000001।
-
-| ক্যারেক্টার | দশমিক কোড | 8-বিট বাইনারি |
-|:---:|---:|:---|
-| Space | 32 | 00100000 |
-| 0 | 48 | 00110000 |
-| 9 | 57 | 00111001 |
-| A | 65 | 01000001 |
-| Z | 90 | 01011010 |
-| a | 97 | 01100001 |
-| z | 122 | 01111010 |
-
-উদাহরণ: “Hi” শব্দের ASCII কোড বের করো। H</p><p><a href="../#/topic/ch3-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>কোড: BCD, ASCII, EBCDIC, Unicode | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: কোড: BCD, ASCII, EBCDIC, Unicode — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="কোড: BCD, ASCII, EBCDIC, Unicode | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: কোড: BCD, ASCII, EBCDIC, Unicode — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t6.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t6.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>কোড: BCD, ASCII, EBCDIC, Unicode</h1>
+<p class="meta">Codes: BCD, ASCII, EBCDIC and Unicode · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>১. কোড কী এবং কেন দরকার</h2>
+<p>কম্পিউটারের ভেতরে সব তথ্য শেষ পর্যন্ত <strong>0 ও 1</strong> দিয়ে রাখা হয়। কিন্তু মানুষ কীবোর্ডে ক্যারেক্টার, অঙ্ক ও চিহ্ন ব্যবহার করে। কোন ক্যারেক্টারকে কোন বাইনারি সংখ্যা দিয়ে প্রকাশ করা হবে, সেই নির্দিষ্ট নিয়মকেই <strong>কোড (Code)</strong> বলে।</p>
+<p>ধরো, ক্লাসে প্রতিটি শিক্ষার্থীর একটি রোল নম্বর আছে। রোল দেখলেই যেমন নির্দিষ্ট শিক্ষার্থীকে চেনা যায়, তেমনি কোড দেখে কম্পিউটার বুঝতে পারে এটি কোন ক্যারেক্টার বা অঙ্ক। একই ক্যারেক্টারের জন্য সব জায়গায় একই কোড ব্যবহার না হলে এক কম্পিউটারের লেখা অন্য কম্পিউটারে ভুল দেখাত।</p>
+<p>কোড আর সংখ্যা পদ্ধতি এক নয়। বাইনারি সংখ্যা পদ্ধতিতে সংখ্যার মান প্রকাশ করা হয়; আর কোডে ক্যারেক্টার, অঙ্ক বা চিহ্নকে নির্দিষ্ট বাইনারি প্যাটার্ন দেওয়া হয়। এই অধ্যায়ে আমরা BCD, ASCII, EBCDIC ও Unicode পড়ব।</p>
+<h2>২. BCD কোড</h2>
+<p><strong>BCD</strong>-এর পূর্ণরূপ <strong>Binary Coded Decimal</strong>। এখানে পুরো দশমিক সংখ্যাকে একবারে বাইনারিতে বদলানো হয় না; প্রতিটি দশমিক অঙ্ককে আলাদাভাবে <strong>4 বিটে</strong> লেখা হয়। 0 থেকে 9 পর্যন্ত 10টি অঙ্ক রাখতে 4 বিট দরকার, কারণ 3 বিটে মাত্র 8টি এবং 4 বিটে 16টি প্যাটার্ন পাওয়া যায়।</p>
+<table><thead><tr><th>দশমিক অঙ্ক</th><th>BCD</th></tr></thead><tbody><tr><td>0</td><td>0000</td></tr><tr><td>1</td><td>0001</td></tr><tr><td>2</td><td>0010</td></tr><tr><td>3</td><td>0011</td></tr><tr><td>4</td><td>0100</td></tr><tr><td>5</td><td>0101</td></tr><tr><td>6</td><td>0110</td></tr><tr><td>7</td><td>0111</td></tr><tr><td>8</td><td>1000</td></tr><tr><td>9</td><td>1001</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> (259)_{10} কে BCD-তে লিখতে হবে।</p>
+<ul><li>ধাপ ১: 2 → 0010</li><li>ধাপ ২: 5 → 0101</li><li>ধাপ ৩: 9 → 1001</li><li>উত্তর: <strong>0010 0101 1001</strong></li></ul>
+<p>1010 থেকে 1111 পর্যন্ত ছয়টি 4-বিট প্যাটার্ন কোনো একক দশমিক অঙ্ক নয়, তাই BCD-তে এগুলো <strong>অবৈধ (invalid)</strong>। মনে রাখো, BCD-তে প্রতিটি অঙ্কের জন্য ঠিক 4 বিট রাখতে হয়; বামদিকের শূন্য বাদ দেওয়া যায় না।</p>
+<h2>৩. ASCII কোড</h2>
+<p><strong>ASCII</strong>-এর পূর্ণরূপ <strong>American Standard Code for Information Interchange</strong>। ইংরেজি বড় ও ছোট অক্ষর, 0–9 অঙ্ক, বিরামচিহ্ন এবং কিছু নিয়ন্ত্রণ সংকেত প্রকাশে এটি ব্যবহৃত হয়।</p>
+<p>মূল ASCII <strong>7 বিটের</strong>, তাই মোট ক্যারেক্টার বা সংকেত রাখা যায় 2^7=128টি। অনেক ক্ষেত্রে 8 বিটে লিখে বামে একটি 0 বসানো হয়। যেমন A-এর 7-বিট কোড 1000001, আর 8-বিট রূপ 01000001।</p>
+<table><thead><tr><th>ক্যারেক্টার</th><th>দশমিক কোড</th><th>8-বিট বাইনারি</th></tr></thead><tbody><tr><td>Space</td><td>32</td><td>00100000</td></tr><tr><td>0</td><td>48</td><td>00110000</td></tr><tr><td>9</td><td>57</td><td>00111001</td></tr><tr><td>A</td><td>65</td><td>01000001</td></tr><tr><td>Z</td><td>90</td><td>01011010</td></tr><tr><td>a</td><td>97</td><td>01100001</td></tr><tr><td>z</td><td>122</td><td>01111010</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> “Hi” শব্দের ASCII কোড বের করো। H-এর কোড 72 = 01001000 এবং i-এর কোড 105 = 01101001। সুতরাং “Hi” = <strong>01001000 01101001</strong>।</p>
+<p>বড় হাতের A থেকে ছোট হাতের a-এর কোডের পার্থক্য 32। তাই A = 65 হলে a = 97। পরীক্ষায় এই সম্পর্কটি প্রায়ই কাজে লাগে।</p>
+<h2>৪. EBCDIC কোড</h2>
+<p><strong>EBCDIC</strong>-এর পূর্ণরূপ <strong>Extended Binary Coded Decimal Interchange Code</strong>। এটি <strong>8 বিটের</strong> কোড, তাই তাত্ত্বিকভাবে 2^8=256টি প্যাটার্ন পাওয়া যায়। IBM-এর বড় কম্পিউটার বা মেইনফ্রেম ব্যবস্থায় এটি বেশি ব্যবহৃত হতো।</p>
+<p>ASCII-তে ক্যারেক্টারগুলো তুলনামূলক ধারাবাহিকভাবে সাজানো। EBCDIC-তে বড় হাতের অক্ষর, ছোট হাতের অক্ষর ও অঙ্কের কোডের মধ্যে ফাঁক আছে। যেমন:</p>
+<table><thead><tr><th>ক্যারেক্টার</th><th>EBCDIC (হেক্স)</th><th>বাইনারি</th></tr></thead><tbody><tr><td>A</td><td>C1</td><td>11000001</td></tr><tr><td>I</td><td>C9</td><td>11001001</td></tr><tr><td>J</td><td>D1</td><td>11010001</td></tr><tr><td>a</td><td>81</td><td>10000001</td></tr><tr><td>0</td><td>F0</td><td>11110000</td></tr><tr><td>9</td><td>F9</td><td>11111001</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> EBCDIC-তে 5-এর কোড F5, অর্থাৎ বাইনারিতে <strong>11110101</strong>। এখানে বামদিকের 1111 অংশটি অঙ্কের জোন এবং ডানদিকের 0101 অংশটি 5 নির্দেশ করে।</p>
+<p>EBCDIC আর ASCII একই ক্যারেক্টারের জন্য একই কোড দেয় না। তাই দুটি ব্যবস্থার মধ্যে তথ্য আদান-প্রদান করতে হলে কোড রূপান্তর করতে হয়।</p>
+<h2>৫. Unicode ও UTF-8</h2>
+<p>বিশ্বের সব ভাষার ক্যারেক্টার একই ব্যবস্থায় রাখার জন্য <strong>Unicode</strong> তৈরি করা হয়েছে। বাংলা, ইংরেজি, আরবি, চীনা, গাণিতিক চিহ্ন এমনকি ইমোজির জন্যও Unicode-এ আলাদা <strong>code point</strong> আছে। যেমন ইংরেজি A-এর code point <strong>U+0041</strong> এবং বাংলা অ-এর code point <strong>U+0985</strong>।</p>
+<p>Unicode নিজে ক্যারেক্টারের পরিচয় বা code point নির্ধারণ করে। সেই code point কম্পিউটারে কত বাইটে রাখা হবে, তা নির্ধারণ করে encoding। <strong>UTF-8</strong> একটি বহুল ব্যবহৃত Unicode encoding। এতে সাধারণ ASCII ক্যারেক্টার 1 বাইটে, অনেক বাংলা ক্যারেক্টার 3 বাইটে এবং কিছু চিহ্ন বা ইমোজি 4 বাইটে রাখা হয়।</p>
+<p><strong>উদাহরণ:</strong> A-এর Unicode code point U+0041। UTF-8-তে এটি 01000001, যা ASCII কোডের সঙ্গেও মেলে। কিন্তু বাংলা অ-এর ক্ষেত্রে ASCII যথেষ্ট নয়; Unicode দরকার।</p>
+<p>তাই ওয়েবপেজে বাংলা ঠিকভাবে দেখাতে সাধারণত charset হিসেবে <strong>UTF-8</strong> ব্যবহার করা হয়।</p>
+<h2>৬. তুলনা, মনে রাখো ও পরীক্ষার টিপ</h2>
+<table><thead><tr><th>কোড</th><th>বিট</th><th>প্রধান ব্যবহার</th><th>বিশেষ বৈশিষ্ট্য</th></tr></thead><tbody><tr><td>BCD</td><td>প্রতি অঙ্কে 4</td><td>দশমিক অঙ্ক</td><td>প্রতিটি অঙ্ক আলাদা</td></tr><tr><td>ASCII</td><td>7</td><td>ইংরেজি ক্যারেক্টার ও চিহ্ন</td><td>128টি সংকেত</td></tr><tr><td>EBCDIC</td><td>8</td><td>IBM মেইনফ্রেম</td><td>256টি প্যাটার্ন</td></tr><tr><td>Unicode</td><td>নির্দিষ্ট নয়</td><td>সব ভাষা</td><td>প্রতিটি ক্যারেক্টারের code point</td></tr></tbody></table>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>BCD-তে 1010–1111 অবৈধ।</li><li>ASCII-তে A = 65, a = 97, 0 = 48 এবং Space = 32।</li><li>EBCDIC 8 বিটের; ASCII মূলত 7 বিটের।</li><li>Unicode সব ভাষার জন্য; UTF-8 তার একটি encoding।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রশ্নে “প্রতিটি দশমিক অঙ্ক আলাদা করে 4 বিটে” বললে উত্তর BCD। “সব ভাষার ক্যারেক্টার” বললে Unicode। আর IBM মেইনফ্রেমের কথা থাকলে EBCDIC ভাবো।</p>
+<p>মনে রাখো: বইয়ে Unicode 16 বিট / 65,536 ক্যারেক্টার বলা হলেও আধুনিক Unicode-এ 11 লাখের বেশি code point আছে — পরীক্ষায় বইয়ের হিসাব, বাস্তবে আরও বড়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>BCD: প্রতি দশমিক অঙ্কে 4 বিট; 1010–1111 অবৈধ কোড।</li><li>ASCII: মূল 7 বিট (128টি চিহ্ন), extended 8 বিট (256টি); A = 65, a = 97।</li><li>EBCDIC: IBM-এর 8 বিট কোড, 256টি চিহ্ন, মেইনফ্রেমে ব্যবহৃত।</li><li>Unicode: 16 বিট, 65536টি চিহ্ন, সব ভাষার অক্ষর রাখা যায়।</li><li>n বিটে মোট 2^nটি ভিন্ন কোড সম্ভব।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: 259-কে BCD-তে লেখো এবং মোট বিট বলো।<br>ধাপ ১: প্রতিটি অঙ্ক আলাদা করো: 2, 5, 9।<br>ধাপ ২: প্রতি অঙ্ক 4 বিটে লেখো: 2 = 0010, 5 = 0101, 9 = 1001।<br>ধাপ ৩: পাশাপাশি বসাও: 0010 0101 1001।<br>ধাপ ৪: বিট গোনো: 3টি অঙ্ক × 4 বিট = 12 বিট।<br>উত্তর: BCD = 001001011001, মোট 12 বিট।</p></div><div class="key"><p>প্রশ্ন: BCD 1001 0101 কোন দশমিক সংখ্যা?<br>ধাপ ১: ডান থেকে 4 বিট করে ভাগ করো: 1001 | 0101।<br>ধাপ ২: প্রথম ভাগ 1001 = 8+0+0+1 = 9।<br>ধাপ ৩: দ্বিতীয় ভাগ 0101 = 0+4+0+1 = 5।<br>ধাপ ৪: অঙ্ক দুটি পাশাপাশি বসাও: 9 তারপর 5।<br>উত্তর: দশমিক সংখ্যাটি 95।</p></div>
+<a class="cta" href="../#/topic/ch3-t6">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t5.html">চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement</a><br>পরের টপিক: <a href="ch3-t7.html">বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

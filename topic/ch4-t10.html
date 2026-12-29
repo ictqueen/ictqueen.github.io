@@ -1,29 +1,84 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফর্ম ও ইনপুট (Form and Input) | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফর্ম ও ইনপুট (Form and Input) | ICT Queen"><meta property="og:description" content="HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t10.html"></head><body><h1>ফর্ম ও ইনপুট (Form and Input)</h1><p>HSC ICT ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৪.৫৫ ফর্ম কী</h2><p>কলেজে ভর্তির কাগজের ফর্মের কথা ভাবো: নাম লেখার ঘর, টিক দেওয়ার বাক্স, শেষে জমা দেওয়ার বাটন। ওয়েবপেজে ঠিক তেমন তথ্য নেওয়ার অংশই হলো ফর্ম।
-
-HTML-এ &lt;form...&lt;/form ট্যাগের ভিতরে সব তথ্য নেওয়ার উপাদান রাখতে হয়। ফর্মের বাইরে রাখা ঘরের তথ্য জমা পড়বে না — এটা প্রথম নিয়ম। লগইন, সার্চ, ভর্তির আবেদন — সবই ফর্ম।</p><h2>৪.৫৬ input ট্যাগ ও type অ্যাট্রিবিউট</h2><p>তথ্য নেওয়ার সবচেয়ে বেশি ব্যবহৃত ট্যাগ &lt;input — এটি এম্পটি ট্যাগ। কেমন ঘর হবে তা ঠিক করে type অ্যাট্রিবিউট:
-
-| type | কেমন ঘর | উদাহরণ |
-|---|---|---|
-| text | সাধারণ লেখার ঘর | নাম |
-| password | লেখা তারকা হয়ে লুকায় | পাসওয়ার্ড |
-| email | ই-মেইলের ঘর | ই-মেইল অ্যাড্রেস |
-| number | শুধু সংখ্যা | বয়স |
-| date | তারিখ বাছাই | জন্মতারিখ |
-| checkbox | টিক দেওয়ার বাক্স | একাধিক পছন্দ |
-| radio | গোল বাটন | একটি মাত্র পছন্দ |
-| submit | জমা দেওয়ার বাটন | পাঠাও |
-| reset | সব মুছে ফেলার বাটন | আবার শুরু |</p><h2>৪.৫৭ একটি ছোট ফর্ম বানাই</h2><p>
-&lt;form
-  নাম: &lt;input type=&quot;text&quot; name=&quot;studentname&quot;&lt;br&lt;br
-  পাসওয়ার্ড: &lt;input type=&quot;password&quot; name=&quot;pass&quot;&lt;br&lt;br
-  &lt;input type=&quot;submit&quot; value=&quot;জমা দাও&quot;
-  &lt;input type=&quot;reset&quot; value=&quot;মুছে ফেলো&quot;
-&lt;/form
-
-
-ধাপে বুঝি:
-
-ধাপ ১: &lt;form দিয়ে ফর্ম শুরু।
-ধাপ ২: প্রতিটি ঘর &lt;input ট্যাগে, type দিয়ে ধরন।
-ধাপ ৩: name অ্যাট্রিবিউটে ঘরের নাম — সার্ভার এই নামেই তথ্য চেনে।
-ধাপ ৪: submit বাটনে তথ্য জমা যায়, reset-এ ঘর খালি হয়। বাটনের লেখা value দিয়ে।</p><p><a href="../#/topic/ch4-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফর্ম ও ইনপুট (Form and Input) | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 4: ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ফর্ম ও ইনপুট (Form and Input) | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 4: ফর্ম ও ইনপুট (Form and Input) — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch4-t10.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch4-t10.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/4.html">অধ্যায় 4: ওয়েব ডিজাইন পরিচিতি এবং HTML</a></p>
+<h1>ফর্ম ও ইনপুট (Form and Input)</h1>
+<p class="meta">Forms and Input · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৪.৫৫ ফর্ম কী</h2>
+<p>কলেজে ভর্তির কাগজের ফর্মের কথা ভাবো: নাম লেখার ঘর, টিক দেওয়ার বাক্স, শেষে জমা দেওয়ার বাটন। ওয়েবপেজে ঠিক তেমন তথ্য নেওয়ার অংশই হলো <strong>ফর্ম</strong>।</p>
+<p>HTML-এ &lt;form&gt;...&lt;/form&gt; ট্যাগের ভিতরে সব তথ্য নেওয়ার উপাদান রাখতে হয়। ফর্মের বাইরে রাখা ঘরের তথ্য জমা পড়বে না — এটা প্রথম নিয়ম। লগইন, সার্চ, ভর্তির আবেদন — সবই ফর্ম।</p>
+<h2>৪.৫৬ input ট্যাগ ও type অ্যাট্রিবিউট</h2>
+<p>তথ্য নেওয়ার সবচেয়ে বেশি ব্যবহৃত ট্যাগ <strong>&lt;input&gt;</strong> — এটি এম্পটি ট্যাগ। কেমন ঘর হবে তা ঠিক করে <strong>type</strong> অ্যাট্রিবিউট:</p>
+<table><thead><tr><th>type</th><th>কেমন ঘর</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>text</td><td>সাধারণ লেখার ঘর</td><td>নাম</td></tr><tr><td>password</td><td>লেখা তারকা হয়ে লুকায়</td><td>পাসওয়ার্ড</td></tr><tr><td>email</td><td>ই-মেইলের ঘর</td><td>ই-মেইল অ্যাড্রেস</td></tr><tr><td>number</td><td>শুধু সংখ্যা</td><td>বয়স</td></tr><tr><td>date</td><td>তারিখ বাছাই</td><td>জন্মতারিখ</td></tr><tr><td>checkbox</td><td>টিক দেওয়ার বাক্স</td><td>একাধিক পছন্দ</td></tr><tr><td>radio</td><td>গোল বাটন</td><td>একটি মাত্র পছন্দ</td></tr><tr><td>submit</td><td>জমা দেওয়ার বাটন</td><td>পাঠাও</td></tr><tr><td>reset</td><td>সব মুছে ফেলার বাটন</td><td>আবার শুরু</td></tr></tbody></table>
+<h2>৪.৫৭ একটি ছোট ফর্ম বানাই</h2>
+<pre><code>&lt;form&gt;
+  নাম: &lt;input type=&quot;text&quot; name=&quot;studentname&quot;&gt;&lt;br&gt;&lt;br&gt;
+  পাসওয়ার্ড: &lt;input type=&quot;password&quot; name=&quot;pass&quot;&gt;&lt;br&gt;&lt;br&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;জমা দাও&quot;&gt;
+  &lt;input type=&quot;reset&quot; value=&quot;মুছে ফেলো&quot;&gt;
+&lt;/form&gt;</code></pre>
+<p>ধাপে বুঝি:</p>
+<p>ধাপ ১: &lt;form&gt; দিয়ে ফর্ম শুরু।<br>ধাপ ২: প্রতিটি ঘর &lt;input&gt; ট্যাগে, type দিয়ে ধরন।<br>ধাপ ৩: <strong>name</strong> অ্যাট্রিবিউটে ঘরের নাম — সার্ভার এই নামেই তথ্য চেনে।<br>ধাপ ৪: submit বাটনে তথ্য জমা যায়, reset-এ ঘর খালি হয়। বাটনের লেখা <strong>value</strong> দিয়ে।</p>
+<h2>৪.৫৮ radio ও checkbox-এর পার্থক্য</h2>
+<p><strong>radio</strong> বাটনে অনেকগুলো বিকল্পের মধ্যে <strong>একটিই</strong> বাছা যায় — যেমন লিঙ্গ: ছেলে/মেয়ে। একই দলের radio-গুলোর name একই রাখতে হয়, তবেই একটি বাছলে অন্যটি উঠে যায়।</p>
+<pre><code>&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt; ছেলে
+&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt; মেয়ে</code></pre>
+<p><strong>checkbox</strong>-এ <strong>একাধিক</strong> টিক দেওয়া যায় — যেমন শখ: খেলা, গান, আঁকা।</p>
+<pre><code>&lt;input type=&quot;checkbox&quot; name=&quot;hobby&quot; value=&quot;sports&quot;&gt; খেলা
+&lt;input type=&quot;checkbox&quot; name=&quot;hobby&quot; value=&quot;music&quot;&gt; গান</code></pre>
+<table><thead><tr><th>বিষয়</th><th>radio</th><th>checkbox</th></tr></thead><tbody><tr><td>আকার</td><td>গোল</td><td>চারকোণা বাক্স</td></tr><tr><td>বাছাই</td><td>একটিই</td><td>একাধিক</td></tr><tr><td>উদাহরণ</td><td>লিঙ্গ, বিভাগ</td><td>শখ, বিষয়</td></tr></tbody></table>
+<h2>৪.৫৯ select, textarea ও label</h2>
+<p>লিস্ট থেকে বাছতে <strong>&lt;select&gt;</strong> ও তার ভিতরে <strong>&lt;option&gt;</strong>:</p>
+<pre><code>&lt;select name=&quot;district&quot;&gt;
+  &lt;option&gt;ঢাকা&lt;/option&gt;
+  &lt;option&gt;খুলনা&lt;/option&gt;
+  &lt;option&gt;রাজশাহী&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+<p>বড় লেখার জন্য <strong>&lt;textarea&gt;</strong>:</p>
+<pre><code>&lt;textarea name=&quot;address&quot; rows=&quot;4&quot; cols=&quot;40&quot;&gt;&lt;/textarea&gt;</code></pre>
+<p>ঘরের নামের লেখাকে <strong>&lt;label&gt;</strong> দিয়ে ঘরের সঙ্গে যুক্ত করা ভালো অভ্যাস — লেখায় ক্লিক করলেও ঘরটি সক্রিয় হয়।</p>
+<h2>৪.৬০ action ও method; মনে রাখো</h2>
+<p>ফর্মের তথ্য কোথায় যাবে তা <strong>action</strong> অ্যাট্রিবিউটে, কীভাবে যাবে তা <strong>method</strong>-এ:</p>
+<pre><code>&lt;form action=&quot;save.php&quot; method=&quot;post&quot;&gt;</code></pre>
+<table><thead><tr><th>method</th><th>বৈশিষ্ট্য</th></tr></thead><tbody><tr><td>get</td><td>তথ্য অ্যাড্রেসের (URL) সঙ্গে দেখা যায়; সার্চে ব্যবহৃত</td></tr><tr><td>post</td><td>তথ্য লুকিয়ে যায়; পাসওয়ার্ড/বড় তথ্যে ব্যবহৃত</td></tr></tbody></table>
+<p>মনে রাখো: সব ঘর form-এর ভিতরে, প্রতিটি ঘরে name, radio-তে একটিই বাছাই, checkbox-এ একাধিক।</p>
+<p>পরীক্ষার টিপ: &quot;পাসওয়ার্ডের জন্য কোন method?&quot; — post। &quot;একটিমাত্র বিকল্প বাছতে?&quot; — radio।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>&lt;form&gt;...&lt;/form&gt;-এর ভিতরে সব ইনপুট উপাদান থাকে।</li><li>type=&#x27;text&#x27; সাধারণ লেখা, type=&#x27;password&#x27; লুকানো লেখা, type=&#x27;submit&#x27; জমা দেওয়ার বোতাম।</li><li>radio-তে একটি অপশন (একই name), checkbox-এ একাধিক অপশন বেছে নেওয়া যায়।</li><li>&lt;select&gt;+&lt;option&gt; = ড্রপডাউন তালিকা; &lt;textarea&gt; = বড় লেখার ঘর (rows, cols)।</li><li>&lt;label for=&#x27;x&#x27;&gt; ও &lt;input id=&#x27;x&#x27;&gt; জোড়া বাঁধলে লেবেলে ক্লিক করলেই ঘর নির্বাচিত হয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: লগইন ফর্ম। ধাপ ১: ঘর গুনো — নামের ঘর ১টি, পাসওয়ার্ডের ঘর ১টি, জমার বোতাম ১টি, মোট ৩টি &lt;input&gt;। ধাপ ২: &lt;form method=&quot;post&quot;&gt; দিয়ে শুরু করো, কারণ পাসওয়ার্ড লুকিয়ে পাঠাতে হবে। ধাপ ৩: তিনটি input একে একে লিখে &lt;/form&gt; দিয়ে বন্ধ করো। কোড: &lt;form method=&quot;post&quot;&gt;নাম: &lt;input type=&quot;text&quot; name=&quot;user&quot;&gt;&lt;br&gt;পাসওয়ার্ড: &lt;input type=&quot;password&quot; name=&quot;pass&quot;&gt;&lt;br&gt;&lt;input type=&quot;submit&quot; value=&quot;লগইন&quot;&gt;&lt;/form&gt;। ব্রাউজারে যা দেখা যাবে: &#x27;নাম:&#x27;-এর পাশে লেখার ঘর, &#x27;পাসওয়ার্ড:&#x27;-এর পাশে বিন্দু-দেখানো ঘর, আর নিচে &#x27;লগইন&#x27; লেখা বোতাম।</p></div><div class="key"><p>উদাহরণ ২: radio দিয়ে একটি পছন্দ। ধাপ ১: অপশন গুনো — ছেলে ও মেয়ে, মোট ২টি radio, আর শেষে ১টি submit বোতাম। ধাপ ২: দুটি radio-র name একই দাও, name=&quot;gender&quot;, যাতে মাত্র একটি বেছে নেওয়া যায়; প্রতিটির value আলাদা রাখো। ধাপ ৩: ফর্ম বন্ধ করো। কোড: &lt;form&gt;&lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;male&quot;&gt; ছেলে &lt;input type=&quot;radio&quot; name=&quot;gender&quot; value=&quot;female&quot;&gt; মেয়ে &lt;input type=&quot;submit&quot; value=&quot;জমা দাও&quot;&gt;&lt;/form&gt;। ব্রাউজারে যা দেখা যাবে: দুটি গোল বোতাম &#x27;ছেলে&#x27; ও &#x27;মেয়ে&#x27; লেখাসহ; একটিতে ক্লিক করলে অন্যটি নিজে থেকে উঠে যাবে, পাশে &#x27;জমা দাও&#x27; বোতাম।</p></div>
+<a class="cta" href="../#/topic/ch4-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch4-t9.html">টেবিল (Table)</a><br>পরের টপিক: <a href="ch4-t11.html">বাংলা লেখা, Unicode, div ও span</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

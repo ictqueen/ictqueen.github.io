@@ -1,25 +1,90 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>এনকোডার, ডিকোডার ও অ্যাডার | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT এনকোডার, ডিকোডার ও অ্যাডার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="এনকোডার, ডিকোডার ও অ্যাডার | ICT Queen"><meta property="og:description" content="HSC ICT এনকোডার, ডিকোডার ও অ্যাডার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t12.html"></head><body><h1>এনকোডার, ডিকোডার ও অ্যাডার</h1><p>HSC ICT এনকোডার, ডিকোডার ও অ্যাডার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>এনকোডার (Encoder) কী?</h2><p>এনকোডার অনেকগুলো ইনপুট লাইনের মধ্যে যেটি সক্রিয় (1), তার নম্বরটিকে বাইনারি কোডে বদলে দেয়। অর্থাৎ এটি বড় সংখ্যক লাইন → ছোট বাইনারি কোড রূপান্তর করে।
-
-কীবোর্ডের কথা ভাবো: তুমি একটি কী চাপলে সেটি একটি নির্দিষ্ট লাইন সক্রিয় করে, এনকোডার সেই কী-এর নম্বর বাইনারিতে কম্পিউটারকে জানায়।
-
-নিয়ম: nটি আউটপুট বিট থাকলে ইনপুট লাইন হয় 2ⁿটি। যেমন 4-to-2 এনকোডারে 4টি ইনপুট, 2টি আউটপুট; 8-to-3 এনকোডারে 8টি ইনপুট, 3টি আউটপুট।</p><h2>4-to-2 এনকোডারের সত্যক সারণি</h2><p>ইনপুট লাইন D₀, D₁, D₂, D₃-এর মধ্যে একবারে একটি মাত্র 1 হবে। আউটপুট Y₁Y₀ সেই লাইনের নম্বর:
-
-| D₃ | D₂ | D₁ | D₀ | Y₁ | Y₀ |
-|---|---|---|---|---|---|
-| 0 | 0 | 0 | 1 | 0 | 0 |
-| 0 | 0 | 1 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 0 | 1 | 0 |
-| 1 | 0 | 0 | 0 | 1 | 1 |
-
-সমীকরণ: Y₁ = D₂ + D₃ এবং Y₀ = D₁ + D₃। অর্থাৎ দুটি OR গেট দিয়েই 4-to-2 এনকোডার বানানো যায়।</p><h2>ডিকোডার (Decoder) কী?</h2><p>ডিকোডার এনকোডারের ঠিক উল্টো কাজ করে: বাইনারি কোড নিয়ে সেই নম্বরের একটি মাত্র আউটপুট লাইনকে 1 করে, বাকি সব 0 থাকে। অর্থাৎ ছোট বাইনারি কোড → অনেক লাইনের একটি।
-
-nটি ইনপুট বিট থাকলে আউটপুট লাইন হয় 2ⁿটি। 2-to-4 ডিকোডারে ইনপুট A, B এবং আউটপুট D₀–D₃:
-
-| A | B | D₀ | D₁ | D₂ | D₃ |
-|---|---|---|---|---|---|
-| 0 | 0 | 1 | 0 | 0 | 0 |
-| 0 | 1 | 0 | 1 | 0 | 0 |
-| 1 | 0 | 0 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 0 | 0 | 1 |
-
-সমীকরণ: D₀ = Ā·B̄, D₁ = Ā·B, D₂ = A·B̄, D₃ = A·B। অর্থাৎ 4টি AND গেট (আগে NOTসহ) লাগে। মেমোরিতে অ্যাড্রেস বেছে নিতে ডিকোডার ব্যবহৃত হয়।</p><p><a href="../#/topic/ch3-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>এনকোডার, ডিকোডার ও অ্যাডার | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: এনকোডার, ডিকোডার ও অ্যাডার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="এনকোডার, ডিকোডার ও অ্যাডার | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: এনকোডার, ডিকোডার ও অ্যাডার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t12.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t12.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>এনকোডার, ডিকোডার ও অ্যাডার</h1>
+<p class="meta">Encoder, Decoder and Adder · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>এনকোডার (Encoder) কী?</h2>
+<p><strong>এনকোডার মানে সংকেতে বদলে দেওয়া।</strong> ধরো, তোমার সামনে 4টা বাটন আছে: A0, A1, A2, A3। তুমি যেকোনো একটা বাটন চাপলে কম্পিউটারকে জানতে হবে <strong>কত নম্বর বাটনটা চাপা হয়েছে</strong>। সেই নম্বরটাই বাইনারিতে বের করে দেয় এনকোডার।</p>
+<ul><li>A0 চাপলে আউটপুট <strong>00</strong> (মানে 0)</li><li>A1 চাপলে আউটপুট <strong>01</strong> (মানে 1)</li><li>A2 চাপলে আউটপুট <strong>10</strong> (মানে 2)</li><li>A3 চাপলে আউটপুট <strong>11</strong> (মানে 3)</li></ul>
+<p>খেয়াল করো: ইনপুট লাইন 4টা, কিন্তু আউটপুট লাইন মাত্র 2টা (Q1, Q0)। কারণ 0 থেকে 3 পর্যন্ত 4টা সংখ্যা লিখতে 2 বিটই যথেষ্ট। এটাই এনকোডারের কাজ — <strong>অনেক লাইন থেকে কম লাইনে সংকেত আনা</strong>।</p>
+<p><strong>বাস্তব উদাহরণ:</strong> কিবোর্ডে তুমি একটা কী চাপো — ভেতরে অনেক তারের মধ্যে একটায় সিগন্যাল যায়, এনকোডার সেটাকে বাইনারি কোডে বদলে কম্পিউটারকে দেয়।</p>
+<p><strong>সূত্র মনে রাখো:</strong> ইনপুট 2ⁿটা হলে আউটপুট nটা। 4 = 2², তাই আউটপুট 2টা। 8টা ইনপুট হলে আউটপুট 3টা (8 = 2³)।</p>
+<p><strong>কী দিয়ে তৈরি?</strong> OR গেট দিয়ে। কারণ আউটপুটের কোন বিট 1 হবে, তা নির্ভর করে কোন কোন ইনপুটে সেই বিট আছে তার ওপর — পরের অংশে সত্যক সারণি থেকে সেটা বের করব।</p>
+<h2>4-to-2 এনকোডারের সত্যক সারণি</h2>
+<p>আগে সত্যক সারণি (ট্রুথ টেবিল) বানাই। একবারে একটাই ইনপুট 1 হবে, বাকিগুলো 0:</p>
+<table><thead><tr><th>সক্রিয় ইনপুট</th><th>Q1</th><th>Q0</th></tr></thead><tbody><tr><td>A0</td><td>0</td><td>0</td></tr><tr><td>A1</td><td>0</td><td>1</td></tr><tr><td>A2</td><td>1</td><td>0</td></tr><tr><td>A3</td><td>1</td><td>1</td></tr></tbody></table>
+<p>এবার কলাম ধরে পড়ো:</p>
+<ul><li><strong>Q0 কলামে 1 আছে</strong> A1 আর A3 সারিতে → <strong>Q0 = A1 + A3</strong></li><li><strong>Q1 কলামে 1 আছে</strong> A2 আর A3 সারিতে → <strong>Q1 = A2 + A3</strong></li></ul>
+<p>মানে দুটো OR গেটই যথেষ্ট: একটায় A1, A3 ঢোকাও, আউটপুট Q0; আরেকটায় A2, A3 ঢোকাও, আউটপুট Q1। নিচের চিত্রে A2 সক্রিয় করে দেখো — Q1 জ্বলে, Q0 নেভে, আউটপুট 10।</p>
+<p><strong>মনে রাখো:</strong> এনকোডার = 2ⁿ ইনপুট → n আউটপুট, OR গেট দিয়ে তৈরি। ডিকোডার এর ঠিক উল্টো।</p>
+<h2>ডিকোডার (Decoder) কী?</h2>
+<p>ডিকোডার এনকোডারের ঠিক উল্টো কাজ করে: বাইনারি কোড নিয়ে সেই নম্বরের <strong>একটি মাত্র</strong> আউটপুট লাইনকে 1 করে, বাকি সব 0 থাকে। অর্থাৎ <strong>ছোট বাইনারি কোড → অনেক লাইনের একটি</strong>।</p>
+<p>nটি ইনপুট বিট থাকলে আউটপুট লাইন হয় 2ⁿটি। 2-to-4 ডিকোডারে ইনপুট A, B এবং আউটপুট D₀–D₃:</p>
+<table><thead><tr><th>A</th><th>B</th><th>D₀</th><th>D₁</th><th>D₂</th><th>D₃</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></tbody></table>
+<p>সমীকরণ: D₀ = Ā·B̄, D₁ = Ā·B, D₂ = A·B̄, D₃ = A·B। অর্থাৎ 4টি AND গেট (আগে NOTসহ) লাগে। মেমোরিতে অ্যাড্রেস বেছে নিতে ডিকোডার ব্যবহৃত হয়।</p>
+<h2>হাফ অ্যাডার (Half Adder)</h2>
+<p>কম্পিউটার যোগ করে কীভাবে? সে শুধু 0 আর 1 চেনে, তাই দুটো বিট যোগ করার সার্কিটই হলো <strong>হাফ অ্যাডার</strong>।</p>
+<p><strong>সাধারণ যোগ থেকে ভাবো:</strong> 1 + 1 = 2। কিন্তু বাইনারিতে 2 লেখা যায় না — 2 মানে <strong>10</strong>। অর্থাৎ যোগফলের জায়গায় বসে <strong>0</strong>, আর হাতে থাকে <strong>1</strong> (ক্যারি)। হাফ অ্যাডারের কাজ ঠিক এটাই: দুটো বিট A, B নিয়ে দুটো আউটপুট দেয় — <strong>Sum (যোগফল)</strong> আর <strong>Carry (হাতে থাকা)</strong>।</p>
+<table><thead><tr><th>A</th><th>B</th><th>Sum</th><th>Carry</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<p>কলাম ধরে সূত্র বের করো:</p>
+<ul><li><strong>Sum = 1</strong> যখন A, B আলাদা (0,1 বা 1,0) → এটা XOR-এর ধর্ম → <strong>Sum = A ⊕ B</strong></li><li><strong>Carry = 1</strong> শুধু যখন দুটোই 1 → এটা AND-এর ধর্ম → <strong>Carry = A · B</strong></li></ul>
+<p>মানে হাফ অ্যাডার = একটা <strong>XOR গেট</strong> (Sum-এর জন্য) + একটা <strong>AND গেট</strong> (Carry-র জন্য)। নিচের চিত্রে দেখো।</p>
+<p><strong>নাম &#x27;হাফ&#x27; কেন?</strong> কারণ বড় সংখ্যা যোগ করতে গেলে আগের কলাম থেকে হাতে আসা ক্যারিও যোগ করতে হয় — হাফ অ্যাডার সেটা পারে না, সে শুধু দুটো বিট যোগ করে। সেই ঘাটতি পূরণ করে ফুল অ্যাডার।</p>
+<h2>ফুল অ্যাডার (Full Adder)</h2>
+<p>বড় বাইনারি সংখ্যা যোগ করার সময় প্রতিটা কলামে তিনটা বিট যোগ হয়: ওই কলামের দুটো বিট A, B আর আগের কলাম থেকে হাতে আসা ক্যারি <strong>Cin</strong>। তিনটা বিট যোগ করার সার্কিটই <strong>ফুল অ্যাডার</strong> — আউটপুট Sum আর পরের কলামে যাওয়া ক্যারি <strong>Cout</strong>।</p>
+<p><strong>উদাহরণ:</strong> A=1, B=1, Cin=1 হলে মোট 3, বাইনারিতে <strong>11</strong> → Sum = 1, Cout = 1।</p>
+<table><thead><tr><th>A</th><th>B</th><th>Cin</th><th>Sum</th><th>Cout</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<p><strong>সূত্র:</strong> Sum = 1 যখন 1-এর সংখ্যা বিজোড় (1টা বা 3টা) → <strong>Sum = A ⊕ B ⊕ Cin</strong>। Cout = 1 যখন অন্তত দুটো ইনপুট 1 → <strong>Cout = AB + Cin(A ⊕ B)</strong>।</p>
+<p><strong>হাফ অ্যাডার দিয়ে ফুল অ্যাডার:</strong> দুটো হাফ অ্যাডার + একটা OR গেট। প্রথম হাফ অ্যাডার A, B যোগ করে; দ্বিতীয়টা সেই Sum-এর সাথে Cin যোগ করে; দুটো ক্যারির যেকোনো একটা 1 হলেই Cout = 1, তাই OR গেট।</p>
+<p><strong>বাস্তব ব্যবহার:</strong> এমন ফুল অ্যাডার পরপর সাজিয়ে (ক্যাসকেড করে) 4-bit, 8-bit, 32-bit অ্যাডার বানানো হয় — কম্পিউটারের ALU-র যোগের কাজ এভাবেই হয়।</p>
+<h2>কাজ করা উদাহরণ: ফুল অ্যাডার দিয়ে যোগ</h2>
+<p>ধরো, 1011 (11) + 0110 (6) যোগ করব। ডানদিক থেকে কলাম ধরে ফুল অ্যাডার বসাও:</p>
+<pre><code>   1 1 1    ← ক্যারি
+   1 0 1 1
+ + 0 1 1 0
+ ---------
+ 1 0 0 0 1</code></pre>
+<ul><li>কলাম 1: 1+0, Cin=0 → Sum 1, Cout 0</li><li>কলাম 2: 1+1, Cin=0 → Sum 0, Cout 1</li><li>কলাম 3: 0+1, Cin=1 → Sum 0, Cout 1</li><li>কলাম 4: 1+0, Cin=1 → Sum 0, Cout 1</li><li>শেষ ক্যারি 1 সামনে বসে → <strong>10001 = 17</strong> ✓ (11+6=17)</li></ul>
+<p>প্রতিটা কলামেই ফুল অ্যাডার লাগছে কারণ আগের কলামের ক্যারি যোগ করতে হচ্ছে — শুধু প্রথম কলামে হাফ অ্যাডার চলত।</p>
+<h2>মনে রাখো ও পরীক্ষার টিপ</h2>
+<ul><li>এনকোডার: অনেক লাইন → বাইনারি কোড। ডিকোডার: বাইনারি কোড → একটি লাইন। দুটোই 2ⁿ নিয়ম মানে।</li><li>হাফ অ্যাডার = 1টি XOR + 1টি AND। ফুল অ্যাডার = 2টি হাফ অ্যাডার + 1টি OR।</li><li><strong>পরীক্ষার টিপ:</strong> &quot;8-to-3 এনকোডারে কয়টি OR গেট লাগবে?&quot; — আউটপুট 3টি, প্রতিটির জন্য 1টি করে OR, মোট <strong>3টি</strong>। একইভাবে 3-to-8 ডিকোডারে AND গেট লাগে <strong>8টি</strong>।</li></ul>
+<div class="key"><h2>মনে রাখো</h2><ul><li>এনকোডার: 2^n ইনপুট → n আউটপুট; 4-to-2 এনকোডারে Y1 = I2 + I3, Y0 = I1 + I3।</li><li>ডিকোডার: n ইনপুট → 2^n আউটপুট, ঠিক একটি সক্রিয়; 2-to-4-এ Y0 = A&#x27;B&#x27;, Y1 = A&#x27;B, Y2 = AB&#x27;, Y3 = AB।</li><li>হাফ অ্যাডার: Sum = A ⊕ B, Carry = A·B (একটি XOR + একটি AND)।</li><li>ফুল অ্যাডার: Sum = A ⊕ B ⊕ Cin, Cout = AB + BCin + ACin; দুটি হাফ অ্যাডার + একটি OR দিয়ে তৈরি।</li><li>ফুল অ্যাডার পরপর জুড়লে রিপল ক্যারি অ্যাডার হয়, যা বহু-বিট যোগ করে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: 8-to-3 এনকোডারে I5 লাইন সক্রিয় (1), বাকিরা 0। আউটপুট কোড কী? ধাপ ১: ৮টি ইনপুটের জন্য আউটপুট ৩টি, কারণ 2³ = 8। ধাপ ২: সক্রিয় ইনপুটের নম্বর 5; 5-কে ৩ বিট বাইনারিতে লেখো: 5 = 4+1, তাই 101। ধাপ ৩: বিটগুলো বসাও: Y2=1 (4-এর ঘর), Y1=0 (2-এর ঘর), Y0=1 (1-এর ঘর)। ধাপ ৪: যাচাই: 1×4 + 0×2 + 1×1 = 5 ✓। উত্তর: আউটপুট কোড Y2Y1Y0 = 101।</p></div><div class="key"><p>প্রশ্ন: 3-to-8 ডিকোডারে ইনপুট 101 দিলে কোন আউটপুট 1 হবে? ধাপ ১: ৩টি ইনপুটে আউটপুট 2³ = 8টি: Y0 থেকে Y7। ধাপ ২: ইনপুট কোডের মান বের করো: 101 = 1×4 + 0×2 + 1×1 = 5। ধাপ ৩: তাই শুধু Y5 = 1 হবে, বাকি Y0,Y1,Y2,Y3,Y4,Y6,Y7 সব 0। ধাপ ৪: Y7 থেকে Y0 সাজালে আউটপুট: 00100000 — একটিমাত্র 1, ঠিক Y5-এর ঘরে। উত্তর: শুধু Y5 = 1, বাকিরা 0।</p></div>
+<a class="cta" href="../#/topic/ch3-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t11.html">সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন</a><br>পরের টপিক: <a href="ch3-t13.html">ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

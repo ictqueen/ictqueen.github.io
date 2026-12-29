@@ -1,19 +1,81 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement | ICT Queen"><meta property="og:description" content="HSC ICT চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t5.html"></head><body><h1>চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement</h1><p>HSC ICT চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>৩.২৫ চিহ্নযুক্ত সংখ্যা কেন দরকার</h2><p>এতদিন আমরা শুধু ধনাত্মক সংখ্যা দেখেছি। কিন্তু হিসাবে ঋণাত্মক সংখ্যাও আসে, যেমন 12 − 21 = −9। কম্পিউটারে মাইনাস চিহ্ন লেখার আলাদা জায়গা নেই — সবই 0 আর 1। তাই চিহ্নটাকেও বিট দিয়ে বোঝাতে হয়।
-
-সাধারণত সংখ্যা 8 বিটে রাখা হয়। সবচেয়ে বামদিকের বিটটা চিহ্ন বিট (Sign Bit): 0 হলে ধনাত্মক, 1 হলে ঋণাত্মক। বাকি 7 বিটে থাকে মান।</p><h2>৩.২৬ 1-এর পরিপূরক (1&#x27;s Complement)</h2><p>1-এর পরিপূরক মানে সব বিট উল্টে দেওয়া — 0 থাকলে 1, 1 থাকলে 0।
-
-উদাহরণ: +5 = 00000101। উল্টে দিলে 11111010। এটাই 1-এর পরিপূরক পদ্ধতিতে −5।
-
-এই পদ্ধতির সমস্যা: শূন্যের দুটি রূপ হয়ে যায় — 00000000 (+0) আর 11111111 (−0)। তাই আধুনিক কম্পিউটার এই পদ্ধতি ব্যবহার করে না, ব্যবহার করে 2-এর পরিপূরক।</p><h2>৩.২৭ 2-এর পরিপূরক (2&#x27;s Complement)</h2><p>2-এর পরিপূরক বানানোর নিয়ম দুই ধাপের: প্রথমে সব বিট উল্টে দাও (1-এর পরিপূরক), তারপর ফলের সঙ্গে 1 যোগ করো।
-
-উদাহরণ: −5 বানাও।
-
-
-+5        = 00000101
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t5.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t5.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement</h1>
+<p class="meta">Signed Numbers, 1&#x27;s and 2&#x27;s Complement · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৩.২৫ চিহ্নযুক্ত সংখ্যা কেন দরকার</h2>
+<p>এতদিন আমরা শুধু ধনাত্মক সংখ্যা দেখেছি। কিন্তু হিসাবে ঋণাত্মক সংখ্যাও আসে, যেমন 12 − 21 = −9। কম্পিউটারে মাইনাস চিহ্ন লেখার আলাদা জায়গা নেই — সবই 0 আর 1। তাই চিহ্নটাকেও বিট দিয়ে বোঝাতে হয়।</p>
+<p>সাধারণত সংখ্যা <strong>8 বিটে</strong> রাখা হয়। সবচেয়ে বামদিকের বিটটা <strong>চিহ্ন বিট (Sign Bit)</strong>: 0 হলে ধনাত্মক, 1 হলে ঋণাত্মক। বাকি 7 বিটে থাকে মান।</p>
+<h2>৩.২৬ 1-এর পরিপূরক (1&#x27;s Complement)</h2>
+<p><strong>1-এর পরিপূরক</strong> মানে সব বিট উল্টে দেওয়া — 0 থাকলে 1, 1 থাকলে 0।</p>
+<p>উদাহরণ: +5 = 00000101। উল্টে দিলে 11111010। এটাই 1-এর পরিপূরক পদ্ধতিতে −5।</p>
+<p>এই পদ্ধতির সমস্যা: শূন্যের দুটি রূপ হয়ে যায় — 00000000 (+0) আর 11111111 (−0)। তাই আধুনিক কম্পিউটার এই পদ্ধতি ব্যবহার করে না, ব্যবহার করে 2-এর পরিপূরক।</p>
+<h2>৩.২৭ 2-এর পরিপূরক (2&#x27;s Complement)</h2>
+<p><strong>2-এর পরিপূরক</strong> বানানোর নিয়ম দুই ধাপের: প্রথমে সব বিট উল্টে দাও (1-এর পরিপূরক), তারপর ফলের সঙ্গে 1 যোগ করো।</p>
+<p>উদাহরণ: −5 বানাও।</p>
+<pre><code>+5        = 00000101
 উল্টে     = 11111010
 +        1
 ----------
-  11111011  = −5
-
-
-এই পদ্ধতিতে শূন্যের একটাই রূপ (00000000), আর বিয়োগকে যোগ দিয়ে করা যায় — তাই কম্পিউটার এটাই ব্যবহার করে। 8 বিটে রাখা যায় −128 থেকে +127 পর্যন্ত।</p><p><a href="../#/topic/ch3-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+  11111011  = −5</code></pre>
+<p>এই পদ্ধতিতে শূন্যের একটাই রূপ (00000000), আর বিয়োগকে যোগ দিয়ে করা যায় — তাই কম্পিউটার এটাই ব্যবহার করে। 8 বিটে রাখা যায় −128 থেকে +127 পর্যন্ত।</p>
+<h2>৩.২৮ পরিপূরক দিয়ে বিয়োগ: 9 − 5</h2>
+<p>বিয়োগকে যোগে বদলে দাও: 9 − 5 = 9 + (−5)। −5-এর 2-এর পরিপূরক 11111011।</p>
+<pre><code>  00001001  (9)
++ 11111011  (−5)
+----------
+1 00000100</code></pre>
+<p>বামদিকে বাড়তি carry 1 এসেছে — 8 বিটের বাইরে বলে সেটা <strong>ফেলে দাও</strong>। থাকে 00000100 = 4। উত্তর ধনাত্মক, তাই আর কিছু করতে হয় না।</p>
+<h2>৩.২৯ ঋণাত্মক উত্তর: 12 − 21 এবং কেন দুইবার পরিপূরক</h2>
+<p>12 − 21 = 12 + (−21)। প্রথমে −21 বানাও: 21 = 00010101, উল্টে 11101010, 1 যোগ করে 11101011।</p>
+<pre><code>  00001100  (12)
++ 11101011  (−21)
+----------
+  11110111</code></pre>
+<p>বামদিকের বিট 1, মানে উত্তর ঋণাত্মক। কিন্তু 11110111 দেখে মান বোঝা যায় না, কারণ ঋণাত্মক সংখ্যা উল্টানো রূপে থাকে। মান পড়তে <strong>আবার 2-এর পরিপূরক</strong> করো: উল্টে 00001000, 1 যোগ করে 00001001 = 9। উত্তর −9।</p>
+<p><strong>কেন দুইবার?</strong> প্রথমবার পরিপূরক করে ঋণাত্মক সংখ্যাটা <strong>বানাই</strong>, যাতে বিয়োগ যোগ দিয়ে হয়। উত্তর ঋণাত্মক হলে সেটাও উল্টানো রূপে থাকে, তাই মান <strong>পড়তে</strong> আবার পরিপূরক লাগে। উত্তর ধনাত্মক হলে দ্বিতীয়বার লাগে না।</p>
+<h2>৩.৩০ আরও উদাহরণ ও পরীক্ষার টিপ</h2>
+<p>−9 − 5: −9 = 11110111, −5 = 11111011। যোগ করলে 1 11110010, carry ফেলে 11110010। বামে 1 মানে ঋণাত্মক, আবার পরিপূরক করে মান 14, উত্তর −14।</p>
+<p>−5 + 9: 11111011 + 00001001 = 1 00000100, carry ফেলে 00000100 = +4।</p>
+<table><thead><tr><th>বিষয়</th><th>মনে রাখো</th></tr></thead><tbody><tr><td>চিহ্ন বিট 0</td><td>ধনাত্মক</td></tr><tr><td>চিহ্ন বিট 1</td><td>ঋণাত্মক, মান পড়তে আবার পরিপূরক</td></tr><tr><td>বাড়তি carry</td><td>8 বিটের বাইরে গেলে ফেলে দাও</td></tr><tr><td>8 বিটের সীমা</td><td>−128 থেকে +127</td></tr></tbody></table>
+<p>পরীক্ষার টিপ: উত্তর ঋণাত্মক কিনা বুঝবে বামদিকের বিট দেখে, মান বুঝবে আবার পরিপূরক করে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>চিহ্ন বিট 0 = ধনাত্মক, 1 = ঋণাত্মক।</li><li>1&#x27;s complement = সব বিট উল্টানো; 2&#x27;s complement = 1&#x27;s complement + 1।</li><li>বিয়োগ: A - B = A + (B-এর 2&#x27;s complement), অতিরিক্ত carry বাদ দিতে হয়।</li><li>n বিটে 2&#x27;s complement-এর সীমা -(2^(n-1)) থেকে +(2^(n-1)-1); 8 বিটে -128 থেকে +127।</li><li>একই চিহ্নের দুটি সংখ্যা যোগে বিপরীত চিহ্নের ফল এলে overflow।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: 8 বিটে −5-কে 2-এর পরিপূরক পদ্ধতিতে লেখো।<br>ধাপ ১: প্রথমে +5-কে 8 বিটে লেখো: 00000101। (5=4+1, তাই বিটগুলো 00000101।)<br>ধাপ ২: সব বিট উল্টে দাও: 00000101 → 11111010। এটাই 1-এর পরিপূরক।<br>ধাপ ৩: এর সঙ্গে 1 যোগ করো: 11111010+00000001=11111011।<br>ধাপ ৪: চিহ্ন বিট (সবচেয়ে বামের বিট) 1, তাই সংখ্যাটি ঋণাত্মক — ঠিক যেমনটা চেয়েছিলাম।<br>উত্তর: 8 বিটে −5 = 11111011 (2-এর পরিপূরক)।</p></div><div class="key"><p>প্রশ্ন: 8 বিট 2-এর পরিপূরক পদ্ধতিতে 9−5 হিসাব করো।<br>ধাপ ১: ধনাত্মক সংখ্যা দুটি 8 বিটে লেখো: +9=00001001, +5=00000101।<br>ধাপ ২: 9−5 মানে 9+(−5), তাই −5 বানাও: +5=00000101 উল্টালে 11111010, তার সঙ্গে 1 যোগ করলে 11111011। এখন যোগ করো 00001001+11111011।<br>ধাপ ৩: ডান থেকে বামে ঘরে ঘরে যোগ করো — ঘর 0: 1+1=0, ক্যারি 1। ঘর 1: 0+1+ক্যারি 1=0, ক্যারি 1। ঘর 2: 0+0+ক্যারি 1=1, ক্যারি 0। ঘর 3: 1+1=0, ক্যারি 1। ঘর 4: 0+1+ক্যারি 1=0, ক্যারি 1। ঘর 5: 0+1+ক্যারি 1=0, ক্যারি 1। ঘর 6: 0+1+ক্যারি 1=0, ক্যারি 1। ঘর 7: 0+1+ক্যারি 1=0, ক্যারি 1। ফল: ক্যারি 1 সহ 1 00000100।<br>ধাপ ৪: অতিরিক্ত ক্যারি 1 ফেলে দাও, থাকে 00000100। চিহ্ন বিট 0, তাই ধনাত্মক। মান: 00000100=4।<br>উত্তর: 9−5=00000100, অর্থাৎ +4। যাচাই: দশমিকে 9−5=4। মিলেছে।<br>যোগটা নিচে নিচে সাজিয়ে দেখো:<br>  00001001<br>+ 11111011<br>----------<br>1 00000100<br>বাড়তি carry 1 ফেলে দাও, থাকে 00000100 = +4।</p></div>
+<a class="cta" href="../#/topic/ch3-t5">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t4.html">বাইনারি যোগ ও বিয়োগ</a><br>পরের টপিক: <a href="ch3-t6.html">কোড: BCD, ASCII, EBCDIC, Unicode</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

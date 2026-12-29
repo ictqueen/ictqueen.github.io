@@ -1,39 +1,86 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য | ICT Queen"><meta property="og:description" content="HSC ICT বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t7.html"></head><body><h1>বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য</h1><p>HSC ICT বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>১. বুলিয়ান চলক ও তিনটি মূল অপারেশন</h2><p>বুলিয়ান বীজগণিতে প্রতিটি চলকের মান শুধু 0 অথবা 1 হতে পারে। এখানে 1 মানে সত্য, ON বা উপস্থিত; 0 মানে মিথ্যা, OFF বা অনুপস্থিত। A, B, C ইত্যাদি দিয়ে চলক বোঝানো হয়।
-
-তিনটি মূল অপারেশন হলো:
-
-| অপারেশন | চিহ্ন | অর্থ | কখন ফল 1? |
-|:---|:---:|:---|:---|
-| AND | A·B বা AB | এবং | A ও B দুটোই 1 হলে |
-| OR | A+B | অথবা | A বা B যেকোনো একটি 1 হলে |
-| NOT | A&#x27; বা Ā | উল্টো | A = 0 হলে |
-
-সাধারণ বীজগণিতের সঙ্গে মিলিয়ে ফেলো না। এখানে A + A = 2A নয়; A-এর মান 0 হলে ফল 0 এবং 1 হলে ফল 1, তাই A + A = A। আবার 1 + 1 = 1, কারণ OR অপারেশনে অন্তত একটি 1 থাকলেই ফল 1।</p><h2>২. Identity ও Null সূত্র</h2><p>কিছু নির্দিষ্ট মানের সঙ্গে অপারেশন করলে ফল খুব সহজে বোঝা যায়।
-
-| সূত্র | ব্যাখ্যা |
-|:---|:---|
-| A + 0 = A | 0 যোগ করলে A বদলায় না |
-| A·1 = A | 1 দিয়ে AND করলে A বদলায় না |
-| A + 1 = 1 | OR-এ একটি 1 থাকলেই ফল 1 |
-| A·0 = 0 | AND-এ একটি 0 থাকলেই ফল 0 |
-
-উদাহরণ: A = 0 হলে A + 1 = 0 + 1 = 1। আবার A = 1 হলেও A + 1 = 1 + 1 = 1। তাই A যাই হোক, A + 1 = 1।
-
-একইভাবে A·0 সবসময় 0। সরলীকরণের সময় কোনো পদের সঙ্গে 0 গুণ আকারে থাকলে পুরো পদটি বাদ দেওয়া যায়, আর OR-এর মধ্যে 1 থাকলে পুরো ফল 1 হয়ে যায়।</p><h2>৩. Idempotent, Complement ও Involution সূত্র</h2><p>একই চলক বারবার ব্যবহার করলে নিচের সূত্রগুলো কাজে লাগে:
-
-| সূত্র | নাম | অর্থ |
-|:---|:---|:---|
-| A + A = A | Idempotent | একই শর্ত বারবার বললে নতুন কিছু হয় না |
-| A·A = A | Idempotent | A সত্য হলে A এবং A-ও সত্য |
-| A + A&#x27; = 1 | Complement | A অথবা তার উল্টো—একটি অবশ্যই সত্য |
-| A·A&#x27; = 0 | Complement | A ও তার উল্টো একসঙ্গে সত্য হতে পারে না |
-| (A&#x27;)&#x27; = A | Involution | দুইবার উল্টালে আগের মান ফিরে আসে |
-
-উদাহরণ: F = A + A&#x27;B সরল করো।
-
-- ধাপ ১: বণ্টন সূত্র অনুযায়ী A + A&#x27;B = (A + A&#x27;)(A + B)
-- ধাপ ২: A + A&#x27; = 1
-- ধাপ ৩: 1·(A + B) = A + B
-- উত্তর: F = A + B
-
-এখানে complement সূত্র ব্যবহার করে এক</p><p><a href="../#/topic/ch3-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t7.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t7.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য</h1>
+<p class="meta">Basic Theorems of Boolean Algebra · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>১. বুলিয়ান চলক ও তিনটি মূল অপারেশন</h2>
+<p>বুলিয়ান বীজগণিতে প্রতিটি চলকের মান শুধু <strong>0 অথবা 1</strong> হতে পারে। এখানে 1 মানে সত্য, ON বা উপস্থিত; 0 মানে মিথ্যা, OFF বা অনুপস্থিত। A, B, C ইত্যাদি দিয়ে চলক বোঝানো হয়।</p>
+<p>তিনটি মূল অপারেশন হলো:</p>
+<table><thead><tr><th>অপারেশন</th><th>চিহ্ন</th><th>অর্থ</th><th>কখন ফল 1?</th></tr></thead><tbody><tr><td>AND</td><td>A·B বা AB</td><td>এবং</td><td>A ও B দুটোই 1 হলে</td></tr><tr><td>OR</td><td>A+B</td><td>অথবা</td><td>A বা B যেকোনো একটি 1 হলে</td></tr><tr><td>NOT</td><td>A&#x27; বা Ā</td><td>উল্টো</td><td>A = 0 হলে</td></tr></tbody></table>
+<p>সাধারণ বীজগণিতের সঙ্গে মিলিয়ে ফেলো না। এখানে A + A = 2A নয়; A-এর মান 0 হলে ফল 0 এবং 1 হলে ফল 1, তাই A + A = A। আবার 1 + 1 = 1, কারণ OR অপারেশনে অন্তত একটি 1 থাকলেই ফল 1।</p>
+<h2>২. Identity ও Null সূত্র</h2>
+<p>কিছু নির্দিষ্ট মানের সঙ্গে অপারেশন করলে ফল খুব সহজে বোঝা যায়।</p>
+<table><thead><tr><th>সূত্র</th><th>ব্যাখ্যা</th></tr></thead><tbody><tr><td>A + 0 = A</td><td>0 যোগ করলে A বদলায় না</td></tr><tr><td>A·1 = A</td><td>1 দিয়ে AND করলে A বদলায় না</td></tr><tr><td>A + 1 = 1</td><td>OR-এ একটি 1 থাকলেই ফল 1</td></tr><tr><td>A·0 = 0</td><td>AND-এ একটি 0 থাকলেই ফল 0</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> A = 0 হলে A + 1 = 0 + 1 = 1। আবার A = 1 হলেও A + 1 = 1 + 1 = 1। তাই A যাই হোক, A + 1 = 1।</p>
+<p>একইভাবে A·0 সবসময় 0। সরলীকরণের সময় কোনো পদের সঙ্গে 0 গুণ আকারে থাকলে পুরো পদটি বাদ দেওয়া যায়, আর OR-এর মধ্যে 1 থাকলে পুরো ফল 1 হয়ে যায়।</p>
+<h2>৩. Idempotent, Complement ও Involution সূত্র</h2>
+<p>একই চলক বারবার ব্যবহার করলে নিচের সূত্রগুলো কাজে লাগে:</p>
+<table><thead><tr><th>সূত্র</th><th>নাম</th><th>অর্থ</th></tr></thead><tbody><tr><td>A + A = A</td><td>Idempotent</td><td>একই শর্ত বারবার বললে নতুন কিছু হয় না</td></tr><tr><td>A·A = A</td><td>Idempotent</td><td>A সত্য হলে A এবং A-ও সত্য</td></tr><tr><td>A + A&#x27; = 1</td><td>Complement</td><td>A অথবা তার উল্টো—একটি অবশ্যই সত্য</td></tr><tr><td>A·A&#x27; = 0</td><td>Complement</td><td>A ও তার উল্টো একসঙ্গে সত্য হতে পারে না</td></tr><tr><td>(A&#x27;)&#x27; = A</td><td>Involution</td><td>দুইবার উল্টালে আগের মান ফিরে আসে</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> F = A + A&#x27;B সরল করো।</p>
+<ul><li>ধাপ ১: বণ্টন সূত্র অনুযায়ী A + A&#x27;B = (A + A&#x27;)(A + B)</li><li>ধাপ ২: A + A&#x27; = 1</li><li>ধাপ ৩: 1·(A + B) = A + B</li><li>উত্তর: <strong>F = A + B</strong></li></ul>
+<p>এখানে complement সূত্র ব্যবহার করে একটি চলক কমানো গেছে।</p>
+<h2>৪. Commutative, Associative ও Distributive সূত্র</h2>
+<p><strong>Commutative সূত্র</strong> অনুযায়ী ক্রম বদলালে ফল বদলায় না:</p>
+<p>A+B=B+A,    AB=BA</p>
+<p><strong>Associative সূত্র</strong> অনুযায়ী বন্ধনীর অবস্থান বদলানো যায়:</p>
+<p>(A+B)+C=A+(B+C),    (AB)C=A(BC)</p>
+<p><strong>Distributive সূত্র</strong> দুটি:</p>
+<p>A(B+C)=AB+AC<br>A+BC=(A+B)(A+C)</p>
+<p>দ্বিতীয় সূত্রটি সাধারণ বীজগণিতে নেই, কিন্তু বুলিয়ান বীজগণিতে সত্য। যেমন A = 1 হলে দুই পাশই 1; A = 0 হলে বামপাশ BC এবং ডানপাশও B·C হয়।</p>
+<p><strong>উদাহরণ:</strong> A(B + C&#x27;) = AB + AC&#x27;। এখানে A-কে বন্ধনীর দুটি পদের সঙ্গে আলাদাভাবে AND করা হয়েছে।</p>
+<h2>৫. Absorption ও অন্যান্য দরকারি সূত্র</h2>
+<p><strong>Absorption সূত্র</strong> সরলীকরণে খুব বেশি ব্যবহৃত হয়:</p>
+<p>A+AB=A<br>A(A+B)=A</p>
+<p>প্রথমটিতে A সত্য হলেই ফল সত্য; A মিথ্যা হলে AB-ও মিথ্যা। তাই AB আলাদা করে রাখার দরকার নেই।</p>
+<p>আরও দুটি দরকারি রূপ হলো:</p>
+<p>A+A&#x27;B=A+B<br>A(A&#x27;+B)=AB</p>
+<p><strong>উদাহরণ:</strong> F = AB + ABC সরল করো।</p>
+<ul><li>ধাপ ১: F = AB(1 + C)</li><li>ধাপ ২: 1 + C = 1</li><li>ধাপ ৩: F = AB·1 = AB</li><li>উত্তর: <strong>F = AB</strong></li></ul>
+<p>আরেকটি উদাহরণ: F = A + AB + ABC হলে absorption অনুযায়ী সরাসরি F = A, কারণ A থাকলেই বাকি পদগুলো অপ্রয়োজনীয়।</p>
+<h2>৬. প্রমাণ, মনে রাখো ও পরীক্ষার টিপ</h2>
+<p>বুলিয়ান সূত্র প্রমাণের সবচেয়ে নিরাপদ উপায় হলো চলকের সব সম্ভাব্য মান বসানো। একটি চলক থাকলে A = 0 ও A = 1—এই দুটি ক্ষেত্র পরীক্ষা করলেই হয়। দুটি চলক থাকলে চারটি ক্ষেত্র লাগে।</p>
+<p><strong>উদাহরণ:</strong> প্রমাণ করো A + AB = A।</p>
+<table><thead><tr><th>A</th><th>B</th><th>AB</th><th>A + AB</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<p>প্রতিটি রোতে A + AB-এর মান A-এর সমান, তাই সূত্রটি প্রমাণিত।</p>
+<p><strong>মনে রাখো:</strong> AND মানে দুটোই লাগবে, OR মানে যেকোনো একটি হলেই চলবে, NOT মানে উল্টো।</p>
+<p><strong>পরীক্ষার টিপ:</strong> সরলীকরণে প্রথমে সাধারণ পদ বের করো, তারপর A + A&#x27; = 1, A·A&#x27; = 0, A + 1 = 1 ও A·0 = 0 খুঁজো। প্রতিটি ধাপে কোন সূত্র ব্যবহার করেছ তা লিখলে নম্বর পাওয়া সহজ হয়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>চলকের মান শুধু 0 অথবা 1; + মানে OR, . মানে AND, &#x27; মানে NOT।</li><li>A + 1 = 1, A . 0 = 0, A + A&#x27; = 1, A . A&#x27; = 0।</li><li>বিনিময়, সহযোগী ও বণ্টন সূত্র প্রযোজ্য; A + B.C = (A+B)(A+C)।</li><li>শোষণ সূত্র: A + A.B = A এবং A(A + B) = A।</li><li>সন্দেহ হলে সব মান বসিয়ে সত্যক সারণিতে যাচাই করো।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: A=1, B=0 হলে AB, A+B ও A&#x27;-এর মান বের করো।<br>ধাপ ১: AB মানে AND: 1·0। দুটো 1 নয়, তাই ফল 0।<br>ধাপ ২: A+B মানে OR: 1+0। একটি 1 আছে, তাই ফল 1।<br>ধাপ ৩: A&#x27; মানে NOT: 1-এর উল্টো 0।<br>ধাপ ৪: B&#x27; হলে 0-এর উল্টো 1 হতো, যাচাই করে নাও।<br>উত্তর: AB = 0, A+B = 1, A&#x27; = 0।</p></div><div class="key"><p>প্রশ্ন: সূত্রের নামসহ সরল করো: (ক) X+0 (খ) X+1 (গ) X·0 (ঘ) X·1।<br>ধাপ ১: X+0 = X, এটি Identity সূত্র।<br>ধাপ ২: X+1 = 1, এটি Null সূত্র, কারণ OR-এ একটি 1-ই যথেষ্ট।<br>ধাপ ৩: X·0 = 0, এটিও Null সূত্র, কারণ AND-এ একটি 0-ই যথেষ্ট।<br>ধাপ ৪: X·1 = X, এটি Identity সূত্র।<br>উত্তর: X, 1, 0, X।</p></div>
+<a class="cta" href="../#/topic/ch3-t7">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t6.html">কোড: BCD, ASCII, EBCDIC, Unicode</a><br>পরের টপিক: <a href="ch3-t8.html">সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

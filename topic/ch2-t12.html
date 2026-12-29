@@ -1,23 +1,72 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>OSI মডেল ও ক্লাউড কম্পিউটিং | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT OSI মডেল ও ক্লাউড কম্পিউটিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="OSI মডেল ও ক্লাউড কম্পিউটিং | ICT Queen"><meta property="og:description" content="HSC ICT OSI মডেল ও ক্লাউড কম্পিউটিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch2-t12.html"></head><body><h1>OSI মডেল ও ক্লাউড কম্পিউটিং</h1><p>HSC ICT OSI মডেল ও ক্লাউড কম্পিউটিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>২.৬৭ OSI মডেল কেন দরকার — একটা সাধারণ নিয়মের বই</h2><p>ভাবো, এক কোম্পানির কম্পিউটার আরেক কোম্পানির কম্পিউটারের সঙ্গে কথা বলতে চায়। সবাই যদি নিজের মতো করে তথ্য পাঠায়, কেউ কারও কথা বুঝবে না। তাই দরকার একটি সাধারণ নিয়ম।
-
-OSI (Open Systems Interconnection) মডেল হলো নেটওয়ার্ক যোগাযোগকে ৭টি লেয়ারে (layer) ভাগ করে বোঝার একটি কাঠামো। প্রতিটি লেয়ারের নির্দিষ্ট কাজ আছে, এবং এক লেয়ার শুধু তার ওপর-নিচের লেয়ারের সঙ্গে কাজ করে।
-
-ডাকঘরের উদাহরণ ভাবো: তুমি চিঠি লেখো, খামে ভরো, অ্যাড্রেস লেখো, ডাকঘর সিল দেয়, গাড়িতে যায়, অন্য শহরে পৌঁছায়, পিয়ন বাসায় দেয়। প্রতিটি ধাপ আলাদা লোকের কাজ, কিন্তু সব মিলে চিঠি পৌঁছায়। OSI-ও তেমনি তথ্য পাঠানোর কাজকে ৭ ধাপে ভ</p><h2>২.৬৮ OSI-এর ৭টি লেয়ার — টেবিলে একনজরে</h2><p>ওপর থেকে নিচে লেয়ারগুলো হলো:
-
-| লেয়ার | নাম | প্রধান কাজ | উদাহরণ |
-|---|---|---|---|
-| ৭ | Application | ইউজারের অ্যাপের সঙ্গে যোগাযোগ | ব্রাউজার, ইমেইল অ্যাপ |
-| ৬ | Presentation | তথ্যের ফরম্যাট, এনক্রিপশন, কমপ্রেশন | JPEG, এনক্রিপশন |
-| ৫ | Session | যোগাযোগের সেশন শুরু, চালু রাখা ও শেষ করা | লগইন সেশন |
-| ৪ | Transport | নির্ভরযোগ্য পৌঁছানো, ভাগ করা ও জোড়া দেওয়া | TCP, UDP |
-| ৩ | Network | IP অ্যাড্রেস ও সেরা পথ বাছা | Router, IP |
-| ২ | Data Link | MAC অ্যাড্রেস, ফ্রেম তৈরি, ভুল শনাক্ত | Switch, MAC |
-| ১ | Physical | তার/সিগন্যাল দিয়ে বিট পাঠানো | কেবল, Wi-Fi সিগন্যাল |
-
- মনে রাখা</p><h2>২.৬৯ তথ্যের যাত্রা — লেয়ার ধরে ধরে সহজ ভাষায়</h2><p>তুমি বন্ধুকে একটি ছবি পাঠালে যা ঘটে:
-
-পাঠানোর সময় (ওপর থেকে নিচে): Application লেয়ারে অ্যাপ ইমেজটি নেয় → Presentation লেয়ার ইমেজের ফরম্যাট ঠিক ও প্রয়োজনে এনক্রিপ্ট করে → Session লেয়ার দুই ডিভাইসের মধ্যে যোগাযোগের অধিবেশন খোলে → Transport লেয়ার ছবিকে ছোট ছোট খণ্ডে ভাগ করে নম্বর দেয় → Network লেয়ার প্রতিটি খণ্ডে IP অ্যাড্রেস বসিয়ে পথ ঠিক করে → Data Link লেয়ার MAC অ্যাড্রেসসহ ফ্রেম বানায় → Physical লেয়ার সেগুলোকে বৈদ্যুতিক/রেডিও সিগন্যাল হিসেবে তারে পাঠায়।
-
-পাওয়ার সময় (নিচ থেকে ওপরে): বন্ধুর ডিভাইসে ঠিক উল্টো ক্রমে লেয়ারগুলো কাজ করে খণ্ডগুলো জোড়া দিয়ে আবার পুরো ছবি বানায়।
-
-মনে</p><p><a href="../#/topic/ch2-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSI মডেল ও ক্লাউড কম্পিউটিং | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 2: OSI মডেল ও ক্লাউড কম্পিউটিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="OSI মডেল ও ক্লাউড কম্পিউটিং | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 2: OSI মডেল ও ক্লাউড কম্পিউটিং — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch2-t12.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch2-t12.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/2.html">অধ্যায় 2: কমিউনিকেশন সিস্টেম ও নেটওয়ার্কিং</a></p>
+<h1>OSI মডেল ও ক্লাউড কম্পিউটিং</h1>
+<p class="meta">OSI Model and Cloud Computing · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>২.৬৭ OSI মডেল কেন দরকার — একটা সাধারণ নিয়মের বই</h2>
+<p>ভাবো, এক কোম্পানির কম্পিউটার আরেক কোম্পানির কম্পিউটারের সঙ্গে কথা বলতে চায়। সবাই যদি নিজের মতো করে তথ্য পাঠায়, কেউ কারও কথা বুঝবে না। তাই দরকার একটি সাধারণ নিয়ম।</p>
+<p><strong>OSI (Open Systems Interconnection) মডেল</strong> হলো নেটওয়ার্ক যোগাযোগকে <strong>৭টি লেয়ারে (layer)</strong> ভাগ করে বোঝার একটি কাঠামো। প্রতিটি লেয়ারের নির্দিষ্ট কাজ আছে, এবং এক লেয়ার শুধু তার ওপর-নিচের লেয়ারের সঙ্গে কাজ করে।</p>
+<p>ডাকঘরের উদাহরণ ভাবো: তুমি চিঠি লেখো, খামে ভরো, অ্যাড্রেস লেখো, ডাকঘর সিল দেয়, গাড়িতে যায়, অন্য শহরে পৌঁছায়, পিয়ন বাসায় দেয়। প্রতিটি ধাপ আলাদা লোকের কাজ, কিন্তু সব মিলে চিঠি পৌঁছায়। OSI-ও তেমনি তথ্য পাঠানোর কাজকে ৭ ধাপে ভাগ করে।</p>
+<h2>২.৬৮ OSI-এর ৭টি লেয়ার — টেবিলে একনজরে</h2>
+<p>ওপর থেকে নিচে লেয়ারগুলো হলো:</p>
+<table><thead><tr><th>লেয়ার</th><th>নাম</th><th>প্রধান কাজ</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>৭</td><td>Application</td><td>ইউজারের অ্যাপের সঙ্গে যোগাযোগ</td><td>ব্রাউজার, ইমেইল অ্যাপ</td></tr><tr><td>৬</td><td>Presentation</td><td>তথ্যের ফরম্যাট, এনক্রিপশন, কমপ্রেশন</td><td>JPEG, এনক্রিপশন</td></tr><tr><td>৫</td><td>Session</td><td>যোগাযোগের সেশন শুরু, চালু রাখা ও শেষ করা</td><td>লগইন সেশন</td></tr><tr><td>৪</td><td>Transport</td><td>নির্ভরযোগ্য পৌঁছানো, ভাগ করা ও জোড়া দেওয়া</td><td>TCP, UDP</td></tr><tr><td>৩</td><td>Network</td><td>IP অ্যাড্রেস ও সেরা পথ বাছা</td><td>Router, IP</td></tr><tr><td>২</td><td>Data Link</td><td>MAC অ্যাড্রেস, ফ্রেম তৈরি, ভুল শনাক্ত</td><td>Switch, MAC</td></tr><tr><td>১</td><td>Physical</td><td>তার/সিগন্যাল দিয়ে বিট পাঠানো</td><td>কেবল, Wi-Fi সিগন্যাল</td></tr></tbody></table>
+<blockquote><strong>মনে রাখার কৌশল (নিচ থেকে ওপরে):</strong> <strong>P</strong>lease <strong>D</strong>o <strong>N</strong>ot <strong>T</strong>hrow <strong>S</strong>ausage <strong>P</strong>izza <strong>A</strong>way — Physical, Data Link, Network, Transport, Session, Presentation, Application।</blockquote>
+<h2>২.৬৯ তথ্যের যাত্রা — লেয়ার ধরে ধরে সহজ ভাষায়</h2>
+<p>তুমি বন্ধুকে একটি ছবি পাঠালে যা ঘটে:</p>
+<p><strong>পাঠানোর সময় (ওপর থেকে নিচে):</strong> Application লেয়ারে অ্যাপ ইমেজটি নেয় → Presentation লেয়ার ইমেজের ফরম্যাট ঠিক ও প্রয়োজনে এনক্রিপ্ট করে → Session লেয়ার দুই ডিভাইসের মধ্যে যোগাযোগের অধিবেশন খোলে → Transport লেয়ার ছবিকে ছোট ছোট খণ্ডে ভাগ করে নম্বর দেয় → Network লেয়ার প্রতিটি খণ্ডে IP অ্যাড্রেস বসিয়ে পথ ঠিক করে → Data Link লেয়ার MAC অ্যাড্রেসসহ ফ্রেম বানায় → Physical লেয়ার সেগুলোকে বৈদ্যুতিক/রেডিও সিগন্যাল হিসেবে তারে পাঠায়।</p>
+<p><strong>পাওয়ার সময় (নিচ থেকে ওপরে):</strong> বন্ধুর ডিভাইসে ঠিক উল্টো ক্রমে লেয়ারগুলো কাজ করে খণ্ডগুলো জোড়া দিয়ে আবার পুরো ছবি বানায়।</p>
+<p>মনে রাখো: <strong>Switch কাজ করে Data Link (২য়) লেয়ারে, Router কাজ করে Network (৩য়) লেয়ারে</strong> — এটি পরীক্ষার প্রিয় প্রশ্ন।</p>
+<h2>২.৭০ ক্লাউড কম্পিউটিং কী — নিজের কম্পিউটার না কিনে ভাড়া নেওয়া</h2>
+<p>আগে কোনো প্রতিষ্ঠানকে সফটওয়্যার চালাতে নিজের সার্ভার কিনে, রুম ভাড়া করে, বিদ্যুৎ ও রক্ষণাবেক্ষণের খরচ দিতে হতো। <strong>ক্লাউড কম্পিউটিং</strong> মানে হলো ইন্টারনেটের মিডিয়ামে অন্য প্রতিষ্ঠানের সার্ভার, স্টোরেজ ও সফটওয়্যার <strong>প্রয়োজনমতো ভাড়া নিয়ে</strong> ব্যবহার করা, যতটুকু ব্যবহার ততটুকুর টাকা দেওয়া।</p>
+<p>&#x27;ক্লাউড&#x27; মানে আকাশে ভাসমান কিছু নয় — এটি আসলে দূরের কোনো বড় ডেটা সেন্টারে থাকা অনেক সার্ভার। তুমি যখন Google Drive-এ ছবি রাখো বা Gmail ব্যবহার করো, তখন তুমি ক্লাউডই ব্যবহার করছ — ফাইল তোমার মোবাইলে নয়, দূরের সার্ভারে থাকে, তাই যেকোনো ডিভাইস থেকে পাওয়া যায়।</p>
+<p>বাংলাদেশি উদাহরণ: একটি ছোট অনলাইন দোকান নিজের সার্ভার না কিনে ক্লাউডে ওয়েবসাইট রাখতে পারে; ঈদের আগে ক্রেতা বাড়লে ক্ষমতা বাড়িয়ে, পরে কমিয়ে খরচ বাঁচাতে পারে।</p>
+<h2>২.৭১ ক্লাউডের সেবা ও ধরন — IaaS, PaaS, SaaS</h2>
+<p>সেবার ধরন অনুযায়ী তিন ভাগ:</p>
+<table><thead><tr><th>সেবা</th><th>পুরো নাম</th><th>কী পাওয়া যায়</th><th>উদাহরণ</th></tr></thead><tbody><tr><td>IaaS</td><td>Infrastructure as a Service</td><td>ভার্চুয়াল সার্ভার, স্টোরেজ, নেটওয়ার্ক</td><td>ভাড়া নেওয়া খালি জমি ও ঘর</td></tr><tr><td>PaaS</td><td>Platform as a Service</td><td>সফটওয়্যার বানানোর প্ল্যাটফর্ম</td><td>সাজানো রান্নাঘর, শুধু রান্না করো</td></tr><tr><td>SaaS</td><td>Software as a Service</td><td>তৈরি সফটওয়্যার সরাসরি ব্যবহার</td><td>রেস্তোরাঁর তৈরি খাবার</td></tr></tbody></table>
+<p>Gmail, Google Docs হলো SaaS — কিছু ইনস্টল না করেই ব্রাউজারে ব্যবহার করা যায়।</p>
+<p>ব্যবহারের ধরন অনুযায়ী: <strong>Public Cloud</strong> সবার জন্য উন্মুক্ত সেবা, <strong>Private Cloud</strong> শুধু একটি প্রতিষ্ঠানের নিজস্ব, আর <strong>Hybrid Cloud</strong> দুটোর মিশ্রণ — সংবেদনশীল তথ্য নিজের কাছে, বাকি কাজ পাবলিক ক্লাউডে।</p>
+<h2>২.৭২ সুবিধা, ঝুঁকি, মনে রাখো ও পরীক্ষার টিপ</h2>
+<p><strong>ক্লাউডের সুবিধা:</strong> (১) সার্ভার কেনার বড় খরচ নেই, (২) যেকোনো জায়গা থেকে যেকোনো ডিভাইসে পাওয়া যায়, (৩) প্রয়োজনমতো ক্ষমতা বাড়ানো-কমানো যায়, (৪) ব্যাকআপ ও রক্ষণাবেক্ষণ সেবাদাতা করে।</p>
+<p><strong>ঝুঁকি/অসুবিধা:</strong> (১) ইন্টারনেট না থাকলে ব্যবহার করা যায় না, (২) তথ্যের নিরাপত্তা ও গোপনীয়তা (প্রাইভেসি) নিয়ে ভাবতে হয়, (৩) দীর্ঘমেয়াদে ভাড়ার খরচ জমতে পারে।</p>
+<blockquote><strong>মনে রাখো:</strong> OSI = ৭ লেয়ারের নিয়মের কাঠামো; Cloud = ইন্টারনেটে ভাড়া নেওয়া সার্ভার/সফটওয়্যার সেবা।</blockquote>
+<p><strong>পরীক্ষার টিপ:</strong> &#x27;কোন লেয়ারে IP অ্যাড্রেস কাজ করে?&#x27; — Network (৩য়)। &#x27;MAC অ্যাড্রেস কোন লেয়ারে?&#x27; — Data Link (২য়)। &#x27;Gmail কোন ধরনের ক্লাউড সেবা?&#x27; — SaaS। উদ্দীপকে &#x27;নিজের সার্ভার না কিনে ইন্টারনেটে সেবা নেওয়া&#x27; দেখলেই ক্লাউড কম্পিউটিং চিনবে।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>OSI-এর ৭ স্তর (নিচ থেকে): ফিজিক্যাল, ডেটা লিংক, নেটওয়ার্ক, ট্রান্সপোর্ট, সেশন, প্রেজেন্টেশন, অ্যাপ্লিকেশন।</li><li>সুইচ ডেটা লিংক (MAC), রাউটার নেটওয়ার্ক (IP) স্তরে কাজ করে; TCP ট্রান্সপোর্ট স্তরে।</li><li>SaaS = তৈরি সফটওয়্যার (Gmail), PaaS = অ্যাপ তৈরির প্ল্যাটফর্ম, IaaS = ভার্চুয়াল সার্ভার/স্টোরেজ।</li><li>Deployment: পাবলিক, প্রাইভেট, কমিউনিটি, হাইব্রিড।</li><li>ক্লাউডের সুবিধা: যেকোনো জায়গা থেকে অ্যাক্সেস, কম প্রাথমিক খরচ, scalability; ঝুঁকি: ইন্টারনেট নির্ভরতা ও ডেটা নিরাপত্তা।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>উদাহরণ ১: তুমি ইমেইল পাঠালে তথ্য OSI মডেলের কোন স্তর থেকে শুরু করে কোন দিকে যায়, এবং পাওয়ার সময় কী হয়?<br>ধাপ ১: ইমেইল ব্যবহারকারীর সেবা, তাই শুরু হয় সবচেয়ে উপরের অ্যাপ্লিকেশন স্তর (৭) থেকে।<br>ধাপ ২: তথ্য প্রেজেন্টেশন, সেশন, ট্রান্সপোর্ট, নেটওয়ার্ক, ডেটা লিংক হয়ে ফিজিক্যাল স্তরে (১) নামে; প্রতিটি স্তর নিজের হেডার যোগ করে, একে encapsulation বলে।<br>ধাপ ৩: গ্রাহকের কাছে তথ্য ফিজিক্যাল থেকে অ্যাপ্লিকেশন পর্যন্ত উল্টো পথে ওঠে এবং হেডারগুলো একে একে খুলে যায়।<br>উত্তর: পাঠানোর সময় ৭ → ১, পাওয়ার সময় ১ → ৭।</p></div><div class="key"><p>উদাহরণ ২: তিনটি কাজ দেওয়া আছে—(ক) IP অ্যাড্রেস দেখে দূরের পথ ঠিক করা, (খ) MAC অ্যাড্রেস দেখে সুইচের মাধ্যমে কাছের যন্ত্রে পাঠানো, (গ) TCP দিয়ে নির্ভরযোগ্যভাবে পৌঁছানো নিশ্চিত করা। প্রতিটি কোন স্তরের কাজ?<br>ধাপ ১: IP ও পথ নির্বাচন নেটওয়ার্ক স্তরের (৩) কাজ; রাউটার এখানে কাজ করে।<br>ধাপ ২: MAC অ্যাড্রেস ও সুইচ ডেটা লিংক স্তরের (২) কাজ।<br>ধাপ ৩: TCP ও নির্ভরযোগ্য পৌঁছানো ট্রান্সপোর্ট স্তরের (৪) কাজ।<br>উত্তর: (ক) নেটওয়ার্ক, (খ) ডেটা লিংক, (গ) ট্রান্সপোর্ট স্তর।</p></div>
+<a class="cta" href="../#/topic/ch2-t12">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch2-t11.html">নেটওয়ার্ক টপোলজি ও ডিভাইস</a><br>পরের টপিক: <a href="ch3-t1.html">সংখ্যা পদ্ধতির ইতিহাস ও প্রকারভেদ</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

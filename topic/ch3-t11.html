@@ -1,24 +1,68 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন | ICT Queen"><meta property="og:description" content="HSC ICT সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t11.html"></head><body><h1>সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন</h1><p>HSC ICT সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>সার্বজনীন (Universal) গেট কাকে বলে?</h2><p>যে গেট দিয়ে একাই AND, OR, NOT — সব ধরনের গেট বানানো যায়, তাকে সার্বজনীন বা Universal গেট বলে। এমন গেট দুটি: NAND ও NOR।
-
-কেন এটি গুরুত্বপূর্ণ? কারখানায় এক ধরনের গেট বেশি পরিমাণে বানালে খরচ কমে। তাই বাস্তব চিপে প্রায় সব সার্কিটই শুধু NAND অথবা শুধু NOR গেট দিয়ে তৈরি করা হয়।</p><h2>NAND ও NOR গেট</h2><p>NAND = AND-এর পরে NOT। অর্থাৎ আগে AND, তারপর আউটপুট উল্টে দাও। সমীকরণ: Y = (A·B)̄।
-
-NOR = OR-এর পরে NOT। সমীকরণ: Y = (A + B)̄।
-
-| A | B | AND | NAND | OR | NOR |
-|---|---|---|---|---|---|
-| 0 | 0 | 0 | 1 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 | 0 |
-| 1 | 0 | 0 | 1 | 1 | 0 |
-| 1 | 1 | 1 | 0 | 1 | 0 |
-
-খেয়াল করো: NAND-এর আউটপুট 0 হয় শুধু A = B = 1 হলে। NOR-এর আউটপুট 1 হয় শুধু A = B = 0 হলে।</p><h2>শুধু NAND দিয়ে NOT, AND, OR বানানো</h2><p>NAND দিয়ে NOT: NAND গেটের দুটি ইনপুটেই একই A দাও। Y = (A·A)̄ = Ā। একটি NAND-ই NOT হয়ে গেল।
-
-NAND দিয়ে AND: প্রথমে NAND দিয়ে (A·B)̄ বানাও, তারপর সেটিকে আরেকটি NAND-এর দুই ইনপুটে দিয়ে উল্টে দাও। ফল = A·B। মোট 2টি NAND লাগে।
-
-NAND দিয়ে OR: ডি মরগ্যানের সূত্র অনুযায়ী A + B = (Ā·B̄)̄। অর্থাৎ আগে A ও B-কে আলাদা NAND দিয়ে উল্টে Ā ও B̄ বানাও, তারপর তৃতীয় NAND-এ দাও। মোট 3টি NAND লাগে।
-
-| লক্ষ্য গেট | NAND লাগবে |
-|---|---|
-| NOT | 1টি |
-| AND | 2টি |
-| OR | 3টি |</p><p><a href="../#/topic/ch3-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t11.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t11.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন</h1>
+<p class="meta">Implementation Using Universal Gates NAND and NOR · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>সার্বজনীন (Universal) গেট কাকে বলে?</h2>
+<p>যে গেট দিয়ে <strong>একাই</strong> AND, OR, NOT — সব ধরনের গেট বানানো যায়, তাকে সার্বজনীন বা Universal গেট বলে। এমন গেট দুটি: <strong>NAND</strong> ও <strong>NOR</strong>।</p>
+<p>কেন এটি গুরুত্বপূর্ণ? কারখানায় এক ধরনের গেট বেশি পরিমাণে বানালে খরচ কমে। তাই বাস্তব চিপে প্রায় সব সার্কিটই শুধু NAND অথবা শুধু NOR গেট দিয়ে তৈরি করা হয়।</p>
+<h2>NAND ও NOR গেট</h2>
+<p><strong>NAND = AND-এর পরে NOT।</strong> অর্থাৎ আগে AND, তারপর আউটপুট উল্টে দাও। সমীকরণ: <strong>Y = (A·B)̄</strong>।</p>
+<p><strong>NOR = OR-এর পরে NOT।</strong> সমীকরণ: <strong>Y = (A + B)̄</strong>।</p>
+<table><thead><tr><th>A</th><th>B</th><th>AND</th><th>NAND</th><th>OR</th><th>NOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr></tbody></table>
+<p>খেয়াল করো: NAND-এর আউটপুট 0 হয় শুধু A = B = 1 হলে। NOR-এর আউটপুট 1 হয় শুধু A = B = 0 হলে।</p>
+<h2>শুধু NAND দিয়ে NOT, AND, OR বানানো</h2>
+<p><strong>NAND দিয়ে NOT:</strong> NAND গেটের দুটি ইনপুটেই একই A দাও। Y = (A·A)̄ = Ā। একটি NAND-ই NOT হয়ে গেল।</p>
+<p><strong>NAND দিয়ে AND:</strong> প্রথমে NAND দিয়ে (A·B)̄ বানাও, তারপর সেটিকে আরেকটি NAND-এর দুই ইনপুটে দিয়ে উল্টে দাও। ফল = A·B। মোট 2টি NAND লাগে।</p>
+<p><strong>NAND দিয়ে OR:</strong> ডি মরগ্যানের সূত্র অনুযায়ী A + B = (Ā·B̄)̄। অর্থাৎ আগে A ও B-কে আলাদা NAND দিয়ে উল্টে Ā ও B̄ বানাও, তারপর তৃতীয় NAND-এ দাও। মোট 3টি NAND লাগে।</p>
+<table><thead><tr><th>লক্ষ্য গেট</th><th>NAND লাগবে</th></tr></thead><tbody><tr><td>NOT</td><td>1টি</td></tr><tr><td>AND</td><td>2টি</td></tr><tr><td>OR</td><td>3টি</td></tr></tbody></table>
+<h2>শুধু NOR দিয়ে NOT, OR, AND বানানো</h2>
+<p>NOR দিয়েও একই কাজ উল্টো ক্রমে হয়:</p>
+<ul><li><strong>NOR দিয়ে NOT:</strong> দুই ইনপুটেই A দিলে Y = (A + A)̄ = Ā। লাগে 1টি NOR।</li><li><strong>NOR দিয়ে OR:</strong> প্রথমে NOR দিয়ে (A + B)̄, তারপর আরেকটি NOR দিয়ে উল্টে A + B। লাগে 2টি NOR।</li><li><strong>NOR দিয়ে AND:</strong> A·B = (Ā + B̄)̄ — আগে Ā ও B̄ বানিয়ে তৃতীয় NOR-এ দাও। লাগে 3টি NOR।</li></ul>
+<p>মনে রাখো: NAND দিয়ে AND বানানো সহজ (2টি), NOR দিয়ে OR বানানো সহজ (2টি)।</p>
+<h2>কাজ করা উদাহরণ</h2>
+<p><strong>উদাহরণ:</strong> শুধু NAND গেট ব্যবহার করে Y = A + B বাস্তবায়ন করো এবং A = 1, B = 0 হলে আউটপুট যাচাই করো।</p>
+<p>ধাপ ১: ডি মরগ্যান: A + B = (Ā·B̄)̄।<br>ধাপ ২: প্রথম NAND-এ A, A দিয়ে Ā বানাও; দ্বিতীয় NAND-এ B, B দিয়ে B̄ বানাও।<br>ধাপ ৩: তৃতীয় NAND-এ Ā ও B̄ দাও — আউটপুটই Y।<br>ধাপ ৪: যাচাই: A = 1 হলে Ā = 0; B = 0 হলে B̄ = 1। Y = (0·1)̄ = 0̄ = <strong>1</strong>। সত্যিই 1 + 0 = 1। ✓</p>
+<p>আরেকটি যাচাই: A = 0, B = 0 হলে Ā = 1, B̄ = 1, Y = (1·1)̄ = <strong>0</strong>। 0 + 0 = 0। ✓</p>
+<h2>মনে রাখো ও পরীক্ষার টিপ</h2>
+<ul><li>Universal গেট মাত্র দুটি: NAND ও NOR। XOR/XNOR universal নয়।</li><li>যেকোনো সমীকরণকে শুধু NAND দিয়ে লিখতে হলে ডি মরগ্যানের সূত্র: (X·Y)̄ আকারে সাজাও।</li><li><strong>পরীক্ষার টিপ:</strong> &quot;শুধু NAND গেট দিয়ে বাস্তবায়ন করো&quot; প্রশ্নে প্রথমে সমীকরণটি সরল করো, তারপর প্রতিটি NOT/AND/OR-কে NAND-এ বদলে ছবি আঁকো এবং গেটের সংখ্যা গুনে লেখো। সংখ্যাটি লিখলে পরীক্ষক বোঝেন তুমি হিসাব করে এঁকেছ।</li></ul>
+<div class="key"><h2>মনে রাখো</h2><ul><li>NAND ও NOR সার্বজনীন গেট: শুধু একটি ধরন দিয়েই সব গেট ও ফাংশন বানানো যায়।</li><li>ইনপুট দুটি জুড়ে দিলে NAND বা NOR, NOT গেটের মতো কাজ করে।</li><li>শুধু NAND দিয়ে গেট সংখ্যা: NOT ১, AND ২, OR ৩, NOR ৪, XOR ৪, XNOR ৫।</li><li>শুধু NOR দিয়ে গেট সংখ্যা: NOT ১, OR ২, AND ৩, NAND ৪, XNOR ৪, XOR ৫।</li><li>মূল হাতিয়ার ডি মরগানের সূত্র: (A + B)&#x27; = A&#x27;·B&#x27; এবং (A·B)&#x27; = A&#x27; + B&#x27;।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: শুধু NAND দিয়ে NOT বানাও এবং A=0 ও A=1 দুটোই যাচাই করো। ধাপ ১: NAND-এর দুটি ইনপুট জুড়ে দুটোতেই A দাও; আউটপুট Y = ¬(A·A)। ধাপ ২: A=0 হলে Y = ¬(0·0) = ¬0 = 1। ধাপ ৩: A=1 হলে Y = ¬(1·1) = ¬1 = 0। ধাপ ৪: 0→1 আর 1→0 — এটাই NOT-এর টেবিল; গেট লাগল ১টি। উত্তর: ইনপুট-জোড়া ১টি NAND-ই NOT গেট।</p></div><div class="key"><p>প্রশ্ন: শুধু NAND দিয়ে AND বানিয়ে চারটি ইনপুটেই যাচাই করো। ধাপ ১: প্রথম NAND: X = ¬(A·B); দ্বিতীয় NAND ইনপুট জুড়ে Y = ¬X। ধাপ ২: A=0,B=0 → X=1, Y=0; A=0,B=1 → X=1, Y=0। ধাপ ৩: A=1,B=0 → X=1, Y=0; A=1,B=1 → X=0, Y=1। ধাপ ৪: Y=1 শুধু 1,1-তে — হুবহু AND; মোট গেট ২টি। উত্তর: ২টি NAND দিয়ে AND হয়।</p></div>
+<a class="cta" href="../#/topic/ch3-t11">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t10.html">মৌলিক ও বিশেষ লজিক গেট</a><br>পরের টপিক: <a href="ch3-t12.html">এনকোডার, ডিকোডার ও অ্যাডার</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

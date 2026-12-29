@@ -1,25 +1,70 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>মৌলিক ও বিশেষ লজিক গেট | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT মৌলিক ও বিশেষ লজিক গেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="মৌলিক ও বিশেষ লজিক গেট | ICT Queen"><meta property="og:description" content="HSC ICT মৌলিক ও বিশেষ লজিক গেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t10.html"></head><body><h1>মৌলিক ও বিশেষ লজিক গেট</h1><p>HSC ICT মৌলিক ও বিশেষ লজিক গেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>লজিক গেট কী?</h2><p>লজিক গেট হলো ডিজিটাল সার্কিটের সবচেয়ে ছোট সিদ্ধান্ত নেওয়ার অংশ। এটি এক বা একাধিক ইনপুট নেয় এবং একটি নির্দিষ্ট নিয়ম মেনে একটি আউটপুট দেয়। ইনপুট ও আউটপুট দুটোই হয় 0 (মিথ্যা/বন্ধ) অথবা 1 (সত্য/চালু)।
-
-সহজ করে ভাবো: গেট হলো একজন দারোয়ান। তুমি তাকে শর্ত দিলে — যেমন &quot;দুজনেই এলে দরজা খুলবে&quot; — সে সেই শর্ত অনুযায়ী দরজা খুলবে বা বন্ধ রাখবে। কম্পিউটারের ভেতরে কোটি কোটি এমন গেট মিলেই যোগ, তুলনা, সিদ্ধান্ত — সব কাজ হয়।</p><h2>মৌলিক গেট তিনটি: AND, OR, NOT</h2><p>AND গেট: সব ইনপুট 1 হলেই আউটপুট 1 হয়। সমীকরণ: Y = A·B (পড়া হয় A AND B)।
-
-OR গেট: যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1 হয়। সমীকরণ: Y = A + B।
-
-NOT গেট: ইনপুটকে উল্টে দেয়। 0 দিলে 1, 1 দিলে 0। সমীকরণ: Y = Ā (A-এর ওপর দাগ)। NOT গেটের ইনপুট সবসময় একটি।
-
-| A | B | AND (A·B) | OR (A+B) | NOT A (Ā) |
-|---|---|---|---|---|
-| 0 | 0 | 0 | 0 | 1 |
-| 0 | 1 | 0 | 1 | 1 |
-| 1 | 0 | 0 | 1 | 0 |
-| 1 | 1 | 1 | 1 | 0 |</p><h2>বিশেষ গেট: XOR ও XNOR</h2><p>XOR (Exclusive OR) গেট: দুটি ইনপুট আলাদা হলেই আউটপুট 1 হয়; একই হলে 0। সমীকরণ: Y = A ⊕ B।
-
-XNOR গেট: XOR-এর ঠিক উল্টো। দুটি ইনপুট একই হলে আউটপুট 1 হয়। সমীকরণ: Y = A ⊙ B অথবা Y = (A ⊕ B)̄।
-
-| A | B | XOR (A⊕B) | XNOR |
-|---|---|---|---|
-| 0 | 0 | 0 | 1 |
-| 0 | 1 | 1 | 0 |
-| 1 | 0 | 1 | 0 |
-| 1 | 1 | 0 | 1 |
-
-মনে রাখো: XOR মানে &quot;ভিন্ন হলেই 1&quot;, XNOR মানে &quot;একই হলেই 1&quot;।</p><p><a href="../#/topic/ch3-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>মৌলিক ও বিশেষ লজিক গেট | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: মৌলিক ও বিশেষ লজিক গেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="মৌলিক ও বিশেষ লজিক গেট | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: মৌলিক ও বিশেষ লজিক গেট — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t10.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t10.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>মৌলিক ও বিশেষ লজিক গেট</h1>
+<p class="meta">Basic and Special Logic Gates · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>লজিক গেট কী?</h2>
+<p>লজিক গেট হলো ডিজিটাল সার্কিটের সবচেয়ে ছোট সিদ্ধান্ত নেওয়ার অংশ। এটি এক বা একাধিক ইনপুট নেয় এবং একটি নির্দিষ্ট নিয়ম মেনে একটি আউটপুট দেয়। ইনপুট ও আউটপুট দুটোই হয় <strong>0</strong> (মিথ্যা/বন্ধ) অথবা <strong>1</strong> (সত্য/চালু)।</p>
+<p>সহজ করে ভাবো: গেট হলো একজন দারোয়ান। তুমি তাকে শর্ত দিলে — যেমন &quot;দুজনেই এলে দরজা খুলবে&quot; — সে সেই শর্ত অনুযায়ী দরজা খুলবে বা বন্ধ রাখবে। কম্পিউটারের ভেতরে কোটি কোটি এমন গেট মিলেই যোগ, তুলনা, সিদ্ধান্ত — সব কাজ হয়।</p>
+<h2>মৌলিক গেট তিনটি: AND, OR, NOT</h2>
+<p><strong>AND গেট:</strong> সব ইনপুট 1 হলেই আউটপুট 1 হয়। সমীকরণ: <strong>Y = A·B</strong> (পড়া হয় A AND B)।</p>
+<p><strong>OR গেট:</strong> যেকোনো একটি ইনপুট 1 হলেই আউটপুট 1 হয়। সমীকরণ: <strong>Y = A + B</strong>।</p>
+<p><strong>NOT গেট:</strong> ইনপুটকে উল্টে দেয়। 0 দিলে 1, 1 দিলে 0। সমীকরণ: <strong>Y = Ā</strong> (A-এর ওপর দাগ)। NOT গেটের ইনপুট সবসময় একটি।</p>
+<table><thead><tr><th>A</th><th>B</th><th>AND (A·B)</th><th>OR (A+B)</th><th>NOT A (Ā)</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr></tbody></table>
+<h2>বিশেষ গেট: XOR ও XNOR</h2>
+<p><strong>XOR (Exclusive OR) গেট:</strong> দুটি ইনপুট <strong>আলাদা</strong> হলেই আউটপুট 1 হয়; একই হলে 0। সমীকরণ: <strong>Y = A ⊕ B</strong>।</p>
+<p><strong>XNOR গেট:</strong> XOR-এর ঠিক উল্টো। দুটি ইনপুট <strong>একই</strong> হলে আউটপুট 1 হয়। সমীকরণ: <strong>Y = A ⊙ B</strong> অথবা Y = (A ⊕ B)̄।</p>
+<table><thead><tr><th>A</th><th>B</th><th>XOR (A⊕B)</th><th>XNOR</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<p>মনে রাখো: XOR মানে &quot;ভিন্ন হলেই 1&quot;, XNOR মানে &quot;একই হলেই 1&quot;।</p>
+<h2>কাজ করা উদাহরণ: গেটের আউটপুট বের করা</h2>
+<p><strong>উদাহরণ ১:</strong> A = 1, B = 0 হলে AND, OR, XOR-এর আউটপুট কত?</p>
+<p>ধাপ ১: AND — দুটোই 1 নয় (B = 0), তাই আউটপুট <strong>0</strong>।<br>ধাপ ২: OR — অন্তত একটি 1 আছে (A = 1), তাই আউটপুট <strong>1</strong>।<br>ধাপ ৩: XOR — ইনপুট দুটি আলাদা (1 ও 0), তাই আউটপুট <strong>1</strong>।</p>
+<p><strong>উদাহরণ ২:</strong> Y = A·B + Ā সমীকরণে A = 0, B = 1 বসালে Y কত?</p>
+<p>ধাপ ১: A·B = 0·1 = 0।<br>ধাপ ২: Ā = 0̄ = 1।<br>ধাপ ৩: Y = 0 + 1 = <strong>1</strong>।</p>
+<p>কৌশল: আগে NOT, তারপর AND, সবশেষে OR — গণিতের BODMAS-এর মতো ক্রম মেনে হিসাব করো।</p>
+<h2>গেট চেনার সহজ উপায় ও প্রতীক</h2>
+<p>পরীক্ষায় গেটের ছবি (প্রতীক) দেখে চিনতে হয়:</p>
+<ul><li><strong>AND:</strong> সামনের দিকটা অর্ধবৃত্তের মতো গোলাকার (D আকৃতি)।</li><li><strong>OR:</strong> পেছনের দিকটা ভেতরের দিকে বাঁকানো, সামনে সূচালো।</li><li><strong>NOT:</strong> ছোট ত্রিভুজ, মাথায় ছোট বৃত্ত (bubble)।</li><li><strong>XOR:</strong> OR-এর মতোই, কিন্তু পেছনে অতিরিক্ত একটি বাঁকানো রেখা।</li><li><strong>NAND/NOR/XNOR:</strong> মূল গেটের মাথায় ছোট বৃত্ত থাকলেই বুঝবে আউটপুট উল্টে যাবে।</li></ul>
+<p>মনে রাখো: প্রতীকের মাথার ছোট বৃত্ত মানেই NOT — অর্থাৎ আউটপুট উল্টো।</p>
+<h2>মনে রাখো ও পরীক্ষার টিপ</h2>
+<ul><li>AND-এ একটি 0 মানেই আউটপুট 0; OR-এ একটি 1 মানেই আউটপুট 1।</li><li>XOR দিয়ে যোগের Sum আর AND দিয়ে Carry বের হয় — অ্যাডারের মূল ভিত্তি এটাই।</li><li>সত্যক সারণি (ট্রুথ টেবিল)তে 2টি ইনপুট থাকলে 2² = 4টি রো, 3টি ইনপুট থাকলে 2³ = 8টি রো হয়।</li><li><strong>পরীক্ষার টিপ:</strong> সার্কিটের ছবি দিলে আগে প্রতিটি গেটের আউটপুটে নাম দাও (যেমন X, Y), তারপর ধাপে ধাপে শেষ আউটপুটের সমীকরণ লেখো। সরাসরি শেষ উত্তর লিখতে গেলেই ভুল হয়।</li></ul>
+<div class="key"><h2>মনে রাখো</h2><ul><li>মৌলিক গেট: AND (সব 1 হলে 1), OR (যেকোনো একটি 1 হলে 1), NOT (উল্টে দেয়)।</li><li>NAND = AND-এর উল্টো, NOR = OR-এর উল্টো, XNOR = XOR-এর উল্টো; প্রতীকে বাবল মানেই উল্টানো।</li><li>XOR: ইনপুট ভিন্ন হলে 1 (Y = A&#x27;B + AB&#x27;); XNOR: ইনপুট একই হলে 1 (Y = AB + A&#x27;B&#x27;)।</li><li>প্রতীক: AND = D-আকৃতি, OR = বাঁকানো ইনপুট ও সূঁচালো আউটপুট, NOT = ত্রিভুজ + বাবল, XOR = OR + বাড়তি বাঁকানো রেখা।</li><li>NAND ও NOR সার্বজনীন গেট; XOR ও XNOR সার্বজনীন নয়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: A=1, B=0 হলে AND, OR, NAND, NOR, XOR, XNOR-এর আউটপুট কত? ধাপ ১: ইনপুট দুটি আলাদা (1 আর 0) — এটা লক্ষ করো। ধাপ ২: AND = 1·0 = 0 (সব 1 নয়); OR = 1+0 = 1 (অন্তত একটি 1)। ধাপ ৩: NAND = AND-এর উল্টো = 1; NOR = OR-এর উল্টো = 0। ধাপ ৪: ইনপুট আলাদা বলে XOR = 1; একই নয় বলে XNOR = 0। উত্তর: AND=0, OR=1, NAND=1, NOR=0, XOR=1, XNOR=0।</p></div><div class="key"><p>প্রশ্ন: A=1, B=1 হলে সব গেটের আউটপুট বের করো। ধাপ ১: দুটি ইনপুটই 1, অর্থাৎ ইনপুট একই। ধাপ ২: AND = 1·1 = 1; OR = 1+1 = 1 (লজিকে 1+1=1, 2 নয়)। ধাপ ৩: NAND = 1-এর উল্টো = 0; NOR = 1-এর উল্টো = 0। ধাপ ৪: ইনপুট একই বলে XOR = 0, XNOR = 1; আর NOT A = 0। উত্তর: AND=1, OR=1, NAND=0, NOR=0, XOR=0, XNOR=1, NOT A=0।</p></div>
+<a class="cta" href="../#/topic/ch3-t10">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t9.html">সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ</a><br>পরের টপিক: <a href="ch3-t11.html">সার্বজনীন গেট NAND/NOR দিয়ে বাস্তবায়ন</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

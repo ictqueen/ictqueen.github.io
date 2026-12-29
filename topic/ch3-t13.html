@@ -1,28 +1,74 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার | ICT Queen"><meta property="og:description" content="HSC ICT ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t13.html"></head><body><h1>ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার</h1><p>HSC ICT ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 50 MCQ ও 10 CQ, বোর্ড প্রশ্নসহ।</p><h2>ফ্লিপ-ফ্লপ কী? কেন দরকার?</h2><p>এতক্ষণের গেটগুলোর আউটপুট শুধু বর্তমান ইনপুটের ওপর নির্ভর করত — ইনপুট সরালেই আউটপুট হারিয়ে যেত। কিন্তু কম্পিউটারকে তথ্য মনে রাখতে হয়।
-
-ফ্লিপ-ফ্লপ হলো এমন সার্কিট যা 1 বিট তথ্য ধরে রাখতে পারে। ইনপুট চলে গেলেও আউটপুট আগের মানেই থেকে যায়, যতক্ষণ না নতুন নির্দেশ আসে। এটি ডিজিটাল মেমোরির সবচেয়ে ছোট একক।
-
-ফ্লিপ-ফ্লপের দুটি স্থিতিশীল অবস্থা থাকে: Q = 0 অথবা Q = 1। তাই একে &quot;দ্বি-স্থিতিশীল&quot; (bistable) সার্কিটও বলে।
-
-বইয়ের ভাষায়: বাইরে থেকে দেওয়া তড়িৎপ্রবাহকে ট্রিগার (Trigger) বলে; ট্রিগার না দিলে ফ্লিপ-ফ্লপ আগের অবস্থাতেই থাকে। একে ল্যাচ (Latch) ও বাইস্ট্যাবল মাল্টিভাইব্রেটর নামেও ডাকা হয় (দুটি</p><h2>SR ফ্লিপ-ফ্লপ</h2><p>সবচেয়ে সহজ ফ্লিপ-ফ্লপ হলো SR ফ্লিপ-ফ্লপ। ইনপুট দুটি: S (Set) ও R (Reset), আউটপুট Q।
-
-| S | R | পরবর্তী Q | অবস্থা |
-|---|---|---|---|
-| 0 | 0 | আগের Q | ধরে রাখা (Hold) |
-| 1 | 0 | 1 | Set |
-| 0 | 1 | 0 | Reset |
-| 1 | 1 | অনিশ্চিত | নিষিদ্ধ (Invalid) |
-
-- S = 1 দিলে Q হয়ে যায় 1 (Set)।
-- R = 1 দিলে Q হয়ে যায় 0 (Reset)।
-- দুটোই 0 হলে আগের মান ধরে থাকে — এটাই মেমোরির কাজ।
-- S = R = 1 একসঙ্গে দেওয়া যায় না, কারণ তখন Q কী হবে তা নিশ্চিত নয়। এই সীমাবদ্ধতা দূর করতেই অন্য ফ্লিপ-ফ্লপ এসেছে।</p><h2>JK ও D ফ্লিপ-ফ্লপ</h2><p>JK ফ্লিপ-ফ্লপ: SR-এর উন্নত রূপ। J ও K দুটোই 1 হলে আউটপুট উল্টে যায় (Toggle) — আগের Q = 0 থাকলে 1, 1 থাকলে 0। তাই এতে নিষিদ্ধ অবস্থা নেই।
-
-| J | K | পরবর্তী Q |
-|---|---|---|
-| 0 | 0 | আগের Q (Hold) |
-| 1 | 0 | 1 (Set) |
-| 0 | 1 | 0 (Reset) |
-| 1 | 1 | Q̄ (Toggle) |
-
-D ফ্লিপ-ফ্লপ: ইনপুট মাত্র একটি, D। ক্লক পালস এলেই Q = D হয়ে যায়। অর্থাৎ D-তে যা দেবে, Q ঠিক তাই ধরে রাখবে। তথ্য সেভে D ফ্লিপ-ফ্লপই সবচেয়ে বেশি ব্যবহৃত হয়।</p><p><a href="../#/topic/ch3-t13">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 50 MCQ ও 10 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t13.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t13.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>ফ্লিপ-ফ্লপ, রেজিস্টার ও কাউন্টার</h1>
+<p class="meta">Flip-Flop, Register and Counter · 50 MCQ · 10 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>ফ্লিপ-ফ্লপ কী? কেন দরকার?</h2>
+<p>এতক্ষণের গেটগুলোর আউটপুট শুধু বর্তমান ইনপুটের ওপর নির্ভর করত — ইনপুট সরালেই আউটপুট হারিয়ে যেত। কিন্তু কম্পিউটারকে তথ্য <strong>মনে রাখতে</strong> হয়।</p>
+<p><strong>ফ্লিপ-ফ্লপ</strong> হলো এমন সার্কিট যা <strong>1 বিট</strong> তথ্য ধরে রাখতে পারে। ইনপুট চলে গেলেও আউটপুট আগের মানেই থেকে যায়, যতক্ষণ না নতুন নির্দেশ আসে। এটি ডিজিটাল মেমোরির সবচেয়ে ছোট একক।</p>
+<p>ফ্লিপ-ফ্লপের দুটি স্থিতিশীল অবস্থা থাকে: Q = 0 অথবা Q = 1। তাই একে &quot;দ্বি-স্থিতিশীল&quot; (bistable) সার্কিটও বলে।</p>
+<p><strong>বইয়ের ভাষায়:</strong> বাইরে থেকে দেওয়া তড়িৎপ্রবাহকে <strong>ট্রিগার (Trigger)</strong> বলে; ট্রিগার না দিলে ফ্লিপ-ফ্লপ আগের অবস্থাতেই থাকে। একে <strong>ল্যাচ (Latch)</strong> ও <strong>বাইস্ট্যাবল মাল্টিভাইব্রেটর</strong> নামেও ডাকা হয় (দুটি স্থায়ী অবস্থা 0 ও 1)। আউটপুট দুটি পরস্পরের বিপরীত: Q ও Q̄। ব্যবহার: মেমরি, রেজিস্টার, কাউন্টার, ফ্রিকুয়েন্সি ডিভাইডার।</p>
+<p><strong>ডিজিটাল ডিভাইস:</strong> যেসব ইলেকট্রনিক ডিভাইসে ডিজিটাল সিগন্যাল প্রসেসিং, সেভ বা প্রেরণ করা যায়। এগুলোর ভেতরে থাকে IC — এনকোডার, ডিকোডার, ফ্লিপ-ফ্লপ, রেজিস্টার, কাউন্টারের সমাবেশ, যার মূলে লজিক গেট।</p>
+<p>নোট: ল্যাচ level-sensitive, ফ্লিপ-ফ্লপ সাধারণত clock edge-এ কাজ করে — দুটো হুবহু এক নয়। প্রতিটি divider ধাপে ফ্রিকোয়েন্সি অর্ধেক হয় (f/2, f/4, f/8)।</p>
+<h2>SR ফ্লিপ-ফ্লপ</h2>
+<p>সবচেয়ে সহজ ফ্লিপ-ফ্লপ হলো SR ফ্লিপ-ফ্লপ। ইনপুট দুটি: <strong>S (Set)</strong> ও <strong>R (Reset)</strong>, আউটপুট Q।</p>
+<table><thead><tr><th>S</th><th>R</th><th>পরবর্তী Q</th><th>অবস্থা</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>আগের Q</td><td>ধরে রাখা (Hold)</td></tr><tr><td>1</td><td>0</td><td>1</td><td>Set</td></tr><tr><td>0</td><td>1</td><td>0</td><td>Reset</td></tr><tr><td>1</td><td>1</td><td>অনিশ্চিত</td><td>নিষিদ্ধ (Invalid)</td></tr></tbody></table>
+<ul><li>S = 1 দিলে Q হয়ে যায় 1 (Set)।</li><li>R = 1 দিলে Q হয়ে যায় 0 (Reset)।</li><li>দুটোই 0 হলে আগের মান ধরে থাকে — এটাই মেমোরির কাজ।</li><li>S = R = 1 একসঙ্গে দেওয়া যায় না, কারণ তখন Q কী হবে তা নিশ্চিত নয়। এই সীমাবদ্ধতা দূর করতেই অন্য ফ্লিপ-ফ্লপ এসেছে।</li></ul>
+<h2>JK ও D ফ্লিপ-ফ্লপ</h2>
+<p><strong>JK ফ্লিপ-ফ্লপ:</strong> SR-এর উন্নত রূপ। J ও K দুটোই 1 হলে আউটপুট উল্টে যায় (<strong>Toggle</strong>) — আগের Q = 0 থাকলে 1, 1 থাকলে 0। তাই এতে নিষিদ্ধ অবস্থা নেই।</p>
+<table><thead><tr><th>J</th><th>K</th><th>পরবর্তী Q</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>আগের Q (Hold)</td></tr><tr><td>1</td><td>0</td><td>1 (Set)</td></tr><tr><td>0</td><td>1</td><td>0 (Reset)</td></tr><tr><td>1</td><td>1</td><td>Q̄ (Toggle)</td></tr></tbody></table>
+<p><strong>D ফ্লিপ-ফ্লপ:</strong> ইনপুট মাত্র একটি, D। ক্লক পালস এলেই Q = D হয়ে যায়। অর্থাৎ D-তে যা দেবে, Q ঠিক তাই ধরে রাখবে। তথ্য সেভে D ফ্লিপ-ফ্লপই সবচেয়ে বেশি ব্যবহৃত হয়।</p>
+<h2>ক্লক (Clock) কী?</h2>
+<p>ক্লক হলো নিয়মিত ব্যবধানে আসা পালসের রো — যেন একটি ড্রামবিট। ফ্লিপ-ফ্লপ সাধারণত ক্লক পালসের মুহূর্তেই মান বদলায়।</p>
+<p>এতে পুরো সার্কিট একসঙ্গে, তালে তালে কাজ করে — কেউ আগে, কেউ পরে নয়। কম্পিউটারের &quot;গতি&quot; (যেমন 3 GHz) বলতে এই ক্লকের হারকেই বোঝায়: প্রতি সেকেন্ডে কতবার পালস আসে।</p>
+<h2>রেজিস্টার (Register)</h2>
+<p>কয়েকটি ফ্লিপ-ফ্লপ পাশাপাশি বসালেই <strong>রেজিস্টার</strong> হয়। প্রতিটি ফ্লিপ-ফ্লপ 1 বিট ধরে, তাই 8টি ফ্লিপ-ফ্লপ মিলে 8-বিট রেজিস্টার একটি বাইট ধরে রাখতে পারে।</p>
+<ul><li><strong>শিফট রেজিস্টার:</strong> ক্লক পালসে বিটগুলো এক ঘর করে ডানে বা বামে সরে যায়। সিরিয়াল ডেটা পাঠানো-নেওয়ার কাজে লাগে।</li><li>CPU-র ভেতরের রেজিস্টারগুলো হিসাবের মাঝখানের মান ধরে রাখে — মেমোরির চেয়ে অনেক দ্রুত।</li></ul>
+<h2>কাউন্টার (Counter)</h2>
+<p><strong>কাউন্টার</strong> হলো ফ্লিপ-ফ্লপের এমন সার্কিট যা ক্লক পালস গুনে বাইনারি সংখ্যা হিসেবে দেখায়। প্রতিটি পালসে সংখ্যা এক করে বাড়ে।</p>
+<p>3-বিট কাউন্টারের ধারা: 000 → 001 → 010 → 011 → 100 → 101 → 110 → 111 → আবার 000। অর্থাৎ 3 বিটে 2³ = 8টি অবস্থা গোনা যায়।</p>
+<p><strong>কাজ করা উদাহরণ:</strong> 4-বিট কাউন্টার কত পর্যন্ত গুনতে পারে?</p>
+<p>ধাপ ১: অবস্থা = 2⁴ = 16টি।<br>ধাপ ২: গণনা শুরু 0 থেকে, তাই সর্বোচ্চ মান = 16 − 1 = <strong>15</strong> (বাইনারি 1111)।</p>
+<p>ঘড়ি, টাইমার, ফ্রিকোয়েন্সি ভাগ করা — এসব কাজে কাউন্টার ব্যবহৃত হয়। প্রতিটি ফ্লিপ-ফ্লপ ক্লকের ফ্রিকোয়েন্সি অর্ধেক করে দেয়।</p>
+<h2>মনে রাখো ও পরীক্ষার টিপ</h2>
+<ul><li>ফ্লিপ-ফ্লপ 1 বিট মনে রাখে; রেজিস্টার অনেক বিট; কাউন্টার পালস গোনে।</li><li>SR-এ S = R = 1 নিষিদ্ধ; JK-তে J = K = 1 হলে Toggle।</li><li>n-বিট কাউন্টারের অবস্থা 2ⁿটি, সর্বোচ্চ মান 2ⁿ − 1।</li><li><strong>পরীক্ষার টিপ:</strong> &quot;কত বিটের কাউন্টার দরকার 0–99 গুনতে?&quot; — 2⁶ = 64 যথেষ্ট নয়, 2⁷ = 128 যথেষ্ট, তাই উত্তর <strong>7 বিট</strong>। এমন প্রশ্নে সবসময় 2-এর ঘাত ধরে এগোও।</li></ul>
+<div class="key"><h2>মনে রাখো</h2><ul><li>ফ্লিপ-ফ্লপ ১ বিট সংরক্ষণ করে; আউটপুট আগের অবস্থার ওপরও নির্ভর করে (সিকুয়েনশিয়াল বর্তনী)।</li><li>SR: Set, Reset, Hold; S = R = 1 নিষিদ্ধ। JK-তে J = K = 1 হলে Toggle, নিষিদ্ধ অবস্থা নেই।</li><li>D ফ্লিপ-ফ্লপে Q = D (রেজিস্টারে ব্যবহৃত); T ফ্লিপ-ফ্লপে T = 1 হলে Toggle (কাউন্টারে ব্যবহৃত)।</li><li>রেজিস্টার: n ফ্লিপ-ফ্লপ = n বিট; শিফট রেজিস্টারে বিট সরে যায় (SISO, SIPO, PISO, PIPO)।</li><li>কাউন্টার: n ফ্লিপ-ফ্লপে 2^n অবস্থা (0 থেকে 2^n − 1); mod-10-এ ৪টি ফ্লিপ-ফ্লপ লাগে। রিপল কাউন্টার ধীর, সিনক্রোনাস দ্রুত।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: SR ফ্লিপ-ফ্লপে শুরুতে Q=0। পরপর S=1,R=0; তারপর S=0,R=0; তারপর S=0,R=1; শেষে S=1,R=1 দিলে কী হবে? ধাপ ১: S=1,R=0 মানে Set, তাই Q=1 হয়ে যাবে। ধাপ ২: S=0,R=0 মানে hold, তাই Q=1-ই থাকবে। ধাপ ৩: S=0,R=1 মানে Reset, তাই Q=0 হয়ে যাবে। ধাপ ৪: S=1,R=1 নিষিদ্ধ (invalid) — Set ও Reset একসঙ্গে দেওয়া যাবে না। উত্তর: Q-এর মান পরপর 1, 1, 0; শেষ অবস্থাটি নিষিদ্ধ।</p></div><div class="key"><p>প্রশ্ন: JK ফ্লিপ-ফ্লপে Q=0 থেকে শুরু করে J=1,K=1 রেখে দুটি ক্লক টিক দিলে Q কত হবে? ধাপ ১: J=1,K=1 মানে toggle — প্রতিটি টিকে Q উল্টে যাবে। ধাপ ২: প্রথম টিকে Q: 0 → 1। ধাপ ৩: দ্বিতীয় টিকে Q: 1 → 0। ধাপ ৪: অর্থাৎ দুই টিকে Q আগের জায়গায় ফিরে এল; এভাবেই JK দিয়ে 0,1,0,1 গণনা হয়। উত্তর: প্রথম টিকের পর Q=1, দ্বিতীয় টিকের পর Q=0।</p></div>
+<a class="cta" href="../#/topic/ch3-t13">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t12.html">এনকোডার, ডিকোডার ও অ্যাডার</a><br>পরের টপিক: <a href="ch4-t1.html">ইন্টারনেট ও ওয়েবের ধারণা (WWW, ব্রাউজার, সার্ভার)</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

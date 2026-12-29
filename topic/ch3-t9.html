@@ -1,54 +1,87 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ | ICT Queen"><meta property="og:description" content="HSC ICT সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t9.html"></head><body><h1>সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ</h1><p>HSC ICT সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>১. সত্যক সারণি কী</h2><p>ইনপুট চলকগুলোর সব সম্ভাব্য মানের জন্য আউটপুটের মান সাজিয়ে লেখা লিস্টকে সত্যক সারণি (ট্রুথ টেবিল) (Truth Table) বলে। প্রতিটি চলক 0 বা 1 হতে পারে। তাই nটি চলক থাকলে মোট রো হয় 2^nটি।
-
-| চলকের সংখ্যা | রোর সংখ্যা |
-|---:|---:|
-| 1 | 2 |
-| 2 | 4 |
-| 3 | 8 |
-| 4 | 16 |
-
-রোগুলো সাধারণত বাইনারি ক্রমে লেখা হয়: 00, 01, 10, 11। এতে কোনো সম্ভাবনা বাদ পড়ে না।
-
-উদাহরণ: F = A + B-এর truth table:
-
-| A | B | F = A + B |
-|---:|---:|---:|
-| 0 | 0 | 0 |
-| 0 | 1 | 1 |
-| 1 | 0 | 1 |
-| 1 | 1 | 1 |
-
-OR গেটে অন্তত একটি ইনপুট 1 হলেই আউটপুট 1 হয়, তাই শুধু প্রথম রোতে F = 0।</p><h2>২. বুলিয়ান ফাংশন থেকে সত্যক সারণি</h2><p>চলক ও AND, OR, NOT দিয়ে তৈরি সমীকরণকে বুলিয়ান ফাংশন বলে। যেমন F = AB + A&#x27;C। এখানে A, B, C ইনপুট এবং F আউটপুট।
-
-প্রতিটি রোতে A, B, C-এর মান বসিয়ে আগে NOT, তারপর AND এবং শেষে OR হিসাব করতে হয়।
-
-| A | B | C | AB | A&#x27;C | F = AB + A&#x27;C |
-|---:|---:|---:|---:|---:|---:|
-| 0 | 0 | 0 | 0 | 0 | 0 |
-| 0 | 0 | 1 | 0 | 1 | 1 |
-| 0 | 1 | 0 | 0 | 0 | 0 |
-| 0 | 1 | 1 | 0 | 1 | 1 |
-| 1 | 0 | 0 | 0 | 0 | 0 |
-| 1 | 0 | 1 | 0 | 0 | 0 |
-| 1 | 1 | 0 | 1 | 0 | 1 |
-| 1 | 1 | 1 | 1 | 0 | 1 |
-
-সুতরাং F = 1 হয় 001, 011, 110 ও 111 রোতে। এই রোগুলোর দশমিক নম্বর যথাক্রমে 1, 3, 6 ও 7। পরের অংশে এগুলো দিয়ে minterm আকারে</p><h2>৩. Minterm</h2><p>Minterm হলো এমন একটি AND পদ যেখানে সব চলক ঠিক একবার করে থাকে—কেউ স্বাভাবিক রূপে, কেউ complement রূপে। একটি নির্দিষ্ট রোতে minterm-এর মান 1 হয় এবং অন্য সব রোতে 0 হয়।
-
-নিয়মটি সহজ:
-
-- চলকের মান 1 হলে চলকটি স্বাভাবিকভাবে লেখো।
-- চলকের মান 0 হলে complement আকারে লেখো।
-
-| A | B | C | Minterm | নাম |
-|---:|---:|---:|:---|:---:|
-| 0 | 0 | 0 | A&#x27;B&#x27;C&#x27; | m0 |
-| 0 | 0 | 1 | A&#x27;B&#x27;C | m1 |
-| 0 | 1 | 0 | A&#x27;BC&#x27; | m2 |
-| 0 | 1 | 1 | A&#x27;BC | m3 |
-| 1 | 0 | 0 | AB&#x27;C&#x27; | m4 |
-| 1 | 0 | 1 | AB&#x27;C | m5 |
-| 1 | 1 | 0 | ABC&#x27; | m6 |
-| 1 | 1 | 1 | ABC | m7 |
-
-উদাহরণ: A = 1, B = 0, C = 1 হলে minterm হবে AB&#x27;C, অর্থাৎ m5। </p><p><a href="../#/topic/ch3-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t9.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t9.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ</h1>
+<p class="meta">Truth Tables, Functions and Equations from Circuits · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>১. সত্যক সারণি কী</h2>
+<p>ইনপুট চলকগুলোর সব সম্ভাব্য মানের জন্য আউটপুটের মান সাজিয়ে লেখা লিস্টকে <strong>সত্যক সারণি (ট্রুথ টেবিল) (Truth Table)</strong> বলে। প্রতিটি চলক 0 বা 1 হতে পারে। তাই nটি চলক থাকলে মোট রো হয় 2^nটি।</p>
+<table><thead><tr><th>চলকের সংখ্যা</th><th>রোর সংখ্যা</th></tr></thead><tbody><tr><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td></tr><tr><td>3</td><td>8</td></tr><tr><td>4</td><td>16</td></tr></tbody></table>
+<p>রোগুলো সাধারণত বাইনারি ক্রমে লেখা হয়: 00, 01, 10, 11। এতে কোনো সম্ভাবনা বাদ পড়ে না।</p>
+<p><strong>উদাহরণ:</strong> F = A + B-এর truth table:</p>
+<table><thead><tr><th>A</th><th>B</th><th>F = A + B</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td></tr></tbody></table>
+<p>OR গেটে অন্তত একটি ইনপুট 1 হলেই আউটপুট 1 হয়, তাই শুধু প্রথম রোতে F = 0।</p>
+<h2>২. বুলিয়ান ফাংশন থেকে সত্যক সারণি</h2>
+<p>চলক ও AND, OR, NOT দিয়ে তৈরি সমীকরণকে <strong>বুলিয়ান ফাংশন</strong> বলে। যেমন F = AB + A&#x27;C। এখানে A, B, C ইনপুট এবং F আউটপুট।</p>
+<p>প্রতিটি রোতে A, B, C-এর মান বসিয়ে আগে NOT, তারপর AND এবং শেষে OR হিসাব করতে হয়।</p>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>AB</th><th>A&#x27;C</th><th>F = AB + A&#x27;C</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>1</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>1</td></tr></tbody></table>
+<p>সুতরাং F = 1 হয় 001, 011, 110 ও 111 রোতে। এই রোগুলোর দশমিক নম্বর যথাক্রমে 1, 3, 6 ও 7। পরের অংশে এগুলো দিয়ে minterm আকারে ফাংশন লেখা হবে।</p>
+<h2>৩. Minterm</h2>
+<p><strong>Minterm</strong> হলো এমন একটি AND পদ যেখানে সব চলক ঠিক একবার করে থাকে—কেউ স্বাভাবিক রূপে, কেউ complement রূপে। একটি নির্দিষ্ট রোতে minterm-এর মান 1 হয় এবং অন্য সব রোতে 0 হয়।</p>
+<p>নিয়মটি সহজ:</p>
+<ul><li>চলকের মান 1 হলে চলকটি স্বাভাবিকভাবে লেখো।</li><li>চলকের মান 0 হলে complement আকারে লেখো।</li></ul>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>Minterm</th><th>নাম</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>A&#x27;B&#x27;C&#x27;</td><td>m0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>A&#x27;B&#x27;C</td><td>m1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>A&#x27;BC&#x27;</td><td>m2</td></tr><tr><td>0</td><td>1</td><td>1</td><td>A&#x27;BC</td><td>m3</td></tr><tr><td>1</td><td>0</td><td>0</td><td>AB&#x27;C&#x27;</td><td>m4</td></tr><tr><td>1</td><td>0</td><td>1</td><td>AB&#x27;C</td><td>m5</td></tr><tr><td>1</td><td>1</td><td>0</td><td>ABC&#x27;</td><td>m6</td></tr><tr><td>1</td><td>1</td><td>1</td><td>ABC</td><td>m7</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> A = 1, B = 0, C = 1 হলে minterm হবে AB&#x27;C, অর্থাৎ m5। রোর বাইনারি মান 101-এর দশমিক মান 5 বলেই নাম m5।</p>
+<h2>৪. Maxterm</h2>
+<p><strong>Maxterm</strong> হলো এমন একটি OR পদ যেখানে সব চলক ঠিক একবার করে থাকে। একটি নির্দিষ্ট রোতে maxterm-এর মান 0 হয় এবং অন্য সব রোতে 1 হয়।</p>
+<p>Maxterm লেখার নিয়ম minterm-এর উল্টো:</p>
+<ul><li>চলকের মান 0 হলে চলকটি স্বাভাবিকভাবে লেখো।</li><li>চলকের মান 1 হলে complement আকারে লেখো।</li></ul>
+<table><thead><tr><th>A</th><th>B</th><th>C</th><th>Maxterm</th><th>নাম</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0</td><td>A + B + C</td><td>M0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>A + B + C&#x27;</td><td>M1</td></tr><tr><td>0</td><td>1</td><td>0</td><td>A + B&#x27; + C</td><td>M2</td></tr><tr><td>0</td><td>1</td><td>1</td><td>A + B&#x27; + C&#x27;</td><td>M3</td></tr><tr><td>1</td><td>0</td><td>0</td><td>A&#x27; + B + C</td><td>M4</td></tr><tr><td>1</td><td>0</td><td>1</td><td>A&#x27; + B + C&#x27;</td><td>M5</td></tr><tr><td>1</td><td>1</td><td>0</td><td>A&#x27; + B&#x27; + C</td><td>M6</td></tr><tr><td>1</td><td>1</td><td>1</td><td>A&#x27; + B&#x27; + C&#x27;</td><td>M7</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> A = 0, B = 1, C = 1 রোর maxterm A + B&#x27; + C&#x27;, অর্থাৎ M3। এই রোতে প্রতিটি অংশ 0 হওয়ায় OR-এর ফলও 0।</p>
+<h2>৫. Canonical SOP ও POS রূপ</h2>
+<p>Truth table থেকে দুইভাবে ফাংশন লেখা যায়।</p>
+<p><strong>Sum of Products (SOP):</strong> যেসব রোতে F = 1, সেই রোগুলোর minterm OR করে যোগ করা হয়।</p>
+<p>আগের উদাহরণে F = 1 হয়েছে m1, m3, m6 ও m7 রোতে। তাই</p>
+<p>F=A&#x27;B&#x27;C+A&#x27;BC+ABC&#x27;+ABC=Σ m(1,3,6,7)</p>
+<p><strong>Product of Sums (POS):</strong> যেসব রোতে F = 0, সেই রোগুলোর maxterm AND করে গুণ করা হয়। এখানে F = 0 হয়েছে M0, M2, M4 ও M5 রোতে। তাই</p>
+<p>F=(A+B+C)(A+B&#x27;+C)(A&#x27;+B+C)(A&#x27;+B+C&#x27;)=Π M(0,2,4,5)</p>
+<p>SOP-তে minterm এবং POS-এ maxterm ব্যবহার হয়। Canonical রূপে প্রতিটি পদে সব চলক থাকে। পরে সরলীকরণ করলে চলকের সংখ্যা কমতে পারে।</p>
+<h2>৬. বর্তনী থেকে সমীকরণ বের করা</h2>
+<p>লজিক সার্কিট থেকে সমীকরণ বের করতে ইনপুটের দিক থেকে আউটপুটের দিকে এগোতে হয়। প্রতিটি গেটের আউটপুট আলাদা করে লিখলে ভুল কম হয়।</p>
+<p>ধরো, A ও B একটি AND গেটে গিয়ে X তৈরি করে। C-কে NOT করে C&#x27; পাওয়া যায়। তারপর X ও C&#x27; একটি OR গেটে গিয়ে F তৈরি করে।</p>
+<ul><li>ধাপ ১: AND গেটের আউটপুট X = AB</li><li>ধাপ ২: NOT গেটের আউটপুট C&#x27;</li><li>ধাপ ৩: OR গেটের আউটপুট F = X + C&#x27;</li><li>ধাপ ৪: X-এর মান বসালে <strong>F = AB + C&#x27;</strong></li></ul>
+<p>আরেকটি উদাহরণ: A ও B OR গেটে গিয়ে Y = A + B তৈরি করে, তারপর Y NOT গেটে গেলে F = (A + B)&#x27;। De Morgan অনুযায়ী F = A&#x27;B&#x27;।</p>
+<p>গেটের চিহ্ন চেনা জরুরি: AND গেটের মুখ সমতল ও পেছন বাঁকানো, OR গেটের পেছন ভেতরের দিকে বাঁকানো, আর NOT বোঝাতে ছোট বৃত্ত থাকে।</p>
+<h2>৭. মনে রাখো ও পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>nটি চলক থাকলে truth table-এ 2^nটি রো থাকে।</li><li>Minterm একটি রোতে 1 এবং বাকি রোতে 0 হয়।</li><li>Maxterm একটি রোতে 0 এবং বাকি রোতে 1 হয়।</li><li>F = 1 রোগুলো দিয়ে SOP এবং F = 0 রোগুলো দিয়ে POS লেখা হয়।</li><li>Minterm-এ 1 হলে স্বাভাবিক চলক, 0 হলে complement।</li><li>Maxterm-এ 0 হলে স্বাভাবিক চলক, 1 হলে complement।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রথমে রোগুলো বাইনারি ক্রমে সাজাও। তারপর মাঝের হিসাবের জন্য আলাদা কলাম রাখো। সার্কিটের প্রশ্নে প্রতিটি গেটের আউটপুট ধাপে ধাপে লিখে শেষে মূল সমীকরণে বসাও। এতে বড় সার্কিটও সহজ হয়ে যায়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>n চলকে সত্যক সারণির সারি 2^nটি।</li><li>SOP: আউটপুট 1-এর প্রতিটি সারি থেকে একটি গুণফল পদ, সব পদ OR দিয়ে যোগ।</li><li>সারিতে চলক 1 হলে চলক নিজে, 0 হলে তার NOT বসে।</li><li>বর্তনী থেকে সমীকরণ: ইনপুট থেকে আউটপুটের দিকে গেট অনুযায়ী এগোও।</li><li>সমীকরণ থেকে বর্তনী: বন্ধনী, তারপর AND, শেষে OR; সরল করলে গেট কমে।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: F = AB + A&#x27;C-এর truth table তৈরি করো (A,B,C)।<br>ধাপ ১: 3 চলক, তাই 2^3 = 8 সারি: 000,001,010,011,100,101,110,111।<br>ধাপ ২: প্রতি সারিতে বসাও। যেমন 001: AB=0·0=0, A&#x27;C=1·1=1, তাই F=0+1=1। 010: AB=0, A&#x27;C=1·0=0, F=0।<br>ধাপ ৩: বাকি সারি: 000→0+0=0; 011→0+1=1; 100→0+0=0; 101→0+0=0; 110→1+0=1; 111→1+0=1।<br>ধাপ ৪: F=1 সারিগুলো 001,011,110,111 অর্থাৎ m1,m3,m6,m7।<br>উত্তর: সারি অনুযায়ী F = 0,1,0,1,0,0,1,1; F = Σm(1,3,6,7)।</p></div><div class="key"><p>প্রশ্ন: F = Σm(1,3,6,7) থেকে SOP সমীকরণ লেখো (A,B,C)।<br>ধাপ ১: m1 মানে সারি 001: 0→A&#x27;, 0→B&#x27;, 1→C, তাই A&#x27;B&#x27;C।<br>ধাপ ২: m3 মানে 011: A&#x27;BC। m6 মানে 110: ABC&#x27;।<br>ধাপ ৩: m7 মানে 111: ABC।<br>ধাপ ৪: সব minterm OR দিয়ে যোগ করো।<br>উত্তর: F = A&#x27;B&#x27;C + A&#x27;BC + ABC&#x27; + ABC।</p></div>
+<a class="cta" href="../#/topic/ch3-t9">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t8.html">সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি</a><br>পরের টপিক: <a href="ch3-t10.html">মৌলিক ও বিশেষ লজিক গেট</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

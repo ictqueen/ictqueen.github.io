@@ -1,33 +1,82 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি | ICT Queen"><meta property="og:description" content="HSC ICT সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t8.html"></head><body><h1>সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি</h1><p>HSC ICT সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 75 MCQ ও 15 CQ, বোর্ড প্রশ্নসহ।</p><h2>১. সরলীকরণ কেন করা হয়</h2><p>একই কাজের বুলিয়ান সমীকরণ ছোট আকারে লেখাকে সরলীকরণ (Simplification) বলে। সমীকরণ ছোট হলে সাধারণত কম গেট লাগে, সার্কিট সস্তা ও সহজ হয় এবং ভুলের সম্ভাবনা কমে। সরলীকরণে আউটপুট বদলায় না; শুধু প্রকাশের রূপ বদলায়।
-
-ধরো, F = AB + AB&#x27;। দুটি পদেই A আছে। A সত্য হলে B সত্য হোক বা মিথ্যা, যেকোনো একটি পদ সত্য হবে। তাই F = A লেখা যায়। বড় সমীকরণের বদলে একটি চলক দিয়েই একই ফল পাওয়া গেল।
-
-সরলীকরণের মূল কৌশল হলো সাধারণ অংশ বের করা, complement জোড়া খোঁজা, absorption ব্যবহার করা এবং De Morgan-এর সূত্র দিয়ে NOT সরানো।</p><h2>২. De Morgan-এর সূত্র</h2><p>De Morgan-এর দুটি সূত্র হলো:
-
-(AB)&#x27;=A&#x27;+B&#x27;
-(A+B)&#x27;=A&#x27;B&#x27;
-
-সহজ ভাষায়, বড় NOT চিহ্ন ভাঙলে:
-
-1. প্রতিটি চলক উল্টে যায়।
-2. AND হয়ে যায় OR।
-3. OR হয়ে যায় AND।
-
-উদাহরণ ১: (A + B + C)&#x27; = A&#x27;B&#x27;C&#x27;। এখানে OR-গুলো AND হয়েছে এবং প্রতিটি চলক উল্টেছে।
-
-উদাহরণ ২: (AB&#x27;C)&#x27; = A&#x27; + B + C&#x27;। লক্ষ করো, B&#x27; উল্টে B হয়েছে।
-
-উদাহরণ ৩: F = (A + B&#x27;)&#x27; সরল করো। De Morgan অনুযায়ী F = A&#x27;·(B&#x27;)&#x27; = A&#x27;B।
-
-সবচেয়ে সাধারণ ভুল হলো শুধু চলক উল্টে অপারেশন না বদলানো। (AB)&#x27; কখনোই A&#x27;B&#x27; নয়; সঠিক উত্তর A&#x27; + B&#x27;।</p><h2>৩. Duality বা দ্বৈততা</h2><p>কোনো বুলিয়ান সূত্রে + এর বদলে ·, · এর বদলে +, 0-এর বদলে 1 এবং 1-এর বদলে 0 বসালে যে নতুন সূত্র পাওয়া যায়, তাকে মূল সূত্রের dual বলে। চলক ও NOT চিহ্ন বদলায় না।
-
-| মূল সূত্র | Dual |
-|:---|:---|
-| A + 0 = A | A·1 = A |
-| A + 1 = 1 | A·0 = 0 |
-| A + AB = A | A(A + B) = A |
-| A + A&#x27; = 1 | A·A&#x27; = 0 |
-
-উদাহরণ: A + BC = (A + B)(A + C) সূত্রের dual বের করো। + ও · বদলালে পাই A(B + C) = AB + AC, যা অন্য distributive সূত্র।
-
-Dual আর complement এক নয়। Dual-এ অপারেশন ও ধ্রুবক বদলায়; complement-এ পুরো রাশির NOT নেওয়া হয় এবং De Morgan প্রয়োগ করতে হয়।</p><p><a href="../#/topic/ch3-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 75 MCQ ও 15 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t8.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t8.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>সরলীকরণ, ডি মরগ্যান ও ডুয়ালিটি</h1>
+<p class="meta">Simplification, De Morgan&#x27;s Laws and Duality · 75 MCQ · 15 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>১. সরলীকরণ কেন করা হয়</h2>
+<p>একই কাজের বুলিয়ান সমীকরণ ছোট আকারে লেখাকে <strong>সরলীকরণ (Simplification)</strong> বলে। সমীকরণ ছোট হলে সাধারণত কম গেট লাগে, সার্কিট সস্তা ও সহজ হয় এবং ভুলের সম্ভাবনা কমে। সরলীকরণে আউটপুট বদলায় না; শুধু প্রকাশের রূপ বদলায়।</p>
+<p>ধরো, F = AB + AB&#x27;। দুটি পদেই A আছে। A সত্য হলে B সত্য হোক বা মিথ্যা, যেকোনো একটি পদ সত্য হবে। তাই F = A লেখা যায়। বড় সমীকরণের বদলে একটি চলক দিয়েই একই ফল পাওয়া গেল।</p>
+<p>সরলীকরণের মূল কৌশল হলো সাধারণ অংশ বের করা, complement জোড়া খোঁজা, absorption ব্যবহার করা এবং De Morgan-এর সূত্র দিয়ে NOT সরানো।</p>
+<h2>২. De Morgan-এর সূত্র</h2>
+<p>De Morgan-এর দুটি সূত্র হলো:</p>
+<p>(AB)&#x27;=A&#x27;+B&#x27;<br>(A+B)&#x27;=A&#x27;B&#x27;</p>
+<p>সহজ ভাষায়, বড় NOT চিহ্ন ভাঙলে:</p>
+<ol><li>প্রতিটি চলক উল্টে যায়।</li><li>AND হয়ে যায় OR।</li><li>OR হয়ে যায় AND।</li></ol>
+<p><strong>উদাহরণ ১:</strong> (A + B + C)&#x27; = A&#x27;B&#x27;C&#x27;। এখানে OR-গুলো AND হয়েছে এবং প্রতিটি চলক উল্টেছে।</p>
+<p><strong>উদাহরণ ২:</strong> (AB&#x27;C)&#x27; = A&#x27; + B + C&#x27;। লক্ষ করো, B&#x27; উল্টে B হয়েছে।</p>
+<p><strong>উদাহরণ ৩:</strong> F = (A + B&#x27;)&#x27; সরল করো। De Morgan অনুযায়ী F = A&#x27;·(B&#x27;)&#x27; = A&#x27;B।</p>
+<p>সবচেয়ে সাধারণ ভুল হলো শুধু চলক উল্টে অপারেশন না বদলানো। (AB)&#x27; কখনোই A&#x27;B&#x27; নয়; সঠিক উত্তর A&#x27; + B&#x27;।</p>
+<h2>৩. Duality বা দ্বৈততা</h2>
+<p>কোনো বুলিয়ান সূত্রে <strong>+ এর বদলে ·</strong>, <strong>· এর বদলে +</strong>, <strong>0-এর বদলে 1</strong> এবং <strong>1-এর বদলে 0</strong> বসালে যে নতুন সূত্র পাওয়া যায়, তাকে মূল সূত্রের <strong>dual</strong> বলে। চলক ও NOT চিহ্ন বদলায় না।</p>
+<table><thead><tr><th>মূল সূত্র</th><th>Dual</th></tr></thead><tbody><tr><td>A + 0 = A</td><td>A·1 = A</td></tr><tr><td>A + 1 = 1</td><td>A·0 = 0</td></tr><tr><td>A + AB = A</td><td>A(A + B) = A</td></tr><tr><td>A + A&#x27; = 1</td><td>A·A&#x27; = 0</td></tr></tbody></table>
+<p><strong>উদাহরণ:</strong> A + BC = (A + B)(A + C) সূত্রের dual বের করো। + ও · বদলালে পাই A(B + C) = AB + AC, যা অন্য distributive সূত্র।</p>
+<p>Dual আর complement এক নয়। Dual-এ অপারেশন ও ধ্রুবক বদলায়; complement-এ পুরো রাশির NOT নেওয়া হয় এবং De Morgan প্রয়োগ করতে হয়।</p>
+<h2>৪. সরলীকরণের সাধারণ কৌশল</h2>
+<p>সরলীকরণের সময় নিচের ক্রমে খুঁজলে কাজ সহজ হয়:</p>
+<ol><li><strong>সাধারণ পদ বের করো:</strong> AB + AC = A(B + C)।</li><li><strong>Complement জোড়া খোঁজো:</strong> B + B&#x27; = 1 অথবা B·B&#x27; = 0।</li><li><strong>Absorption দেখো:</strong> A + AB = A।</li><li><strong>A + A&#x27;B রূপ খোঁজো:</strong> এর সরল রূপ A + B।</li><li><strong>বড় NOT থাকলে De Morgan ব্যবহার করো।</strong></li><li>শেষে 0 বা 1 দিয়ে সরল করো।</li></ol>
+<p><strong>উদাহরণ:</strong> F = AB + A&#x27;B সরল করো।</p>
+<ul><li>ধাপ ১: B সাধারণ নাও: F = B(A + A&#x27;)</li><li>ধাপ ২: A + A&#x27; = 1</li><li>ধাপ ৩: F = B·1 = B</li><li>উত্তর: <strong>F = B</strong></li></ul>
+<p>এখানে A থাকুক বা না থাকুক, B সত্য হলেই আউটপুট সত্য হয়।</p>
+<h2>৫. পূর্ণাঙ্গ সরলীকরণের উদাহরণ</h2>
+<p><strong>উদাহরণ ১:</strong> F = A&#x27;B + AB&#x27; + AB সরল করো।</p>
+<ul><li>ধাপ ১: শেষ দুটি পদ থেকে A সাধারণ নাও: F = A&#x27;B + A(B&#x27; + B)</li><li>ধাপ ২: B&#x27; + B = 1, তাই F = A&#x27;B + A</li><li>ধাপ ৩: A + A&#x27;B = A + B</li><li>উত্তর: <strong>F = A + B</strong></li></ul>
+<p><strong>উদাহরণ ২:</strong> F = (A + B)(A + B&#x27;) সরল করো।</p>
+<ul><li>ধাপ ১: বণ্টন করলে F = A + AB&#x27; + AB + BB&#x27;</li><li>ধাপ ২: BB&#x27; = 0</li><li>ধাপ ৩: A + AB&#x27; + AB = A, কারণ absorption অনুযায়ী A থাকলে AB&#x27; ও AB অপ্রয়োজনীয়</li><li>উত্তর: <strong>F = A</strong></li></ul>
+<p><strong>উদাহরণ ৩:</strong> F = ((AB)&#x27; + C)&#x27; সরল করো। বাইরের NOT ভাঙলে F = (AB)&#x27;&#x27;·C&#x27; = ABC&#x27;।</p>
+<p>প্রতিটি ধাপে ফল একই থাকে কিনা সন্দেহ হলে ছোট truth table দিয়ে যাচাই করা যায়।</p>
+<h2>৬. মনে রাখো ও পরীক্ষার টিপ</h2>
+<p><strong>মনে রাখো:</strong></p>
+<ul><li>(AB)&#x27; = A&#x27; + B&#x27;</li><li>(A + B)&#x27; = A&#x27;B&#x27;</li><li>Dual পেতে + ↔ · এবং 0 ↔ 1 বদলাতে হয়।</li><li>A + AB = A এবং A(A + B) = A।</li><li>A + A&#x27;B = A + B।</li></ul>
+<p><strong>সাধারণ ভুল:</strong></p>
+<ul><li>(A + B)&#x27; লিখতে গিয়ে A&#x27; + B&#x27; লেখা।</li><li>Dual বের করার সময় চলকও উল্টে দেওয়া।</li><li>A + A = 2A লেখা।</li><li>সরলীকরণে একটি পদ বাদ দেওয়ার আগে সেটি সত্যিই অপ্রয়োজনীয় কিনা না দেখা।</li></ul>
+<p><strong>পরীক্ষার টিপ:</strong> প্রথম লাইনে মূল সমীকরণ লেখো, তারপর প্রতিটি লাইনে একটি করে সূত্র প্রয়োগ করো এবং পাশে সূত্রের নাম লেখো। শেষ উত্তরটি বক্স বা আন্ডারলাইন করে দাও।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>সরলীকরণে কম গেট, কম খরচ; ধাপে ধাপে সূত্রের নাম লিখে এগোও।</li><li>ডি মরগ্যান: (A + B)&#x27; = A&#x27;.B&#x27; এবং (A.B)&#x27; = A&#x27; + B&#x27; — দাগ ভাঙলে চিহ্ন বদলায়।</li><li>ডুয়াল: AND ↔ OR এবং 0 ↔ 1 বদলাও; চলক বদলায় না।</li><li>সাধারণ পদ বাইরে নিয়ে A + A&#x27; = 1 ব্যবহার করা সবচেয়ে কার্যকর কৌশল।</li><li>শেষে মান বসিয়ে বা সত্যক সারণিতে যাচাই করো।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: De Morgan দিয়ে (A+B)&#x27; ও (AB)&#x27; লেখো এবং A=1,B=0 দিয়ে যাচাই করো।<br>ধাপ ১: (A+B)&#x27; = A&#x27;·B&#x27; (OR হয়ে AND, দুটোই উল্টো)।<br>ধাপ ২: (AB)&#x27; = A&#x27;+B&#x27; (AND হয়ে OR, দুটোই উল্টো)।<br>ধাপ ৩: A=1,B=0 বসাও: (1+0)&#x27; = 1&#x27; = 0; ডানপক্ষ A&#x27;B&#x27; = 0·1 = 0। মিলল।<br>ধাপ ৪: (1·0)&#x27; = 0&#x27; = 1; ডানপক্ষ A&#x27;+B&#x27; = 0+1 = 1। মিলল।<br>উত্তর: (A+B)&#x27; = A&#x27;B&#x27; এবং (AB)&#x27; = A&#x27;+B&#x27;।</p></div><div class="key"><p>প্রশ্ন: AB + AB&#x27; সরল করো।<br>ধাপ ১: A সাধারণ নাও: = A(B+B&#x27;)।<br>ধাপ ২: B+B&#x27; = 1 (Complement সূত্র)।<br>ধাপ ৩: তাই = A·1।<br>ধাপ ৪: A·1 = A (Identity সূত্র)।<br>উত্তর: AB + AB&#x27; = A।</p></div>
+<a class="cta" href="../#/topic/ch3-t8">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t7.html">বুলিয়ান অ্যালজেবরার মৌলিক উপপাদ্য</a><br>পরের টপিক: <a href="ch3-t9.html">সত্যক সারণি, ফাংশন ও বর্তনী থেকে সমীকরণ</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>

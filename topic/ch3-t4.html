@@ -1,30 +1,76 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><title>বাইনারি যোগ ও বিয়োগ | HSC ICT MCQ CQ | ICT Queen</title><meta name="description" content="HSC ICT বাইনারি যোগ ও বিয়োগ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><meta property="og:title" content="বাইনারি যোগ ও বিয়োগ | ICT Queen"><meta property="og:description" content="HSC ICT বাইনারি যোগ ও বিয়োগ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।"><link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t4.html"></head><body><h1>বাইনারি যোগ ও বিয়োগ</h1><p>HSC ICT বাইনারি যোগ ও বিয়োগ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, 100 MCQ ও 20 CQ, বোর্ড প্রশ্নসহ।</p><h2>৩.১৯ বাইনারি যোগের নিয়ম</h2><p>বাইনারি যোগ দশমিক যোগের মতোই, শুধু অঙ্ক দুটি — 0 আর 1। মাত্র চারটি নিয়ম মনে রাখলেই হয়:
-
-| যোগ | ফল | হাতে থাকে (Carry) |
-|---|---|---|
-| 0 + 0 | 0 | 0 |
-| 0 + 1 | 1 | 0 |
-| 1 + 0 | 1 | 0 |
-| 1 + 1 | 0 | 1 |
-
-শেষটা বুঝে নাও: দশমিকে 1+1=2, কিন্তু বাইনারিতে 2 বলে অঙ্ক নেই, তাই 2-কে বাইনারিতে লিখতে হয় 10 — অর্থাৎ ফল 0, হাতে 1। ঠিক যেমন দশমিকে 9+1=10 হলে ফল 0, হাতে 1।</p><h2>৩.২০ বাইনারি যোগের উদাহরণ</h2><p>ডানদিক থেকে কলাম ধরে যোগ করো, হাতে থাকা সংখ্যা পরের কলামে যোগ করো।
-
-উদাহরণ: 1011 + 0110 (দশমিকে 11 + 6 = 17)
-
-
-   1 0 1 1
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>বাইনারি যোগ ও বিয়োগ | HSC ICT MCQ CQ | ICT Queen</title>
+<meta name="description" content="HSC ICT অধ্যায় 3: বাইনারি যোগ ও বিয়োগ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:type" content="article"><meta property="og:site_name" content="ICT Queen">
+<meta property="og:title" content="বাইনারি যোগ ও বিয়োগ | HSC ICT MCQ CQ | ICT Queen">
+<meta property="og:description" content="HSC ICT অধ্যায় 3: বাইনারি যোগ ও বিয়োগ — সহজ বাংলা ব্যাখ্যা, ডায়াগ্রাম, হাতে-কলমে ল্যাব, 100 MCQ ও 20 CQ প্র্যাকটিস।">
+<meta property="og:url" content="https://ictqueen.github.io/topic/ch3-t4.html">
+<link rel="canonical" href="https://ictqueen.github.io/topic/ch3-t4.html">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Hind Siliguri','Kalpurush',sans-serif;background:#f6f3ff;color:#1e1b2e;line-height:1.75}
+header{background:linear-gradient(120deg,#4c1d95,#7c3aed);color:#fff;padding:14px 20px}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:20px}header small{display:block;opacity:.85;font-weight:400;font-size:13px}
+main{max-width:880px;margin:0 auto;padding:24px 18px 48px}
+.card{background:#fff;border-radius:16px;padding:26px 28px;box-shadow:0 4px 24px rgba(76,29,149,.10)}
+h1{font-size:30px;line-height:1.35;margin:6px 0 10px;color:#4c1d95}h2{font-size:22px;color:#5b21b6;margin:28px 0 8px}
+.crumb{font-size:14px;color:#6d28d9}.crumb a{color:#6d28d9}
+.meta{color:#555;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px;display:block;overflow-x:auto}
+th,td{border:1px solid #ddd6fe;padding:8px 10px;text-align:left}th{background:#ede9fe}
+pre{background:#1e1b2e;color:#f5f3ff;padding:14px 16px;border-radius:10px;overflow-x:auto;line-height:1.6}
+code{background:#ede9fe;padding:1px 6px;border-radius:6px;font-family:monospace}pre code{background:none;padding:0}
+blockquote{background:#fef9c3;border-left:5px solid #f5b301;margin:14px 0;padding:10px 16px;border-radius:0 10px 10px 0}
+.cta{display:inline-block;background:#7c3aed;color:#fff!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 8px 0 0}
+.cta.alt{background:#f5b301;color:#1e1b2e!important}
+.key{background:#f5f3ff;border-radius:12px;padding:6px 20px 14px;margin-top:26px}
+nav.rel{margin-top:26px;font-size:15px}nav.rel a{color:#6d28d9}
+footer{text-align:center;color:#777;padding:20px;font-size:14px}
+ul.topics{list-style:none;padding:0}ul.topics li{background:#fff;border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:0 2px 10px rgba(76,29,149,.08)}
+ul.topics a{color:#4c1d95;font-weight:700;text-decoration:none}ul.topics span{color:#666;font-size:14px;display:block}
+</style></head><body>
+<header><a href="../">👑 ICT Queen</a><small>HSC ICT সহজ পাঠ · HSC 2028</small></header>
+<main><article class="card">
+<p class="crumb"><a href="../">হোম</a> › <a href="../chapter/3.html">অধ্যায় 3: সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস</a></p>
+<h1>বাইনারি যোগ ও বিয়োগ</h1>
+<p class="meta">Binary Addition and Subtraction · 100 MCQ · 20 CQ · ইন্টার‌্যাক্টিভ ল্যাবসহ</p>
+<h2>৩.১৯ বাইনারি যোগের নিয়ম</h2>
+<p>বাইনারি যোগ দশমিক যোগের মতোই, শুধু অঙ্ক দুটি — 0 আর 1। মাত্র চারটি নিয়ম মনে রাখলেই হয়:</p>
+<table><thead><tr><th>যোগ</th><th>ফল</th><th>হাতে থাকে (Carry)</th></tr></thead><tbody><tr><td>0 + 0</td><td>0</td><td>0</td></tr><tr><td>0 + 1</td><td>1</td><td>0</td></tr><tr><td>1 + 0</td><td>1</td><td>0</td></tr><tr><td>1 + 1</td><td>0</td><td>1</td></tr></tbody></table>
+<p>শেষটা বুঝে নাও: দশমিকে 1+1=2, কিন্তু বাইনারিতে 2 বলে অঙ্ক নেই, তাই 2-কে বাইনারিতে লিখতে হয় 10 — অর্থাৎ ফল 0, হাতে 1। ঠিক যেমন দশমিকে 9+1=10 হলে ফল 0, হাতে 1।</p>
+<h2>৩.২০ বাইনারি যোগের উদাহরণ</h2>
+<p>ডানদিক থেকে কলাম ধরে যোগ করো, হাতে থাকা সংখ্যা পরের কলামে যোগ করো।</p>
+<p>উদাহরণ: 1011 + 0110 (দশমিকে 11 + 6 = 17)</p>
+<pre><code>   1 0 1 1
  + 0 1 1 0
  ---------
- 1 0 0 0 1
-
-
-ধাপে ধাপে: ডানদিকে 1+0=1। তারপর 1+1=0 হাতে 1। তারপর 0+1+হাতের1=0 হাতে 1। তারপর 1+0+হাতের1=0 হাতে 1। শেষ হাতের 1 বামে বসে। ফল 10001 = 17 ✓</p><h2>৩.২১ বাইনারি বিয়োগের নিয়ম</h2><p>বিয়োগেও চারটি নিয়ম:
-
-| বিয়োগ | ফল | ধার (Borrow) |
-|---|---|---|
-| 0 − 0 | 0 | 0 |
-| 1 − 0 | 1 | 0 |
-| 1 − 1 | 0 | 0 |
-| 0 − 1 | 1 | 1 |
-
-শেষটা: 0 থেকে 1 বিয়োগ যায় না, তাই পাশের ঘর থেকে ধার নিতে হয়। ধার নেওয়া 1 মানে এই ঘরে 2 (বাইনারিতে 10), 2−1=1। দশমিকে যেমন 10−1=9 হয়, তেমনি।</p><p><a href="../#/topic/ch3-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো ICT Queen-এ</a></p></body></html>
+ 1 0 0 0 1</code></pre>
+<p>ধাপে ধাপে: ডানদিকে 1+0=1। তারপর 1+1=0 হাতে 1। তারপর 0+1+হাতের1=0 হাতে 1। তারপর 1+0+হাতের1=0 হাতে 1। শেষ হাতের 1 বামে বসে। ফল 10001 = 17 ✓</p>
+<h2>৩.২১ বাইনারি বিয়োগের নিয়ম</h2>
+<p>বিয়োগেও চারটি নিয়ম:</p>
+<table><thead><tr><th>বিয়োগ</th><th>ফল</th><th>ধার (Borrow)</th></tr></thead><tbody><tr><td>0 − 0</td><td>0</td><td>0</td></tr><tr><td>1 − 0</td><td>1</td><td>0</td></tr><tr><td>1 − 1</td><td>0</td><td>0</td></tr><tr><td>0 − 1</td><td>1</td><td>1</td></tr></tbody></table>
+<p>শেষটা: 0 থেকে 1 বিয়োগ যায় না, তাই পাশের ঘর থেকে ধার নিতে হয়। ধার নেওয়া 1 মানে এই ঘরে 2 (বাইনারিতে 10), 2−1=1। দশমিকে যেমন 10−1=9 হয়, তেমনি।</p>
+<h2>৩.২২ বাইনারি বিয়োগের উদাহরণ</h2>
+<p>উদাহরণ: 1101 − 0110 (দশমিকে 13 − 6 = 7)</p>
+<pre><code>   1 1 0 1
+ - 0 1 1 0
+ ---------
+   0 1 1 1</code></pre>
+<p>ধাপে ধাপে: ডানদিকে 1−0=1। তারপর 0−1 যায় না, ধার নিয়ে 10−1=1, পাশের ঘর 1 কমে 0 হলো। তারপর 0−1 আবার ধার, 10−1=1, বামের ঘর 1 কমে 0। শেষে 0−0=0। ফল 0111 = 7 ✓</p>
+<p>মনে রাখো: ধার নিলে যেখান থেকে নিলে সেই ঘর 1 কমে যায় — এটা ভুললেই উত্তর ভুল।</p>
+<h2>৩.২৩ অক্টাল ও হেক্সা যোগ-বিয়োগ (ধারণা)</h2>
+<p>অক্টাল যোগে কলামের যোগ 8 বা বেশি হলে 8 বিয়োগ করে হাতে 1 নিতে হয়। যেমন অক্টালে 7+1: দশমিকে 8, অক্টালে 8 মানে 10, তাই ফল 0 হাতে 1।</p>
+<p>হেক্সায় যোগ 16 বা বেশি হলে 16 বিয়োগ করে হাতে 1। যেমন F+1: 15+1=16, হেক্সায় 10, ফল 0 হাতে 1।</p>
+<p>পরীক্ষার টিপ: অক্টাল/হেক্সা যোগে আটকে গেলে সংখ্যাগুলো দশমিকে নিয়ে যোগ করে আবার ফিরিয়ে আনলেও উত্তর মিলবে — যাচাইয়ের জন্য এই পথটা নিরাপদ।</p>
+<h2>৩.২৪ সাধারণ ভুল ও যাচাই</h2>
+<table><thead><tr><th>ভুল</th><th>কেন হয়</th></tr></thead><tbody><tr><td>1+1=1 লেখা</td><td>আসলে 1+1=0, হাতে 1</td></tr><tr><td>হাতের সংখ্যা যোগ না করা</td><td>পরের কলামে অবশ্যই যোগ করতে হয়</td></tr><tr><td>ধার নিয়ে পাশের ঘর না কমানো</td><td>ধার মানেই পাশের ঘর 1 কম</td></tr></tbody></table>
+<p>সবচেয়ে ভালো যাচাই: উত্তরটাকে দশমিকে নিয়ে দেখো দশমিক হিসাবের সঙ্গে মেলে কিনা। পরীক্ষায় ৩০ সেকেন্ডের এই যাচাই অনেক নম্বর বাঁচায়।</p>
+<div class="key"><h2>মনে রাখো</h2><ul><li>যোগ: ১+১=১০ (যোগফল ০, হাতে ১); ১+১+১=১১।</li><li>বিয়োগ: ০−১ হলে বামদিক থেকে ধার নিতে হয়।</li><li>ধার যাওয়ার পথে মাঝের ০গুলো ১ হয়ে যায়।</li><li>সংখ্যা ডানদিকে মিলিয়ে সাজিয়ে কলাম ধরে হিসাব করো।</li><li>দশমিকে বদলে উত্তর যাচাই করা যায়।</li></ul></div>
+<h2>সমাধানসহ উদাহরণ</h2><div class="key"><p>প্রশ্ন: (1011)₂ + (0110)₂ যোগ করো।<br>ধাপ ১: সংখ্যা দুটি ঘর মিলিয়ে সাজাও: উপরে 1011, নিচে 0110। ডানদিকের ঘর (ঘর 0): 1+0=1, ক্যারি নেই।<br>ধাপ ২: ঘর 1: 1+1=10, তাই এই ঘরে 0 বসাও, ক্যারি 1 বামে নাও। ঘর 2: 0+1+ক্যারি 1=10, তাই 0 বসাও, ক্যারি 1।<br>ধাপ ৩: ঘর 3: 1+0+ক্যারি 1=10, তাই 0 বসাও, ক্যারি 1। আর ঘর নেই, তাই ক্যারি 1 নতুন ঘর হিসেবে বামে বসাও।<br>ধাপ ৪: ডান থেকে বামে উত্তর পড়ো: 1 0 0 0 1। যাচাই: 1011=11, 0110=6, 11+6=17, আর 10001=16+1=17। মিলেছে।<br>উত্তর: (1011)₂ + (0110)₂ = (10001)₂।</p></div><div class="key"><p>প্রশ্ন: (1111)₂ + (0001)₂ যোগ করো।<br>ধাপ ১: ঘর 0 (ডানদিক): 1+1=10, তাই 0 বসাও, ক্যারি 1।<br>ধাপ ২: ঘর 1: 1+0+ক্যারি 1=10, তাই 0 বসাও, ক্যারি 1। ঘর 2: 1+0+ক্যারি 1=10, তাই 0 বসাও, ক্যারি 1।<br>ধাপ ৩: ঘর 3: 1+0+ক্যারি 1=10, তাই 0 বসাও, ক্যারি 1। ক্যারিটি নতুন ঘর হিসেবে বামে বসাও: 1।<br>ধাপ ৪: উত্তর: 10000। যাচাই: 1111=15, 15+1=16, আর 10000=16। মিলেছে। খেয়াল করো, ক্যারি প্রতিটি ঘর পেরিয়ে গেছে।<br>উত্তর: (1111)₂ + (0001)₂ = (10000)₂।</p></div>
+<a class="cta" href="../#/topic/ch3-t4">পুরো লেকচার, ল্যাব ও MCQ প্র্যাকটিস করো</a>
+<a class="cta alt" href="../#/assessment">MCQ Assessment দাও</a>
+<nav class="rel">← আগের টপিক: <a href="ch3-t3.html">অন্য পদ্ধতি থেকে দশমিক ও ভগ্নাংশ রূপান্তর</a><br>পরের টপিক: <a href="ch3-t5.html">চিহ্নযুক্ত সংখ্যা, 1&#x27;s ও 2&#x27;s complement</a></nav>
+</article></main>
+<footer>ICT Queen · HSC ICT সহজ পাঠ</footer></body></html>
